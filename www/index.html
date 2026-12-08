@@ -1505,7 +1505,7 @@
     const halo = t === 10
       ? `<circle cx="20" cy="20" r="18.4" fill="none" stroke="${col.c2}" stroke-width="1.2" stroke-dasharray="2.5 2"/>`
       : "";
-    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c2}" fill-opacity="0.55" stroke="${col.c1}" stroke-width="1.6" stroke-linejoin="round"/>${inner}</svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c2}" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4" stroke-linejoin="round"/>${inner}</svg>`;
   }
 
   function openCert99() {
