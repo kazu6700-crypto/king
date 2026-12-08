@@ -387,6 +387,16 @@
       <label for="authBizNo">사업자등록번호</label>
       <input id="authBizNo" type="text" inputmode="numeric" placeholder="예: 123-45-67890">
     </div>
+    <div id="workerTypeGroup">
+      <div class="field">
+        <label>근무자 직종 선택</label>
+        <div class="seg-wrap" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:6px;">
+          <button type="button" class="seg-btn active-worker" id="wtNormalBtn" onclick="pickWorkerType('일반직')">일반직</button>
+          <button type="button" class="seg-btn" id="wtSp1Btn" onclick="pickWorkerType('특수보직1')">특수보직1</button>
+          <button type="button" class="seg-btn" id="wtSp2Btn" onclick="pickWorkerType('특수보직2')">특수보직2</button>
+        </div>
+      </div>
+    </div>
     <div class="field">
       <label for="authName">이름</label>
       <input id="authName" type="text" placeholder="예: 홍길동">
@@ -441,8 +451,21 @@
         <input id="wsName" type="text" placeholder="예: 백사 물류센터 1동">
       </div>
       <div class="field">
-        <label for="wsPay">기본 일당 (원)</label>
-        <input id="wsPay" type="number" value="150000" step="10000" placeholder="예: 150000">
+        <label>보직별 일당 (원)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+          <div>
+            <span style="font-size:11px;color:#64748b;">일반직</span>
+            <input id="wsPayNormal" type="number" value="150000" step="10000">
+          </div>
+          <div>
+            <span style="font-size:11px;color:#64748b;">특수보직1</span>
+            <input id="wsPaySp1" type="number" value="180000" step="10000">
+          </div>
+          <div>
+            <span style="font-size:11px;color:#64748b;">특수보직2</span>
+            <input id="wsPaySp2" type="number" value="220000" step="10000">
+          </div>
+        </div>
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -459,9 +482,14 @@
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h2 style="margin:0;">💰 이번 달 정산 현황</h2>
-        <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV) 받기</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">💰 사업장별 정산 계산기</h2>
+        <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV)</button>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <select id="adminSiteFilter" onchange="renderAdminPaySummary()" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:14px;font-weight:700;">
+          <option value="ALL">전체 사업장 보기</option>
+        </select>
       </div>
       <div id="adminPaySummary"></div>
     </div>
@@ -521,6 +549,7 @@
 <script>
   let generatedOtp = null;
   let signupRole = "worker";
+  let workerType = "일반직";
   let videoStream = null;
   let scanTimer = null;
   let scanMode = "출근";
@@ -559,6 +588,14 @@
     document.getElementById("roleBtnWorker").className = "seg-btn" + (r === "worker" ? " active-worker" : "");
     document.getElementById("roleBtnAdmin").className = "seg-btn" + (r === "admin" ? " active-admin" : "");
     document.getElementById("bizNoGroup").style.display = r === "admin" ? "block" : "none";
+    document.getElementById("workerTypeGroup").style.display = r === "worker" ? "block" : "none";
+  }
+
+  function pickWorkerType(t) {
+    workerType = t;
+    document.getElementById("wtNormalBtn").className = "seg-btn" + (t === "일반직" ? " active-worker" : "");
+    document.getElementById("wtSp1Btn").className = "seg-btn" + (t === "특수보직1" ? " active-admin" : "");
+    document.getElementById("wtSp2Btn").className = "seg-btn" + (t === "특수보직2" ? " active-admin" : "");
   }
 
   function sendOtp() {
@@ -582,8 +619,9 @@
       showToast("인증요청 후 올바른 6자리 인증번호를 입력해 주세요.", "err");
       return;
     }
-    localStorage.setItem("king_user", JSON.stringify({ name, phone, role: signupRole, bizNo }));
-    showToast(`${name}님 (${signupRole === "admin" ? "사업자" : "근무자"}) 인증 완료!`);
+    localStorage.setItem("king_user", JSON.stringify({ name, phone, role: signupRole, bizNo, workerType }));
+    const tag = signupRole === "admin" ? "사업자" : workerType;
+    showToast(`${name}님 (${tag}) 인증 완료!`);
     initScreen();
   }
 
@@ -617,7 +655,7 @@
     } else {
       document.getElementById("screenHome").style.display = "block";
       document.getElementById("logoutBtn").style.display = "block";
-      const roleLabel = user.role === "admin" ? "🏢 사업자" : "👷 근무자";
+      const roleLabel = user.role === "admin" ? "🏢 사업자" : `👷 ${user.workerType || "일반직"}`;
       document.getElementById("userBanner").textContent = `${user.name} (${user.phone} · ${roleLabel})`;
       document.getElementById("adminLockTag").textContent = user.role === "admin" ? "(입장 가능)" : "(🔒 사업자 전용)";
     }
@@ -675,7 +713,9 @@
   async function createWorkspace() {
     const date = document.getElementById("wsDate").value;
     const name = document.getElementById("wsName").value.trim();
-    const dailyPay = Math.max(0, Number(document.getElementById("wsPay").value || 0));
+    const payNormal = Math.max(0, Number(document.getElementById("wsPayNormal").value || 0));
+    const paySp1 = Math.max(0, Number(document.getElementById("wsPaySp1").value || 0));
+    const paySp2 = Math.max(0, Number(document.getElementById("wsPaySp2").value || 0));
     const useGps = document.getElementById("wsUseGps").checked;
     if (!date || !name) { showToast("날짜와 현장명을 입력해 주세요.", "err"); return; }
 
@@ -686,7 +726,7 @@
     }
     const list = getWorkspaces();
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const ws = { id, date, name, gps, dailyPay };
+    const ws = { id, date, name, gps, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 } };
     list.unshift(ws);
     saveWorkspaces(list);
     document.getElementById("wsName").value = "";
@@ -708,7 +748,8 @@
     const ws = getWorkspaces().find(w => w.id === id);
     if (!ws) return;
     const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng}` : "";
-    const payPart = ws.dailyPay || 0;
+    const p = ws.pays || { "일반직": ws.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
+    const payPart = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
     const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}`;
     const box = document.getElementById("qrBox");
     box.innerHTML = "";
@@ -717,8 +758,7 @@
       new QRCode(box, { text: payload, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
     document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name}`;
-    const payText = payPart ? ` · 일당 ${payPart.toLocaleString()}원` : "";
-    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 150m` : `일일 QR`) + payText;
+    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 150m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만`;
     document.getElementById("qrModal").classList.add("open");
   }
 
@@ -731,55 +771,80 @@
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">생성된 워크스페이스가 없습니다.</p>';
       return;
     }
-    el.innerHTML = list.map(w => `
+    el.innerHTML = list.map(w => {
+      const p = w.pays || { "일반직": w.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
+      return `
       <div class="ws-item">
         <div>
           <div class="ws-name">${esc(w.name)}</div>
-          <div class="ws-date">${w.date} · 일당 ${(w.dailyPay || 0).toLocaleString()}원 · ${w.id}</div>
+          <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만</div>
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 150m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
           <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1;" onclick="showQr('${w.id}')">일일 QR 보기</button>
           <button class="btn-sm" style="background:#fee2e2;color:#dc2626;" onclick="deleteWorkspace('${w.id}')">삭제</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
   }
 
   function renderAdminPaySummary() {
     const ym = todayStr().slice(0, 7);
-    const logs = getLogs().filter(l => (l.date || "").startsWith(ym));
+    const allLogs = getLogs().filter(l => (l.date || "").startsWith(ym));
+    const sel = document.getElementById("adminSiteFilter");
+    const sites = Array.from(new Set(allLogs.map(l => l.wsName || "현장")));
+    const prevVal = sel.value || "ALL";
+    sel.innerHTML = '<option value="ALL">전체 사업장 보기</option>' + sites.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    if (sites.includes(prevVal)) sel.value = prevVal;
+
+    const filterSite = sel.value;
+    const logs = filterSite === "ALL" ? allLogs : allLogs.filter(l => (l.wsName || "현장") === filterSite);
     const el = document.getElementById("adminPaySummary");
     if (!logs.length) {
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:12px 0;">이번 달 출근 기록이 아직 없습니다.</p>';
       return;
     }
-    const bySite = {};
+    const byWorker = {};
     logs.forEach(l => {
-      const k = l.wsName || "현장";
-      if (!bySite[k]) bySite[k] = { days: new Set(), pay: Number(l.dailyPay || 0) };
-      bySite[k].days.add(`${l.phone}|${l.date}`);
-      if (l.dailyPay) bySite[k].pay = Number(l.dailyPay);
+      const k = `${l.wsName}|${l.phone}`;
+      if (!byWorker[k]) {
+        byWorker[k] = {
+          site: l.wsName || "현장",
+          name: l.name,
+          wt: l.workerType || "일반직",
+          days: new Set(),
+          pay: Number(l.dailyPay || 0)
+        };
+      }
+      byWorker[k].days.add(l.date);
+      if (l.dailyPay) byWorker[k].pay = Number(l.dailyPay);
     });
     let total = 0;
-    const rows = Object.entries(bySite).map(([site, info]) => {
+    let totalDays = 0;
+    const rows = Object.values(byWorker).map(info => {
       const cnt = info.days.size;
       const amt = cnt * info.pay;
       total += amt;
+      totalDays += cnt;
+      const isSp = info.wt && info.wt !== "일반직";
+      const spBadge = isSp ? ` <span style="font-size:11px;background:#fef3c7;color:#b45309;padding:2px 6px;border-radius:6px;font-weight:800;">${esc(info.wt)}</span>` : ` <span style="font-size:11px;background:#e2e8f0;color:#475569;padding:2px 6px;border-radius:6px;font-weight:700;">일반직</span>`;
       return `
         <div class="calc-site-row">
-          <div><strong>${esc(site)}</strong><div style="font-size:11px;color:#64748b;">${cnt}공수 × ${info.pay.toLocaleString()}원</div></div>
+          <div>
+            <strong>${esc(info.site)} · ${esc(info.name)}</strong>${spBadge}
+            <div style="font-size:11px;color:#64748b;">${cnt}일 × ${info.pay.toLocaleString()}원</div>
+          </div>
           <strong style="color:#1d4ed8;">${amt.toLocaleString()}원</strong>
         </div>`;
     }).join("");
-    el.innerHTML = rows + `<div style="text-align:right;font-size:14px;font-weight:900;margin-top:8px;">이번 달 총 정산액: ${total.toLocaleString()}원</div>`;
+    el.innerHTML = rows + `<div style="text-align:right;font-size:14px;font-weight:900;margin-top:8px;">합계 ${totalDays}공수 · ${total.toLocaleString()}원</div>`;
   }
 
   function exportLogsCsv() {
     const logs = getLogs();
     if (!logs.length) { showToast("내보낼 출근 기록이 없어요.", "err"); return; }
-    const header = "날짜,시각,현장명,이름,연락처,구분,일당\n";
-    const body = logs.map(l => `${l.date},${l.time},"${l.wsName}","${l.name}",${l.phone},${l.mode},${l.dailyPay || 0}`).join("\n");
+    const header = "날짜,시각,현장명,이름,연락처,직종,구분,일당\n";
+    const body = logs.map(l => `${l.date},${l.time},"${l.wsName}","${l.name}",${l.phone},${l.workerType || "일반직"},${l.mode},${l.dailyPay || 0}`).join("\n");
     const blob = new Blob(["\uFEFF" + header + body], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -829,12 +894,13 @@
         const [lat, lng] = parts[4].split(",").map(Number);
         if (!isNaN(lat) && !isNaN(lng)) gps = { lat, lng };
       }
+      const payNums = (parts[5] || "150000,180000,220000").split(",").map(Number);
       parsed = {
         wsId: parts[1],
         date: parts[2],
         name: decodeURIComponent(parts[3] || "현장"),
         gps,
-        dailyPay: Number(parts[5] || 0)
+        pays: { "일반직": payNums[0] || 150000, "특수보직1": payNums[1] || payNums[0] || 180000, "특수보직2": payNums[2] || payNums[0] || 220000 }
       };
     } else {
       try {
@@ -866,6 +932,8 @@
     const user = getUser();
     const now = new Date();
     const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0");
+    const wt = user.workerType || "일반직";
+    const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || 150000);
     const logs = getLogs();
     logs.unshift({
       date: parsed.date,
@@ -875,7 +943,8 @@
       mode: scanMode,
       name: user.name,
       phone: user.phone,
-      dailyPay: parsed.dailyPay || 0,
+      workerType: wt,
+      dailyPay: appliedPay,
       distText
     });
     saveLogs(logs);
