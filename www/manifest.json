@@ -1,0 +1,9 @@
+{
+  "name": "출근왕 - QR 일용직 출퇴근",
+  "short_name": "출근왕",
+  "start_url": "/king/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": []
+}

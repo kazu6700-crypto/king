@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>👑 출근왕</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    min-height: 100vh;
+    padding: 16px 16px 40px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .header {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { font-size: 20px; font-weight: 800; }
+  .header p { font-size: 12px; color: #94a3b8; }
+  .logout-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+  .field input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 16px;
+    outline: none;
+  }
+  .field input:focus { border-color: #2563eb; }
+  .row-flex { display: flex; gap: 8px; }
+  .btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    background: #2563eb;
+    cursor: pointer;
+  }
+  .btn-dark { background: #0f172a; }
+  .btn-green { background: #059669; }
+  .btn-amber { background: #d97706; }
+  .btn-red { background: #dc2626; }
+  .btn-outline {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+  }
+  .btn-sm {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* 위아래 큰 역할 버튼 */
+  .role-stack { display: flex; flex-direction: column; gap: 12px; }
+  .role-big-btn {
+    width: 100%;
+    padding: 26px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .role-admin { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+  .role-worker { background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; }
+  .role-big-btn h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .role-big-btn p { font-size: 13px; opacity: 0.85; }
+  .role-icon { font-size: 36px; }
+
+  .ws-item {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+  .ws-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ws-name { font-size: 15px; font-weight: 800; }
+  .ws-date { font-size: 12px; color: #64748b; font-family: monospace; }
+  .ws-actions { display: flex; gap: 6px; margin-top: 10px; }
+
+  .qr-modal {
+    text-align: center;
+    background: #f8fafc;
+    border: 2px dashed #2563eb;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 12px;
+  }
+  #qrBox { display: inline-block; padding: 12px; background: #fff; border-radius: 12px; margin: 10px 0; }
+
+  .cam-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0f172a;
+    margin: 12px 0;
+  }
+  video { width: 100%; display: block; max-height: 320px; object-fit: cover; }
+  canvas { display: none; }
+
+  .toast {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .log-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .badge-out { background: #fef3c7; color: #b45309; }
+  .demo-hint {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>👑 출근왕</h1>
+      <p id="userBanner">휴대폰 인증으로 간편 시작</p>
+    </div>
+    <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
+  </div>
+
+  <div id="toastBox" class="toast"></div>
+
+  <!-- 1. 휴대폰 인증 로그인 화면 -->
+  <div id="screenAuth" class="card">
+    <h2>📱 휴대폰 번호 인증</h2>
+    <div class="demo-hint">※ 테스트 모드: 인증번호 요청 시 화면에 6자리 코드가 바로 표시됩니다. (추후 실제 SMS 연동)</div>
+    <div class="field">
+      <label for="authName">이름</label>
+      <input id="authName" type="text" placeholder="예: 홍길동">
+    </div>
+    <div class="field">
+      <label for="authPhone">휴대폰 번호</label>
+      <div class="row-flex">
+        <input id="authPhone" type="tel" placeholder="010-1234-5678">
+        <button class="btn-sm btn-dark" onclick="sendOtp()" style="padding:0 14px;">인증요청</button>
+      </div>
+    </div>
+    <div class="field" id="otpGroup" style="display:none;">
+      <label for="authOtp">인증번호 6자리 <span id="demoOtpText" style="color:#2563eb;"></span></label>
+      <input id="authOtp" type="number" placeholder="6자리 숫자 입력">
+    </div>
+    <button class="btn" id="loginBtn" onclick="verifyLogin()">인증하고 시작하기</button>
+  </div>
+
+  <!-- 2. 로그인 후 위아래 역할 선택 화면 -->
+  <div id="screenHome" style="display:none;">
+    <div class="role-stack">
+      <button class="role-big-btn role-admin" onclick="openRole('admin')">
+        <div>
+          <h3>🛡️ 관리자용</h3>
+          <p>일자별 워크스페이스 생성·삭제 / 일일 QR 생성</p>
+        </div>
+        <span class="role-icon">〉</span>
+      </button>
+
+      <button class="role-big-btn role-worker" onclick="openRole('worker')">
+        <div>
+          <h3>📷 근무자용</h3>
+          <p>카메라로 QR 찍고 내 정보 자동 출퇴근</p>
+        </div>
+        <span class="role-icon">〉</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. 관리자용 화면 -->
+  <div id="screenAdmin" style="display:none;">
+    <button class="btn btn-outline" style="margin-bottom:10px;padding:10px;" onclick="goHome()">← 역할 선택으로</button>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>📅 일자별 워크스페이스 생성</h2>
+      <div class="field">
+        <label for="wsDate">날짜</label>
+        <input id="wsDate" type="date">
+      </div>
+      <div class="field">
+        <label for="wsName">현장 / 워크스페이스명</label>
+        <input id="wsName" type="text" placeholder="예: 백사 물류센터 1동">
+      </div>
+      <button class="btn" onclick="createWorkspace()">워크스페이스 + 일일 QR 생성</button>
+    </div>
+
+    <div class="card">
+      <h2>🗂️ 생성된 워크스페이스 목록</h2>
+      <div id="wsList"></div>
+      <div id="qrPanel" class="qr-modal" style="display:none;">
+        <h3 id="qrTitle" style="font-size:16px;font-weight:800;">일일 출퇴근 QR</h3>
+        <div id="qrBox"></div>
+        <p id="qrCodeText" style="font-size:12px;color:#475569;word-break:break-all;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 근무자용 화면 -->
+  <div id="screenWorker" style="display:none;">
+    <button class="btn btn-outline" style="margin-bottom:10px;padding:10px;" onclick="stopCameraAndHome()">← 역할 선택으로</button>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>📷 QR 카메라 출퇴근</h2>
+      <p style="font-size:13px;color:#64748b;margin-bottom:12px;">
+        카메라를 켜서 현장의 <strong>일일 QR</strong>을 비추면<br>
+        내 정보(<strong id="myInfoInline">-</strong>)가 자동 입력·처리됩니다.
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-green" id="camStartBtn" onclick="startCamera('출근')">📷 카메라 켜고 [출근] 찍기</button>
+        <button class="btn btn-amber" id="camOutBtn" onclick="startCamera('퇴근')">📷 카메라 켜고 [퇴근] 찍기</button>
+      </div>
+
+      <div class="cam-wrap" id="camWrap" style="display:none;">
+        <video id="camVideo" playsinline></video>
+        <canvas id="camCanvas"></canvas>
+      </div>
+      <button class="btn btn-outline" id="camStopBtn" style="display:none;margin-top:8px;" onclick="stopCamera()">카메라 끄기</button>
+    </div>
+
+    <div class="card">
+      <h2>📋 내 출퇴근 기록</h2>
+      <div id="myLogList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let generatedOtp = null;
+  let videoStream = null;
+  let scanTimer = null;
+  let scanMode = "출근";
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function showToast(msg, type = "ok") {
+    const t = document.getElementById("toastBox");
+    t.textContent = msg;
+    t.style.background = type === "err" ? "#dc2626" : "#059669";
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 3000);
+  }
+
+  function getUser() {
+    try { return JSON.parse(localStorage.getItem("king_user") || "null"); } catch { return null; }
+  }
+
+  function getWorkspaces() {
+    try { return JSON.parse(localStorage.getItem("king_workspaces") || "[]"); } catch { return []; }
+  }
+
+  function saveWorkspaces(list) {
+    localStorage.setItem("king_workspaces", JSON.stringify(list));
+  }
+
+  function getLogs() {
+    try { return JSON.parse(localStorage.getItem("king_logs") || "[]"); } catch { return []; }
+  }
+
+  function saveLogs(list) {
+    localStorage.setItem("king_logs", JSON.stringify(list));
+  }
+
+  function sendOtp() {
+    const name = document.getElementById("authName").value.trim();
+    const phone = document.getElementById("authPhone").value.trim();
+    if (!name || !phone) { showToast("이름과 휴대폰 번호를 먼저 입력해 주세요.", "err"); return; }
+    generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+    document.getElementById("otpGroup").style.display = "block";
+    document.getElementById("demoOtpText").textContent = `(테스트 코드: ${generatedOtp})`;
+    showToast(`인증번호 [${generatedOtp}]가 발급되었어요.`);
+  }
+
+  function verifyLogin() {
+    const name = document.getElementById("authName").value.trim();
+    const phone = document.getElementById("authPhone").value.trim();
+    const otp = document.getElementById("authOtp").value.trim();
+    if (!name || !phone) { showToast("이름과 휴대폰 번호를 입력해 주세요.", "err"); return; }
+    if (!generatedOtp || otp !== generatedOtp) {
+      showToast("인증요청 후 올바른 6자리 인증번호를 입력해 주세요.", "err");
+      return;
+    }
+    localStorage.setItem("king_user", JSON.stringify({ name, phone }));
+    showToast(`${name}님 인증 완료!`);
+    initScreen();
+  }
+
+  function logout() {
+    stopCamera();
+    localStorage.removeItem("king_user");
+    initScreen();
+  }
+
+  function hideAllScreens() {
+    ["screenAuth", "screenHome", "screenAdmin", "screenWorker"].forEach(id => {
+      document.getElementById(id).style.display = "none";
+    });
+  }
+
+  function initScreen() {
+    const user = getUser();
+    hideAllScreens();
+    if (!user) {
+      document.getElementById("screenAuth").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("userBanner").textContent = "휴대폰 인증으로 간편 시작";
+    } else {
+      document.getElementById("screenHome").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "block";
+      document.getElementById("userBanner").textContent = `${user.name} (${user.phone}) 로그인됨`;
+    }
+  }
+
+  function goHome() {
+    hideAllScreens();
+    document.getElementById("screenHome").style.display = "block";
+  }
+
+  function openRole(role) {
+    hideAllScreens();
+    if (role === "admin") {
+      document.getElementById("screenAdmin").style.display = "block";
+      document.getElementById("wsDate").value = todayStr();
+      renderWorkspaces();
+    } else {
+      const u = getUser();
+      document.getElementById("screenWorker").style.display = "block";
+      document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
+      renderMyLogs();
+    }
+  }
+
+  function createWorkspace() {
+    const date = document.getElementById("wsDate").value;
+    const name = document.getElementById("wsName").value.trim();
+    if (!date || !name) { showToast("날짜와 현장명을 입력해 주세요.", "err"); return; }
+    const list = getWorkspaces();
+    const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+    const ws = { id, date, name };
+    list.unshift(ws);
+    saveWorkspaces(list);
+    document.getElementById("wsName").value = "";
+    renderWorkspaces();
+    showQr(id);
+    showToast("워크스페이스와 일일 QR이 생성됐어요!");
+  }
+
+  function deleteWorkspace(id) {
+    const list = getWorkspaces().filter(w => w.id !== id);
+    saveWorkspaces(list);
+    document.getElementById("qrPanel").style.display = "none";
+    renderWorkspaces();
+    showToast("워크스페이스를 삭제했어요.");
+  }
+
+  function showQr(id) {
+    const ws = getWorkspaces().find(w => w.id === id);
+    if (!ws) return;
+    const payload = JSON.stringify({ app: "chulgeunwang", wsId: ws.id, date: ws.date, name: ws.name });
+    const box = document.getElementById("qrBox");
+    box.innerHTML = "";
+    new QRCode(box, { text: payload, width: 210, height: 210 });
+    document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name} 일일 QR`;
+    document.getElementById("qrCodeText").textContent = `워크스페이스 ID: ${ws.id}`;
+    document.getElementById("qrPanel").style.display = "block";
+  }
+
+  function renderWorkspaces() {
+    const list = getWorkspaces();
+    const el = document.getElementById("wsList");
+    if (!list.length) {
+      el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">생성된 워크스페이스가 없습니다.</p>';
+      return;
+    }
+    el.innerHTML = list.map(w => `
+      <div class="ws-item">
+        <div class="ws-top">
+          <div>
+            <div class="ws-name">${esc(w.name)}</div>
+            <div class="ws-date">${w.date} · ${w.id}</div>
+          </div>
+        </div>
+        <div class="ws-actions">
+          <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1;" onclick="showQr('${w.id}')">일일 QR 보기</button>
+          <button class="btn-sm" style="background:#fee2e2;color:#dc2626;" onclick="deleteWorkspace('${w.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function startCamera(mode) {
+    scanMode = mode;
+    try {
+      stopCamera();
+      videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const video = document.getElementById("camVideo");
+      video.srcObject = videoStream;
+      await video.play();
+      document.getElementById("camWrap").style.display = "block";
+      document.getElementById("camStopBtn").style.display = "block";
+      scanTimer = setInterval(tickScan, 250);
+      showToast(`${mode} QR 스캔 중... 현장 QR을 비춰주세요.`);
+    } catch (e) {
+      showToast("카메라 권한을 허용해 주세요 (HTTPS 환경 필요).", "err");
+    }
+  }
+
+  function tickScan() {
+    const video = document.getElementById("camVideo");
+    if (video.readyState !== video.HAVE_ENOUGH_DATA) return;
+    const canvas = document.getElementById("camCanvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+    if (code && code.data) {
+      handleQrScanned(code.data);
+    }
+  }
+
+  function handleQrScanned(raw) {
+    let parsed = null;
+    try { parsed = JSON.parse(raw); } catch {}
+    if (!parsed || parsed.app !== "chulgeunwang") {
+      showToast("출근왕 현장 QR코드가 아닙니다.", "err");
+      return;
+    }
+    stopCamera();
+    const user = getUser();
+    const now = new Date();
+    const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0");
+    const logs = getLogs();
+    logs.unshift({
+      date: parsed.date,
+      time: timeStr,
+      wsName: parsed.name,
+      wsId: parsed.wsId,
+      mode: scanMode,
+      name: user.name,
+      phone: user.phone
+    });
+    saveLogs(logs);
+    renderMyLogs();
+    showToast(`🎉 [${parsed.name}] ${user.name}님 ${scanMode} 자동 입력 완료! (${timeStr})`);
+  }
+
+  function stopCamera() {
+    if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+    if (videoStream) {
+      videoStream.getTracks().forEach(t => t.stop());
+      videoStream = null;
+    }
+    document.getElementById("camWrap").style.display = "none";
+    document.getElementById("camStopBtn").style.display = "none";
+  }
+
+  function stopCameraAndHome() {
+    stopCamera();
+    goHome();
+  }
+
+  function renderMyLogs() {
+    const user = getUser();
+    const logs = getLogs().filter(l => l.phone === user.phone);
+    const el = document.getElementById("myLogList");
+    if (!logs.length) {
+      el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">아직 QR 스캔 기록이 없습니다.</p>';
+      return;
+    }
+    el.innerHTML = logs.map(l => `
+      <div class="log-row">
+        <div>
+          <strong>${esc(l.wsName)}</strong>
+          <div style="font-size:12px;color:#64748b;">${l.date} ${l.time} · ${esc(l.name)}</div>
+        </div>
+        <span class="badge ${l.mode === "퇴근" ? "badge-out" : ""}">${l.mode}</span>
+      </div>
+    `).join("");
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+  initScreen();
+</script>
+</body>
+</html>
