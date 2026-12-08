@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <title>👑 출근왕</title>
@@ -13,53 +13,146 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background: #f1f5f9;
+    background: #eef2f7;
     color: #0f172a;
     min-height: 100vh;
-    padding: 16px 16px 40px;
+    padding: 16px 16px 44px;
     line-height: 1.5;
   }
-  .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-  .header {
-    background: #0f172a;
+  .wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 히어로 배너 (첫 화면 & 상단) */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
     color: #fff;
-    border-radius: 18px;
-    padding: 16px 18px;
+    border-radius: 24px;
+    padding: 24px 20px 22px;
+    box-shadow: 0 12px 28px rgba(30, 58, 138, 0.25);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -32px;
+    top: -32px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.28) 0%, rgba(250, 204, 21, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 10px;
   }
-  .header h1 { font-size: 20px; font-weight: 800; }
-  .header p { font-size: 12px; color: #94a3b8; }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fde047;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 6px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: center;
+  }
+  .hero-stat strong { display: block; font-size: 13px; color: #fff; font-weight: 800; }
+  .hero-stat span { font-size: 11px; color: #93c5fd; }
+
   .logout-btn {
-    background: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.16);
     color: #fff;
-    border: none;
+    border: 1px solid rgba(255,255,255,0.22);
     padding: 6px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
+
   .card {
     background: #fff;
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 18px;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   }
-  .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+  .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; color: #0f172a; }
+
+  .seg-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .seg-btn {
+    padding: 11px 8px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    background: transparent;
+    color: #64748b;
+    transition: all 0.15s;
+  }
+  .seg-btn.active-worker {
+    background: #fff;
+    color: #059669;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+  }
+  .seg-btn.active-admin {
+    background: #fff;
+    color: #1d4ed8;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+  }
+
   .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #475569; }
   .field input {
     width: 100%;
     padding: 13px 14px;
     border-radius: 12px;
     border: 1.5px solid #cbd5e1;
-    font-size: 16px;
+    background: #f8fafc;
+    font-size: 15px;
     outline: none;
   }
-  .field input:focus { border-color: #2563eb; }
+  .field input:focus { border-color: #2563eb; background: #fff; }
   .row-flex { display: flex; gap: 8px; }
+
   .btn {
     width: 100%;
     padding: 15px;
@@ -68,16 +161,18 @@
     font-size: 16px;
     font-weight: 800;
     color: #fff;
-    background: #2563eb;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
     cursor: pointer;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
   }
-  .btn-dark { background: #0f172a; }
-  .btn-green { background: #059669; }
-  .btn-amber { background: #d97706; }
+  .btn-dark { background: #0f172a; box-shadow: none; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25); }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25); }
   .btn-outline {
-    background: #f8fafc;
+    background: #fff;
     color: #0f172a;
     border: 1.5px solid #cbd5e1;
+    box-shadow: none;
   }
   .btn-sm {
     padding: 9px 12px;
@@ -93,21 +188,29 @@
   .role-stack { display: flex; flex-direction: column; gap: 12px; }
   .role-big-btn {
     width: 100%;
-    padding: 26px 20px;
-    border-radius: 20px;
-    border: 2px solid transparent;
+    padding: 24px 20px;
+    border-radius: 22px;
+    border: 1.5px solid transparent;
     text-align: left;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+    box-shadow: 0 8px 20px rgba(15,23,42,0.06);
   }
-  .role-admin { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
-  .role-worker { background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; }
-  .role-big-btn h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .role-admin {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: #93c5fd;
+    color: #1e3a8a;
+  }
+  .role-worker {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-color: #6ee7b7;
+    color: #064e3b;
+  }
+  .role-big-btn h3 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
   .role-big-btn p { font-size: 13px; opacity: 0.85; }
-  .role-icon { font-size: 32px; }
+  .role-icon { font-size: 26px; font-weight: 900; opacity: 0.6; }
 
   .ws-item {
     border: 1.5px solid #e2e8f0;
@@ -120,12 +223,11 @@
   .ws-date { font-size: 12px; color: #64748b; font-family: monospace; }
   .ws-actions { display: flex; gap: 6px; margin-top: 10px; }
 
-  /* 모달 오버레이 */
   .modal-bg {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.72);
+    background: rgba(15, 23, 42, 0.74);
     z-index: 999;
     align-items: center;
     justify-content: center;
@@ -136,7 +238,7 @@
     background: #fff;
     width: 100%;
     max-width: 360px;
-    border-radius: 22px;
+    border-radius: 24px;
     padding: 22px;
     text-align: center;
   }
@@ -199,33 +301,41 @@
     font-size: 12px;
     padding: 8px 10px;
     border-radius: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="header">
-    <div>
-      <h1>👑 출근왕</h1>
-      <p id="userBanner">휴대폰 인증으로 간편 시작</p>
+  <!-- 상단 히어로 배너 -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="brand-badge">⚡ 현장 QR 스마트 출퇴근</div>
+        <h1>👑 출근왕</h1>
+        <p id="userBanner">대기시간 ZERO · 대리출석 ZERO</p>
+      </div>
+      <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
     </div>
-    <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
+    <div class="hero-stats" id="heroStats">
+      <div class="hero-stat"><strong>10초 컷</strong><span>QR 자동체크</span></div>
+      <div class="hero-stat"><strong>대리차단</strong><span>일일 QR 코드</span></div>
+      <div class="hero-stat"><strong>역할분리</strong><span>사업자 · 근무자</span></div>
+    </div>
   </div>
 
   <div id="toastBox" class="toast"></div>
 
   <!-- 1. 휴대폰 인증 로그인 -->
   <div id="screenAuth" class="card">
-    <h2>📱 휴대폰 번호 인증</h2>
-    <div class="demo-hint">※ 테스트 모드: 인증번호 요청 시 화면에 6자리 코드가 바로 표시됩니다.</div>
-    <div class="field">
-      <label>회원 구분</label>
-      <div class="row-flex">
-        <button type="button" class="btn-sm" id="roleBtnWorker" onclick="pickSignupRole('worker')" style="flex:1;padding:12px;background:#ecfdf5;color:#065f46;border:2px solid #059669;">👷 근무자</button>
-        <button type="button" class="btn-sm" id="roleBtnAdmin" onclick="pickSignupRole('admin')" style="flex:1;padding:12px;background:#f8fafc;color:#475569;border:1.5px solid #cbd5e1;">🏢 사업자(관리자)</button>
-      </div>
+    <h2>📱 휴대폰 인증으로 시작하기</h2>
+    <div class="seg-wrap">
+      <button type="button" class="seg-btn active-worker" id="roleBtnWorker" onclick="pickSignupRole('worker')">👷 근무자 가입</button>
+      <button type="button" class="seg-btn" id="roleBtnAdmin" onclick="pickSignupRole('admin')">🏢 사업자 가입</button>
     </div>
+
+    <div class="demo-hint">※ 테스트 모드: 인증요청 시 화면에 6자리 코드가 바로 표시됩니다.</div>
+
     <div class="field" id="bizNoGroup" style="display:none;">
       <label for="authBizNo">사업자등록번호</label>
       <input id="authBizNo" type="text" inputmode="numeric" placeholder="예: 123-45-67890">
@@ -245,7 +355,7 @@
       <label for="authOtp">인증번호 6자리 <span id="demoOtpText" style="color:#2563eb;"></span></label>
       <input id="authOtp" type="number" placeholder="6자리 숫자 입력">
     </div>
-    <button class="btn" onclick="verifyLogin()">인증하고 시작하기</button>
+    <button class="btn" onclick="verifyLogin()">인증하고 입장하기</button>
   </div>
 
   <!-- 2. 위아래 큰 역할 선택 -->
@@ -271,7 +381,7 @@
 
   <!-- 3. 관리자용 화면 -->
   <div id="screenAdmin" style="display:none;">
-    <button class="btn btn-outline" style="margin-bottom:10px;padding:10px;" onclick="goHome()">← 역할 선택으로</button>
+    <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="goHome()">← 역할 선택으로</button>
 
     <div class="card" style="margin-bottom:12px;">
       <h2>📅 일자별 워크스페이스 생성</h2>
@@ -294,7 +404,7 @@
 
   <!-- 4. 근무자용 화면 -->
   <div id="screenWorker" style="display:none;">
-    <button class="btn btn-outline" style="margin-bottom:10px;padding:10px;" onclick="stopCameraAndHome()">← 역할 선택으로</button>
+    <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="stopCameraAndHome()">← 역할 선택으로</button>
 
     <div class="card" style="margin-bottom:12px;">
       <h2>📷 QR 카메라 출퇴근</h2>
@@ -322,21 +432,6 @@
   </div>
 </div>
 
-<!-- 관리자 비밀번호 모달 -->
-<div class="modal-bg" id="pinModal">
-  <div class="modal-card">
-    <h2 style="margin-bottom:6px;">🔒 관리자 비밀번호</h2>
-    <p style="font-size:13px;color:#64748b;margin-bottom:14px;">초기 비밀번호는 <strong>1234</strong> 입니다.</p>
-    <div class="field">
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="비밀번호 입력" style="text-align:center;font-size:20px;letter-spacing:4px;">
-    </div>
-    <div class="row-flex">
-      <button class="btn btn-outline" onclick="closePinModal()">취소</button>
-      <button class="btn" onclick="checkAdminPin()">확인</button>
-    </div>
-  </div>
-</div>
-
 <!-- 일일 QR 팝업 모달 -->
 <div class="modal-bg" id="qrModal">
   <div class="modal-card">
@@ -355,22 +450,6 @@
   let scanTimer = null;
   let scanMode = "출근";
 
-  function pickSignupRole(r) {
-    signupRole = r;
-    const bw = document.getElementById("roleBtnWorker");
-    const ba = document.getElementById("roleBtnAdmin");
-    const bg = document.getElementById("bizNoGroup");
-    if (r === "worker") {
-      bw.style.cssText = "flex:1;padding:12px;background:#ecfdf5;color:#065f46;border:2px solid #059669;";
-      ba.style.cssText = "flex:1;padding:12px;background:#f8fafc;color:#475569;border:1.5px solid #cbd5e1;";
-      bg.style.display = "none";
-    } else {
-      ba.style.cssText = "flex:1;padding:12px;background:#eff6ff;color:#1e40af;border:2px solid #2563eb;";
-      bw.style.cssText = "flex:1;padding:12px;background:#f8fafc;color:#475569;border:1.5px solid #cbd5e1;";
-      bg.style.display = "block";
-    }
-  }
-
   function todayStr() {
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -384,12 +463,18 @@
     setTimeout(() => { t.style.display = "none"; }, 3000);
   }
 
-  function getAdminPin() { return localStorage.getItem("king_admin_pin") || "1234"; }
   function getUser() { try { return JSON.parse(localStorage.getItem("king_user") || "null"); } catch { return null; } }
   function getWorkspaces() { try { return JSON.parse(localStorage.getItem("king_workspaces") || "[]"); } catch { return []; } }
   function saveWorkspaces(list) { localStorage.setItem("king_workspaces", JSON.stringify(list)); }
   function getLogs() { try { return JSON.parse(localStorage.getItem("king_logs") || "[]"); } catch { return []; } }
   function saveLogs(list) { localStorage.setItem("king_logs", JSON.stringify(list)); }
+
+  function pickSignupRole(r) {
+    signupRole = r;
+    document.getElementById("roleBtnWorker").className = "seg-btn" + (r === "worker" ? " active-worker" : "");
+    document.getElementById("roleBtnAdmin").className = "seg-btn" + (r === "admin" ? " active-admin" : "");
+    document.getElementById("bizNoGroup").style.display = r === "admin" ? "block" : "none";
+  }
 
   function sendOtp() {
     const name = document.getElementById("authName").value.trim();
@@ -435,10 +520,12 @@
     if (!user) {
       document.getElementById("screenAuth").style.display = "block";
       document.getElementById("logoutBtn").style.display = "none";
-      document.getElementById("userBanner").textContent = "휴대폰 인증으로 간편 시작";
+      document.getElementById("heroStats").style.display = "grid";
+      document.getElementById("userBanner").textContent = "대기시간 ZERO · 대리출석 ZERO";
     } else {
       document.getElementById("screenHome").style.display = "block";
       document.getElementById("logoutBtn").style.display = "block";
+      document.getElementById("heroStats").style.display = "none";
       const roleLabel = user.role === "admin" ? "🏢 사업자" : "👷 근무자";
       document.getElementById("userBanner").textContent = `${user.name} (${user.phone} · ${roleLabel})`;
       document.getElementById("adminLockTag").textContent = user.role === "admin" ? "(입장 가능)" : "(🔒 사업자 전용)";
