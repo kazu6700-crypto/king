@@ -519,7 +519,10 @@
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <h2>📅 예정 현장 출근대기 등록</h2>
+      <h2>📅 예정 현장 검색 · 출근대기 등록</h2>
+      <div class="field" style="margin-bottom:10px;">
+        <input id="workerSearchWs" type="text" placeholder="현장명 또는 초대코드 검색 (예: 쉐프스)" oninput="renderPreRegsWorker()">
+      </div>
       <div id="preRegList"></div>
     </div>
 
@@ -799,6 +802,7 @@
         </div>
         <div class="ws-actions">
           <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1;" onclick="showQr('${w.id}')">일일 QR 보기</button>
+          <button class="btn-sm" style="background:#0f172a;color:#fff;" onclick="copyInviteLink('${w.id}')">초대링크</button>
           <button class="btn-sm" style="background:#fee2e2;color:#dc2626;" onclick="deleteWorkspace('${w.id}')">삭제</button>
         </div>
       </div>`;
@@ -1005,13 +1009,48 @@
     renderPreRegsWorker();
   }
 
+  function copyInviteLink(wsId) {
+    const ws = getWorkspaces().find(w => w.id === wsId);
+    if (!ws) return;
+    const p = ws.pays || { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 };
+    const payStr = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
+    const url = `${location.origin}${location.pathname}?invite=${encodeURIComponent(ws.id)}&d=${encodeURIComponent(ws.date)}&n=${encodeURIComponent(ws.name)}&p=${encodeURIComponent(payStr)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast(`[${ws.name}] 사전등록 링크를 복사했어요! 카톡에 붙여넣기 하세요.`));
+    } else {
+      showToast(`사전등록 링크: ${url}`);
+    }
+  }
+
+  function importInviteFromUrl() {
+    const params = new URLSearchParams(location.search);
+    const invId = params.get("invite");
+    if (!invId) return;
+    const invDate = params.get("d") || todayStr();
+    const invName = params.get("n") || "초대 현장";
+    const pNums = (params.get("p") || "150000,180000,220000").split(",").map(Number);
+    const list = getWorkspaces();
+    if (!list.some(w => w.id === invId)) {
+      list.unshift({
+        id: invId,
+        date: invDate,
+        name: invName,
+        gps: null,
+        pays: { "일반직": pNums[0] || 150000, "특수보직1": pNums[1] || 180000, "특수보직2": pNums[2] || 220000 }
+      });
+      saveWorkspaces(list);
+    }
+    sessionStorage.setItem("king_pending_invite", invName);
+  }
+
   function renderPreRegsWorker() {
     const user = getUser();
-    const list = getWorkspaces();
+    const q = (document.getElementById("workerSearchWs")?.value || "").trim().toLowerCase();
+    const list = getWorkspaces().filter(w => !q || w.name.toLowerCase().includes(q) || w.id.toLowerCase().includes(q));
     const regs = getPreRegs();
     const el = document.getElementById("preRegList");
     if (!list.length) {
-      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">사업자가 열어둔 예정 현장이 아직 없습니다.</p>';
+      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">검색된 예정 현장이 없습니다.</p>';
       return;
     }
     el.innerHTML = list.map(w => {
@@ -1085,7 +1124,14 @@
     return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   }
 
+  importInviteFromUrl();
   initScreen();
+  const pendingInv = sessionStorage.getItem("king_pending_invite");
+  if (pendingInv && getUser()) {
+    sessionStorage.removeItem("king_pending_invite");
+    openRole("worker");
+    showToast(`[${pendingInv}] 사전등록 현장이 열렸어요! 출근대기 등록을 눌러주세요.`);
+  }
 </script>
 </body>
 </html>
