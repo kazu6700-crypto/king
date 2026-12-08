@@ -519,6 +519,11 @@
     </div>
 
     <div class="card" style="margin-bottom:12px;">
+      <h2>📅 예정 현장 출근대기 등록</h2>
+      <div id="preRegList"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
       <h2>🧮 이번 달 내 급여 계산기</h2>
       <div class="calc-box">
         <div class="calc-sub" id="calcMonthLabel">이번 달 총 예상 급여</div>
@@ -572,6 +577,8 @@
   function saveWorkspaces(list) { localStorage.setItem("king_workspaces", JSON.stringify(list)); }
   function getLogs() { try { return JSON.parse(localStorage.getItem("king_logs") || "[]"); } catch { return []; } }
   function saveLogs(list) { localStorage.setItem("king_logs", JSON.stringify(list)); }
+  function getPreRegs() { try { return JSON.parse(localStorage.getItem("king_prereg") || "[]"); } catch { return []; } }
+  function savePreRegs(list) { localStorage.setItem("king_prereg", JSON.stringify(list)); }
 
   function finishIntro() {
     sessionStorage.setItem("king_intro_seen", "1");
@@ -686,6 +693,7 @@
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
       document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
+      renderPreRegsWorker();
       renderMyLogs();
     }
   }
@@ -776,13 +784,17 @@
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">생성된 워크스페이스가 없습니다.</p>';
       return;
     }
+    const preRegs = getPreRegs();
     el.innerHTML = list.map(w => {
       const p = w.pays || { "일반직": w.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
+      const regs = preRegs.filter(r => r.wsId === w.id);
+      const regNames = regs.length ? regs.map(r => `${esc(r.name)}(${esc(r.workerType)})`).join(", ") : "없음";
       return `
       <div class="ws-item">
         <div>
           <div class="ws-name">${esc(w.name)}</div>
           <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만</div>
+          <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">👥 출근대기 ${regs.length}명: ${regNames}</div>
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 150m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
@@ -968,6 +980,54 @@
   }
 
   function stopCameraAndHome() { stopCamera(); goHome(); }
+
+  function togglePreReg(wsId) {
+    const user = getUser();
+    const ws = getWorkspaces().find(w => w.id === wsId);
+    if (!user || !ws) return;
+    let list = getPreRegs();
+    const exists = list.some(r => r.wsId === wsId && r.phone === user.phone);
+    if (exists) {
+      list = list.filter(r => !(r.wsId === wsId && r.phone === user.phone));
+      showToast(`[${ws.name}] 출근대기 등록을 취소했어요.`);
+    } else {
+      list.unshift({
+        wsId: ws.id,
+        wsName: ws.name,
+        date: ws.date,
+        name: user.name,
+        phone: user.phone,
+        workerType: user.workerType || "일반직"
+      });
+      showToast(`✅ [${ws.date} ${ws.name}] 출근대기 등록 완료!`);
+    }
+    savePreRegs(list);
+    renderPreRegsWorker();
+  }
+
+  function renderPreRegsWorker() {
+    const user = getUser();
+    const list = getWorkspaces();
+    const regs = getPreRegs();
+    const el = document.getElementById("preRegList");
+    if (!list.length) {
+      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">사업자가 열어둔 예정 현장이 아직 없습니다.</p>';
+      return;
+    }
+    el.innerHTML = list.map(w => {
+      const joined = regs.some(r => r.wsId === w.id && r.phone === user.phone);
+      const p = w.pays || { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 };
+      const myPay = p[user.workerType || "일반직"] || 150000;
+      return `
+        <div class="calc-site-row">
+          <div>
+            <strong>[${w.date}] ${esc(w.name)}</strong>
+            <div style="font-size:11px;color:#64748b;">내 직종(${esc(user.workerType || "일반직")}) 일당 ${myPay.toLocaleString()}원</div>
+          </div>
+          <button class="btn-sm" style="background:${joined ? "#e2e8f0" : "#2563eb"};color:${joined ? "#475569" : "#fff"};" onclick="togglePreReg('${w.id}')">${joined ? "대기 취소" : "출근대기 등록"}</button>
+        </div>`;
+    }).join("");
+  }
 
   function renderMyLogs() {
     const user = getUser();
