@@ -41,3 +41,4 @@ jobs:
         with:
           name: chulgeunwang-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+                    npx --yes @capacitor/assets generate --android
