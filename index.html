@@ -1431,7 +1431,7 @@
     const lvEl = document.getElementById(prefix + "CharLv");
     if (lvEl) lvEl.textContent = `Lv.${s.lv}`;
     const rankEl = document.getElementById(prefix + "CharRank");
-    if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 22);
+    if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
     const gEl = document.getElementById(prefix + "CharGender");
     if (gEl) gEl.textContent = gender === "F" ? "여캐" : "남캐";
     document.getElementById(prefix + "CharTitle").textContent = s.tier.name;
@@ -1448,7 +1448,7 @@
     if (!box) return;
     box.innerHTML = CHAR_TIERS.map(t => `
       <div class="tier-chip${t.tier === currentTier ? " on" : ""}">
-        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 18)}<b style="margin:0;">${t.name}</b></div>
+        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 20)}<b style="margin:0;">${t.name}</b></div>
         <span style="font-size:9px;opacity:0.8;">Lv.${t.from}~${t.to}</span>
       </div>`).join("");
   }
@@ -1484,28 +1484,28 @@
     const top = crowned ? 9 : 5;
     let inner = "";
     if (t === 1) {
-      inner = `<circle cx="20" cy="21" r="3.4" fill="${col.c2}"/>`;
+      inner = `<circle cx="20" cy="21" r="3.6" fill="#ffffff" opacity="0.95"/>`;
     } else if (t <= 4) {
       const n = t - 1;
       for (let i = 0; i < n; i++) {
         const y = (n === 1 ? 21 : 18.5 + i * 4.6);
-        inner += `<path d="M12.5 ${y} L20 ${y - 4.2} L27.5 ${y} L27.5 ${y + 2.6} L20 ${y - 1.6} L12.5 ${y + 2.6} Z" fill="${col.c1}"/>`;
+        inner += `<path d="M12.5 ${y} L20 ${y - 4.2} L27.5 ${y} L27.5 ${y + 2.6} L20 ${y - 1.6} L12.5 ${y + 2.6} Z" fill="#ffffff" opacity="0.95"/>`;
       }
     } else if (t <= 7) {
       const n = t - 4;
-      if (n === 1) inner = `<polygon points="${starPoints(20, 21, 7)}" fill="${col.c1}"/>`;
-      if (n === 2) inner = `<polygon points="${starPoints(16, 21, 5.4)}" fill="${col.c1}"/><polygon points="${starPoints(24, 21, 5.4)}" fill="${col.c1}"/>`;
-      if (n === 3) inner = `<polygon points="${starPoints(20, 18, 5.2)}" fill="${col.c1}"/><polygon points="${starPoints(15.5, 24.5, 4.2)}" fill="${col.c1}"/><polygon points="${starPoints(24.5, 24.5, 4.2)}" fill="${col.c1}"/>`;
+      if (n === 1) inner = `<polygon points="${starPoints(20, 21, 7)}" fill="#ffffff" opacity="0.95"/>`;
+      if (n === 2) inner = `<polygon points="${starPoints(16, 21, 5.4)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(24, 21, 5.4)}" fill="#ffffff" opacity="0.95"/>`;
+      if (n === 3) inner = `<polygon points="${starPoints(20, 18, 5.2)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(15.5, 24.5, 4.2)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(24.5, 24.5, 4.2)}" fill="#ffffff" opacity="0.95"/>`;
     } else {
-      inner = `<polygon points="${starPoints(20, 19, 5.4)}" fill="${col.c1}"/><polygon points="${starPoints(15, 25.5, 3.8)}" fill="${col.c1}"/><polygon points="${starPoints(25, 25.5, 3.8)}" fill="${col.c1}"/>`;
+      inner = `<polygon points="${starPoints(20, 19, 5.4)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(15, 25.5, 3.8)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(25, 25.5, 3.8)}" fill="#ffffff" opacity="0.95"/>`;
     }
     const crown = crowned
-      ? `<path d="M12 8.2 L14.5 3.6 L17.5 6.6 L20 2 L22.5 6.6 L25.5 3.6 L28 8.2 Z" fill="${col.c2}" stroke="${col.ink}" stroke-width="0.7" stroke-linejoin="round"/>`
+      ? `<path d="M12 8.2 L14.5 3.6 L17.5 6.6 L20 2 L22.5 6.6 L25.5 3.6 L28 8.2 Z" fill="${col.c1}" stroke="${col.c2}" stroke-width="1" stroke-linejoin="round"/>`
       : "";
     const halo = t === 10
       ? `<circle cx="20" cy="20" r="18.4" fill="none" stroke="${col.c2}" stroke-width="1.2" stroke-dasharray="2.5 2"/>`
       : "";
-    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c1}" fill-opacity="0.22" stroke="${col.c2}" stroke-width="1.6" stroke-linejoin="round"/>${inner}</svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c2}" fill-opacity="0.55" stroke="${col.c1}" stroke-width="1.6" stroke-linejoin="round"/>${inner}</svg>`;
   }
 
   function openCert99() {
