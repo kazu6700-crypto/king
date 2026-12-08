@@ -3,6 +3,7 @@
   "appName": "출근왕",
   "webDir": "www",
   "server": {
-    "androidScheme": "https"
+    "url": "https://kazu6700-crypto.github.io/king/",
+    "cleartext": false
   }
 }
