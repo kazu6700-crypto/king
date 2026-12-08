@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출근왕 · 현장 출퇴근 체크</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+  }
+  h1 { font-size: 20px; font-weight: 800; }
+  .sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+  .dev-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: #475569;
+  }
+  .dev-id {
+    font-family: monospace; font-weight: 700;
+    background: #eff6ff; color: #2563eb;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px;
+  }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    padding: 12px; border-radius: 12px; border: 1.5px solid #e2e8f0;
+    background: #f8fafc; font-size: 15px; font-weight: 700; color: #64748b; cursor: pointer;
+  }
+  .tab.in { border-color: #2563eb; background: #eff6ff; color: #2563eb; }
+  .tab.out { border-color: #d97706; background: #fffbeb; color: #d97706; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .field input {
+    width: 100%; padding: 13px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+    font-size: 16px; outline: none;
+  }
+  .field input:focus { border-color: #2563eb; }
+  .btn {
+    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    background: #2563eb; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .btn.out { background: #d97706; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .locked {
+    background: #ecfdf5; border: 1.5px solid #059669; border-radius: 12px;
+    padding: 20px 14px; text-align: center;
+  }
+  .locked h3 { color: #059669; font-size: 17px; margin-bottom: 6px; }
+  .locked p { color: #475569; font-size: 13px; }
+  .err { color: #dc2626; font-size: 13px; font-weight: 700; margin-bottom: 10px; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>👑 출근왕 · 현장 출퇴근 체크</h1>
+    <p class="sub">대리 출석 방지 · 1일 1기기 제한</p>
+  </div>
+
+  <div class="card dev-bar">
+    <span>기기 식별번호</span>
+    <span class="dev-id" id="devBadge">확인 중...</span>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab in" id="tabIn" onclick="setMode('출근')">출근</button>
+      <button class="tab" id="tabOut" onclick="setMode('퇴근')">퇴근</button>
+    </div>
+
+    <div id="formBox">
+      <div class="err" id="errBox"></div>
+      <div class="field">
+        <label for="wName">이름</label>
+        <input id="wName" type="text" placeholder="예: 홍길동" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="wPhone">연락처 (휴대폰 번호)</label>
+        <input id="wPhone" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="wNote">비고 (특이사항 있을 때만)</label>
+        <input id="wNote" type="text" placeholder="선택 입력">
+      </div>
+      <button class="btn" id="sendBtn" onclick="sendAttendance()">출근 등록하기</button>
+    </div>
+
+    <div id="lockBox" class="locked" style="display:none;">
+      <h3 id="lockTitle">오늘 이미 등록된 기기입니다</h3>
+      <p id="lockDesc">같은 스마트폰에서는 하루 1번만 제출할 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSea4-wr1FYb-nEml8dZEZgGa-8M-kBht1OEFKqueBgNBbz_Kg/formResponse";
+  const ENTRY_NAME = "entry.754679702";
+  const ENTRY_PHONE = "entry.785520857";
+  const ENTRY_MODE = "entry.1724629841";
+  const ENTRY_NOTE = "entry.1561128315";
+  const ENTRY_DEVICE = "entry.773304419";
+
+  let mode = "출근";
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function getDeviceId() {
+    let id = localStorage.getItem("lintrio_dev_id");
+    if (!id) {
+      id = "DEV-" + Math.random().toString(36).substring(2, 6).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+      localStorage.setItem("lintrio_dev_id", id);
+    }
+    return id;
+  }
+
+  function lockKey(m) {
+    return "lintrio_lock_" + todayStr() + "_" + (m === "출근" ? "in" : "out");
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById("tabIn").className = "tab" + (m === "출근" ? " in" : "");
+    document.getElementById("tabOut").className = "tab" + (m === "퇴근" ? " out" : "");
+    const btn = document.getElementById("sendBtn");
+    btn.textContent = m === "출근" ? "출근 등록하기" : "퇴근 등록하기";
+    btn.className = "btn" + (m === "퇴근" ? " out" : "");
+    renderLock();
+  }
+
+  function renderLock() {
+    const saved = localStorage.getItem(lockKey(mode));
+    if (saved) {
+      const info = JSON.parse(saved);
+      document.getElementById("formBox").style.display = "none";
+      document.getElementById("lockBox").style.display = "block";
+      document.getElementById("lockTitle").textContent = `오늘 ${mode} 등록 완료 (${info.name})`;
+      document.getElementById("lockDesc").textContent = `${info.time} 처리됨 · 같은 폰 대리 출석 차단 중`;
+    } else {
+      document.getElementById("formBox").style.display = "block";
+      document.getElementById("lockBox").style.display = "none";
+    }
+  }
+
+  async function sendAttendance() {
+    const name = document.getElementById("wName").value.trim();
+    const phone = document.getElementById("wPhone").value.trim();
+    const note = document.getElementById("wNote").value.trim();
+    const err = document.getElementById("errBox");
+    if (!name || !phone) {
+      err.textContent = "이름과 연락처를 입력해 주세요.";
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    btn.textContent = "전송 중...";
+
+    const body = new URLSearchParams();
+    body.append(ENTRY_NAME, name);
+    body.append(ENTRY_PHONE, phone);
+    body.append(ENTRY_MODE, mode);
+    body.append(ENTRY_NOTE, note);
+    body.append(ENTRY_DEVICE, getDeviceId());
+
+    try {
+      await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      localStorage.setItem(lockKey(mode), JSON.stringify({ name, time }));
+      renderLock();
+    } catch (e) {
+      err.textContent = "전송 오류가 발생했어요. 다시 눌러주세요.";
+      err.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = mode + " 등록하기";
+    }
+  }
+
+  document.getElementById("devBadge").textContent = getDeviceId();
+  renderLock();
+</script>
+</body>
+</html>
