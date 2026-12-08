@@ -290,6 +290,26 @@
   }
   .badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; }
   .badge-out { background: #fef3c7; color: #b45309; }
+  .calc-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .calc-total { font-size: 26px; font-weight: 900; color: #fbbf24; margin: 4px 0; }
+  .calc-sub { font-size: 12px; color: #cbd5e1; }
+  .calc-site-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
   .gps-pill {
     display: inline-block;
     font-size: 11px;
@@ -421,6 +441,10 @@
         <input id="wsName" type="text" placeholder="예: 백사 물류센터 1동">
       </div>
       <div class="field">
+        <label for="wsPay">기본 일당 (원)</label>
+        <input id="wsPay" type="number" value="150000" step="10000" placeholder="예: 150000">
+      </div>
+      <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
           <input id="wsUseGps" type="checkbox" checked style="width:18px;height:18px;">
           <span>📍 현재 위치 기준 GPS 반경(150m) 제한 켜기</span>
@@ -429,9 +453,17 @@
       <button class="btn" onclick="createWorkspace()">워크스페이스 + 일일 QR 생성</button>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-bottom:12px;">
       <h2>🗂️ 생성된 워크스페이스 목록</h2>
       <div id="wsList"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">💰 이번 달 정산 현황</h2>
+        <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV) 받기</button>
+      </div>
+      <div id="adminPaySummary"></div>
     </div>
   </div>
 
@@ -456,6 +488,16 @@
         <canvas id="camCanvas"></canvas>
       </div>
       <button class="btn btn-outline" id="camStopBtn" style="display:none;margin-top:8px;" onclick="stopCamera()">카메라 끄기</button>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>🧮 이번 달 내 급여 계산기</h2>
+      <div class="calc-box">
+        <div class="calc-sub" id="calcMonthLabel">이번 달 총 예상 급여</div>
+        <div class="calc-total" id="calcTotalPay">0원</div>
+        <div class="calc-sub" id="calcNetPay">3.3% 공제 후 예상 실수령: 0원</div>
+      </div>
+      <div id="workerSiteCalc"></div>
     </div>
 
     <div class="card">
@@ -601,6 +643,7 @@
       document.getElementById("screenAdmin").style.display = "block";
       document.getElementById("wsDate").value = todayStr();
       renderWorkspaces();
+      renderAdminPaySummary();
     } else {
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
@@ -632,6 +675,7 @@
   async function createWorkspace() {
     const date = document.getElementById("wsDate").value;
     const name = document.getElementById("wsName").value.trim();
+    const dailyPay = Math.max(0, Number(document.getElementById("wsPay").value || 0));
     const useGps = document.getElementById("wsUseGps").checked;
     if (!date || !name) { showToast("날짜와 현장명을 입력해 주세요.", "err"); return; }
 
@@ -642,11 +686,12 @@
     }
     const list = getWorkspaces();
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const ws = { id, date, name, gps };
+    const ws = { id, date, name, gps, dailyPay };
     list.unshift(ws);
     saveWorkspaces(list);
     document.getElementById("wsName").value = "";
     renderWorkspaces();
+    renderAdminPaySummary();
     showQr(id);
     showToast(gps ? "워크스페이스 + GPS + 일일 QR 생성 완료!" : "워크스페이스 + 일일 QR 생성 완료!");
   }
@@ -655,6 +700,7 @@
     const list = getWorkspaces().filter(w => w.id !== id);
     saveWorkspaces(list);
     renderWorkspaces();
+    renderAdminPaySummary();
     showToast("워크스페이스를 삭제했어요.");
   }
 
@@ -662,7 +708,8 @@
     const ws = getWorkspaces().find(w => w.id === id);
     if (!ws) return;
     const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng}` : "";
-    const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}`;
+    const payPart = ws.dailyPay || 0;
+    const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}`;
     const box = document.getElementById("qrBox");
     box.innerHTML = "";
     if (typeof QRCode === "undefined") { showToast("QR 생성 모듈 로딩 실패", "err"); return; }
@@ -670,7 +717,8 @@
       new QRCode(box, { text: payload, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
     document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name}`;
-    document.getElementById("qrCodeText").textContent = ws.gps ? `일일 QR · 📍 GPS 반경 150m 적용` : `일일 QR · ID: ${ws.id}`;
+    const payText = payPart ? ` · 일당 ${payPart.toLocaleString()}원` : "";
+    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 150m` : `일일 QR`) + payText;
     document.getElementById("qrModal").classList.add("open");
   }
 
@@ -687,7 +735,7 @@
       <div class="ws-item">
         <div>
           <div class="ws-name">${esc(w.name)}</div>
-          <div class="ws-date">${w.date} · ${w.id}</div>
+          <div class="ws-date">${w.date} · 일당 ${(w.dailyPay || 0).toLocaleString()}원 · ${w.id}</div>
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 150m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
@@ -696,6 +744,48 @@
         </div>
       </div>
     `).join("");
+  }
+
+  function renderAdminPaySummary() {
+    const ym = todayStr().slice(0, 7);
+    const logs = getLogs().filter(l => (l.date || "").startsWith(ym));
+    const el = document.getElementById("adminPaySummary");
+    if (!logs.length) {
+      el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:12px 0;">이번 달 출근 기록이 아직 없습니다.</p>';
+      return;
+    }
+    const bySite = {};
+    logs.forEach(l => {
+      const k = l.wsName || "현장";
+      if (!bySite[k]) bySite[k] = { days: new Set(), pay: Number(l.dailyPay || 0) };
+      bySite[k].days.add(`${l.phone}|${l.date}`);
+      if (l.dailyPay) bySite[k].pay = Number(l.dailyPay);
+    });
+    let total = 0;
+    const rows = Object.entries(bySite).map(([site, info]) => {
+      const cnt = info.days.size;
+      const amt = cnt * info.pay;
+      total += amt;
+      return `
+        <div class="calc-site-row">
+          <div><strong>${esc(site)}</strong><div style="font-size:11px;color:#64748b;">${cnt}공수 × ${info.pay.toLocaleString()}원</div></div>
+          <strong style="color:#1d4ed8;">${amt.toLocaleString()}원</strong>
+        </div>`;
+    }).join("");
+    el.innerHTML = rows + `<div style="text-align:right;font-size:14px;font-weight:900;margin-top:8px;">이번 달 총 정산액: ${total.toLocaleString()}원</div>`;
+  }
+
+  function exportLogsCsv() {
+    const logs = getLogs();
+    if (!logs.length) { showToast("내보낼 출근 기록이 없어요.", "err"); return; }
+    const header = "날짜,시각,현장명,이름,연락처,구분,일당\n";
+    const body = logs.map(l => `${l.date},${l.time},"${l.wsName}","${l.name}",${l.phone},${l.mode},${l.dailyPay || 0}`).join("\n");
+    const blob = new Blob(["\uFEFF" + header + body], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `출근왕_정산_${todayStr()}.csv`;
+    a.click();
+    showToast("정산 CSV 파일을 다운로드했어요!");
   }
 
   async function startCamera(mode) {
@@ -739,7 +829,13 @@
         const [lat, lng] = parts[4].split(",").map(Number);
         if (!isNaN(lat) && !isNaN(lng)) gps = { lat, lng };
       }
-      parsed = { wsId: parts[1], date: parts[2], name: decodeURIComponent(parts[3] || "현장"), gps };
+      parsed = {
+        wsId: parts[1],
+        date: parts[2],
+        name: decodeURIComponent(parts[3] || "현장"),
+        gps,
+        dailyPay: Number(parts[5] || 0)
+      };
     } else {
       try {
         const j = JSON.parse(raw);
@@ -779,6 +875,7 @@
       mode: scanMode,
       name: user.name,
       phone: user.phone,
+      dailyPay: parsed.dailyPay || 0,
       distText
     });
     saveLogs(logs);
@@ -801,6 +898,39 @@
   function renderMyLogs() {
     const user = getUser();
     const logs = getLogs().filter(l => l.phone === user.phone);
+    const ym = todayStr().slice(0, 7);
+    const monthLogs = logs.filter(l => (l.date || "").startsWith(ym));
+
+    // 사업장별 이번 달 누적 급여 계산 (같은 날 출/퇴근 중복 1일 처리)
+    const siteMap = {};
+    monthLogs.forEach(l => {
+      const site = l.wsName || "현장";
+      if (!siteMap[site]) siteMap[site] = { dates: new Set(), pay: Number(l.dailyPay || 0) };
+      siteMap[site].dates.add(l.date);
+      if (l.dailyPay) siteMap[site].pay = Number(l.dailyPay);
+    });
+
+    let totalPay = 0;
+    const siteRows = Object.entries(siteMap).map(([site, info]) => {
+      const days = info.dates.size;
+      const sum = days * info.pay;
+      totalPay += sum;
+      return `
+        <div class="calc-site-row">
+          <div>
+            <strong>${esc(site)}</strong>
+            <div style="font-size:11px;color:#64748b;">${days}일 × ${info.pay.toLocaleString()}원</div>
+          </div>
+          <strong style="color:#059669;font-size:15px;">${sum.toLocaleString()}원</strong>
+        </div>`;
+    }).join("");
+
+    document.getElementById("calcMonthLabel").textContent = `${ym.replace("-", "년 ")}월 총 예상 급여`;
+    document.getElementById("calcTotalPay").textContent = `${totalPay.toLocaleString()}원`;
+    const netPay = Math.round(totalPay * 0.967);
+    document.getElementById("calcNetPay").textContent = `3.3% 공제 후 예상 실수령: ${netPay.toLocaleString()}원`;
+    document.getElementById("workerSiteCalc").innerHTML = siteRows || '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">이번 달 출근 시 사업장별 누적 금액이 자동 계산됩니다.</p>';
+
     const el = document.getElementById("myLogList");
     if (!logs.length) {
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">아직 QR 스캔 기록이 없습니다.</p>';
