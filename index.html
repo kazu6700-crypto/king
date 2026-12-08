@@ -519,10 +519,7 @@
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <h2>📅 예정 현장 검색 · 출근대기 등록</h2>
-      <div class="field" style="margin-bottom:10px;">
-        <input id="workerSearchWs" type="text" placeholder="현장명 또는 초대코드 검색 (예: 쉐프스)" oninput="renderPreRegsWorker()">
-      </div>
+      <h2>📅 초대받은 현장 출근대기 등록</h2>
       <div id="preRegList"></div>
     </div>
 
@@ -1045,12 +1042,11 @@
 
   function renderPreRegsWorker() {
     const user = getUser();
-    const q = (document.getElementById("workerSearchWs")?.value || "").trim().toLowerCase();
-    const list = getWorkspaces().filter(w => !q || w.name.toLowerCase().includes(q) || w.id.toLowerCase().includes(q));
+    const list = getWorkspaces();
     const regs = getPreRegs();
     const el = document.getElementById("preRegList");
     if (!list.length) {
-      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">검색된 예정 현장이 없습니다.</p>';
+      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">사업자가 보낸 사전등록 링크로 들어오면 여기에 현장이 표시됩니다.</p>';
       return;
     }
     el.innerHTML = list.map(w => {
