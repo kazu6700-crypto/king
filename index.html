@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <title>👑 출근왕</title>
-<script src="qrcode.min.js"></script>
+<script src="qrcode-gen.min.js"></script>
 <script src="jsQR.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -753,9 +753,14 @@
     const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}`;
     const box = document.getElementById("qrBox");
     box.innerHTML = "";
-    if (typeof QRCode === "undefined") { showToast("QR 생성 모듈 로딩 실패", "err"); return; }
+    if (typeof qrcode === "undefined") { showToast("QR 생성 모듈 로딩 실패", "err"); return; }
     try {
-      new QRCode(box, { text: payload, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+      const qr = qrcode(0, "M");
+      qr.addData(payload);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+      const svg = box.querySelector("svg");
+      if (svg) { svg.style.width = "220px"; svg.style.height = "220px"; svg.style.display = "block"; }
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
     document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name}`;
     document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 150m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만`;
