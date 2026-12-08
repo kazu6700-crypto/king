@@ -290,6 +290,110 @@
   }
   .badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; }
   .badge-out { background: #fef3c7; color: #b45309; }
+  .hero-char-card {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 10px 24px rgba(30, 27, 75, 0.25);
+  }
+  .char-avatar-box {
+    width: 86px;
+    height: 86px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .lv-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .lv-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    border-radius: 999px;
+  }
+  .char-img { display: block; border-radius: 16px; object-fit: cover; background: rgba(255,255,255,0.08); }
+  .home-hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 12px 28px rgba(30, 27, 75, 0.28);
+  }
+  .home-hero-top { display: flex; align-items: center; gap: 14px; }
+  .home-hero-img {
+    width: 128px;
+    height: 128px;
+    border-radius: 20px;
+    object-fit: cover;
+    display: block;
+    border: 2px solid rgba(251, 191, 36, 0.7);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    background: rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .home-hero-lv {
+    display: inline-block;
+    background: #fbbf24;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .home-hero-title { font-size: 16px; font-weight: 900; margin: 4px 0 2px; }
+  .home-hero-sub { font-size: 11px; color: #cbd5e1; line-height: 1.45; }
+  .home-hero-next { font-size: 11px; color: #fde68a; font-weight: 700; margin-top: 2px; }
+  .tier-guide { margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 10px; }
+  .tier-guide summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fde68a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tier-guide summary::-webkit-details-marker { display: none; }
+  .tier-guide summary:after { content: "▾"; font-size: 12px; }
+  .tier-guide[open] summary:after { content: "▴"; }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tier-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 10px;
+    color: #e2e8f0;
+    line-height: 1.3;
+  }
+  .tier-chip b { display: block; font-size: 11px; color: #fff; font-weight: 800; }
+  .tier-chip.on {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+  .tier-chip.on b { color: #fde68a; }
+  .tier-guide-note { font-size: 10px; color: #cbd5e1; margin-top: 8px; text-align: center; }
   .calc-box {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
@@ -447,6 +551,29 @@
 
   <!-- 2. 위아래 큰 역할 선택 -->
   <div id="screenHome" style="display:none;">
+    <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
+    <div class="home-hero" style="margin-bottom:12px;">
+      <div class="home-hero-top">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg" alt="내 출근왕 캐릭터">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
+            <span id="homeCharRank" style="display:inline-flex;align-items:center;"></span>
+            <span class="home-hero-lv" style="background:rgba(255,255,255,0.16);color:#fff;" id="homeCharGender">남캐</span>
+          </div>
+          <div class="home-hero-title" id="homeCharTitle">평민</div>
+          <div class="lv-bar-bg"><div class="lv-bar-fill" id="homeCharFill" style="width:0%;"></div></div>
+          <div class="home-hero-sub" id="homeCharEarned">누적 0원</div>
+          <div class="home-hero-next" id="homeCharNext">다음 레벨까지 -</div>
+        </div>
+      </div>
+      <details class="tier-guide">
+        <summary>📖 10단계 등급 안내</summary>
+        <div class="tier-grid" id="homeTierGrid"></div>
+        <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 불멸의 출근왕 👑</div>
+      </details>
+    </div>
+
     <div class="role-stack">
       <button class="role-big-btn role-admin" onclick="enterAdmin()">
         <div>
@@ -529,6 +656,32 @@
   <div id="screenWorker" style="display:none;">
     <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="stopCameraAndHome()">← 역할 선택으로</button>
 
+    <!-- 내 성장 캐릭터 (근무자 화면 맨 상단) -->
+    <div class="card" style="margin-bottom:12px;">
+      <h2>👑 내 출근왕 캐릭터 성장</h2>
+      <div class="home-hero" style="padding:14px;">
+        <div class="home-hero-top">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="home-hero-lv" id="wCharLv">Lv.1</span>
+              <span id="wCharRank" style="display:inline-flex;align-items:center;"></span>
+            </div>
+            <div class="home-hero-title" id="wCharTitle">평민</div>
+            <div class="lv-bar-bg"><div class="lv-bar-fill" id="wCharFill" style="width:0%;"></div></div>
+            <div class="home-hero-sub" id="wCharEarned">누적 0원 / 1,000만 원</div>
+            <div class="home-hero-next" id="wCharNext">다음 레벨까지 -</div>
+          </div>
+        </div>
+        <details class="tier-guide">
+          <summary>📖 10단계 등급 안내</summary>
+          <div class="tier-grid" id="wTierGrid"></div>
+          <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 불멸의 출근왕 👑</div>
+        </details>
+        <button id="cert99Btn" class="btn-sm" style="display:none;margin-top:10px;background:#fbbf24;color:#0f172a;width:100%;" onclick="openCert99()">🏆 Lv.99 출근왕 인증서 보기</button>
+      </div>
+    </div>
+
     <div class="card" style="margin-bottom:12px;">
       <h2>📷 QR 카메라 출퇴근</h2>
       <p style="font-size:13px;color:#64748b;margin-bottom:12px;">
@@ -567,6 +720,18 @@
       <h2>📋 내 출퇴근 기록</h2>
       <div id="myLogList"></div>
     </div>
+  </div>
+</div>
+
+<!-- Lv.99 출근왕 인증서 모달 -->
+<div class="modal-bg" id="certModal">
+  <div class="modal-card" style="background:linear-gradient(160deg,#1e1b4b,#312e81);color:#fff;border:2px solid #fbbf24;">
+    <div style="font-size:12px;color:#fde68a;font-weight:800;letter-spacing:0.08em;">OFFICIAL CERTIFICATE</div>
+    <h2 style="font-size:22px;color:#fbbf24;margin:6px 0;">🏆 전설의 Lv.99 출근왕</h2>
+    <div id="certAvatar" style="margin:12px auto;width:110px;height:110px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.1);border-radius:24px;border:2px solid #fbbf24;"></div>
+    <p id="certInfo" style="font-size:14px;line-height:1.6;margin-bottom:14px;color:#e2e8f0;"></p>
+    <button class="btn-intro-primary" style="margin-bottom:8px;" onclick="copyCertText()">자랑 문구 복사하기</button>
+    <button class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.3);" onclick="document.getElementById('certModal').classList.remove('open')">닫기</button>
   </div>
 </div>
 
@@ -651,7 +816,8 @@
     for (let i = 0; i < 12; i++) sum += Number(digits[i]) * weights[i];
     const check = isForeign ? ((13 - (sum % 11)) % 10) : ((11 - (sum % 11)) % 10);
     if (check !== Number(digits[12])) return { ok: false, msg: "유효하지 않은 번호입니다. (검증번호 불일치)" };
-    return { ok: true, digits, masked: `${digits.slice(0, 6)}-${digits[6]}******` };
+    const gender = [1, 3, 5, 7].includes(g) ? "M" : "F";
+    return { ok: true, digits, gender, masked: `${digits.slice(0, 6)}-${digits[6]}******` };
   }
 
   async function encryptIdNumber(digits) {
@@ -691,11 +857,13 @@
     let idHash = "";
     let idMasked = "";
     let visa = "";
+    let gender = "M";
     if (signupRole === "worker") {
       if (nationality === "내국인") {
         const res = validateKoreanId(document.getElementById("authRrn").value, false);
         if (!res.ok) { showToast(`주민등록번호 오류: ${res.msg}`, "err"); return; }
         idMasked = res.masked;
+        gender = res.gender;
         idHash = await encryptIdNumber(res.digits);
       } else {
         const res = validateKoreanId(document.getElementById("authFrn").value, true);
@@ -703,6 +871,7 @@
         visa = document.getElementById("authVisa").value;
         if (!visa) { showToast("체류자격(비자 종류)을 선택해 주세요.", "err"); return; }
         idMasked = res.masked;
+        gender = res.gender;
         idHash = await encryptIdNumber(res.digits);
       }
     }
@@ -713,7 +882,7 @@
     }
     localStorage.setItem("king_user", JSON.stringify({
       name, phone, role: signupRole, bizNo, workerType,
-      nationality, idMasked, idHash, visa
+      nationality, gender, idMasked, idHash, visa
     }));
     const tag = signupRole === "admin" ? "사업자" : `${nationality} · ${workerType}`;
     showToast(`${name}님 (${tag}) 암호화 인증 완료!`);
@@ -753,12 +922,14 @@
       const roleLabel = user.role === "admin" ? "🏢 사업자" : `👷 ${user.nationality || "내국인"}${user.visa ? " " + user.visa.split(" ")[0] : ""} · ${user.workerType || "일반직"}`;
       document.getElementById("userBanner").textContent = `${user.name} (${user.phone} · ${roleLabel})`;
       document.getElementById("adminLockTag").textContent = user.role === "admin" ? "(입장 가능)" : "(🔒 사업자 전용)";
+      renderHomeCharacter();
     }
   }
 
   function goHome() {
     hideAllScreens();
     document.getElementById("screenHome").style.display = "block";
+    renderHomeCharacter();
   }
 
   function enterAdmin() {
@@ -1152,9 +1323,210 @@
     }).join("");
   }
 
+  // 10단계 성장 등급표 (Lv.1~9=1단계 … Lv.90~99=10단계)
+  const CHAR_TIERS = [
+    { tier: 1, from: 1, to: 9, name: "평민" },
+    { tier: 2, from: 10, to: 19, name: "훈련병" },
+    { tier: 3, from: 20, to: 29, name: "병사" },
+    { tier: 4, from: 30, to: 39, name: "기사" },
+    { tier: 5, from: 40, to: 49, name: "남작" },
+    { tier: 6, from: 50, to: 59, name: "백작" },
+    { tier: 7, from: 60, to: 69, name: "후작" },
+    { tier: 8, from: 70, to: 79, name: "공작" },
+    { tier: 9, from: 80, to: 89, name: "대공" },
+    { tier: 10, from: 90, to: 99, name: "불멸의 출근왕" }
+  ];
+
+  function getTierInfo(lv) {
+    const l = Math.min(99, Math.max(1, Math.round(Number(lv) || 1)));
+    return CHAR_TIERS.find(t => l >= t.from && l <= t.to) || CHAR_TIERS[0];
+  }
+
+  // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_10.jpg, chars/f_1.jpg~f_10.jpg)
+  function charImgSrc(gender, lv) {
+    const t = getTierInfo(lv);
+    return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg`;
+  }
+
+  function buildCharImg(gender, lv, size) {
+    const t = getTierInfo(lv);
+    return `<img class="char-img" src="${charImgSrc(gender, lv)}" width="${size}" height="${size}" alt="Lv.${lv} ${t.name}" style="width:${size}px;height:${size}px;">`;
+  }
+
+  // 누적 급여 → 레벨·등급·게이지 계산 (1,000만 원 = Lv.99)
+  function getCharState(allUserLogs) {
+    const seen = new Set();
+    let totalEarned = 0;
+    (allUserLogs || []).forEach(l => {
+      const k = `${l.date}|${l.wsName}`;
+      if (!seen.has(k)) {
+        seen.add(k);
+        totalEarned += Number(l.dailyPay || 0);
+      }
+    });
+    const lv = Math.min(99, Math.max(1, Math.floor((totalEarned / 10000000) * 98) + 1));
+    const tier = getTierInfo(lv);
+    const nextTarget = lv >= 99 ? 10000000 : Math.ceil((lv * 10000000) / 98);
+    const prevTarget = Math.floor(((lv - 1) * 10000000) / 98);
+    const stepSpan = Math.max(1, nextTarget - prevTarget);
+    const rem = Math.max(0, nextTarget - totalEarned);
+    const pct = lv >= 99 ? 100 : Math.min(100, Math.max(0, Math.round(((totalEarned - prevTarget) / stepSpan) * 100)));
+    return { totalEarned, lv, tier, nextTarget, prevTarget, rem, pct };
+  }
+
+  function buildCharSvg(gender, lv) {
+    const t = getTierInfo(lv);
+    const isFemale = gender === "F";
+    const hair = isFemale
+      ? `<path d="M22 36 Q20 18 40 18 Q60 18 58 36 L61 52 Q54 48 52 38 L28 38 Q26 48 19 52 Z" fill="#451a03"/>`
+      : `<path d="M24 34 Q24 20 40 20 Q56 20 56 34 Q50 26 40 26 Q30 26 24 34 Z" fill="#1e293b"/>`;
+    const auraSvg = t.aura ? `<circle cx="40" cy="40" r="36" fill="none" stroke="${t.aura}" stroke-width="2.5" stroke-dasharray="4 3"/>` : "";
+    const cloakSvg = t.cloak ? `<path d="M18 52 L10 76 L70 76 L62 52 Z" fill="${t.cloak}"/>` : "";
+    const crownSvg = t.crown
+      ? `<polygon points="28,16 32,7 40,14 48,7 52,16" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>`
+      : (t.tier >= 3 ? `<polygon points="34,20 40,14 46,20" fill="#fbbf24"/>` : "");
+    return `
+      <svg viewBox="0 0 80 80" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+        ${auraSvg}
+        ${cloakSvg}
+        <rect x="24" y="50" width="32" height="24" rx="8" fill="${t.armor}"/>
+        <rect x="35" y="50" width="10" height="24" fill="#ffffff" opacity="0.28"/>
+        ${hair}
+        <circle cx="40" cy="36" r="13" fill="#fde68a"/>
+        <circle cx="35" cy="35" r="1.8" fill="#0f172a"/>
+        <circle cx="45" cy="35" r="1.8" fill="#0f172a"/>
+        ${isFemale ? '<circle cx="32" cy="38" r="2" fill="#fda4af" opacity="0.7"/><circle cx="48" cy="38" r="2" fill="#fda4af" opacity="0.7"/>' : ''}
+        <path d="M36 40 Q40 44 44 40" stroke="#9a3412" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M23 27 Q40 14 57 27 Z" fill="${t.tier >= 6 ? '#f59e0b' : '#facc15'}" stroke="#b45309" stroke-width="1.4"/>
+        <rect x="21" y="26" width="38" height="4" rx="2" fill="#eab308"/>
+        ${crownSvg}
+      </svg>`;
+  }
+
+  function renderCharacter(user, allUserLogs) {
+    const s = getCharState(allUserLogs);
+    const gender = user.gender || "M";
+    paintCharCard("w", s, gender);
+    window._lastCharHtml = buildCharImg(gender, s.lv, 110);
+    window._lastEarned = s.totalEarned;
+    const btn = document.getElementById("cert99Btn");
+    if (btn) btn.style.display = s.lv >= 99 ? "block" : "none";
+  }
+
+  // 로그인 후 첫 화면(역할 선택) 맨 위 성장 캐릭터 카드
+  function renderHomeCharacter() {
+    const user = getUser();
+    if (!user) return;
+    const logs = getLogs().filter(l => l.phone === user.phone);
+    paintCharCard("home", getCharState(logs), user.gender || "M");
+  }
+
+  // 캐릭터 카드 한 장 그리기 (prefix: home / w)
+  function paintCharCard(prefix, s, gender) {
+    const img = document.getElementById(prefix + "CharImg");
+    if (img) {
+      img.src = charImgSrc(gender, s.lv);
+      img.alt = `Lv.${s.lv} ${s.tier.name}`;
+    }
+    const lvEl = document.getElementById(prefix + "CharLv");
+    if (lvEl) lvEl.textContent = `Lv.${s.lv}`;
+    const rankEl = document.getElementById(prefix + "CharRank");
+    if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 22);
+    const gEl = document.getElementById(prefix + "CharGender");
+    if (gEl) gEl.textContent = gender === "F" ? "여캐" : "남캐";
+    document.getElementById(prefix + "CharTitle").textContent = s.tier.name;
+    document.getElementById(prefix + "CharFill").style.width = `${s.pct}%`;
+    document.getElementById(prefix + "CharEarned").textContent = `누적 ${s.totalEarned.toLocaleString()}원 / 1,000만 원`;
+    document.getElementById(prefix + "CharNext").textContent = s.lv >= 99
+      ? "🎉 Lv.99 달성! 불멸의 출근왕"
+      : `다음 Lv.${s.lv + 1}까지 ${s.rem.toLocaleString()}원`;
+    renderTierGuide(s.tier.tier, prefix + "TierGrid");
+  }
+
+  function renderTierGuide(currentTier, gridId) {
+    const box = document.getElementById(gridId);
+    if (!box) return;
+    box.innerHTML = CHAR_TIERS.map(t => `
+      <div class="tier-chip${t.tier === currentTier ? " on" : ""}">
+        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 18)}<b style="margin:0;">${t.name}</b></div>
+        <span style="font-size:9px;opacity:0.8;">Lv.${t.from}~${t.to}</span>
+      </div>`).join("");
+  }
+
+  // 10단계 계급장 (인라인 SVG)
+  const RANK_COLORS = [
+    { c1: "#e2e8f0", c2: "#94a3b8", ink: "#64748b" },
+    { c1: "#bfdbfe", c2: "#60a5fa", ink: "#1d4ed8" },
+    { c1: "#a5f3fc", c2: "#22d3ee", ink: "#0e7490" },
+    { c1: "#bae6fd", c2: "#38bdf8", ink: "#0369a1" },
+    { c1: "#ddd6fe", c2: "#a78bfa", ink: "#5b21b6" },
+    { c1: "#c4b5fd", c2: "#8b5cf6", ink: "#4c1d95" },
+    { c1: "#a5b4fc", c2: "#6366f1", ink: "#312e81" },
+    { c1: "#fde68a", c2: "#f59e0b", ink: "#92400e" },
+    { c1: "#fef3c7", c2: "#fbbf24", ink: "#b45309" },
+    { c1: "#fff7cc", c2: "#f59e0b", ink: "#7c2d12" }
+  ];
+
+  function starPoints(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = (Math.PI / 5) * i - Math.PI / 2;
+      const rr = i % 2 ? r * 0.44 : r;
+      pts.push(`${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`);
+    }
+    return pts.join(" ");
+  }
+
+  function buildRankBadge(tier, size) {
+    const t = Math.min(10, Math.max(1, Math.round(Number(tier) || 1)));
+    const col = RANK_COLORS[t - 1];
+    const crowned = t >= 8;
+    const top = crowned ? 9 : 5;
+    let inner = "";
+    if (t === 1) {
+      inner = `<circle cx="20" cy="21" r="3.4" fill="${col.c2}"/>`;
+    } else if (t <= 4) {
+      const n = t - 1;
+      for (let i = 0; i < n; i++) {
+        const y = (n === 1 ? 21 : 18.5 + i * 4.6);
+        inner += `<path d="M12.5 ${y} L20 ${y - 4.2} L27.5 ${y} L27.5 ${y + 2.6} L20 ${y - 1.6} L12.5 ${y + 2.6} Z" fill="${col.c1}"/>`;
+      }
+    } else if (t <= 7) {
+      const n = t - 4;
+      if (n === 1) inner = `<polygon points="${starPoints(20, 21, 7)}" fill="${col.c1}"/>`;
+      if (n === 2) inner = `<polygon points="${starPoints(16, 21, 5.4)}" fill="${col.c1}"/><polygon points="${starPoints(24, 21, 5.4)}" fill="${col.c1}"/>`;
+      if (n === 3) inner = `<polygon points="${starPoints(20, 18, 5.2)}" fill="${col.c1}"/><polygon points="${starPoints(15.5, 24.5, 4.2)}" fill="${col.c1}"/><polygon points="${starPoints(24.5, 24.5, 4.2)}" fill="${col.c1}"/>`;
+    } else {
+      inner = `<polygon points="${starPoints(20, 19, 5.4)}" fill="${col.c1}"/><polygon points="${starPoints(15, 25.5, 3.8)}" fill="${col.c1}"/><polygon points="${starPoints(25, 25.5, 3.8)}" fill="${col.c1}"/>`;
+    }
+    const crown = crowned
+      ? `<path d="M12 8.2 L14.5 3.6 L17.5 6.6 L20 2 L22.5 6.6 L25.5 3.6 L28 8.2 Z" fill="${col.c2}" stroke="${col.ink}" stroke-width="0.7" stroke-linejoin="round"/>`
+      : "";
+    const halo = t === 10
+      ? `<circle cx="20" cy="20" r="18.4" fill="none" stroke="${col.c2}" stroke-width="1.2" stroke-dasharray="2.5 2"/>`
+      : "";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c1}" fill-opacity="0.22" stroke="${col.c2}" stroke-width="1.6" stroke-linejoin="round"/>${inner}</svg>`;
+  }
+
+  function openCert99() {
+    const u = getUser();
+    document.getElementById("certAvatar").innerHTML = window._lastCharHtml || "";
+    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 전설의 출근왕</strong>에 등극했습니다!`;
+    document.getElementById("certModal").classList.add("open");
+  }
+
+  function copyCertText() {
+    const u = getUser();
+    const txt = `👑 [출근왕 Lv.99 공식 인증] ${u.name}님 누적 ${(window._lastEarned || 0).toLocaleString()}원 달성! 전설의 출근왕 등극!`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("99렙 인증 자랑 문구를 복사했어요!"));
+    } else { showToast(txt); }
+  }
+
   function renderMyLogs() {
     const user = getUser();
     const logs = getLogs().filter(l => l.phone === user.phone);
+    renderCharacter(user, logs);
     const ym = todayStr().slice(0, 7);
     const monthLogs = logs.filter(l => (l.date || "").startsWith(ym));
 
