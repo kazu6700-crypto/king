@@ -21,6 +21,7 @@ jobs:
         run: |
           npm install
           npx cap add android
+          npx --yes @capacitor/assets generate --android
           npx cap sync android
       - name: Add Camera Permission
         run: |
@@ -41,4 +42,3 @@ jobs:
         with:
           name: chulgeunwang-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-                    npx --yes @capacitor/assets generate --android
