@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>👑 출근왕</title>
 <script src="qrcode.min.js"></script>
 <script src="jsQR.min.js"></script>
@@ -310,10 +312,13 @@
   <!-- 상단 히어로 배너 -->
   <div class="hero">
     <div class="hero-top">
-      <div>
-        <div class="brand-badge">⚡ 현장 QR 스마트 출퇴근</div>
-        <h1>👑 출근왕</h1>
-        <p id="userBanner">대기시간 ZERO · 대리출석 ZERO</p>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="icon.png" alt="출근왕" style="width:58px;height:58px;border-radius:14px;border:2px solid rgba(255,255,255,0.28);flex-shrink:0;">
+        <div>
+          <div class="brand-badge">⚡ 현장 QR 스마트 출퇴근</div>
+          <h1>출근왕</h1>
+          <p id="userBanner">대기시간 ZERO · 대리출석 ZERO</p>
+        </div>
       </div>
       <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
     </div>
