@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.8</div>
+    <div class="intro-ver">v1.0.9</div>
   </div>
 </div>
 
@@ -840,6 +840,19 @@
     document.getElementById("foreignGroup").style.display = n === "외국인" ? "block" : "none";
   }
 
+  function validateBizNo(raw) {
+    const digits = String(raw || "").replace(/[^0-9]/g, "");
+    if (digits.length !== 10) return { ok: false, msg: "사업자등록번호 10자리를 정확히 입력해 주세요." };
+    if (/^(\d)\1{9}$/.test(digits)) return { ok: false, msg: "올바른 사업자등록번호를 입력해 주세요." };
+    const w = [1, 3, 7, 1, 3, 7, 1, 3, 5];
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(digits[i]) * w[i];
+    sum += Math.floor((Number(digits[8]) * 5) / 10);
+    const check = (10 - (sum % 10)) % 10;
+    if (check !== Number(digits[9])) return { ok: false, msg: "유효하지 않은 사업자등록번호입니다. 번호를 다시 확인해 주세요." };
+    return { ok: true, formatted: `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}` };
+  }
+
   function validateKoreanId(raw, isForeign) {
     const digits = String(raw || "").replace(/[^0-9]/g, "");
     if (digits.length !== 13) return { ok: false, msg: "13자리 숫자를 정확히 입력해 주세요." };
@@ -956,7 +969,12 @@
     const phone = document.getElementById("authPhone").value.trim();
     const bizNo = document.getElementById("authBizNo").value.trim();
     if (!name || !phone) { showToast("이름과 휴대폰 번호를 입력해 주세요.", "err"); return; }
-    if (signupRole === "admin" && !bizNo) { showToast("사업자등록번호를 입력해 주세요.", "err"); return; }
+    let formattedBizNo = "";
+    if (signupRole === "admin") {
+      const bRes = validateBizNo(bizNo);
+      if (!bRes.ok) { showToast(bRes.msg, "err"); return; }
+      formattedBizNo = bRes.formatted;
+    }
 
     let idHash = "";
     let idMasked = "";
@@ -981,7 +999,7 @@
     }
 
     const userObj = {
-      name, phone, role: signupRole, bizNo, workerType,
+      name, phone, role: signupRole, bizNo: formattedBizNo || bizNo, workerType,
       nationality, gender, idMasked, idHash, visa,
       kakaoId: kakaoSession ? kakaoSession.kakaoId : "",
       authProvider: kakaoSession ? "kakao" : "test"
@@ -1060,12 +1078,12 @@
     if (!user) return;
     const bizName = document.getElementById("upgradeBizName").value.trim();
     const bizNo = document.getElementById("upgradeBizNo").value.trim();
-    const digits = bizNo.replace(/\D/g, "");
     if (!bizName) { showToast("상호 또는 대표자명을 입력해 주세요.", "err"); return; }
-    if (digits.length !== 10) { showToast("사업자등록번호 10자리를 입력해 주세요.", "err"); return; }
+    const bRes = validateBizNo(bizNo);
+    if (!bRes.ok) { showToast(bRes.msg, "err"); return; }
     user.role = "admin";
     user.bizName = bizName;
-    user.bizNo = `${digits.slice(0,3)}-${digits.slice(3,5)}-${digits.slice(5)}`;
+    user.bizNo = bRes.formatted;
     user.bizRegisteredAt = new Date().toISOString();
     localStorage.setItem("king_user", JSON.stringify(user));
     closeBizUpgradeModal();
