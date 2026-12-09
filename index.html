@@ -586,7 +586,7 @@
       <details class="tier-guide">
         <summary>📖 10단계 등급 안내</summary>
         <div class="tier-grid" id="homeTierGrid"></div>
-        <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 출근 킹 / 출근 퀸 👑</div>
+        <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 출근 킹 👑</div>
       </details>
     </div>
 
@@ -782,7 +782,7 @@
         <details class="tier-guide">
           <summary>📖 10단계 등급 안내</summary>
           <div class="tier-grid" id="wTierGrid"></div>
-          <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 출근 킹 / 출근 퀸 👑</div>
+          <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 출근 킹 👑</div>
         </details>
         <button id="cert99Btn" class="btn-sm" style="display:none;margin-top:10px;background:#fbbf24;color:#0f172a;width:100%;" onclick="openCert99()">🏆 Lv.99 출근왕 인증서 보기</button>
       </div>
@@ -2409,7 +2409,7 @@
     { tier: 7, from: 60, to: 69, name: "귀족" },
     { tier: 8, from: 70, to: 79, name: "대공" },
     { tier: 9, from: 80, to: 89, name: "영웅" },
-    { tier: 10, from: 90, to: 99, name: "출근 킹", nameF: "출근 퀸" }
+    { tier: 10, from: 90, to: 99, name: "출근 킹" }
   ];
 
   function getTierInfo(lv) {
@@ -2417,10 +2417,10 @@
     return CHAR_TIERS.find(t => l >= t.from && l <= t.to) || CHAR_TIERS[0];
   }
 
-  // 등급 이름 (10단계는 성별에 따라 출근 킹 / 출근 퀸)
+  // 등급 이름
   function tierName(t, gender) {
     if (!t) return "";
-    return (gender === "F" && t.nameF) ? t.nameF : t.name;
+    return t.name;
   }
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_10.jpg, chars/f_1.jpg~f_10.jpg)
@@ -2535,7 +2535,7 @@
     if (!box) return;
     box.innerHTML = CHAR_TIERS.map(t => `
       <div class="tier-chip${t.tier === currentTier ? " on" : ""}">
-        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 20)}<b style="margin:0;">${t.name}${t.nameF ? " / " + t.nameF : ""}</b></div>
+        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 20)}<b style="margin:0;">${t.name}</b></div>
         <span style="font-size:9px;opacity:0.8;">Lv.${t.from}~${t.to}</span>
       </div>`).join("");
   }
@@ -2598,13 +2598,13 @@
   function openCert99() {
     const u = getUser();
     document.getElementById("certAvatar").innerHTML = window._lastCharHtml || "";
-    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 ${u.gender === "F" ? "출근 퀸" : "출근 킹"}</strong>에 등극했습니다!`;
+    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 출근 킹</strong>에 등극했습니다!`;
     document.getElementById("certModal").classList.add("open");
   }
 
   function copyCertText() {
     const u = getUser();
-    const txt = `👑 [출근왕 Lv.99 공식 인증] ${u.name}님 누적 ${(window._lastEarned || 0).toLocaleString()}원 달성! ${u.gender === "F" ? "출근 퀸" : "출근 킹"} 등극!`;
+    const txt = `👑 [출근왕 Lv.99 공식 인증] ${u.name}님 누적 ${(window._lastEarned || 0).toLocaleString()}원 달성! 출근 킹 등극!`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast("99렙 인증 자랑 문구를 복사했어요!"));
     } else { showToast(txt); }
