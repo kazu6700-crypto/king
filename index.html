@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.7</div>
+    <div class="intro-ver">v1.0.8</div>
   </div>
 </div>
 
@@ -1069,7 +1069,7 @@
     user.bizRegisteredAt = new Date().toISOString();
     localStorage.setItem("king_user", JSON.stringify(user));
     closeBizUpgradeModal();
-    renderApp();
+    initScreen();
     showToast("사업자 가입 완료! 관리자용으로 입장합니다.");
     openRole("admin");
   }
