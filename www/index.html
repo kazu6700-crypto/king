@@ -2709,7 +2709,7 @@
         head = `<div class="tier-realm">${t.realm === "신계" ? "✨ 신계 · 1,000만 원 단위 (누적 2,000만 원부터)" : "👤 인간계 · 200만 원 단위"}</div>`;
       }
       return head + `
-      <button type="button" class="${cls}" onclick="pickSkin(${t.tier})"${unlocked ? "" : ' aria-disabled="true"'}>
+      <button type="button" class="${cls}" onclick="pickSkin(${t.tier})">
         <img class="tier-thumb" src="${charImgSrcTier(gender, t)}" data-gender="${gender === "F" ? "F" : "M"}" onerror="onCharImgError(this)" alt="">
         <span class="tier-meta">
           <b>${t.name}</b>
