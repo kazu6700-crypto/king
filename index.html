@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.3</div>
+    <div class="intro-ver">v1.0.4</div>
   </div>
 </div>
 
@@ -638,9 +638,19 @@
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-          <input id="wsUseGps" type="checkbox" checked style="width:18px;height:18px;">
-          <span>📍 현재 위치 기준 GPS 반경(150m) 제한 켜기</span>
+          <input id="wsUseGps" type="checkbox" checked onchange="toggleGpsRadiusBox()" style="width:18px;height:18px;">
+          <span>📍 현재 위치 기준 GPS 감지 반경 제한 켜기</span>
         </label>
+        <div id="gpsRadiusBox" style="margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">
+            <span>전방 감지 반경 (50m ~ 300m)</span>
+            <span id="wsGpsRadiusVal" style="color:#2563eb;font-size:14px;">150m</span>
+          </div>
+          <input id="wsGpsRadius" type="range" min="50" max="300" step="10" value="150" oninput="document.getElementById('wsGpsRadiusVal').textContent=this.value+'m'" style="width:100%;padding:0;border:none;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:2px;">
+            <span>50m (정밀)</span><span>150m (기본)</span><span>300m (넓음)</span>
+          </div>
+        </div>
       </div>
       <button class="btn" onclick="createWorkspace()">워크스페이스 + 일일 QR 생성</button>
     </div>
@@ -1059,6 +1069,11 @@
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
+  function toggleGpsRadiusBox() {
+    const on = document.getElementById("wsUseGps").checked;
+    document.getElementById("gpsRadiusBox").style.display = on ? "block" : "none";
+  }
+
   async function createWorkspace() {
     const date = document.getElementById("wsDate").value;
     const name = document.getElementById("wsName").value.trim();
@@ -1066,6 +1081,7 @@
     const paySp1 = Math.max(0, Number(document.getElementById("wsPaySp1").value || 0));
     const paySp2 = Math.max(0, Number(document.getElementById("wsPaySp2").value || 0));
     const useGps = document.getElementById("wsUseGps").checked;
+    const gpsRadius = Math.min(300, Math.max(50, Number(document.getElementById("wsGpsRadius").value || 150)));
     if (!date || !name) { showToast("날짜와 현장명을 입력해 주세요.", "err"); return; }
 
     let gps = null;
@@ -1075,7 +1091,7 @@
     }
     const list = getWorkspaces();
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const ws = { id, date, name, gps, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 } };
+    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 } };
     list.unshift(ws);
     saveWorkspaces(list);
     document.getElementById("wsName").value = "";
@@ -1096,7 +1112,8 @@
   function showQr(id) {
     const ws = getWorkspaces().find(w => w.id === id);
     if (!ws) return;
-    const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng}` : "";
+    const rM = ws.gpsRadius || 150;
+    const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng},${rM}` : "";
     const p = ws.pays || { "일반직": ws.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
     const payPart = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
     const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}`;
@@ -1112,7 +1129,7 @@
       if (svg) { svg.style.width = "220px"; svg.style.height = "220px"; svg.style.display = "block"; }
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
     document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name}`;
-    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 150m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만`;
+    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 ${rM}m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만`;
     document.getElementById("qrModal").classList.add("open");
   }
 
@@ -1136,7 +1153,7 @@
           <div class="ws-name">${esc(w.name)}</div>
           <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">👥 출근대기 ${regs.length}명: ${regNames}</div>
-          ${w.gps ? `<span class="gps-pill">📍 GPS 반경 150m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
+          ${w.gps ? `<span class="gps-pill">📍 GPS 반경 ${w.gpsRadius || 150}m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
           <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1;" onclick="showQr('${w.id}')">일일 QR 보기</button>
@@ -1250,8 +1267,8 @@
       const parts = raw.split("|");
       let gps = null;
       if (parts[4] && parts[4].includes(",")) {
-        const [lat, lng] = parts[4].split(",").map(Number);
-        if (!isNaN(lat) && !isNaN(lng)) gps = { lat, lng };
+        const [lat, lng, rad] = parts[4].split(",").map(Number);
+        if (!isNaN(lat) && !isNaN(lng)) gps = { lat, lng, radius: (!isNaN(rad) && rad >= 50 && rad <= 300) ? rad : 150 };
       }
       const payNums = (parts[5] || "150000,180000,220000").split(",").map(Number);
       parsed = {
@@ -1281,8 +1298,9 @@
         return;
       }
       const dist = calcDistMeters(parsed.gps.lat, parsed.gps.lng, myGps.lat, myGps.lng);
-      if (dist > 150) {
-        showToast(`현장 반경(150m) 밖이에요! 현재 거리 ${dist}m (대리출석 차단)`, "err");
+      const maxR = parsed.gps.radius || 150;
+      if (dist > maxR) {
+        showToast(`현장 반경(${maxR}m) 밖이에요! 현재 거리 ${dist}m (대리출석 차단)`, "err");
         return;
       }
       distText = ` · 📍현장 내 (${dist}m)`;
