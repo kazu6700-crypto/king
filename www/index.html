@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.6</div>
+    <div class="intro-ver">v1.0.7</div>
   </div>
 </div>
 
@@ -762,10 +762,10 @@
   <div class="modal-card" style="text-align:left;">
     <h2 style="font-size:18px;margin-bottom:6px;text-align:center;">🏢 사업자 가입 신청</h2>
     <p style="font-size:12px;color:#64748b;margin-bottom:14px;text-align:center;">근무자 계정은 그대로 유지되고, 사업자(관리자) 기능도 바로 열려요.</p>
-    <label for="upgradeBizName">상호 / 대표자명</label>
-    <input type="text" id="upgradeBizName" placeholder="예: 린트리오 물류" style="margin-bottom:10px;">
-    <label for="upgradeBizNo">사업자등록번호</label>
-    <input type="text" id="upgradeBizNo" placeholder="예: 123-45-67890" style="margin-bottom:14px;">
+    <label for="upgradeBizName" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">상호 / 대표자명</label>
+    <input type="text" id="upgradeBizName" placeholder="예: 린트리오 물류" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:12px;">
+    <label for="upgradeBizNo" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">사업자등록번호</label>
+    <input type="text" id="upgradeBizNo" placeholder="예: 123-45-67890" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:16px;">
     <div style="display:flex;gap:8px;">
       <button class="btn" style="flex:1;background:#e2e8f0;color:#334155;" onclick="closeBizUpgradeModal()">취소</button>
       <button class="btn btn-primary" style="flex:2;" onclick="submitBizUpgrade()">가입 완료 및 입장</button>
@@ -1067,7 +1067,7 @@
     user.bizName = bizName;
     user.bizNo = `${digits.slice(0,3)}-${digits.slice(3,5)}-${digits.slice(5)}`;
     user.bizRegisteredAt = new Date().toISOString();
-    saveUser(user);
+    localStorage.setItem("king_user", JSON.stringify(user));
     closeBizUpgradeModal();
     renderApp();
     showToast("사업자 가입 완료! 관리자용으로 입장합니다.");
