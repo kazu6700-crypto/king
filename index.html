@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.1.7</div>
+    <div class="intro-ver">v1.2.0</div>
   </div>
 </div>
 
@@ -480,6 +480,8 @@
   </div>
 
   <div id="toastBox" class="toast"></div>
+
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.2.0 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -782,6 +784,8 @@
       <div id="myLogList"></div>
     </div>
   </div>
+
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;">👑 출근왕 v1.2.0 · 공용 DB(Supabase · Seoul) 연동됨</div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -854,6 +858,299 @@
   function saveLogs(list) { localStorage.setItem("king_logs", JSON.stringify(list)); }
   function getPreRegs() { try { return JSON.parse(localStorage.getItem("king_prereg") || "[]"); } catch { return []; } }
   function savePreRegs(list) { localStorage.setItem("king_prereg", JSON.stringify(list)); }
+
+  // ═════════════════════════════════════════════════════════════
+  //  공용 DB (Supabase · Free Plan · ap-northeast-2 Seoul) 연동
+  //  · localStorage 는 화면 즉시 그리기용 캐시, DB 가 항상 최신 원본
+  //  · anon public key 만 사용 (service_role 키는 프론트에 두지 않음)
+  // ═════════════════════════════════════════════════════════════
+  const KING_DB = {
+    url: "https://sojlcsdrmgqxykokocoj.supabase.co",
+    key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvamxjc2RybWdxeHlrb2tvY29qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Njg1NTIsImV4cCI6MjExMjM0NDU1Mn0.cYHjWZqyisCfQ8GspI7E0CndhFEfkUwSIJgM_ZHZ9_o"
+  };
+  let syncInFlight = false;
+  let lastSyncAt = 0;
+
+  function dg(s) { return String(s || "").replace(/[^0-9]/g, ""); }
+  function userKeyOf(u) { if (!u) return ""; return u.kakaoId ? "kakao:" + u.kakaoId : dg(u.phone); }
+  function isMasterUser(u) {
+    if (!u) return false;
+    return String(u.name || "").trim() === "유용호" && (dg(u.phone) === "01067001331" || dg(u.bizNo) === "01067001331");
+  }
+  function dbOn() { return !!(KING_DB.url && KING_DB.key); }
+
+  function setDbHealth(ok, msg) {
+    const el = document.getElementById("dbBadge");
+    if (!el) return;
+    el.style.color = ok ? "#059669" : "#dc2626";
+    el.innerHTML = ok
+      ? `v1.2.0 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.2.0 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+  }
+
+  async function dbReq(path, opt) {
+    opt = opt || {};
+    const res = await fetch(KING_DB.url + "/rest/v1/" + path, {
+      method: opt.method || "GET",
+      headers: Object.assign({
+        "apikey": KING_DB.key,
+        "Authorization": "Bearer " + KING_DB.key,
+        "Content-Type": "application/json"
+      }, opt.headers || {}),
+      body: opt.body === undefined ? undefined : JSON.stringify(opt.body)
+    });
+    const txt = await res.text();
+    if (!res.ok) throw new Error("DB " + res.status + " " + String(txt || "").slice(0, 180));
+    return txt ? JSON.parse(txt) : null;
+  }
+
+  // ── 계정 ──
+  function userToRow(u) {
+    return {
+      user_key: userKeyOf(u),
+      kakao_id: u.kakaoId || null,
+      name: u.name || null,
+      phone: dg(u.phone) || null,
+      role: u.role || "worker",
+      biz_no: u.bizNo || null,
+      biz_name: u.bizName || null,
+      biz_start_date: u.bizStartDt || null,
+      is_master: isMasterUser(u),
+      job_type: u.workerType || "일반직",
+      rrn_hash: u.idHash || null,
+      visa: u.visa || null,
+      profile: u
+    };
+  }
+  function rowToUser(r) {
+    const p = (r.profile && typeof r.profile === "object") ? r.profile : {};
+    return Object.assign({}, p, {
+      name: r.name || p.name || "",
+      phone: r.phone || p.phone || "",
+      role: r.role || p.role || "worker",
+      bizNo: r.biz_no || p.bizNo || "",
+      bizName: r.biz_name || p.bizName || "",
+      bizStartDt: r.biz_start_date || p.bizStartDt || "",
+      workerType: r.job_type || p.workerType || "일반직",
+      idHash: r.rrn_hash || p.idHash || "",
+      visa: r.visa || p.visa || "",
+      kakaoId: r.kakao_id || p.kakaoId || ""
+    });
+  }
+  async function dbSaveUser(u) {
+    if (!dbOn() || !u) return;
+    try {
+      await dbReq("king_users?on_conflict=user_key", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: [userToRow(u)]
+      });
+      setDbHealth(true, "계정 저장됨");
+    } catch (e) { console.warn(e); setDbHealth(false, "계정 저장 실패"); }
+  }
+  async function dbLoadUser(key) {
+    if (!dbOn() || !key) return null;
+    try {
+      const rows = await dbReq("king_users?user_key=eq." + encodeURIComponent(key) + "&select=*");
+      return rows && rows[0] ? rowToUser(rows[0]) : null;
+    } catch (e) { console.warn(e); return null; }
+  }
+
+  // ── 베이스캠프 ──
+  function wsToRow(w, ownerKey) {
+    return {
+      id: w.id,
+      owner_key: ownerKey || w.ownerKey || null,
+      name: w.name,
+      work_date: w.date || null,
+      lat: w.gps ? w.gps.lat : null,
+      lng: w.gps ? w.gps.lng : null,
+      gps_radius: w.gpsRadius || 150,
+      pay_rates: w.pays || {}
+    };
+  }
+  function rowToWs(r) {
+    return {
+      id: r.id,
+      date: r.work_date || "",
+      name: r.name || "",
+      gps: (r.lat !== null && r.lat !== undefined && r.lng !== null && r.lng !== undefined) ? { lat: Number(r.lat), lng: Number(r.lng) } : null,
+      gpsRadius: r.gps_radius || 150,
+      pays: (r.pay_rates && typeof r.pay_rates === "object") ? r.pay_rates : { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 },
+      ownerKey: r.owner_key || ""
+    };
+  }
+  async function dbSaveWorkspace(w, ownerKey) {
+    if (!dbOn() || !w) return;
+    try {
+      await dbReq("king_workspaces?on_conflict=id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: [wsToRow(w, ownerKey)]
+      });
+      setDbHealth(true, "캠프 저장됨");
+    } catch (e) { console.warn(e); showToast("캠프 DB 저장 실패: " + e.message, "err"); }
+  }
+  async function dbDeleteWorkspace(id) {
+    if (!dbOn() || !id) return;
+    try {
+      await dbReq("king_attendance?ws_id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { "Prefer": "return=minimal" } });
+      await dbReq("king_workspaces?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { "Prefer": "return=minimal" } });
+    } catch (e) { console.warn(e); }
+  }
+
+  // ── 출근대기 · 출퇴근 ──
+  async function dbSaveAttendance(row) {
+    if (!dbOn() || !row) return null;
+    try {
+      const out = await dbReq("king_attendance?on_conflict=id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
+        body: [row]
+      });
+      setDbHealth(true, "출퇴근 저장됨");
+      return out && out[0] ? out[0] : null;
+    } catch (e) {
+      console.warn(e);
+      showToast("공용 DB 저장 실패 — 이 기기에만 보관했어요.", "err");
+      setDbHealth(false, "출퇴근 저장 실패");
+      return null;
+    }
+  }
+  async function dbLoadAttendance(id) {
+    if (!dbOn() || !id) return null;
+    try {
+      const rows = await dbReq("king_attendance?id=eq." + encodeURIComponent(id) + "&select=*");
+      return rows && rows[0] ? rows[0] : null;
+    } catch (e) { console.warn(e); return null; }
+  }
+  function attRowToLocal(r) {
+    const logs = [];
+    const regs = [];
+    const base = {
+      wsId: r.ws_id, wsName: r.ws_name || "", date: r.work_date || "",
+      name: r.worker_name || "", phone: r.worker_phone || "",
+      workerType: r.job_type || "일반직", dailyPay: Number(r.daily_pay || 0)
+    };
+    const alias = { userName: base.name, userPhone: base.phone, pay: base.dailyPay, wsDate: base.date, gpsText: r.dist_text || "" };
+    if (r.check_in_time) logs.push(Object.assign({}, base, { time: r.check_in_time, mode: "출근", distText: r.dist_text || "" }, alias));
+    if (r.check_out_time) logs.push(Object.assign({}, base, { time: r.check_out_time, mode: "퇴근", distText: "" }, alias));
+    if (r.status === "waiting") regs.push(Object.assign({}, base, alias));
+    return { logs, regs };
+  }
+
+  // ── 동기화 (DB → localStorage 캐시) ──
+  function attWorkerKeyOf(rec) { return userKeyOf({ phone: rec.phone }); }
+
+  async function applyAttendanceRows(rows, wsIds, myKey, isAdmin) {
+    const freshLogs = [];
+    const freshRegs = [];
+    const rowMap = {};
+    (rows || []).forEach(r => {
+      rowMap[r.id] = r;
+      const m = attRowToLocal(r);
+      m.logs.forEach(x => freshLogs.push(x));
+      m.regs.forEach(x => freshRegs.push(x));
+    });
+    const inScope = rec => isAdmin
+      ? (!wsIds.length || wsIds.indexOf(rec.wsId) >= 0)
+      : (attWorkerKeyOf(rec) === myKey);
+
+    // 구버전(v1.1.x)에 이 기기에만 있던 기록은 DB로 1회 올려 다른 기기에서도 보이게 한다
+    const groups = {};
+    getLogs().filter(inScope).forEach(l => {
+      const k = `${l.wsId}_${attWorkerKeyOf(l)}`;
+      if (rowMap[k]) return;
+      if (!groups[k]) groups[k] = { wsId: l.wsId, wsName: l.wsName, name: l.name, phone: l.phone, workerType: l.workerType, date: l.date, pay: l.dailyPay, recs: [] };
+      groups[k].recs.push(l);
+    });
+    for (const k of Object.keys(groups)) {
+      const g = groups[k];
+      const inT = (g.recs.find(x => x.mode === "출근") || {}).time || null;
+      const outT = (g.recs.find(x => x.mode === "퇴근") || {}).time || null;
+      await dbSaveAttendance({
+        id: k, ws_id: g.wsId, ws_name: g.wsName || "", worker_key: attWorkerKeyOf(g.recs[0]),
+        worker_name: g.name || "", worker_phone: dg(g.phone) || null, job_type: g.workerType || "일반직",
+        work_date: g.date || null, status: outT ? "checked_out" : "checked_in", daily_pay: Number(g.pay || 0),
+        check_in_time: inT, check_out_time: outT, dist_text: g.recs[0].distText || null
+      });
+    }
+    const regGroups = {};
+    getPreRegs().filter(inScope).forEach(p => {
+      const k = `${p.wsId}_${attWorkerKeyOf(p)}`;
+      if (!rowMap[k] && !regGroups[k]) regGroups[k] = p;
+    });
+    for (const k of Object.keys(regGroups)) {
+      const p = regGroups[k];
+      await dbSaveAttendance({
+        id: k, ws_id: p.wsId, ws_name: p.wsName || "", worker_key: attWorkerKeyOf(p),
+        worker_name: p.name || "", worker_phone: dg(p.phone) || null, job_type: p.workerType || "일반직",
+        work_date: p.date || null, status: "waiting", daily_pay: 0
+      });
+    }
+
+    freshLogs.sort((a, b) => String(b.date + (b.time || "")).localeCompare(String(a.date + (a.time || ""))));
+    freshRegs.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    saveLogs(freshLogs);
+    savePreRegs(freshRegs);
+  }
+
+  async function syncAll(reason) {
+    const user = getUser();
+    if (!user || !dbOn() || syncInFlight) return;
+    syncInFlight = true;
+    const myKey = userKeyOf(user);
+    try {
+      if (user.role === "admin") {
+        const wsRows = await dbReq("king_workspaces?owner_key=eq." + encodeURIComponent(myKey) + "&select=*&order=created_at.desc");
+        const fromDb = wsRows.map(rowToWs);
+        for (const w of getWorkspaces()) {
+          if (!fromDb.some(d => d.id === w.id) && (!w.ownerKey || w.ownerKey === myKey)) {
+            await dbSaveWorkspace(w, myKey);
+            fromDb.push(Object.assign({}, w, { ownerKey: myKey }));
+          }
+        }
+        saveWorkspaces(fromDb);
+        const ids = fromDb.map(w => w.id);
+        if (ids.length) {
+          const rows = await dbReq("king_attendance?ws_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=*");
+          await applyAttendanceRows(rows, ids, myKey, true);
+        }
+      } else {
+        const rows = await dbReq("king_attendance?worker_key=eq." + encodeURIComponent(myKey) + "&select=*");
+        await applyAttendanceRows(rows, [], myKey, false);
+        const ids = [...new Set(getWorkspaces().map(w => w.id).concat(rows.map(r => r.ws_id)))].filter(Boolean);
+        if (ids.length) {
+          const wsRows = await dbReq("king_workspaces?id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=*");
+          const map = {};
+          getWorkspaces().forEach(w => { map[w.id] = w; });
+          wsRows.map(rowToWs).forEach(w => { map[w.id] = Object.assign({}, map[w.id] || {}, w); });
+          saveWorkspaces(Object.values(map));
+        }
+      }
+      setDbHealth(true, "동기화 완료 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }));
+    } catch (e) {
+      console.warn(e);
+      setDbHealth(false, "동기화 실패 (" + (e.message || "네트워크") + ")");
+    } finally {
+      syncInFlight = false;
+      lastSyncAt = Date.now();
+    }
+    rerenderCurrent();
+  }
+
+  function rerenderCurrent() {
+    const user = getUser();
+    if (!user) return;
+    try {
+      const admin = document.getElementById("screenAdmin");
+      const worker = document.getElementById("screenWorker");
+      const home = document.getElementById("screenHome");
+      if (admin && admin.style.display === "block") { renderWorkspaces(); renderAdminStats(); renderAdminPaySummary(); }
+      if (worker && worker.style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
+      if (home && home.style.display === "block") renderHomeCharacter();
+    } catch (e) { console.warn(e); }
+  }
 
   function finishIntro() {
     sessionStorage.setItem("king_intro_seen", "1");
@@ -1021,12 +1318,15 @@
       const cleanUrl = window.location.origin + window.location.pathname;
       window.history.replaceState({}, "", cleanUrl);
 
-      const saved = getKakaoProfiles()[kakaoId];
+      let saved = getKakaoProfiles()[kakaoId];
+      if (!saved) saved = await dbLoadUser("kakao:" + kakaoId);
       if (saved) {
         localStorage.setItem("king_user", JSON.stringify(saved));
         sessionStorage.setItem("king_intro_seen", "1");
         showToast(`${saved.name}님, 카카오 로그인 완료!`);
         initScreen();
+        await dbSaveUser(saved);
+        await syncAll("kakao-login");
         return;
       }
 
@@ -1088,11 +1388,25 @@
       kakaoId: kakaoSession ? kakaoSession.kakaoId : "",
       authProvider: kakaoSession ? "kakao" : "test"
     };
+
+    // 공용 DB에 같은 계정이 있으면 사업자 인증·직종 등 기존 정보를 그대로 이어받는다
+    let restored = false;
+    const prev = await dbLoadUser(userKeyOf(userObj));
+    if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "visa", "nationality"].forEach(k => {
+        if (prev[k]) userObj[k] = prev[k];
+      });
+      if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
+      restored = true;
+    }
+
     localStorage.setItem("king_user", JSON.stringify(userObj));
     if (kakaoSession) saveKakaoProfile(kakaoSession.kakaoId, userObj);
-    const tag = signupRole === "admin" ? "사업자" : `${nationality} · ${workerType}`;
-    showToast(`${name}님 (${tag}) 가입 및 인증 완료!`);
+    const tag = userObj.role === "admin" ? "사업자" : `${nationality} · ${workerType}`;
+    showToast(`${name}님 (${tag}) ${restored ? "기존 계정으로 로그인 · 공용 DB 동기화 중..." : "가입 및 인증 완료!"}`);
     initScreen();
+    await dbSaveUser(userObj);
+    await syncAll("login");
   }
 
   function logout() {
@@ -1129,6 +1443,7 @@
       document.getElementById("userBanner").textContent = `${user.name} (${user.phone} · ${roleLabel})`;
       document.getElementById("adminLockTag").textContent = user.role === "admin" ? "(입장 가능)" : "(사업자 가입신청)";
       renderHomeCharacter();
+      setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("boot"); }, 80);
     }
   }
 
@@ -1177,6 +1492,7 @@
     closeBizUpgradeModal();
     initScreen();
     showToast("사업자 가입 완료! 관리자용으로 입장합니다.");
+    dbSaveUser(user);
     openRole("admin");
   }
 
@@ -1189,6 +1505,7 @@
       renderAdminStats();
       renderAdminPaySummary();
       switchAdminTab("create");
+      setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("admin-open"); }, 50);
     } else {
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
@@ -1449,9 +1766,10 @@
     }
     const list = getWorkspaces();
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 } };
+    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 }, ownerKey: userKeyOf(getUser()) };
     list.unshift(ws);
     saveWorkspaces(list);
+    await dbSaveWorkspace(ws, userKeyOf(getUser()));
     document.getElementById("wsName").value = "";
     renderWorkspaces();
     renderAdminPaySummary();
@@ -1462,6 +1780,7 @@
   function deleteWorkspace(id) {
     const list = getWorkspaces().filter(w => w.id !== id);
     saveWorkspaces(list);
+    dbDeleteWorkspace(id);
     renderWorkspaces();
     renderAdminPaySummary();
     showToast("워크스페이스를 삭제했어요.");
@@ -1680,10 +1999,39 @@
       phone: user.phone,
       workerType: wt,
       dailyPay: appliedPay,
-      distText
+      distText,
+      userName: user.name,
+      userPhone: user.phone,
+      pay: appliedPay,
+      wsDate: parsed.date,
+      gpsText: distText
     });
     saveLogs(logs);
     renderMyLogs();
+
+    // 공용 DB 동기화 (한 사람·한 현장·하루 1행으로 합쳐서 저장)
+    const myKey = userKeyOf(user);
+    const rowId = `${parsed.wsId}_${myKey}`;
+    const ex = (await dbLoadAttendance(rowId)) || {};
+    const isOut = scanMode === "퇴근";
+    await dbSaveAttendance({
+      id: rowId,
+      ws_id: parsed.wsId,
+      ws_name: parsed.name,
+      worker_key: myKey,
+      worker_name: user.name || "",
+      worker_phone: dg(user.phone) || null,
+      job_type: wt,
+      work_date: parsed.date || null,
+      status: isOut ? "checked_out" : "checked_in",
+      daily_pay: appliedPay,
+      checked_in_at: isOut ? (ex.checked_in_at || null) : new Date().toISOString(),
+      checked_out_at: isOut ? new Date().toISOString() : (ex.checked_out_at || null),
+      check_in_time: isOut ? (ex.check_in_time || null) : timeStr,
+      check_out_time: isOut ? timeStr : (ex.check_out_time || null),
+      dist_text: distText ? distText.trim() : (ex.dist_text || null)
+    });
+
     showToast(`🎉 [${parsed.name}] ${user.name}님 ${scanMode} 완료! (${timeStr}${distText})`);
   }
 
@@ -1699,28 +2047,51 @@
 
   function stopCameraAndHome() { stopCamera(); goHome(); }
 
-  function togglePreReg(wsId) {
+  async function togglePreReg(wsId) {
     const user = getUser();
     const ws = getWorkspaces().find(w => w.id === wsId);
     if (!user || !ws) return;
     let list = getPreRegs();
-    const exists = list.some(r => r.wsId === wsId && r.phone === user.phone);
+    const myKey = userKeyOf(user);
+    const rowId = `${wsId}_${myKey}`;
+    const exists = list.some(r => r.wsId === wsId && dg(r.phone) === dg(user.phone));
     if (exists) {
-      list = list.filter(r => !(r.wsId === wsId && r.phone === user.phone));
+      list = list.filter(r => !(r.wsId === wsId && dg(r.phone) === dg(user.phone)));
       showToast(`[${ws.name}] 출근대기 등록을 취소했어요.`);
-    } else {
-      list.unshift({
-        wsId: ws.id,
-        wsName: ws.name,
-        date: ws.date,
-        name: user.name,
-        phone: user.phone,
-        workerType: user.workerType || "일반직"
-      });
-      showToast(`✅ [${ws.date} ${ws.name}] 출근대기 등록 완료!`);
+      const ex = await dbLoadAttendance(rowId);
+      if (ex && !ex.check_in_time && !ex.check_out_time) {
+        try { await dbReq("king_attendance?id=eq." + encodeURIComponent(rowId), { method: "DELETE", headers: { "Prefer": "return=minimal" } }); } catch (e) { console.warn(e); }
+      }
+      savePreRegs(list);
+      renderPreRegsWorker();
+      return;
     }
+    list.unshift({
+      wsId: ws.id,
+      wsName: ws.name,
+      date: ws.date,
+      name: user.name,
+      phone: user.phone,
+      workerType: user.workerType || "일반직",
+      userName: user.name,
+      userPhone: user.phone,
+      wsDate: ws.date
+    });
     savePreRegs(list);
     renderPreRegsWorker();
+
+    const ex2 = await dbLoadAttendance(rowId);
+    if (!ex2 || (!ex2.check_in_time && !ex2.check_out_time)) {
+      const pays = ws.pays || {};
+      await dbSaveAttendance({
+        id: rowId, ws_id: ws.id, ws_name: ws.name, worker_key: myKey,
+        worker_name: user.name || "", worker_phone: dg(user.phone) || null,
+        job_type: user.workerType || "일반직", work_date: ws.date || null,
+        status: "waiting", daily_pay: Number(pays[user.workerType || "일반직"] || 150000),
+        dist_text: (ex2 && ex2.dist_text) || null
+      });
+    }
+    showToast(`✅ [${ws.date} ${ws.name}] 출근대기 등록 완료!`);
   }
 
   function copyInviteLink(wsId) {
@@ -1767,7 +2138,7 @@
       return;
     }
     el.innerHTML = list.map(w => {
-      const joined = regs.some(r => r.wsId === w.id && r.phone === user.phone);
+      const joined = regs.some(r => r.wsId === w.id && dg(r.phone) === dg(user.phone));
       const p = w.pays || { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 };
       const myPay = p[user.workerType || "일반직"] || 150000;
       return `
@@ -1881,7 +2252,7 @@
   function renderHomeCharacter() {
     const user = getUser();
     if (!user) return;
-    const logs = getLogs().filter(l => l.phone === user.phone);
+    const logs = getLogs().filter(l => dg(l.phone) === dg(user.phone));
     paintCharCard("home", getCharState(logs), user.gender || "M");
   }
 
@@ -1989,7 +2360,7 @@
 
   function renderMyLogs() {
     const user = getUser();
-    const logs = getLogs().filter(l => l.phone === user.phone);
+    const logs = getLogs().filter(l => dg(l.phone) === dg(user.phone));
     renderCharacter(user, logs);
     const ym = todayStr().slice(0, 7);
     const monthLogs = logs.filter(l => (l.date || "").startsWith(ym));
