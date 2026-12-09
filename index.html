@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.1.2</div>
+    <div class="intro-ver">v1.1.3</div>
   </div>
 </div>
 
@@ -611,7 +611,14 @@
   <div id="screenAdmin" style="display:none;">
     <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="goHome()">← 역할 선택으로</button>
 
-    <div class="card" style="margin-bottom:12px;">
+    <div class="seg-wrap" style="margin-bottom:12px;gap:4px;">
+      <button type="button" class="seg-btn active-admin" id="adminMenuCreate" onclick="switchAdminTab('create')" style="font-size:12px;padding:9px 4px;">📅 캠프 생성</button>
+      <button type="button" class="seg-btn" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:12px;padding:9px 4px;">🗂️ 현장·QR</button>
+      <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:12px;padding:9px 4px;">📊 데이터 누적</button>
+      <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:12px;padding:9px 4px;">💰 일당 정산</button>
+    </div>
+
+    <div id="adminPanelCreate" class="card" style="margin-bottom:12px;">
       <h2>📅 일자별 워크스페이스 생성</h2>
       <div class="field">
         <label for="wsDate">날짜</label>
@@ -657,12 +664,30 @@
       <button class="btn" onclick="createWorkspace()">워크스페이스 + 일일 QR 생성</button>
     </div>
 
-    <div class="card" style="margin-bottom:12px;">
+    <div id="adminPanelList" class="card" style="margin-bottom:12px;display:none;">
       <h2>🗂️ 생성된 워크스페이스 목록</h2>
       <div id="wsList"></div>
     </div>
 
-    <div class="card">
+    <div id="adminPanelStats" class="card" style="margin-bottom:12px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">📊 베이스캠프 데이터 누적</h2>
+        <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV)</button>
+      </div>
+      <div id="adminStatsSummary" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;"></div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="adminStatsFilter">현장별 보기</label>
+        <select id="adminStatsFilter" onchange="renderAdminStats()">
+          <option value="ALL">전체 베이스캠프</option>
+        </select>
+      </div>
+      <h3 style="font-size:14px;color:#334155;margin:12px 0 6px;">🏢 현장별 누적 현황</h3>
+      <div id="adminStatsByCamp"></div>
+      <h3 style="font-size:14px;color:#334155;margin:14px 0 6px;">🕒 일자별 출퇴근 누적 기록</h3>
+      <div id="adminStatsTimeline"></div>
+    </div>
+
+    <div id="adminPanelPay" class="card" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">💰 사업장별 정산 계산기</h2>
         <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV)</button>
@@ -1148,13 +1173,117 @@
       document.getElementById("screenAdmin").style.display = "block";
       document.getElementById("wsDate").value = todayStr();
       renderWorkspaces();
+      renderAdminStats();
       renderAdminPaySummary();
+      switchAdminTab("create");
     } else {
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
       document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
       renderPreRegsWorker();
       renderMyLogs();
+    }
+  }
+
+  function switchAdminTab(tab) {
+    const map = {
+      create: ["adminPanelCreate", "adminMenuCreate"],
+      list: ["adminPanelList", "adminMenuList"],
+      stats: ["adminPanelStats", "adminMenuStats"],
+      pay: ["adminPanelPay", "adminMenuPay"]
+    };
+    Object.keys(map).forEach(k => {
+      const [panelId, btnId] = map[k];
+      const p = document.getElementById(panelId);
+      const b = document.getElementById(btnId);
+      if (p) p.style.display = (k === tab) ? "block" : "none";
+      if (b) b.className = "seg-btn" + (k === tab ? " active-admin" : "");
+    });
+    if (tab === "list") renderWorkspaces();
+    if (tab === "stats") renderAdminStats();
+    if (tab === "pay") renderAdminPaySummary();
+  }
+
+  function renderAdminStats() {
+    const wsList = getWorkspaces();
+    const logs = getLogs();
+    const preRegs = getPreRegs();
+    const sel = document.getElementById("adminStatsFilter");
+    if (!sel) return;
+    const prevVal = sel.value || "ALL";
+    const campNames = [...new Set([...wsList.map(w => w.name), ...logs.map(l => l.wsName)].filter(Boolean))];
+    sel.innerHTML = `<option value="ALL">전체 베이스캠프</option>` + campNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+    if (campNames.includes(prevVal)) sel.value = prevVal;
+    const filterName = sel.value;
+
+    const fWs = filterName === "ALL" ? wsList : wsList.filter(w => w.name === filterName);
+    const fLogs = filterName === "ALL" ? logs : logs.filter(l => l.wsName === filterName);
+    const checkIns = fLogs.filter(l => l.mode === "출근");
+    const checkOuts = fLogs.filter(l => l.mode === "퇴근");
+    const totalPay = checkIns.reduce((s, l) => s + (Number(l.pay) || 0), 0);
+    const sumEl = document.getElementById("adminStatsSummary");
+    if (sumEl) {
+      sumEl.innerHTML = `
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:11px;color:#1e40af;font-weight:700;">생성된 캠프</div>
+          <div style="font-size:18px;font-weight:800;color:#1e3a8a;">${fWs.length}건</div>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:11px;color:#166534;font-weight:700;">누적 출근 / 퇴근</div>
+          <div style="font-size:18px;font-weight:800;color:#14532d;">${checkIns.length}건 / ${checkOuts.length}건</div>
+        </div>
+        <div style="background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:11px;color:#854d0e;font-weight:700;">누적 공수</div>
+          <div style="font-size:18px;font-weight:800;color:#713f12;">${checkIns.length}공수</div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:11px;color:#334155;font-weight:700;">누적 총 인건비</div>
+          <div style="font-size:18px;font-weight:800;color:#0f172a;">${totalPay.toLocaleString()}원</div>
+        </div>`;
+    }
+
+    const byCampEl = document.getElementById("adminStatsByCamp");
+    if (byCampEl) {
+      const targetNames = filterName === "ALL" ? campNames : [filterName];
+      if (!targetNames.length) {
+        byCampEl.innerHTML = `<div class="empty">아직 생성된 베이스캠프가 없습니다.</div>`;
+      } else {
+        byCampEl.innerHTML = targetNames.map(name => {
+          const cWs = wsList.filter(w => w.name === name);
+          const cWsIds = new Set(cWs.map(w => w.id));
+          const cPre = preRegs.filter(p => cWsIds.has(p.wsId));
+          const cIn = logs.filter(l => l.wsName === name && l.mode === "출근");
+          const cOut = logs.filter(l => l.wsName === name && l.mode === "퇴근");
+          const cPay = cIn.reduce((s, l) => s + (Number(l.pay) || 0), 0);
+          return `<div class="ws-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;color:#0f172a;">${escapeHtml(name)}</strong>
+              <span style="font-size:12px;font-weight:700;color:#2563eb;">${cPay.toLocaleString()}원</span>
+            </div>
+            <div style="font-size:12px;color:#475569;margin-top:4px;">운영 ${cWs.length}일 · 대기 ${cPre.length}명 · 출근 ${cIn.length}건 · 퇴근 ${cOut.length}건</div>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    const tlEl = document.getElementById("adminStatsTimeline");
+    if (tlEl) {
+      if (!fLogs.length) {
+        tlEl.innerHTML = `<div class="empty">아직 누적된 출퇴근 기록이 없습니다.</div>`;
+      } else {
+        tlEl.innerHTML = fLogs.slice(0, 30).map(l => `
+          <div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong style="font-size:13px;">${escapeHtml(l.userName || "-")}</strong>
+              <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")}) · ${escapeHtml(l.wsName || "-")}</span>
+              <div style="font-size:11px;color:#64748b;">${escapeHtml(l.date || "")} ${escapeHtml(l.time || "")} · ${escapeHtml(l.gpsText || "")}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="tag ${l.mode === '출근' ? 'tag-in' : 'tag-out'}">${escapeHtml(l.mode || "")}</span>
+              ${l.mode === "출근" && l.pay ? `<div style="font-size:11px;font-weight:700;color:#0f172a;margin-top:2px;">${Number(l.pay).toLocaleString()}원</div>` : ""}
+            </div>
+          </div>`).join("");
+      }
     }
   }
 
