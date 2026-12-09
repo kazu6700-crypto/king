@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.4</div>
+    <div class="intro-ver">v1.0.5</div>
   </div>
 </div>
 
@@ -941,10 +941,6 @@
     const bizNo = document.getElementById("authBizNo").value.trim();
     if (!name || !phone) { showToast("이름과 휴대폰 번호를 입력해 주세요.", "err"); return; }
     if (signupRole === "admin" && !bizNo) { showToast("사업자등록번호를 입력해 주세요.", "err"); return; }
-    if (KAKAO_JS_KEY && !kakaoSession) {
-      showToast("먼저 상단의 [카카오로 3초 시작하기]로 인증해 주세요.", "err");
-      return;
-    }
 
     let idHash = "";
     let idMasked = "";
