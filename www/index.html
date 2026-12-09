@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.1.4</div>
+    <div class="intro-ver">v1.1.5</div>
   </div>
 </div>
 
@@ -1214,6 +1214,10 @@
     if (tab === "list") renderWorkspaces();
     if (tab === "stats") renderAdminStats();
     if (tab === "pay") renderAdminPaySummary();
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   }
 
   let statsCalYear = new Date().getFullYear();
