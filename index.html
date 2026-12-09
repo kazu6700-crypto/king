@@ -382,22 +382,85 @@
     margin-top: 10px;
   }
   .tier-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 10px;
-    padding: 6px 8px;
+    border-radius: 12px;
+    padding: 6px 7px;
     font-size: 10px;
     color: #e2e8f0;
-    line-height: 1.3;
+    line-height: 1.25;
+    cursor: pointer;
   }
+  .tier-chip:active { transform: scale(0.98); }
   .tier-chip b { display: block; font-size: 11px; color: #fff; font-weight: 800; }
+  .tier-chip .tier-thumb {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .tier-chip .tier-meta { display: block; min-width: 0; flex: 1; }
+  .tier-chip .tier-sub { display: block; font-size: 9px; opacity: 0.72; }
+  .tier-chip .tier-state { display: block; font-size: 9px; font-weight: 800; margin-top: 1px; color: #fde68a; }
   .tier-chip.on {
     background: rgba(251, 191, 36, 0.18);
     border-color: #fbbf24;
     color: #fef3c7;
   }
   .tier-chip.on b { color: #fde68a; }
-  .tier-guide-note { font-size: 10px; color: #cbd5e1; margin-top: 8px; text-align: center; }
+  .tier-chip.applied {
+    background: rgba(34, 197, 94, 0.24);
+    border-color: #22c55e;
+    color: #dcfce7;
+  }
+  .tier-chip.applied b { color: #bbf7d0; }
+  .tier-chip.applied .tier-state { color: #86efac; }
+  .tier-chip.locked { opacity: 0.5; }
+  .tier-chip.locked .tier-state { color: #cbd5e1; }
+  .tier-realm {
+    grid-column: 1 / -1;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fde68a;
+    letter-spacing: 0.02em;
+    margin: 8px 0 0;
+    padding: 6px 2px 0;
+    border-top: 1px dashed rgba(255,255,255,0.2);
+  }
+  .tier-realm:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+  .skin-tag {
+    font-size: 9px;
+    font-weight: 800;
+    background: rgba(34, 197, 94, 0.3);
+    color: #bbf7d0;
+    border-radius: 999px;
+    padding: 2px 7px;
+  }
+  .tier-reset {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 10px;
+    padding: 6px;
+    cursor: pointer;
+  }
+  .tier-guide-note { font-size: 10px; color: #cbd5e1; margin-top: 8px; text-align: center; line-height: 1.55; }
   .calc-box {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
@@ -460,7 +523,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.1</div>
+    <div class="intro-ver">v1.3.2</div>
   </div>
 </div>
 
@@ -481,7 +544,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.1 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.2 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -570,23 +633,25 @@
     <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
-        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" alt="내 출근왕 캐릭터">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
             <span id="homeCharRank" style="display:inline-flex;align-items:center;"></span>
             <span class="home-hero-lv" style="background:rgba(255,255,255,0.16);color:#fff;" id="homeCharGender">남캐</span>
+            <span class="skin-tag" id="homeCharSkin" style="display:none;"></span>
           </div>
           <div class="home-hero-title" id="homeCharTitle">시민</div>
           <div class="lv-bar-bg"><div class="lv-bar-fill" id="homeCharFill" style="width:0%;"></div></div>
-          <div class="home-hero-sub" id="homeCharEarned">누적 0원</div>
+          <div class="home-hero-sub" id="homeCharEarned">누적 0원 · 인간계 1단계</div>
           <div class="home-hero-next" id="homeCharNext">다음 레벨까지 -</div>
         </div>
       </div>
       <details class="tier-guide">
-        <summary>📖 10단계 등급 안내</summary>
+        <summary>📖 15단계 등급 안내 · 이미지 선택</summary>
         <div class="tier-grid" id="homeTierGrid"></div>
-        <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 왕족 👑</div>
+        <div class="tier-guide-note">해금된 등급(내 등급 이하) 이미지를 누르면 캐릭터가 바뀝니다.<br>등급·레벨·타이틀은 그대로, 이미지만 바뀌어요.</div>
+        <button type="button" class="tier-reset" onclick="resetSkin()">🎨 이미지 자동(현재 등급)으로 되돌리기</button>
       </details>
     </div>
 
@@ -767,22 +832,24 @@
       <h2>👑 내 출근왕 캐릭터 성장</h2>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
-          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
               <span id="wCharRank" style="display:inline-flex;align-items:center;"></span>
+              <span class="skin-tag" id="wCharSkin" style="display:none;"></span>
             </div>
             <div class="home-hero-title" id="wCharTitle">시민</div>
             <div class="lv-bar-bg"><div class="lv-bar-fill" id="wCharFill" style="width:0%;"></div></div>
-            <div class="home-hero-sub" id="wCharEarned">누적 0원 / 1,000만 원</div>
+            <div class="home-hero-sub" id="wCharEarned">누적 0원 · 인간계 1단계</div>
             <div class="home-hero-next" id="wCharNext">다음 레벨까지 -</div>
           </div>
         </div>
         <details class="tier-guide">
-          <summary>📖 10단계 등급 안내</summary>
+          <summary>📖 15단계 등급 안내 · 이미지 선택</summary>
           <div class="tier-grid" id="wTierGrid"></div>
-          <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 왕족 👑</div>
+          <div class="tier-guide-note">해금된 등급(내 등급 이하) 이미지를 누르면 캐릭터가 바뀝니다.<br>등급·레벨·타이틀은 그대로, 이미지만 바뀌어요.</div>
+          <button type="button" class="tier-reset" onclick="resetSkin()">🎨 이미지 자동(현재 등급)으로 되돌리기</button>
         </details>
         <button id="cert99Btn" class="btn-sm" style="display:none;margin-top:10px;background:#fbbf24;color:#0f172a;width:100%;" onclick="openCert99()">🏆 Lv.99 출근왕 인증서 보기</button>
       </div>
@@ -828,7 +895,7 @@
     </div>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.1 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.2 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -927,8 +994,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.1 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.3.1 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.2 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.2 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2398,23 +2465,72 @@
     }).join("");
   }
 
-  // 10단계 성장 등급표 (Lv.1~9=1단계 … Lv.90~99=10단계)
+  // ───────────────────────────────────────────────────────────
+  //  15단계 성장 등급표
+  //  · 인간계(1~10단계) : 200만 원 단위 · 10레벨 = Lv.1~100  (20만 원 = 1레벨)
+  //  · 신계(11~15단계)  : 1,000만 원 단위 · 10레벨 = Lv.101~150 (누적 2,000만 원부터 · 100만 원 = 1레벨)
+  // ───────────────────────────────────────────────────────────
+  const LV_STEP_HUMAN = 200000;    // 인간계 1레벨 = 20만 원
+  const LV_STEP_DIVINE = 1000000;  // 신계 1레벨 = 100만 원
+  const DIVINE_START = 20000000;   // 신계 진입 = 누적 2,000만 원
+  const MAX_LV = 150;              // Lv.150 = 신계 마지막 레벨
+  const MAX_EARNED = 70000000;     // 누적 7,000만 원 이상 = MAX
+
   const CHAR_TIERS = [
-    { tier: 1, from: 1, to: 9, name: "시민" },
-    { tier: 2, from: 10, to: 19, name: "견습생" },
-    { tier: 3, from: 20, to: 29, name: "수습 전사" },
-    { tier: 4, from: 30, to: 39, name: "전사" },
-    { tier: 5, from: 40, to: 49, name: "정예 전사" },
-    { tier: 6, from: 50, to: 59, name: "기사" },
-    { tier: 7, from: 60, to: 69, name: "귀족" },
-    { tier: 8, from: 70, to: 79, name: "대공" },
-    { tier: 9, from: 80, to: 89, name: "영웅" },
-    { tier: 10, from: 90, to: 99, name: "왕족" }
+    { tier: 1,  from: 1,   to: 10,  name: "시민",      min: 0,        max: 2000000,  realm: "인간계" },
+    { tier: 2,  from: 11,  to: 20,  name: "견습생",    min: 2000000,  max: 4000000,  realm: "인간계" },
+    { tier: 3,  from: 21,  to: 30,  name: "수습 전사", min: 4000000,  max: 6000000,  realm: "인간계" },
+    { tier: 4,  from: 31,  to: 40,  name: "전사",      min: 6000000,  max: 8000000,  realm: "인간계" },
+    { tier: 5,  from: 41,  to: 50,  name: "정예 전사", min: 8000000,  max: 10000000, realm: "인간계" },
+    { tier: 6,  from: 51,  to: 60,  name: "기사",      min: 10000000, max: 12000000, realm: "인간계" },
+    { tier: 7,  from: 61,  to: 70,  name: "귀족",      min: 12000000, max: 14000000, realm: "인간계" },
+    { tier: 8,  from: 71,  to: 80,  name: "대공",      min: 14000000, max: 16000000, realm: "인간계" },
+    { tier: 9,  from: 81,  to: 90,  name: "영웅",      min: 16000000, max: 18000000, realm: "인간계" },
+    { tier: 10, from: 91,  to: 100, name: "왕족",      min: 18000000, max: 20000000, realm: "인간계" },
+    { tier: 11, from: 101, to: 110, name: "신도",      min: 20000000, max: 30000000, realm: "신계" },
+    { tier: 12, from: 111, to: 120, name: "하급신",    min: 30000000, max: 40000000, realm: "신계" },
+    { tier: 13, from: 121, to: 130, name: "중급신",    min: 40000000, max: 50000000, realm: "신계" },
+    { tier: 14, from: 131, to: 140, name: "상급신",    min: 50000000, max: 60000000, realm: "신계" },
+    { tier: 15, from: 141, to: 150, name: "출군왕",    min: 60000000, max: Infinity, realm: "신계" }
   ];
 
+  function tierByNo(n) {
+    const i = Math.min(CHAR_TIERS.length, Math.max(1, Math.round(Number(n) || 1))) - 1;
+    return CHAR_TIERS[i];
+  }
+
   function getTierInfo(lv) {
-    const l = Math.min(99, Math.max(1, Math.round(Number(lv) || 1)));
+    const l = Math.min(MAX_LV, Math.max(1, Math.round(Number(lv) || 1)));
     return CHAR_TIERS.find(t => l >= t.from && l <= t.to) || CHAR_TIERS[0];
+  }
+
+  // 해당 레벨의 금액 구간 (원)
+  function lvRange(lv) {
+    const l = Math.min(MAX_LV, Math.max(1, Math.round(Number(lv) || 1)));
+    if (l <= 100) return { start: (l - 1) * LV_STEP_HUMAN, end: l * LV_STEP_HUMAN };
+    const start = DIVINE_START + (l - 101) * LV_STEP_DIVINE;
+    return { start: start, end: start + LV_STEP_DIVINE };
+  }
+
+  // 누적 급여 → 레벨
+  function lvFromTotal(total) {
+    const t = Math.max(0, Number(total) || 0);
+    if (t >= DIVINE_START) return Math.min(MAX_LV, 101 + Math.floor((t - DIVINE_START) / LV_STEP_DIVINE));
+    return Math.min(100, Math.max(1, Math.floor(t / LV_STEP_HUMAN) + 1));
+  }
+
+  // 금액 표기 (200만원 / 2,000만원 / 1억 2,000만원)
+  function fmtWon(n) {
+    const v = Math.max(0, Math.round(Number(n) || 0));
+    if (v >= 100000000) {
+      const eok = Math.floor(v / 100000000), man = Math.round((v % 100000000) / 10000);
+      return `${eok}억${man ? " " + man.toLocaleString() + "만" : ""}원`;
+    }
+    if (v >= 10000) {
+      const man = Math.floor(v / 10000), rest = v % 10000;
+      return `${man.toLocaleString()}만${rest ? " " + rest.toLocaleString() : ""}원`;
+    }
+    return `${v.toLocaleString()}원`;
   }
 
   // 등급 이름
@@ -2423,44 +2539,55 @@
     return t.name;
   }
 
-  // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_10.jpg, chars/f_1.jpg~f_10.jpg)
+  // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_15.jpg, chars/f_1.jpg~f_15.jpg)
   // CHAR_ASSET_VER: 캐릭터 이미지를 새로 갈아끼울 때 올리면 브라우저·앱 캐시가 즉시 갱신된다
   const CHAR_ASSET_VER = "131";
-  function charImgSrc(gender, lv) {
-    const t = getTierInfo(lv);
+  function charImgSrcTier(gender, tier) {
+    const t = (tier && typeof tier === "object") ? tier : tierByNo(tier);
     return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg?v=${CHAR_ASSET_VER}`;
   }
-
-  function buildCharImg(gender, lv, size) {
-    const t = getTierInfo(lv);
-    return `<img class="char-img" src="${charImgSrc(gender, lv)}" width="${size}" height="${size}" alt="Lv.${lv} ${tierName(t, gender)}" style="width:${size}px;height:${size}px;">`;
+  function charImgSrc(gender, lv, tierOverride) {
+    return charImgSrcTier(gender, tierOverride || getTierInfo(lv));
+  }
+  // 신계(11~15단계) 이미지가 아직 없으면 로드 실패 시 10단계(왕족) 이미지로 대체해 깨짐 방지
+  function onCharImgError(img) {
+    if (!img || img.dataset.fb === "1") return;
+    img.dataset.fb = "1";
+    const g = img.dataset.gender === "F" ? "f" : "m";
+    img.src = `chars/${g}_10.jpg?v=${CHAR_ASSET_VER}`;
   }
 
-  // 누적 급여 → 레벨·등급·게이지 계산 (1,000만 원 = Lv.99)
+  function buildCharImg(gender, lv, size, tierOverride) {
+    const t = tierOverride || getTierInfo(lv);
+    return `<img class="char-img" src="${charImgSrcTier(gender, t)}" data-gender="${gender === "F" ? "F" : "M"}" onerror="onCharImgError(this)" width="${size}" height="${size}" alt="Lv.${lv} ${tierName(t, gender)}" style="width:${size}px;height:${size}px;">`;
+  }
+
+  // 누적 급여 → 레벨·등급·게이지 계산 (인간계 200만 원 단위 / 신계 1,000만 원 단위)
   function getCharState(allUserLogs) {
     const u = getUser();
-    const pDigits = String((u && u.phone) || "").replace(/[^0-9]/g, "");
-    const bDigits = String((u && u.bizNo) || "").replace(/[^0-9]/g, "");
-    if (u && (u.name || "").trim() === "유용호" && (pDigits === "01067001331" || bDigits === "01067001331")) {
-      return { lv: 99, tier: getTierInfo(99), totalEarned: 10000000, pct: 100, rem: 0 };
-    }
-    const seen = new Set();
     let totalEarned = 0;
-    (allUserLogs || []).forEach(l => {
-      const k = `${l.date}|${l.wsName}`;
-      if (!seen.has(k)) {
-        seen.add(k);
-        totalEarned += Number(l.dailyPay || 0);
-      }
-    });
-    const lv = Math.min(99, Math.max(1, Math.floor((totalEarned / 10000000) * 98) + 1));
+    if (isMasterUser(u)) {
+      totalEarned = 19700000;   // 마스터 바이패스: 대표님 계정은 Lv.99(왕족) 고정
+    } else {
+      const seen = new Set();
+      (allUserLogs || []).forEach(l => {
+        const k = `${l.date}|${l.wsName}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          totalEarned += Number(l.dailyPay || 0);
+        }
+      });
+    }
+    const lv = lvFromTotal(totalEarned);
     const tier = getTierInfo(lv);
-    const nextTarget = lv >= 99 ? 10000000 : Math.ceil((lv * 10000000) / 98);
-    const prevTarget = Math.floor(((lv - 1) * 10000000) / 98);
-    const stepSpan = Math.max(1, nextTarget - prevTarget);
-    const rem = Math.max(0, nextTarget - totalEarned);
-    const pct = lv >= 99 ? 100 : Math.min(100, Math.max(0, Math.round(((totalEarned - prevTarget) / stepSpan) * 100)));
-    return { totalEarned, lv, tier, nextTarget, prevTarget, rem, pct };
+    const rng = lvRange(lv);
+    const maxed = totalEarned >= MAX_EARNED;
+    const rem = maxed ? 0 : Math.max(0, rng.end - totalEarned);
+    const pct = maxed ? 100 : Math.min(100, Math.max(0, Math.round(((totalEarned - rng.start) / Math.max(1, rng.end - rng.start)) * 100)));
+    // 캐릭터 스킨: 해금된 등급(내 등급 이하)만 적용 가능 — 등급·레벨은 그대로, 이미지만 바뀜
+    const skin = Number(u && u.skinTier) || 0;
+    const shownTier = (skin >= 1 && skin <= tier.tier) ? tierByNo(skin) : tier;
+    return { totalEarned, lv, tier, shownTier, skinTier: skin, nextTarget: rng.end, prevTarget: rng.start, rem, pct, maxed, isMaster: isMasterUser(u) };
   }
 
   function buildCharSvg(gender, lv) {
@@ -2496,7 +2623,7 @@
     const s = getCharState(allUserLogs);
     const gender = user.gender || "M";
     paintCharCard("w", s, gender);
-    window._lastCharHtml = buildCharImg(gender, s.lv, 110);
+    window._lastCharHtml = buildCharImg(gender, s.lv, 110, s.shownTier);
     window._lastEarned = s.totalEarned;
     const btn = document.getElementById("cert99Btn");
     if (btn) btn.style.display = s.lv >= 99 ? "block" : "none";
@@ -2510,39 +2637,123 @@
     paintCharCard("home", getCharState(logs), user.gender || "M");
   }
 
+  // 홈·근무자 두 카드를 같은 상태로 다시 그리기 (스킨 변경 직후)
+  function refreshCharCards() {
+    const user = getUser();
+    if (!user) return;
+    const gender = user.gender || "M";
+    const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(user.phone)));
+    paintCharCard("home", s, gender);
+    paintCharCard("w", s, gender);
+    window._lastCharHtml = buildCharImg(gender, s.lv, 110, s.shownTier);
+    window._lastEarned = s.totalEarned;
+    const btn = document.getElementById("cert99Btn");
+    if (btn) btn.style.display = s.lv >= 99 ? "block" : "none";
+  }
+
   // 캐릭터 카드 한 장 그리기 (prefix: home / w)
   function paintCharCard(prefix, s, gender) {
+    const shown = s.shownTier || s.tier;
     const img = document.getElementById(prefix + "CharImg");
     if (img) {
-      img.src = charImgSrc(gender, s.lv);
-      img.alt = `Lv.${s.lv} ${tierName(s.tier, gender)}`;
+      img.dataset.gender = gender === "F" ? "F" : "M";
+      img.dataset.fb = "";
+      img.onerror = function () { onCharImgError(this); };
+      img.src = charImgSrcTier(gender, shown);
+      img.alt = `Lv.${s.lv} ${tierName(s.tier, gender)} · ${shown.name} 이미지`;
     }
     const lvEl = document.getElementById(prefix + "CharLv");
-    if (lvEl) lvEl.textContent = `Lv.${s.lv}`;
+    if (lvEl) lvEl.textContent = s.maxed ? "Lv.MAX" : `Lv.${s.lv}`;
     const rankEl = document.getElementById(prefix + "CharRank");
     if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
     const gEl = document.getElementById(prefix + "CharGender");
     if (gEl) gEl.textContent = gender === "F" ? "여캐" : "남캐";
-    document.getElementById(prefix + "CharTitle").textContent = tierName(s.tier, gender);
-    document.getElementById(prefix + "CharFill").style.width = `${s.pct}%`;
-    document.getElementById(prefix + "CharEarned").textContent = `누적 ${s.totalEarned.toLocaleString()}원 / 1,000만 원`;
-    document.getElementById(prefix + "CharNext").textContent = s.lv >= 99
-      ? `🎉 Lv.99 달성! ${tierName(s.tier, gender)}`
+    const skinEl = document.getElementById(prefix + "CharSkin");
+    if (skinEl) {
+      const usingSkin = shown.tier !== s.tier.tier;
+      skinEl.style.display = usingSkin ? "inline-block" : "none";
+      skinEl.textContent = usingSkin ? `🎨 ${shown.name} 이미지` : "";
+    }
+    const titleEl = document.getElementById(prefix + "CharTitle");
+    if (titleEl) titleEl.textContent = tierName(s.tier, gender);
+    const fill = document.getElementById(prefix + "CharFill");
+    if (fill) fill.style.width = `${s.pct}%`;
+    const earnedEl = document.getElementById(prefix + "CharEarned");
+    if (earnedEl) earnedEl.textContent = `누적 ${s.totalEarned.toLocaleString()}원 · ${s.tier.realm} ${s.tier.tier}단계`;
+    const nextEl = document.getElementById(prefix + "CharNext");
+    if (nextEl) nextEl.textContent = s.maxed
+      ? `🏆 MAX 달성! ${tierName(s.tier, gender)}`
       : `다음 Lv.${s.lv + 1}까지 ${s.rem.toLocaleString()}원`;
-    renderTierGuide(s.tier.tier, prefix + "TierGrid");
+    renderTierGuide(prefix + "TierGrid", s, gender);
   }
 
-  function renderTierGuide(currentTier, gridId) {
+  // 등급 안내: 해금된 등급은 눌러서 캐릭터 이미지(스킨)를 바꿀 수 있다
+  function renderTierGuide(gridId, s, gender) {
     const box = document.getElementById(gridId);
     if (!box) return;
-    box.innerHTML = CHAR_TIERS.map(t => `
-      <div class="tier-chip${t.tier === currentTier ? " on" : ""}">
-        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 20)}<b style="margin:0;">${t.name}</b></div>
-        <span style="font-size:9px;opacity:0.8;">Lv.${t.from}~${t.to}</span>
-      </div>`).join("");
+    const shownTierNo = (s.shownTier || s.tier).tier;
+    let lastRealm = "";
+    box.innerHTML = CHAR_TIERS.map(t => {
+      const unlocked = t.tier <= s.tier.tier;
+      const applied = t.tier === shownTierNo;
+      const isCur = t.tier === s.tier.tier;
+      const cls = "tier-chip" + (applied ? " applied" : (isCur ? " on" : "")) + (unlocked ? "" : " locked");
+      let state;
+      if (applied) state = "✅ 적용 중";
+      else if (unlocked && isCur) state = "현재 등급 · 눌러서 적용";
+      else if (unlocked) state = "눌러서 적용";
+      else state = `🔒 ${fmtWon(t.min)}부터`;
+      let head = "";
+      if (t.realm !== lastRealm) {
+        lastRealm = t.realm;
+        head = `<div class="tier-realm">${t.realm === "신계" ? "✨ 신계 · 1,000만 원 단위 (누적 2,000만 원부터)" : "👤 인간계 · 200만 원 단위"}</div>`;
+      }
+      return head + `
+      <button type="button" class="${cls}" onclick="pickSkin(${t.tier})"${unlocked ? "" : ' aria-disabled="true"'}>
+        <img class="tier-thumb" src="${charImgSrcTier(gender, t)}" data-gender="${gender === "F" ? "F" : "M"}" onerror="onCharImgError(this)" alt="">
+        <span class="tier-meta">
+          <b>${t.name}</b>
+          <span class="tier-sub">Lv.${t.from}~${t.to} · ${fmtWon(t.min)}~</span>
+          <span class="tier-state">${state}</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;flex:0 0 auto;">${buildRankBadge(t.tier, 18)}</span>
+      </button>`;
+    }).join("");
   }
 
-  // 10단계 계급장 (인라인 SVG)
+  // 등급 안내에서 이미지 선택 — "이미지 권한만 풀리는 것" (등급·레벨·타이틀은 그대로)
+  function pickSkin(tierNo) {
+    const user = getUser();
+    if (!user) return;
+    const t = tierByNo(tierNo);
+    const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(user.phone)));
+    if (t.tier > s.tier.tier) {
+      showToast(`🔒 ${t.name} 이미지는 누적 ${fmtWon(t.min)} 달성 시 해금됩니다. (지금 ${fmtWon(s.totalEarned)})`, "err");
+      return;
+    }
+    if (t.tier === s.tier.tier) delete user.skinTier;
+    else user.skinTier = t.tier;
+    localStorage.setItem("king_user", JSON.stringify(user));
+    if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
+    dbSaveUser(user);
+    refreshCharCards();
+    showToast(t.tier === s.tier.tier
+      ? "🎨 이미지를 현재 등급(자동)으로 되돌렸어요."
+      : `🎨 ${t.name} 이미지로 바꿨어요. 등급·레벨은 그대로입니다.`);
+  }
+
+  function resetSkin() {
+    const user = getUser();
+    if (!user) return;
+    delete user.skinTier;
+    localStorage.setItem("king_user", JSON.stringify(user));
+    if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
+    dbSaveUser(user);
+    refreshCharCards();
+    showToast("🎨 이미지를 현재 등급 자동으로 되돌렸어요.");
+  }
+
+  // 15단계 계급장 (인라인 SVG)
   const RANK_COLORS = [
     { c1: "#e2e8f0", c2: "#94a3b8", ink: "#64748b" },
     { c1: "#bfdbfe", c2: "#60a5fa", ink: "#1d4ed8" },
@@ -2553,7 +2764,12 @@
     { c1: "#a5b4fc", c2: "#6366f1", ink: "#312e81" },
     { c1: "#fde68a", c2: "#f59e0b", ink: "#92400e" },
     { c1: "#fef3c7", c2: "#fbbf24", ink: "#b45309" },
-    { c1: "#fff7cc", c2: "#f59e0b", ink: "#7c2d12" }
+    { c1: "#fff7cc", c2: "#f59e0b", ink: "#7c2d12" },
+    { c1: "#e0f2fe", c2: "#0ea5e9", ink: "#075985" },
+    { c1: "#c7d2fe", c2: "#6366f1", ink: "#312e81" },
+    { c1: "#e9d5ff", c2: "#a855f7", ink: "#581c87" },
+    { c1: "#fde68a", c2: "#eab308", ink: "#713f12" },
+    { c1: "#ffffff", c2: "#eab308", ink: "#713f12" }
   ];
 
   function starPoints(cx, cy, r) {
@@ -2567,7 +2783,7 @@
   }
 
   function buildRankBadge(tier, size) {
-    const t = Math.min(10, Math.max(1, Math.round(Number(tier) || 1)));
+    const t = Math.min(15, Math.max(1, Math.round(Number(tier) || 1)));
     const col = RANK_COLORS[t - 1];
     const crowned = t >= 8;
     const top = crowned ? 9 : 5;
@@ -2585,16 +2801,22 @@
       if (n === 1) inner = `<polygon points="${starPoints(20, 21, 7)}" fill="#ffffff" opacity="0.95"/>`;
       if (n === 2) inner = `<polygon points="${starPoints(16, 21, 5.4)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(24, 21, 5.4)}" fill="#ffffff" opacity="0.95"/>`;
       if (n === 3) inner = `<polygon points="${starPoints(20, 18, 5.2)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(15.5, 24.5, 4.2)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(24.5, 24.5, 4.2)}" fill="#ffffff" opacity="0.95"/>`;
-    } else {
+    } else if (t <= 10) {
       inner = `<polygon points="${starPoints(20, 19, 5.4)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(15, 25.5, 3.8)}" fill="#ffffff" opacity="0.95"/><polygon points="${starPoints(25, 25.5, 3.8)}" fill="#ffffff" opacity="0.95"/>`;
+    } else {
+      // 신계(11~15) : 빛의 사각별
+      inner = `<path d="M20 8.5 L21.9 18.1 L31.5 20 L21.9 21.9 L20 31.5 L18.1 21.9 L8.5 20 L18.1 18.1 Z" fill="#ffffff" opacity="0.98"/>`;
     }
     const crown = crowned
       ? `<path d="M12 8.2 L14.5 3.6 L17.5 6.6 L20 2 L22.5 6.6 L25.5 3.6 L28 8.2 Z" fill="${col.c1}" stroke="${col.c2}" stroke-width="1" stroke-linejoin="round"/>`
       : "";
-    const halo = t === 10
+    const halo = t >= 10
       ? `<circle cx="20" cy="20" r="18.4" fill="none" stroke="${col.c2}" stroke-width="1.2" stroke-dasharray="2.5 2"/>`
       : "";
-    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c2}" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4" stroke-linejoin="round"/>${inner}</svg>`;
+    const halo2 = t >= 15
+      ? `<circle cx="20" cy="20" r="15.4" fill="none" stroke="#fff7cc" stroke-width="0.9" opacity="0.85"/>`
+      : "";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${halo}${halo2}${crown}<path d="M20 ${top} L33 ${top + 5.5} V21 C33 29.5 26.5 34.5 20 37 C13.5 34.5 7 29.5 7 21 V${top + 5.5} Z" fill="${col.c2}" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4" stroke-linejoin="round"/>${inner}</svg>`;
   }
 
   function openCert99() {
