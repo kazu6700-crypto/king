@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.1</div>
+    <div class="intro-ver">v1.0.2</div>
   </div>
 </div>
 
@@ -867,12 +867,15 @@
       return;
     }
     const redirectUri = window.location.origin + window.location.pathname;
+    const authUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${encodeURIComponent(KAKAO_JS_KEY)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code`;
     if (window.Kakao) {
-      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
-      Kakao.Auth.authorize({ redirectUri });
-    } else {
-      window.location.href = `https://kauth.kakao.com/oauth/authorize?client_id=${encodeURIComponent(KAKAO_JS_KEY)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code`;
+      try {
+        if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+        Kakao.Auth.authorize({ redirectUri, throughTalk: false });
+        return;
+      } catch (e) {}
     }
+    window.location.href = authUrl;
   }
 
   async function handleKakaoCallback() {
