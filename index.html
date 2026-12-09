@@ -1100,6 +1100,7 @@
     if (!user || !dbOn() || syncInFlight) return;
     syncInFlight = true;
     const myKey = userKeyOf(user);
+    if (!lastSyncAt) dbSaveUser(user);   // 페이지 첫 동기화 때 계정도 DB에 남긴다
     try {
       if (user.role === "admin") {
         const wsRows = await dbReq("king_workspaces?owner_key=eq." + encodeURIComponent(myKey) + "&select=*&order=created_at.desc");
