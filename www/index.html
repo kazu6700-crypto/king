@@ -785,7 +785,7 @@
     </div>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;">👑 출근왕 v1.2.0 · 공용 DB(Supabase · Seoul) 연동됨</div>
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.2.0 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1156,6 +1156,14 @@
   function finishIntro() {
     sessionStorage.setItem("king_intro_seen", "1");
     initScreen();
+  }
+
+  // 이 기기의 임시 캐시만 비우고 공용 DB에서 다시 불러온다 (다른 기기에서는 서버 데이터 그대로)
+  function wipeLocalCache() {
+    if (!confirm("이 기기에 저장된 임시 자료을 지우고 공용 DB에서 다시 불러옵니다.\n로그인도 다시 해야 합니다. 서버에 저장된 계정·캠프·출퇴근 기록은 그대로 남습니다.")) return;
+    ["king_user", "king_workspaces", "king_logs", "king_prereg", "king_kakao_profiles"].forEach(k => localStorage.removeItem(k));
+    sessionStorage.clear();
+    location.href = location.origin + location.pathname + "?v=120&fresh=" + Date.now();
   }
 
   function otherLoginNotice() {
