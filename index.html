@@ -242,7 +242,7 @@
   }
   .ws-name { font-size: 15px; font-weight: 800; }
   .ws-date { font-size: 12px; color: #64748b; font-family: monospace; }
-  .ws-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .ws-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
   .modal-bg {
     display: none;
@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.2.0</div>
+    <div class="intro-ver">v1.3.0</div>
   </div>
 </div>
 
@@ -481,7 +481,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.2.0 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.0 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -577,7 +577,7 @@
             <span id="homeCharRank" style="display:inline-flex;align-items:center;"></span>
             <span class="home-hero-lv" style="background:rgba(255,255,255,0.16);color:#fff;" id="homeCharGender">남캐</span>
           </div>
-          <div class="home-hero-title" id="homeCharTitle">평민</div>
+          <div class="home-hero-title" id="homeCharTitle">시민</div>
           <div class="lv-bar-bg"><div class="lv-bar-fill" id="homeCharFill" style="width:0%;"></div></div>
           <div class="home-hero-sub" id="homeCharEarned">누적 0원</div>
           <div class="home-hero-next" id="homeCharNext">다음 레벨까지 -</div>
@@ -650,12 +650,55 @@
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
           <input id="wsUseGps" type="checkbox" checked onchange="toggleGpsRadiusBox()" style="width:18px;height:18px;">
-          <span>📍 현재 위치 기준 GPS 감지 반경 제한 켜기</span>
+          <span>📍 GPS 감지 반경 제한 켜기</span>
         </label>
         <div id="gpsRadiusBox" style="margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">
+          <div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px;">🎯 GPS 기준점 (근무지 위치)</div>
+          <div class="seg-wrap" style="grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:8px;padding:4px;background:#eef2f7;">
+            <button type="button" class="seg-btn active-admin" id="gpsModeHere" onclick="setGpsMode('here')" style="font-size:11px;padding:8px 2px;">① 이 폰</button>
+            <button type="button" class="seg-btn" id="gpsModeSite" onclick="setGpsMode('site')" style="font-size:11px;padding:8px 2px;">② 근무지</button>
+            <button type="button" class="seg-btn" id="gpsModeAddr" onclick="setGpsMode('addr')" style="font-size:11px;padding:8px 2px;">③ 주소</button>
+          </div>
+
+          <div id="gpsPaneHere">
+            <p style="font-size:11px;color:#64748b;margin:0;line-height:1.6;">캠프를 만드는 이 폰의 현재 위치를 기준점으로 잡아요. 집에서 만들면 회사 근무자가 <strong>반경 밖</strong>으로 막히니 ②·③을 쓰세요.</p>
+          </div>
+
+          <div id="gpsPaneSite" style="display:none;">
+            <div id="wsSiteList" style="margin-bottom:8px;"></div>
+            <div class="row-flex">
+              <input id="wsSiteNewName" type="text" placeholder="근무지 이름 (예: 회사)" style="width:auto;flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:13px;">
+              <button type="button" class="btn-sm btn-outline" style="background:#fff;border:1.5px solid #cbd5e1;color:#0f172a;font-size:12px;padding:9px 10px;" onclick="registerCurrentSite()">📍 지금 위치 등록</button>
+            </div>
+          </div>
+
+          <div id="gpsPaneAddr" style="display:none;">
+            <div class="row-flex">
+              <input id="wsAddrQuery" type="text" placeholder="근무지 주소 (예: 경기도 이천시 백사면 이여로 204)" style="width:auto;flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:13px;">
+              <button type="button" class="btn-sm" id="wsAddrBtn" style="background:#2563eb;color:#fff;font-size:12px;padding:9px 10px;" onclick="geocodeAddress()">주소로 찾기</button>
+            </div>
+            <div id="wsAddrResults" style="margin-top:8px;"></div>
+            <p style="font-size:10.5px;color:#94a3b8;margin:8px 0 0;line-height:1.6;">주소만으로는 도로 중간점으로 잡히기도 해요. 지도에서 확인 후 아래 좌표를 직접 보정하세요.</p>
+          </div>
+
+          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span style="font-size:11px;font-weight:800;color:#475569;">기준 좌표 (직접 입력·보정)</span>
+              <button type="button" class="btn-sm" style="background:#eef2f7;color:#0369a1;font-size:11px;padding:5px 9px;" onclick="openGpsMap()">카카오맵 확인</button>
+            </div>
+            <div class="row-flex">
+              <input id="wsGpsLat" type="number" step="0.00001" placeholder="위도 37.12345" oninput="onManualCoord()" style="width:auto;flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:13px;">
+              <input id="wsGpsLng" type="number" step="0.00001" placeholder="경도 127.12345" oninput="onManualCoord()" style="width:auto;flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:13px;">
+            </div>
+            <div id="wsGpsPicked" style="font-size:11px;color:#2563eb;font-weight:700;margin-top:6px;line-height:1.5;">지금 이 폰 위치를 사용해요</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#334155;margin:12px 0 6px;">
             <span>전방 감지 반경 (50m ~ 300m)</span>
-            <span id="wsGpsRadiusVal" style="color:#2563eb;font-size:14px;">150m</span>
+            <span style="display:flex;align-items:center;gap:6px;">
+              <span id="wsGpsRadiusVal" style="color:#2563eb;font-size:14px;">150m</span>
+              <button type="button" class="btn-sm" style="background:#eef2f7;color:#0369a1;font-size:10.5px;padding:4px 8px;" onclick="setGpsRadius(300)">300m</button>
+            </span>
           </div>
           <input id="wsGpsRadius" type="range" min="50" max="300" step="10" value="150" oninput="document.getElementById('wsGpsRadiusVal').textContent=this.value+'m'" style="width:100%;padding:0;border:none;">
           <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:2px;">
@@ -730,7 +773,7 @@
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
               <span id="wCharRank" style="display:inline-flex;align-items:center;"></span>
             </div>
-            <div class="home-hero-title" id="wCharTitle">평민</div>
+            <div class="home-hero-title" id="wCharTitle">시민</div>
             <div class="lv-bar-bg"><div class="lv-bar-fill" id="wCharFill" style="width:0%;"></div></div>
             <div class="home-hero-sub" id="wCharEarned">누적 0원 / 1,000만 원</div>
             <div class="home-hero-next" id="wCharNext">다음 레벨까지 -</div>
@@ -785,7 +828,7 @@
     </div>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.2.0 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.0 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -884,8 +927,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.2.0 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.2.0 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.0 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.0 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -1758,6 +1801,167 @@
     document.getElementById("gpsRadiusBox").style.display = on ? "block" : "none";
   }
 
+  // ── GPS 기준점: ① 이 폰 위치 / ② 저장된 근무지 / ③ 주소 ──
+  let gpsMode = "here";          // here | site | addr
+  let gpsPicked = null;          // { lat, lng, label, src } — 선택된 기준 좌표
+
+  function getSites() { try { return JSON.parse(localStorage.getItem("king_sites_v1") || "[]"); } catch { return []; } }
+  function saveSites(list) { localStorage.setItem("king_sites_v1", JSON.stringify(list)); }
+
+  function setGpsPicked(v, labelText) {
+    gpsPicked = v;
+    const latEl = document.getElementById("wsGpsLat");
+    const lngEl = document.getElementById("wsGpsLng");
+    if (latEl && lngEl) {
+      latEl.value = v ? Number(v.lat).toFixed(5) : "";
+      lngEl.value = v ? Number(v.lng).toFixed(5) : "";
+    }
+    updatePickedLabel(labelText || (v ? `${v.label || "지정 좌표"} · ${Number(v.lat).toFixed(5)}, ${Number(v.lng).toFixed(5)}` : "지금 이 폰 위치를 사용해요"));
+  }
+
+  function updatePickedLabel(text) {
+    const el = document.getElementById("wsGpsPicked");
+    if (el) el.textContent = text;
+  }
+
+  function setGpsMode(mode) {
+    gpsMode = mode;
+    [
+      ["here", "gpsModeHere", "gpsPaneHere"],
+      ["site", "gpsModeSite", "gpsPaneSite"],
+      ["addr", "gpsModeAddr", "gpsPaneAddr"]
+    ].forEach(([m, btnId, paneId]) => {
+      const btn = document.getElementById(btnId);
+      const pane = document.getElementById(paneId);
+      if (btn) btn.className = "seg-btn" + (m === mode ? " active-admin" : "");
+      if (pane) pane.style.display = (m === mode) ? "block" : "none";
+    });
+    if (mode === "site") renderSites();
+    if (mode === "here") {
+      setGpsPicked(null, "지금 이 폰 위치를 사용해요");
+    } else if (!gpsPicked || gpsPicked.src === "here" || gpsPicked.src === "manual") {
+      setGpsPicked(null, mode === "site" ? "아래에서 근무지를 골라 주세요" : "주소를 검색하거나 좌표를 직접 입력하세요");
+    }
+  }
+
+  function setGpsRadius(m) {
+    const radius = Math.min(300, Math.max(50, Number(m) || 150));
+    const slider = document.getElementById("wsGpsRadius");
+    const val = document.getElementById("wsGpsRadiusVal");
+    if (slider) slider.value = radius;
+    if (val) val.textContent = radius + "m";
+  }
+
+  function onManualCoord() {
+    const latEl = document.getElementById("wsGpsLat");
+    const lngEl = document.getElementById("wsGpsLng");
+    const lat = parseFloat(latEl.value);
+    const lng = parseFloat(lngEl.value);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      gpsPicked = null;
+      updatePickedLabel("좌표를 마저 입력해 주세요 (위도 -90~90 / 경도 -180~180)");
+      return;
+    }
+    gpsPicked = { lat, lng, label: "직접 입력 좌표", src: "manual" };
+    updatePickedLabel(`✏️ 직접 입력 좌표 · ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+  }
+
+  function openGpsMap() {
+    const lat = parseFloat(document.getElementById("wsGpsLat").value);
+    const lng = parseFloat(document.getElementById("wsGpsLng").value);
+    if (!isFinite(lat) || !isFinite(lng)) { showToast("먼저 좌표를 잡아 주세요.", "err"); return; }
+    window.open(`https://map.kakao.com/link/map/${lat},${lng}`, "_blank");
+  }
+
+  function renderSites() {
+    const el = document.getElementById("wsSiteList");
+    if (!el) return;
+    const sites = getSites();
+    if (!sites.length) {
+      el.innerHTML = '<p style="font-size:11.5px;color:#64748b;margin:0 0 8px;line-height:1.6;">저장된 근무지가 없어요. 회사에 있을 때 <strong>📍 지금 위치 등록</strong>을 한 번 눌러 두면 다음부터 클릭 한 번으로 써요.</p>';
+      return;
+    }
+    el.innerHTML = sites.map(s => `
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;">
+        <button type="button" onclick="applySite('${s.id}')" style="flex:1;text-align:left;background:none;border:none;cursor:pointer;padding:0;">
+          <div style="font-size:13px;font-weight:800;color:#0f172a;">${esc(s.name)}</div>
+          <div style="font-size:11px;color:#64748b;">${Number(s.lat).toFixed(5)}, ${Number(s.lng).toFixed(5)} · ${s.radius || 150}m${s.address ? " · " + esc(s.address) : ""}</div>
+        </button>
+        <button type="button" onclick="deleteSite('${s.id}')" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:11px;font-weight:800;padding:6px 8px;cursor:pointer;">삭제</button>
+      </div>`).join("");
+  }
+
+  function applySite(id) {
+    const s = getSites().find(x => x.id === id);
+    if (!s) return;
+    setGpsPicked({ lat: Number(s.lat), lng: Number(s.lng), label: s.name, src: "site" }, `🏢 ${s.name} · ${Number(s.lat).toFixed(5)}, ${Number(s.lng).toFixed(5)}`);
+    setGpsRadius(s.radius || 150);
+    showToast(`'${s.name}' 좌표와 반경을 불러왔어요.`);
+  }
+
+  function deleteSite(id) {
+    const s = getSites().find(x => x.id === id);
+    if (!s) return;
+    if (!confirm(`저장된 근무지 '${s.name}'을(를) 삭제할까요?`)) return;
+    saveSites(getSites().filter(x => x.id !== id));
+    if (gpsPicked && gpsPicked.src === "site" && gpsPicked.label === s.name) setGpsPicked(null, "아래에서 근무지를 골라 주세요");
+    renderSites();
+    showToast("근무지를 삭제했어요.");
+  }
+
+  async function registerCurrentSite() {
+    const nameEl = document.getElementById("wsSiteNewName");
+    const name = (nameEl.value || "").trim();
+    if (!name) { showToast("근무지 이름을 먼저 입력해 주세요.", "err"); nameEl.focus(); return; }
+    showToast("이 폰의 현재 위치 확인 중...");
+    const g = await getCurrentGps();
+    if (!g) { showToast("현재 위치를 확인하지 못했어요. 위치 권한을 켜고 다시 시도해 주세요.", "err"); return; }
+    const radius = Math.min(300, Math.max(50, Number(document.getElementById("wsGpsRadius").value || 150)));
+    const sites = getSites();
+    sites.push({ id: "SITE-" + Date.now().toString(36), name, address: "", lat: g.lat, lng: g.lng, radius });
+    saveSites(sites);
+    nameEl.value = "";
+    renderSites();
+    applySite(sites[sites.length - 1].id);
+    showToast(`'${name}' 근무지를 저장했어요 (${g.lat}, ${g.lng}).`);
+  }
+
+  async function geocodeAddress() {
+    const q = (document.getElementById("wsAddrQuery").value || "").trim();
+    const box = document.getElementById("wsAddrResults");
+    const btn = document.getElementById("wsAddrBtn");
+    if (!q) { showToast("주소를 입력해 주세요.", "err"); return; }
+    box.innerHTML = '<p style="font-size:11.5px;color:#64748b;margin:0;">주소를 찾는 중...</p>';
+    if (btn) { btn.disabled = true; btn.textContent = "찾는 중..."; }
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=kr&accept-language=ko&q=${encodeURIComponent(q)}`;
+      const res = await fetch(url, { headers: { "Accept": "application/json" } });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const rows = await res.json();
+      if (!rows || !rows.length) {
+        box.innerHTML = '<div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;line-height:1.6;">주소를 찾지 못했어요. 아래에 좌표를 직접 넣거나 저장된 근무지를 쓰세요.</div>';
+        return;
+      }
+      window.__wsAddrCandidates = rows.map(r => ({ lat: Number(r.lat), lng: Number(r.lon), name: r.display_name }));
+      box.innerHTML = window.__wsAddrCandidates.map((c, i) => `
+        <button type="button" onclick="pickAddrCandidate(${i})" style="display:block;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-bottom:5px;cursor:pointer;">
+          <div style="font-size:12px;font-weight:700;color:#0f172a;line-height:1.4;">${esc(c.name)}</div>
+          <div style="font-size:11px;color:#2563eb;font-weight:700;margin-top:2px;">${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}</div>
+        </button>`).join("");
+    } catch (e) {
+      box.innerHTML = '<div style="font-size:11.5px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:8px 10px;line-height:1.6;">주소 검색이 잠시 막혔어요. 아래에 좌표를 직접 넣거나 저장된 근무지를 쓰세요.</div>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "주소로 찾기"; }
+    }
+  }
+
+  function pickAddrCandidate(i) {
+    const c = (window.__wsAddrCandidates || [])[i];
+    if (!c) return;
+    setGpsPicked({ lat: c.lat, lng: c.lng, label: c.name, src: "addr" }, `📮 ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)} · 지도에서 확인 후 필요하면 좌표를 보정하세요`);
+    showToast("주소 좌표를 잡았어요. 카카오맵으로 확인해 보세요.");
+  }
+
   async function createWorkspace() {
     const date = document.getElementById("wsDate").value;
     const name = document.getElementById("wsName").value.trim();
@@ -1770,8 +1974,19 @@
 
     let gps = null;
     if (useGps) {
-      showToast("현장 GPS 좌표 확인 중...");
-      gps = await getCurrentGps();
+      const manLat = parseFloat(document.getElementById("wsGpsLat").value);
+      const manLng = parseFloat(document.getElementById("wsGpsLng").value);
+      const hasManual = isFinite(manLat) && isFinite(manLng) && Math.abs(manLat) <= 90 && Math.abs(manLng) <= 180;
+      if (hasManual) {
+        // ② 근무지 · ③ 주소 · 직접 보정 좌표는 이 값을 그대로 기준점으로 쓴다
+        gps = { lat: Number(manLat.toFixed(5)), lng: Number(manLng.toFixed(5)) };
+      } else if (gpsMode === "here") {
+        showToast("현장 GPS 좌표 확인 중...");
+        gps = await getCurrentGps();
+      } else {
+        showToast(gpsMode === "site" ? "저장된 근무지를 골라 주세요." : "주소로 좌표를 찾거나 좌표를 직접 입력해 주세요.", "err");
+        return;
+      }
     }
     const list = getWorkspaces();
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -1823,6 +2038,25 @@
 
   function closeQrModal() { document.getElementById("qrModal").classList.remove("open"); }
 
+  // 이미 만든 캠프의 기준점을 지금 이 폰 위치(=근무지)로 다시 잡는다
+  async function reGpsWorkspace(id) {
+    const found = getWorkspaces().find(w => w.id === id);
+    if (!found) return;
+    if (!confirm(`'${found.name}'의 GPS 기준점을 지금 이 폰 위치로 다시 잡을까요?\n\n근무지(회사)에 있을 때 누르세요.`)) return;
+    showToast("현재 위치 확인 중...");
+    const g = await getCurrentGps();
+    if (!g) { showToast("현재 위치를 확인하지 못했어요. 위치 권한을 켜고 다시 시도해 주세요.", "err"); return; }
+    const list = getWorkspaces();
+    const target = list.find(w => w.id === id);
+    if (!target) return;
+    target.gps = g;
+    saveWorkspaces(list);
+    await dbSaveWorkspace(target, userKeyOf(getUser()));
+    renderWorkspaces();
+    showQr(id);
+    showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 근무자에게 보여주세요.");
+  }
+
   function renderWorkspaces() {
     const list = getWorkspaces();
     const el = document.getElementById("wsList");
@@ -1845,6 +2079,7 @@
         </div>
         <div class="ws-actions">
           <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1;" onclick="showQr('${w.id}')">일일 QR 보기</button>
+          <button class="btn-sm" style="background:#e0f2fe;color:#0369a1;" onclick="reGpsWorkspace('${w.id}')">🎯 기준점 재설정</button>
           <button class="btn-sm" style="background:#0f172a;color:#fff;" onclick="copyInviteLink('${w.id}')">초대링크</button>
           <button class="btn-sm" style="background:#fee2e2;color:#dc2626;" onclick="deleteWorkspace('${w.id}')">삭제</button>
         </div>
@@ -2165,7 +2400,7 @@
 
   // 10단계 성장 등급표 (Lv.1~9=1단계 … Lv.90~99=10단계)
   const CHAR_TIERS = [
-    { tier: 1, from: 1, to: 9, name: "평민" },
+    { tier: 1, from: 1, to: 9, name: "시민" },
     { tier: 2, from: 10, to: 19, name: "훈련병" },
     { tier: 3, from: 20, to: 29, name: "병사" },
     { tier: 4, from: 30, to: 39, name: "기사" },
