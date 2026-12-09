@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.1.3</div>
+    <div class="intro-ver">v1.1.4</div>
   </div>
 </div>
 
@@ -681,6 +681,18 @@
           <option value="ALL">전체 베이스캠프</option>
         </select>
       </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <button type="button" class="btn-sm btn-outline" style="width:auto;padding:5px 10px;" onclick="shiftStatsMonth(-1)">◀</button>
+          <strong id="statsCalMonthTitle" style="font-size:14px;color:#0f172a;"></strong>
+          <button type="button" class="btn-sm btn-outline" style="width:auto;padding:5px 10px;" onclick="shiftStatsMonth(1)">▶</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">
+          <span style="color:#ef4444;">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:#2563eb;">토</span>
+        </div>
+        <div id="adminStatsCalGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;"></div>
+      </div>
+      <div id="adminStatsDayDetail" style="margin-bottom:12px;"></div>
       <h3 style="font-size:14px;color:#334155;margin:12px 0 6px;">🏢 현장별 누적 현황</h3>
       <div id="adminStatsByCamp"></div>
       <h3 style="font-size:14px;color:#334155;margin:14px 0 6px;">🕒 일자별 출퇴근 누적 기록</h3>
@@ -1204,6 +1216,106 @@
     if (tab === "pay") renderAdminPaySummary();
   }
 
+  let statsCalYear = new Date().getFullYear();
+  let statsCalMonth = new Date().getMonth();
+  let selectedStatsDate = todayStr();
+
+  function shiftStatsMonth(delta) {
+    statsCalMonth += delta;
+    if (statsCalMonth < 0) { statsCalMonth = 11; statsCalYear -= 1; }
+    if (statsCalMonth > 11) { statsCalMonth = 0; statsCalYear += 1; }
+    renderAdminStatsCalendar();
+  }
+
+  function selectStatsDate(dateStr) {
+    selectedStatsDate = dateStr;
+    renderAdminStatsCalendar();
+    renderAdminStatsDayDetail();
+  }
+
+  function renderAdminStatsCalendar() {
+    const grid = document.getElementById("adminStatsCalGrid");
+    const titleEl = document.getElementById("statsCalMonthTitle");
+    if (!grid || !titleEl) return;
+    const filterName = (document.getElementById("adminStatsFilter") || {}).value || "ALL";
+    const wsList = getWorkspaces().filter(w => filterName === "ALL" || w.name === filterName);
+    const logs = getLogs().filter(l => filterName === "ALL" || l.wsName === filterName);
+    const preRegs = getPreRegs().filter(p => filterName === "ALL" || p.wsName === filterName);
+
+    titleEl.textContent = `${statsCalYear}년 ${statsCalMonth + 1}월`;
+    const firstDay = new Date(statsCalYear, statsCalMonth, 1).getDay();
+    const lastDate = new Date(statsCalYear, statsCalMonth + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+    for (let d = 1; d <= lastDate; d++) {
+      const ds = `${statsCalYear}-${String(statsCalMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const dayIn = logs.filter(l => l.date === ds && l.mode === "출근");
+      const dayPre = preRegs.filter(p => p.wsDate === ds);
+      const dayWs = wsList.filter(w => w.date === ds);
+      const cnt = dayIn.length + dayPre.length;
+      const isSel = ds === selectedStatsDate;
+      const bg = isSel ? "#2563eb" : (cnt > 0 ? "#eff6ff" : (dayWs.length > 0 ? "#f1f5f9" : "#ffffff"));
+      const fg = isSel ? "#ffffff" : "#0f172a";
+      const subFg = isSel ? "#dbeafe" : "#2563eb";
+      html += `<button type="button" onclick="selectStatsDate('${ds}')" style="border:1px solid ${isSel ? '#1d4ed8' : '#e2e8f0'};background:${bg};color:${fg};border-radius:10px;padding:6px 2px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;">
+        <span style="font-size:12px;font-weight:700;">${d}</span>
+        ${cnt > 0 ? `<span style="font-size:10px;font-weight:800;color:${subFg};">${cnt}명</span>` : (dayWs.length > 0 ? `<span style="font-size:9px;color:${isSel ? '#dbeafe' : '#64748b'};">캠프</span>` : ``)}
+      </button>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderAdminStatsDayDetail() {
+    const box = document.getElementById("adminStatsDayDetail");
+    if (!box) return;
+    const filterName = (document.getElementById("adminStatsFilter") || {}).value || "ALL";
+    const ds = selectedStatsDate || todayStr();
+    const wsList = getWorkspaces().filter(w => w.date === ds && (filterName === "ALL" || w.name === filterName));
+    const logs = getLogs().filter(l => l.date === ds && (filterName === "ALL" || l.wsName === filterName));
+    const preRegs = getPreRegs().filter(p => p.wsDate === ds && (filterName === "ALL" || p.wsName === filterName));
+
+    const inLogs = logs.filter(l => l.mode === "출근");
+    const outMap = {};
+    logs.filter(l => l.mode === "퇴근").forEach(l => { outMap[`${l.wsId}_${l.userPhone}`] = l.time; });
+    const inPhoneKeys = new Set(inLogs.map(l => `${l.wsId}_${l.userPhone}`));
+    const waitingPre = preRegs.filter(p => !inPhoneKeys.has(`${p.wsId}_${p.userPhone}`));
+
+    let rowsHtml = "";
+    inLogs.forEach(l => {
+      const outTime = outMap[`${l.wsId}_${l.userPhone}`];
+      rowsHtml += `<div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:13px;">${escapeHtml(l.userName || "-")}</strong>
+          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")}) · ${escapeHtml(l.wsName || "")}</span>
+          <div style="font-size:11px;color:#475569;">출근 ${escapeHtml(l.time || "-")}${outTime ? ` · 퇴근 ${escapeHtml(outTime)}` : ""}</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="tag tag-in">${outTime ? "출퇴근 완료" : "출근 중"}</span>
+          <div style="font-size:11px;font-weight:700;color:#0f172a;margin-top:2px;">${Number(l.pay || 0).toLocaleString()}원</div>
+        </div>
+      </div>`;
+    });
+    waitingPre.forEach(p => {
+      rowsHtml += `<div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:13px;">${escapeHtml(p.userName || "-")}</strong>
+          <span style="font-size:11px;color:#64748b;">(${escapeHtml(p.workerType || "일반직")}) · ${escapeHtml(p.wsName || "")}</span>
+          <div style="font-size:11px;color:#64748b;">사전 등록 완료</div>
+        </div>
+        <span class="tag" style="background:#fef3c7;color:#92400e;">출근대기</span>
+      </div>`;
+    });
+
+    box.innerHTML = `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:13px;color:#0f172a;">📅 ${escapeHtml(ds)} 인원 현황</strong>
+        <span style="font-size:12px;font-weight:700;color:#2563eb;">출근 ${inLogs.length}명 · 대기 ${waitingPre.length}명</span>
+      </div>
+      ${wsList.length ? `<div style="font-size:11px;color:#64748b;margin-bottom:8px;">운영 캠프: ${wsList.map(w => escapeHtml(w.name)).join(", ")}</div>` : ""}
+      ${rowsHtml || `<div class="empty" style="padding:10px;">이 날짜에 등록·출근한 인원이 없습니다.</div>`}
+    </div>`;
+  }
+
   function renderAdminStats() {
     const wsList = getWorkspaces();
     const logs = getLogs();
@@ -1215,6 +1327,9 @@
     sel.innerHTML = `<option value="ALL">전체 베이스캠프</option>` + campNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
     if (campNames.includes(prevVal)) sel.value = prevVal;
     const filterName = sel.value;
+
+    renderAdminStatsCalendar();
+    renderAdminStatsDayDetail();
 
     const fWs = filterName === "ALL" ? wsList : wsList.filter(w => w.name === filterName);
     const fLogs = filterName === "ALL" ? logs : logs.filter(l => l.wsName === filterName);
