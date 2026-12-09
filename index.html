@@ -586,7 +586,7 @@
       <details class="tier-guide">
         <summary>📖 10단계 등급 안내</summary>
         <div class="tier-grid" id="homeTierGrid"></div>
-        <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 불멸의 출근왕 👑</div>
+        <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 출근 킹 / 출근 퀸 👑</div>
       </details>
     </div>
 
@@ -782,7 +782,7 @@
         <details class="tier-guide">
           <summary>📖 10단계 등급 안내</summary>
           <div class="tier-grid" id="wTierGrid"></div>
-          <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 불멸의 출근왕 👑</div>
+          <div class="tier-guide-note">누적 1,000만 원 달성 = Lv.99 · 출근 킹 / 출근 퀸 👑</div>
         </details>
         <button id="cert99Btn" class="btn-sm" style="display:none;margin-top:10px;background:#fbbf24;color:#0f172a;width:100%;" onclick="openCert99()">🏆 Lv.99 출근왕 인증서 보기</button>
       </div>
@@ -2401,20 +2401,26 @@
   // 10단계 성장 등급표 (Lv.1~9=1단계 … Lv.90~99=10단계)
   const CHAR_TIERS = [
     { tier: 1, from: 1, to: 9, name: "시민" },
-    { tier: 2, from: 10, to: 19, name: "훈련병" },
-    { tier: 3, from: 20, to: 29, name: "병사" },
-    { tier: 4, from: 30, to: 39, name: "기사" },
-    { tier: 5, from: 40, to: 49, name: "남작" },
-    { tier: 6, from: 50, to: 59, name: "백작" },
-    { tier: 7, from: 60, to: 69, name: "후작" },
-    { tier: 8, from: 70, to: 79, name: "공작" },
-    { tier: 9, from: 80, to: 89, name: "대공" },
-    { tier: 10, from: 90, to: 99, name: "불멸의 출근왕" }
+    { tier: 2, from: 10, to: 19, name: "견습생" },
+    { tier: 3, from: 20, to: 29, name: "수습 전사" },
+    { tier: 4, from: 30, to: 39, name: "전사" },
+    { tier: 5, from: 40, to: 49, name: "정예 전사" },
+    { tier: 6, from: 50, to: 59, name: "기사" },
+    { tier: 7, from: 60, to: 69, name: "귀족" },
+    { tier: 8, from: 70, to: 79, name: "대공" },
+    { tier: 9, from: 80, to: 89, name: "영웅" },
+    { tier: 10, from: 90, to: 99, name: "출근 킹", nameF: "출근 퀽" }
   ];
 
   function getTierInfo(lv) {
     const l = Math.min(99, Math.max(1, Math.round(Number(lv) || 1)));
     return CHAR_TIERS.find(t => l >= t.from && l <= t.to) || CHAR_TIERS[0];
+  }
+
+  // 등급 이름 (10단계는 성별에 따라 출근 킹 / 출근 퀸)
+  function tierName(t, gender) {
+    if (!t) return "";
+    return (gender === "F" && t.nameF) ? t.nameF : t.name;
   }
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_10.jpg, chars/f_1.jpg~f_10.jpg)
@@ -2425,7 +2431,7 @@
 
   function buildCharImg(gender, lv, size) {
     const t = getTierInfo(lv);
-    return `<img class="char-img" src="${charImgSrc(gender, lv)}" width="${size}" height="${size}" alt="Lv.${lv} ${t.name}" style="width:${size}px;height:${size}px;">`;
+    return `<img class="char-img" src="${charImgSrc(gender, lv)}" width="${size}" height="${size}" alt="Lv.${lv} ${tierName(t, gender)}" style="width:${size}px;height:${size}px;">`;
   }
 
   // 누적 급여 → 레벨·등급·게이지 계산 (1,000만 원 = Lv.99)
@@ -2507,7 +2513,7 @@
     const img = document.getElementById(prefix + "CharImg");
     if (img) {
       img.src = charImgSrc(gender, s.lv);
-      img.alt = `Lv.${s.lv} ${s.tier.name}`;
+      img.alt = `Lv.${s.lv} ${tierName(s.tier, gender)}`;
     }
     const lvEl = document.getElementById(prefix + "CharLv");
     if (lvEl) lvEl.textContent = `Lv.${s.lv}`;
@@ -2515,11 +2521,11 @@
     if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
     const gEl = document.getElementById(prefix + "CharGender");
     if (gEl) gEl.textContent = gender === "F" ? "여캐" : "남캐";
-    document.getElementById(prefix + "CharTitle").textContent = s.tier.name;
+    document.getElementById(prefix + "CharTitle").textContent = tierName(s.tier, gender);
     document.getElementById(prefix + "CharFill").style.width = `${s.pct}%`;
     document.getElementById(prefix + "CharEarned").textContent = `누적 ${s.totalEarned.toLocaleString()}원 / 1,000만 원`;
     document.getElementById(prefix + "CharNext").textContent = s.lv >= 99
-      ? "🎉 Lv.99 달성! 불멸의 출근왕"
+      ? `🎉 Lv.99 달성! ${tierName(s.tier, gender)}`
       : `다음 Lv.${s.lv + 1}까지 ${s.rem.toLocaleString()}원`;
     renderTierGuide(s.tier.tier, prefix + "TierGrid");
   }
@@ -2529,7 +2535,7 @@
     if (!box) return;
     box.innerHTML = CHAR_TIERS.map(t => `
       <div class="tier-chip${t.tier === currentTier ? " on" : ""}">
-        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 20)}<b style="margin:0;">${t.name}</b></div>
+        <div style="display:flex;align-items:center;gap:5px;">${buildRankBadge(t.tier, 20)}<b style="margin:0;">${t.name}${t.nameF ? " / " + t.nameF : ""}</b></div>
         <span style="font-size:9px;opacity:0.8;">Lv.${t.from}~${t.to}</span>
       </div>`).join("");
   }
@@ -2592,13 +2598,13 @@
   function openCert99() {
     const u = getUser();
     document.getElementById("certAvatar").innerHTML = window._lastCharHtml || "";
-    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 전설의 출근왕</strong>에 등극했습니다!`;
+    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 ${u.gender === "F" ? "출근 퀸" : "출근 킹"}</strong>에 등극했습니다!`;
     document.getElementById("certModal").classList.add("open");
   }
 
   function copyCertText() {
     const u = getUser();
-    const txt = `👑 [출근왕 Lv.99 공식 인증] ${u.name}님 누적 ${(window._lastEarned || 0).toLocaleString()}원 달성! 전설의 출근왕 등극!`;
+    const txt = `👑 [출근왕 Lv.99 공식 인증] ${u.name}님 누적 ${(window._lastEarned || 0).toLocaleString()}원 달성! ${u.gender === "F" ? "출근 퀸" : "출근 킹"} 등극!`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast("99렙 인증 자랑 문구를 복사했어요!"));
     } else { showToast(txt); }
