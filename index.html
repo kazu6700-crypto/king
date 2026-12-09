@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.0</div>
+    <div class="intro-ver">v1.3.1</div>
   </div>
 </div>
 
@@ -481,7 +481,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.0 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.1 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -570,7 +570,7 @@
     <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
-        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg" alt="내 출근왕 캐릭터">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" alt="내 출근왕 캐릭터">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
@@ -767,7 +767,7 @@
       <h2>👑 내 출근왕 캐릭터 성장</h2>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
-          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
@@ -828,7 +828,7 @@
     </div>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.0 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.1 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -927,8 +927,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.0 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.3.0 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.1 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.1 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2424,9 +2424,11 @@
   }
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_10.jpg, chars/f_1.jpg~f_10.jpg)
+  // CHAR_ASSET_VER: 캐릭터 이미지를 새로 갈아끼울 때 올리면 브라우저·앱 캐시가 즉시 갱신된다
+  const CHAR_ASSET_VER = "131";
   function charImgSrc(gender, lv) {
     const t = getTierInfo(lv);
-    return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg`;
+    return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg?v=${CHAR_ASSET_VER}`;
   }
 
   function buildCharImg(gender, lv, size) {
