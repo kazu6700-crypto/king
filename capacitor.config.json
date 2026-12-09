@@ -4,6 +4,12 @@
   "webDir": "www",
   "server": {
     "url": "https://kazu6700-crypto.github.io/king/",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": [
+      "kazu6700-crypto.github.io",
+      "kauth.kakao.com",
+      "accounts.kakao.com",
+      "*.kakao.com"
+    ]
   }
 }
