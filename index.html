@@ -460,7 +460,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.0.9</div>
+    <div class="intro-ver">v1.1.0</div>
   </div>
 </div>
 
@@ -507,7 +507,9 @@
 
       <div class="field" id="bizNoGroup" style="display:none;">
         <label for="authBizNo">사업자등록번호</label>
-        <input id="authBizNo" type="text" inputmode="numeric" placeholder="예: 123-45-67890">
+        <input id="authBizNo" type="text" inputmode="numeric" placeholder="예: 123-45-67890" style="margin-bottom:8px;">
+        <label for="authBizStart">개업일자 (국세청 진위확인용 8자리)</label>
+        <input id="authBizStart" type="text" inputmode="numeric" placeholder="예: 20200101">
       </div>
       <div id="workerTypeGroup">
         <div class="field">
@@ -762,10 +764,12 @@
   <div class="modal-card" style="text-align:left;">
     <h2 style="font-size:18px;margin-bottom:6px;text-align:center;">🏢 사업자 가입 신청</h2>
     <p style="font-size:12px;color:#64748b;margin-bottom:14px;text-align:center;">근무자 계정은 그대로 유지되고, 사업자(관리자) 기능도 바로 열려요.</p>
-    <label for="upgradeBizName" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">상호 / 대표자명</label>
-    <input type="text" id="upgradeBizName" placeholder="예: 린트리오 물류" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:12px;">
+    <label for="upgradeBizName" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">대표자 성명 (국세청 등록 기준)</label>
+    <input type="text" id="upgradeBizName" placeholder="예: 유용호" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px;">
     <label for="upgradeBizNo" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">사업자등록번호</label>
-    <input type="text" id="upgradeBizNo" placeholder="예: 123-45-67890" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:16px;">
+    <input type="text" id="upgradeBizNo" placeholder="예: 123-45-67890" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px;">
+    <label for="upgradeBizStart" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">개업일자 (8자리)</label>
+    <input type="text" id="upgradeBizStart" inputmode="numeric" placeholder="예: 20200101" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:16px;">
     <div style="display:flex;gap:8px;">
       <button class="btn" style="flex:1;background:#e2e8f0;color:#334155;" onclick="closeBizUpgradeModal()">취소</button>
       <button class="btn btn-primary" style="flex:2;" onclick="submitBizUpgrade()">가입 완료 및 입장</button>
@@ -850,7 +854,40 @@
     sum += Math.floor((Number(digits[8]) * 5) / 10);
     const check = (10 - (sum % 10)) % 10;
     if (check !== Number(digits[9])) return { ok: false, msg: "유효하지 않은 사업자등록번호입니다. 번호를 다시 확인해 주세요." };
-    return { ok: true, formatted: `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}` };
+    return { ok: true, digits, formatted: `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}` };
+  }
+
+  async function verifyBizWithNts(bizNoRaw, ownerName, startRaw) {
+    const bRes = validateBizNo(bizNoRaw);
+    if (!bRes.ok) return bRes;
+    const startDt = String(startRaw || "").replace(/[^0-9]/g, "");
+    if (startDt.length !== 8) return { ok: false, msg: "개업일자 8자리(예: 20200101)를 입력해 주세요." };
+    const yyyy = Number(startDt.slice(0, 4)), mm = Number(startDt.slice(4, 6)), dd = Number(startDt.slice(6, 8));
+    if (yyyy < 1945 || yyyy > 2099 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
+      return { ok: false, msg: "개업일자 형식이 올바르지 않습니다. (YYYYMMDD)" };
+    }
+    if (!NTS_API_KEY) {
+      return { ok: true, formatted: bRes.formatted, startDt, apiVerified: false };
+    }
+    try {
+      const resp = await fetch(`https://api.odcloud.kr/api/nts-businessman/v1/validate?serviceKey=${encodeURIComponent(NTS_API_KEY)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ businesses: [{ b_no: bRes.digits, start_dt: startDt, p_nm: ownerName }] })
+      });
+      const json = await resp.json();
+      const item = json && json.data && json.data[0];
+      if (!item || item.valid !== "01") {
+        return { ok: false, msg: "국세청 정보(사업자번호·대표자 성명·개업일자)가 일치하지 않습니다." };
+      }
+      const stt = item.status && item.status.b_stt_cd;
+      if (stt && stt !== "01") {
+        return { ok: false, msg: `현재 영업 중인 사업자가 아닙니다. (${item.status.b_stt || "휴·폐업"})` };
+      }
+      return { ok: true, formatted: bRes.formatted, startDt, apiVerified: true };
+    } catch (e) {
+      return { ok: false, msg: "국세청 진위확인 API 연결 중 오류가 발생했습니다." };
+    }
   }
 
   function validateKoreanId(raw, isForeign) {
@@ -888,6 +925,7 @@
   }
 
   const KAKAO_JS_KEY = "91373d736f7719127a409549d880b156"; // 카카오 디벨로퍼스 JavaScript 키 입력 시 실제 카카오 로그인 활성화
+  const NTS_API_KEY = ""; // 공공데이터포털 국세청 사업자등록정보 진위확인 API 서비스키 입력 시 실시간 인증 활성화
   let kakaoSession = null;
 
   function getKakaoProfiles() {
@@ -970,10 +1008,13 @@
     const bizNo = document.getElementById("authBizNo").value.trim();
     if (!name || !phone) { showToast("이름과 휴대폰 번호를 입력해 주세요.", "err"); return; }
     let formattedBizNo = "";
+    let bizStartDt = "";
     if (signupRole === "admin") {
-      const bRes = validateBizNo(bizNo);
+      const bizStart = document.getElementById("authBizStart").value.trim();
+      const bRes = await verifyBizWithNts(bizNo, name, bizStart);
       if (!bRes.ok) { showToast(bRes.msg, "err"); return; }
       formattedBizNo = bRes.formatted;
+      bizStartDt = bRes.startDt;
     }
 
     let idHash = "";
@@ -1073,17 +1114,20 @@
     document.getElementById("bizUpgradeModal").classList.remove("open");
   }
 
-  function submitBizUpgrade() {
+  async function submitBizUpgrade() {
     const user = getUser();
     if (!user) return;
     const bizName = document.getElementById("upgradeBizName").value.trim();
     const bizNo = document.getElementById("upgradeBizNo").value.trim();
-    if (!bizName) { showToast("상호 또는 대표자명을 입력해 주세요.", "err"); return; }
-    const bRes = validateBizNo(bizNo);
+    const bizStart = document.getElementById("upgradeBizStart").value.trim();
+    if (!bizName) { showToast("대표자 성명을 입력해 주세요.", "err"); return; }
+    const bRes = await verifyBizWithNts(bizNo, bizName, bizStart);
     if (!bRes.ok) { showToast(bRes.msg, "err"); return; }
     user.role = "admin";
     user.bizName = bizName;
     user.bizNo = bRes.formatted;
+    user.bizStartDt = bRes.startDt;
+    user.bizVerified = bRes.apiVerified;
     user.bizRegisteredAt = new Date().toISOString();
     localStorage.setItem("king_user", JSON.stringify(user));
     closeBizUpgradeModal();
