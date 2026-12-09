@@ -1789,6 +1789,8 @@
   function deleteWorkspace(id) {
     const list = getWorkspaces().filter(w => w.id !== id);
     saveWorkspaces(list);
+    saveLogs(getLogs().filter(l => l.wsId !== id));
+    savePreRegs(getPreRegs().filter(p => p.wsId !== id));
     dbDeleteWorkspace(id);
     renderWorkspaces();
     renderAdminPaySummary();
