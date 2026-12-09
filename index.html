@@ -454,10 +454,10 @@
   </div>
 
   <div class="intro-cta">
-    <button class="btn-intro-primary" onclick="finishIntro()">📱 휴대폰 번호로 시작하기</button>
-    <button class="btn-intro-ghost" onclick="otherLoginNotice()">다른 방법으로 로그인</button>
-    <div class="intro-footer">이미 회원이신가요? <a onclick="finishIntro()">로그인</a></div>
-    <div class="intro-ver">v1.0.0</div>
+    <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
+    <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
+    <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
+    <div class="intro-ver">v1.0.1</div>
   </div>
 </div>
 
@@ -481,7 +481,7 @@
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
     <h2>🟡 카카오 인증으로 시작하기</h2>
-    <p class="desc" style="margin-bottom:12px;">유지비 0원 카카오 간편 인증으로 본인 확인 후, 최초 1회 정보만 입력하면 바로 이용할 수 있어요.</p>
+    <p class="desc" style="margin-bottom:12px;">카카오 간편 인증으로 본인 확인 후, 최초 1회 정보만 입력하면 바로 이용할 수 있어요.</p>
 
     <div id="kakaoBeforeBox">
       <button type="button" class="btn" onclick="loginWithKakao()" style="background:#FEE500;color:#191919;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(254,229,0,0.35);">
@@ -863,13 +863,13 @@
       showToast("카카오 JavaScript 키가 연결되면 바로 카카오 로그인이 실행됩니다.", "err");
       return;
     }
-    if (!window.Kakao) {
-      showToast("카카오 SDK를 불러오는 중입니다. 잠시 후 다시 눌러주세요.", "err");
-      return;
-    }
-    if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
     const redirectUri = window.location.origin + window.location.pathname;
-    Kakao.Auth.authorize({ redirectUri });
+    if (window.Kakao) {
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      Kakao.Auth.authorize({ redirectUri });
+    } else {
+      window.location.href = `https://kauth.kakao.com/oauth/authorize?client_id=${encodeURIComponent(KAKAO_JS_KEY)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code`;
+    }
   }
 
   async function handleKakaoCallback() {
