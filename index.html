@@ -2078,10 +2078,10 @@
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 ${w.gpsRadius || 150}m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
-          <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1;" onclick="showQr('${w.id}')">일일 QR 보기</button>
-          <button class="btn-sm" style="background:#e0f2fe;color:#0369a1;" onclick="reGpsWorkspace('${w.id}')">🎯 기준점 재설정</button>
-          <button class="btn-sm" style="background:#0f172a;color:#fff;" onclick="copyInviteLink('${w.id}')">초대링크</button>
-          <button class="btn-sm" style="background:#fee2e2;color:#dc2626;" onclick="deleteWorkspace('${w.id}')">삭제</button>
+          <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1 1 calc(50% - 6px);" onclick="showQr('${w.id}')">일일 QR 보기</button>
+          <button class="btn-sm" style="background:#e0f2fe;color:#0369a1;flex:1 1 calc(50% - 6px);" onclick="reGpsWorkspace('${w.id}')">🎯 기준점 재설정</button>
+          <button class="btn-sm" style="background:#0f172a;color:#fff;flex:1 1 calc(50% - 6px);" onclick="copyInviteLink('${w.id}')">초대링크</button>
+          <button class="btn-sm" style="background:#fee2e2;color:#dc2626;flex:1 1 calc(50% - 6px);" onclick="deleteWorkspace('${w.id}')">삭제</button>
         </div>
       </div>`;
     }).join("");
