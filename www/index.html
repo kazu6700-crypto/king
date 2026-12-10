@@ -847,6 +847,35 @@
   .close-badge { font-size: 11px; font-weight: 800; }
 
   .ask-choices { margin-bottom: 10px; }
+
+  /* v1.3.15 — 삭제 비밀번호 모달 · 베이스캠프 안전 삭제 모달 */
+  #deleteWsModal { z-index: 1130; }
+  #delPassModal { z-index: 1140; }
+  #deleteWsModal .modal-card, #delPassModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
+  .dws-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .dws-title { font-size: 16px; font-weight: 900; color: var(--text); margin: 0; }
+  .dws-close { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--soft-line); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .dws-close:active { transform: scale(0.95); }
+  .dws-box { border: 1px solid var(--line); background: var(--bg-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+  .dws-name { font-size: 14.5px; font-weight: 900; color: var(--text); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .dws-row { display: flex; gap: 8px; font-size: 12px; line-height: 1.6; margin-top: 3px; }
+  .dws-row .k { flex: 0 0 auto; min-width: 62px; color: var(--muted); font-weight: 800; }
+  .dws-row .v { color: var(--text); font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+  .dws-warn { display: flex; gap: 6px; font-size: 11.5px; font-weight: 800; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 9px 11px; line-height: 1.55; margin-bottom: 12px; word-break: keep-all; }
+  html[data-theme$="-dark"] .dws-warn { background: rgba(220, 38, 38, 0.18); border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+  .dws-pass-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+  .dws-input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 12px; border: 1.5px solid var(--soft-line); background: var(--input-bg); color: var(--text); font-family: inherit; font-size: 17px; font-weight: 800; letter-spacing: 0.16em; margin: 0 0 8px; }
+  .dws-input:focus { outline: none; border-color: var(--accent); }
+  .dws-err { font-size: 11.5px; font-weight: 800; color: #dc2626; line-height: 1.45; min-height: 15px; margin-bottom: 8px; word-break: keep-all; }
+  .dws-actions { display: flex; gap: 8px; }
+  .dws-actions button { flex: 1 1 50%; min-width: 0; border-radius: 12px; border: none; font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 12px 8px; cursor: pointer; }
+  .dws-cancel { background: var(--bg-soft); color: var(--text); border: 1px solid var(--line) !important; }
+  .dws-set { background: var(--accent); color: var(--accent-text); }
+  .dws-del { background: #dc2626; color: #fff; }
+  .dws-del:disabled { background: #fca5a5; color: #fff; cursor: default; }
+  .dws-hint { font-size: 10.5px; color: var(--muted); line-height: 1.55; margin: 10px 0 0; word-break: keep-all; }
+  .dp-state { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .dp-state.on { color: #059669; }
   html.simple-mode body { zoom: 1.07; }
   html.simple-mode .tier-guide, html.simple-mode #dbBadge, html.simple-mode .simple-hide, html.simple-mode .app-foot { display: none !important; }
   html.simple-mode .card { padding: 16px; }
@@ -990,7 +1019,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.14</div>
+    <div class="intro-ver">v1.3.15</div>
   </div>
 </div>
 
@@ -1009,7 +1038,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.14 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.15 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1136,6 +1165,15 @@
       <div class="set-note" id="reminderNote">알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.</div>
     </div>
 
+    <div class="card set-card" style="margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="set.delpass">🔐 삭제 비밀번호</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.delpass" onclick="openHelp(event,'set.delpass')" onkeydown="helpKey(event,'set.delpass')">?</span></div>
+      <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.delpass_note">베이스캠프를 지울 때 한 번 더 확인하는 비밀번호예요.</p>
+      <div class="set-row">
+        <div class="dp-state" id="delPassState">아직 설정 안 함</div>
+        <button type="button" class="btn" id="delPassBtn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="openDelPassModal(false)" data-i18n="btn.dp_set">설정하기</button>
+      </div>
+    </div>
+
     <div class="card set-card danger-card" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.danger">⚠️ 위험 구역</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.danger" onclick="openHelp(event,'set.danger')" onkeydown="helpKey(event,'set.danger')">?</span></div>
       <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.danger_note">계정을 지우면 되돌릴 수 없어요.</p>
@@ -1143,7 +1181,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.14
+      👑 출근왕 v1.3.15
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1513,7 +1551,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.14 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.15 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1586,6 +1624,60 @@
     </div>
     <div class="help-body" id="helpBody"></div>
     <button type="button" class="help-ok" id="helpOkBtn" onclick="closeHelp()" data-i18n="help.ok">확인</button>
+  </div>
+</div>
+
+<!-- 🗑️ 베이스캠프 삭제 안전 확인 (v1.3.15) — 삭제 비밀번호가 맞아야만 지운다 -->
+<div class="modal-bg" id="deleteWsModal" onclick="deleteWsBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dwsTitle">
+    <div class="dws-head">
+      <h2 class="dws-title" id="dwsTitle">🗑️ 베이스캠프 삭제</h2>
+      <button type="button" class="dws-close" id="dwsClose" onclick="closeDeleteWs()" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div class="dws-box">
+      <div class="dws-name" id="dwsName">베이스캠프명 : </div>
+      <div class="dws-row"><span class="k" id="dwsDateK">날짜</span><span class="v" id="dwsDate"></span></div>
+      <div class="dws-row"><span class="k" id="dwsAddrK">주소</span><span class="v" id="dwsAddr"></span></div>
+      <div class="dws-row"><span class="k" id="dwsInK">출근 인원</span><span class="v" id="dwsIn"></span></div>
+    </div>
+    <div class="dws-warn" id="dwsWarn">⚠️ 삭제하면 되돌릴 수 없습니다.</div>
+    <div id="dwsNeedPass" style="display:none;">
+      <p class="dws-hint" id="dwsNeedPassText" style="margin:0 0 10px;">삭제 비밀번호를 먼저 정해 주세요.</p>
+      <div class="dws-actions">
+        <button type="button" class="dws-cancel" id="dwsNeedCancel" onclick="closeDeleteWs()">취소</button>
+        <button type="button" class="dws-set" id="dwsSetNowBtn" onclick="openDelPassModal(true)">지금 설정하기</button>
+      </div>
+    </div>
+    <div id="dwsPassBox">
+      <label class="dws-pass-label" for="dwsPass" id="dwsPassLabel">삭제 비밀번호</label>
+      <input class="dws-input" id="dwsPass" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4~8자리 숫자" oninput="onDeleteWsPassInput()">
+      <div class="dws-err" id="dwsErr"></div>
+      <div class="dws-actions">
+        <button type="button" class="dws-cancel" id="dwsCancel" onclick="closeDeleteWs()">취소</button>
+        <button type="button" class="dws-del" id="dwsDelBtn" disabled onclick="confirmDeleteWs()">영구 삭제</button>
+      </div>
+    </div>
+    <p class="dws-hint" id="dwsHint"></p>
+  </div>
+</div>
+
+<!-- 🔐 삭제 비밀번호 설정·변경 (v1.3.15) — 계정 단위 · 해시로만 저장 -->
+<div class="modal-bg" id="delPassModal" onclick="delPassBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+    <div class="dws-head">
+      <h2 class="dws-title" id="dpTitle">🔐 삭제 비밀번호</h2>
+      <button type="button" class="dws-close" onclick="closeDelPass()" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <p class="dws-hint" id="dpDesc" style="margin:0 0 10px;"></p>
+    <label class="dws-pass-label" for="dpNew" id="dpNewLabel">새 비밀번호</label>
+    <input class="dws-input" id="dpNew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" oninput="onDelPassInput()">
+    <label class="dws-pass-label" for="dpConfirm" id="dpConfirmLabel">한 번 더 입력</label>
+    <input class="dws-input" id="dpConfirm" type="password" inputmode="numeric" autocomplete="off" maxlength="8" oninput="onDelPassInput()">
+    <div class="dws-err" id="dpErr"></div>
+    <div class="dws-actions">
+      <button type="button" class="dws-cancel" id="dpCancel" onclick="closeDelPass()">취소</button>
+      <button type="button" class="dws-set" id="dpSaveBtn" onclick="saveDelPassFromModal()">저장</button>
+    </div>
   </div>
 </div>
 
@@ -1867,6 +1959,37 @@
     "help.set.simple": ["1) 글자를 크게, 화면은 간단하게 바꿔요.\n2) 어려운 안내와 등급 안내를 숨겨요.\n3) 처음 쓰는 분께 편해요.", "1) Makes text bigger and the screen simpler.\n2) Hides detailed guides and the tier guide.\n3) Helpful for first-time users.", "1) Chữ to hơn, màn hình đơn giản hơn.\n2) Ẩn các hướng dẫn rườm rà và bảng cấp bậc.\n3) Tiện cho người mới dùng.", "1) 字号变大，界面更简单。\n2) 隐藏复杂说明和等级说明。\n3) 适合第一次使用的人。", "1) ตัวอักษรใหญ่ขึ้น หน้าจอเรียบง่ายขึ้น\n2) ซ่อนคำอธิบายที่ซับซ้อนและขั้นระดับ\n3) เหมาะกับผู้ใช้ครั้งแรก", "1) Teks lebih besar, layar lebih sederhana.\n2) Menyembunyikan panduan rumit dan panduan tingkat.\n3) Cocok untuk pengguna baru.", "1) អក្សរធំជាង អេក្រង់សាមញ្ញជាង។\n2) លាក់ការណែនាំស្មុគស្មាញ និងថ្នាក់។\n3) ស្រួលសម្រាប់អ្នកប្រើដំបូង។", "1) Matn kattaroq, ekran sodda boʻladi.\n2) Murakkab qoʻllanma va daraja boʻlimini yashiradi.\n3) Yangi foydalanuvchilar uchun qulay.", "1) Үсэг томорч, дэлгэц энгийн болно.\n2) Нарийн заавар, шатын мэдээллийг нууна.\n3) Анх хэрэглэгчдэд тохиромжтой.", "1) अक्षर ठूलो र स्क्रिन सरल हुन्छ।\n2) जटिल निर्देशन र स्तर विवरण लुकाउँछ।\n3) पहिलो पटक प्रयोग गर्नेलाई सजिलो।"],
     "help.set.haptic": ["1) QR을 찍었을 때 진동·소리로 알려줘요.\n2) 성공·실패를 손에 쥔 폰으로 바로 확인해요.", "1) Vibrates and beeps when a QR is scanned.\n2) You feel success or failure right in your hand.", "1) Rung và kêu khi quét QR.\n2) Biết ngay thành công hay lỗi trong tay.", "1) 扫描QR时用震动和声音提示。\n2) 成功或失败可立刻在手机上感知。", "1) สั่นและมีเสียงเมื่อสแกน QR\n2) รู้ทันทีว่าสำเร็จหรือผิดพลาดจากมือถือ", "1) Bergetar dan berbunyi saat QR dipindai.\n2) Langsung terasa di tangan berhasil atau gagal.", "1) ញ័រ និងបន្លឺសំឡេង ពេលស្កេន QR។\n2) ដឹងភ្លាមជោគជ័យ ឬបរាជ័យក្នុងដៃ។", "1) QR skanerlanganda titraydi va ovoz beradi.\n2) Muvaffaqiyat yoki xatoni qoʻldagi telefonda darhol bilasiz.", "1) QR уншуулахад чичрэж, дуугарна.\n2) Амжилт эсвэл алдааг гар дээрх утсаар шууд мэднэ.", "1) QR स्क्यान गर्दा कम्पन र आवाज हुन्छ।\n2) सफल वा असफल तुरुन्तै हातको फोनले थाहा हुन्छ।"],
     "help.set.reminder": ["1) 정한 시간에 출근 알림을 보내요.\n2) 켜 두면 잊지 않고 챙길 수 있어요.\n3) 끄면 알림이 오지 않아요.", "1) Sends a check-in reminder at the time you set.\n2) Keep it on so you don't forget.\n3) Turn it off and no reminder comes.", "1) Gửi nhắc vào ca theo giờ bạn đặt.\n2) Bật để không quên.\n3) Tắt thì sẽ không nhắc.", "1) 在设定时间发送上班提醒。\n2) 开着就不会忘记。\n3) 关掉就不会提醒。", "1) ส่งเตือนเข้างานตามเวลาที่ตั้ง\n2) เปิดไว้จะไม่ลืม\n3) ปิดแล้วจะไม่มีการเตือน", "1) Mengirim pengingat masuk pada jam yang diatur.\n2) Biarkan aktif agar tidak lupa.\n3) Jika dimatikan, tidak ada pengingat.", "1) ផ្ញើការរំលឹកចូលតាមម៉ោងកំណត់។\n2) បើកទុក នឹងមិនបំភ្លេច។\n3) បិទ នោះនឹងគ្មានការរំលឹក។", "1) Belgilangan vaqtda kirish eslatmasini yuboradi.\n2) Yoniq tursa, esdan chiqmaydi.\n3) Oʻchirsangiz, eslatma kelmaydi.", "1) Тогтоосон цагт ирцийн сануулга илгээнэ.\n2) Асаалттай байвал мартагдахгүй.\n3) Унтраавал сануулга ирэхгүй.", "1) तोकेको समयमा हाजिरी सम्झाउनी पठाउँछ।\n2) खुला राखे बिर्सिँदैन।\n3) बन्द गरे सम्झाउनी आउँदैन।"],
+    // ══ v1.3.15 — 삭제 비밀번호(계정 단위) + 베이스캠프 2단계 안전 삭제 ══
+    "set.delpass": ["🔐 삭제 비밀번호", "🔐 Delete password", "🔐 Mật khẩu xóa", "🔐 删除密码", "🔐 รหัสผ่านลบ", "🔐 Kata sandi hapus", "🔐 ពាក្យសម្ងាត់លុប", "🔐 Oʻchirish paroli", "🔐 Устгах нууц үг", "🔐 मेट्ने पासवर्ड"],
+    "set.delpass_note": ["베이스캠프를 지울 때 한 번 더 확인하는 비밀번호예요. 이 계정에 하나만 정해 두고 다른 기기에서도 함께 씁니다. 잊으면 새로 정할 수 있어요.", "An extra password asked when you delete a base camp. One per account, shared across your devices. If you forget it, you can set a new one.", "Mật khẩu hỏi thêm khi xóa base camp. Mỗi tài khoản một mật khẩu, dùng chung trên các thiết bị. Quên thì có thể đặt lại.", "删除营地时再确认一次的密码。每个账号只设一个，换设备也通用。忘记可以重新设置。", "รหัสที่ถามอีกครั้งเมื่อลบแคมป์ ตั้งไว้หนึ่งรหัสต่อบัญชี ใช้ได้ทุกเครื่อง ถ้าลืมสามารถตั้งใหม่ได้", "Kata sandi tambahan saat menghapus base camp. Satu per akun dan berlaku di semua perangkat. Jika lupa bisa diatur ulang.", "ពាក្យសម្ងាត់សួរម្តងទៀតពេលលុបជំរុំ។ មួយសម្រាប់គណនី ប្រើបានគ្រប់ឧបករណ៍។ បើភ្លេច អាចកំណត់ថ្មីបាន។", "Lagerni oʻchirishda yana soʻraladigan parol. Har hisob uchun bitta, barcha qurilmalarda amal qiladi. Esdan chiqsa, yangisini oʻrnatish mumkin.", "Бааз устгах үед дахин асуух нууц үг. Бүртгэлд нэг л байх бөгөөд бүх төхөөрөмжид хүчинтэй. Мартвал шинээр тогтоож болно.", "क्याम्प मेट्दा फेरि सोधिने पासवर्ड। खातामा एउटै, सबै यन्त्रमा चल्छ। बिर्सिए नयाँ सेट गर्न सकिन्छ।"],
+    "set.delpass_on": ["✅ 설정됨 · 캠프를 지울 때 입력해요", "✅ Set · asked when deleting a camp", "✅ Đã đặt · hỏi khi xóa camp", "✅ 已设置 · 删除营地时输入", "✅ ตั้งแล้ว · ต้องกรอกเมื่อลบแคมป์", "✅ Sudah diatur · diminta saat menghapus camp", "✅ កំណត់រួច · ត្រូវបញ្ចូលពេលលុបជំរុំ", "✅ Oʻrnatilgan · lagerni oʻchirishda soʻraladi", "✅ Тогтоосон · бааз устгахад асууна", "✅ सेट भयो · क्याम्प मेट्दा सोधिन्छ"],
+    "set.delpass_off": ["아직 설정 안 함 · 캠프를 지울 수 없어요", "Not set · camps cannot be deleted", "Chưa đặt · không thể xóa camp", "尚未设置 · 无法删除营地", "ยังไม่ตั้ง · ลบแคมป์ไม่ได้", "Belum diatur · camp tidak bisa dihapus", "មិនទាន់កំណត់ · មិនអាចលុបជំរុំ", "Oʻrnatilmagan · lagerni oʻchirib boʻlmaydi", "Тогтоогоогүй · бааз устгах боломжгүй", "सेट भएको छैन · क्याम्प मेट्न सकिँदैन"],
+    "btn.dp_set": ["설정하기", "Set", "Đặt", "设置", "ตั้งค่า", "Atur", "កំណត់", "Oʻrnatish", "Тогтоох", "सेट गर्नु"],
+    "btn.dp_change": ["변경하기", "Change", "Đổi", "修改", "เปลี่ยน", "Ubah", "ប្តូរ", "Oʻzgartirish", "Солих", "बदल्नु"],
+    "dp.title": ["삭제 비밀번호", "Delete password", "Mật khẩu xóa", "删除密码", "รหัสผ่านลบ", "Kata sandi hapus", "ពាក្យសម្ងាត់លុប", "Oʻchirish paroli", "Устгах нууц үг", "मेट्ने पासवर्ड"],
+    "dp.desc": ["캠프를 지울 때 입력할 비밀번호를 정해 주세요. 4~8자리 숫자를 권장해요.", "Choose the password you type when deleting a camp. 4–8 digits is recommended.", "Chọn mật khẩu để nhập khi xóa camp. Nên dùng 4–8 chữ số.", "请设置删除营地时输入的密码，建议4~8位数字。", "ตั้งรหัสที่จะกรอกเมื่อลบแคมป์ แนะนำ 4–8 หลัก", "Tentukan kata sandi yang diketik saat menghapus camp. Disarankan 4–8 digit.", "កំណត់ពាក្យសម្ងាត់ដែលត្រូវបញ្ចូលពេលលុបជំរុំ។ ណែនាំ 4–8 ខ្ទង់។", "Lagerni oʻchirishda kiritiladigan parolni tanlang. 4–8 raqam tavsiya etiladi.", "Бааз устгах үед оруулах нууц үгээ тогтооно уу. 4–8 орон тоо зөвлөнө.", "क्याम्प मेट्दा हाल्ने पासवर्ड चुन्नुहोस्। 4–8 अंक सिफारिस गरिन्छ।"],
+    "dp.new": ["새 비밀번호", "New password", "Mật khẩu mới", "新密码", "รหัสใหม่", "Kata sandi baru", "ពាក្យសម្ងាត់ថ្មី", "Yangi parol", "Шинэ нууц үг", "नयाँ पासवर्ड"],
+    "dp.confirm": ["한 번 더 입력", "Type it again", "Nhập lại", "再输入一次", "กรอกอีกครั้ง", "Ketik sekali lagi", "បញ្ចូលម្តងទៀត", "Yana bir marta kiriting", "Дахин оруулна уу", "फेरि हाल्नुहोस्"],
+    "dp.save": ["저장", "Save", "Lưu", "保存", "บันทึก", "Simpan", "រក្សាទុក", "Saqlash", "Хадгалах", "सुरक्षित"],
+    "dp.err_len": ["비밀번호는 4~8자리 숫자로 정해 주세요.", "Use 4–8 digits.", "Hãy dùng 4–8 chữ số.", "请使用4~8位数字。", "ใช้ตัวเลข 4–8 หลัก", "Gunakan 4–8 digit angka.", "សូមប្រើលេខ 4–8 ខ្ទង់។", "4–8 raqamdan foydalaning.", "4–8 орон тоо ашиглана уу.", "4–8 अंक प्रयोग गर्नुहोस्।"],
+    "dp.err_match": ["두 번 입력한 비밀번호가 서로 달라요.", "The two passwords do not match.", "Hai lần nhập không giống nhau.", "两次输入不一致。", "รหัสที่กรอกสองครั้งไม่ตรงกัน", "Dua kata sandi tidak sama.", "ពាក្យសម្ងាត់ពីរដងមិនដូចគ្នា។", "Ikki marta kiritilgan parol mos kelmadi.", "Хоёр удаагийн нууц үг таарахгүй байна.", "दुई पटक हालेको पासवर्ड मिलेन।"],
+    "dp.saved": ["삭제 비밀번호를 저장했어요.", "Delete password saved.", "Đã lưu mật khẩu xóa.", "已保存删除密码。", "บันทึกรหัสผ่านลบแล้ว", "Kata sandi hapus tersimpan.", "បានរក្សាទុកពាក្យសម្ងាត់លុប។", "Oʻchirish paroli saqlandi.", "Устгах нууц үг хадгалагдлаа.", "मेट्ने पासवर्ड सुरक्षित भयो।"],
+    "dp.err_save": ["삭제 비밀번호를 저장하지 못했어요. 다시 시도해 주세요.", "Could not save the delete password. Please try again.", "Không lưu được mật khẩu xóa. Hãy thử lại.", "未能保存删除密码，请重试。", "บันทึกรหัสผ่านลบไม่ได้ กรุณาลองอีกครั้ง", "Gagal menyimpan kata sandi hapus. Coba lagi.", "រក្សាទុកពាក្យសម្ងាត់លុបមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Oʻchirish parolini saqlab boʻlmadi. Qayta urinib koʻring.", "Устгах нууц үгийг хадгалж чадсангүй. Дахин оролдоно уу.", "मेट्ने पासवर्ड सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"],
+    "delws.title": ["베이스캠프 삭제", "Delete base camp", "Xóa base camp", "删除营地", "ลบแคมป์", "Hapus base camp", "លុបជំរុំ", "Lagerni oʻchirish", "Бааз устгах", "क्याम्प मेट्ने"],
+    "delws.warn": ["삭제하면 되돌릴 수 없습니다. 이 캠프의 출근 기록과 출근 등록도 함께 지워져요.", "This cannot be undone. The camp's attendance records and registrations are deleted too.", "Không thể hoàn tác. Lịch sử chấm công và đăng ký của camp này cũng bị xóa.", "删除后无法恢复。该营地的出勤记录和登记也会一并删除。", "ลบแล้วกู้คืนไม่ได้ ประวัติเข้างานและการลงทะเบียนของแคมป์นี้จะถูกลบด้วย", "Tidak bisa dibatalkan. Catatan absensi dan pendaftaran camp ini ikut terhapus.", "លុបហើយមិនអាចត្រឡប់វិញ។ កំណត់ត្រាវត្តមាន និងការចុះឈ្មោះរបស់ជំរុំនេះក៏លុបជាមួយ។", "Bu amalni qaytarib boʻlmaydi. Lagerning davomat yozuvlari va roʻyxatlari ham oʻchadi.", "Устгасны дараа буцаах боломжгүй. Энэ баазын ирц, бүртгэл хамт устана.", "मेटेपछि फर्काउन सकिँदैन। यो क्याम्पको हाजिरी र दर्ता पनि मेटिन्छ।"],
+    "delws.in_now": ["출근 인원", "Checked in", "Đang làm", "出勤人数", "เข้างานแล้ว", "Sedang bekerja", "កំពុងធ្វើការ", "Ishda", "Ажиллаж байна", "काममा"],
+    "delws.people": ["{n}명", "{n}", "{n} người", "{n}人", "{n} คน", "{n} orang", "{n} នាក់", "{n} kishi", "{n} хүн", "{n} जना"],
+    "delws.no_pass": ["삭제 비밀번호를 먼저 정해 주세요. 정하고 나면 바로 이어서 삭제할 수 있어요.", "Set a delete password first. Once it is set you can go straight on and delete.", "Hãy đặt mật khẩu xóa trước. Đặt xong là xóa tiếp được ngay.", "请先设置删除密码。设置后可直接继续删除。", "ตั้งรหัสผ่านลบก่อน เมื่อตั้งแล้วจะลบต่อได้ทันที", "Atur kata sandi hapus dulu. Setelah diatur, penghapusan bisa dilanjutkan.", "សូមកំណត់ពាក្យសម្ងាត់លុបជាមុន។ កំណត់រួចហើយអាចលុបបន្តបាន។", "Avval oʻchirish parolini oʻrnating. Oʻrnatilgach, oʻchirishni davom ettirish mumkin.", "Эхлээд устгах нууц үгээ тогтооно уу. Тогтоосны дараа шууд устгаж болно.", "पहिले मेट्ने पासवर्ड सेट गर्नुहोस्। सेट भएपछि तुरुन्तै मेट्न सकिन्छ।"],
+    "btn.dp_setup_now": ["지금 설정하기", "Set it now", "Đặt ngay", "立即设置", "ตั้งเลย", "Atur sekarang", "កំណត់ឥឡូវ", "Hozir oʻrnatish", "Одоо тогтоох", "अहिले सेट गर्नु"],
+    "delws.pass_label": ["삭제 비밀번호", "Delete password", "Mật khẩu xóa", "删除密码", "รหัสผ่านลบ", "Kata sandi hapus", "ពាក្យសម្ងាត់លុប", "Oʻchirish paroli", "Устгах нууц үг", "मेट्ने पासवर्ड"],
+    "delws.pass_ph": ["4~8자리 숫자", "4–8 digits", "4–8 chữ số", "4~8位数字", "4–8 หลัก", "4–8 digit", "4–8 ខ្ទង់", "4–8 raqam", "4–8 орон", "4–8 अंक"],
+    "btn.delete_forever": ["영구 삭제", "Delete permanently", "Xóa vĩnh viễn", "永久删除", "ลบถาวร", "Hapus permanen", "លុបជាអចិន្ត្រៃយ៍", "Butunlay oʻchirish", "Бүрмөсөн устгах", "स्थायी रूपमा मेट्नु"],
+    "delws.wrong": ["비밀번호가 맞지 않아요. 캠프는 그대로 있어요. (남은 시도 {n}번)", "Wrong password. The camp is still here. ({n} tries left)", "Mật khẩu không đúng. Camp vẫn còn. (Còn {n} lần)", "密码不正确，营地仍然存在。(还剩{n}次)", "รหัสไม่ถูกต้อง แคมป์ยังอยู่ (เหลือ {n} ครั้ง)", "Kata sandi salah. Camp tetap ada. (Sisa {n} kali)", "ពាក្យសម្ងាត់មិនត្រូវ។ ជំរុំនៅដដែល។ (នៅសល់ {n} ដង)", "Parol notoʻgʻri. Lager joyida qoldi. ({n} urinish qoldi)", "Нууц үг буруу. Бааз хэвээрээ. ({n} оролдлого үлдлээ)", "पासवर्ड मिलेन। क्याम्प यथावत् छ। ({n} प्रयास बाँकी)"],
+    "delws.wrong_many": ["비밀번호가 여러 번 맞지 않았어요. 캠프는 그대로 있어요. 잊었다면 설정에서 새로 정해 주세요.", "Wrong password several times. The camp is still here. If you forgot it, set a new one in Settings.", "Sai mật khẩu nhiều lần. Camp vẫn còn. Nếu quên, hãy đặt lại trong Cài đặt.", "多次输入错误，营地仍然存在。忘记可在设置中重新设置。", "กรอกรหัสผิดหลายครั้ง แคมป์ยังอยู่ ถ้าลืมให้ตั้งใหม่ในการตั้งค่า", "Kata sandi salah berkali-kali. Camp tetap ada. Jika lupa, atur ulang di Pengaturan.", "ខុសច្រើនដង។ ជំរុំនៅដដែល។ បើភ្លេច សូមកំណត់ថ្មីក្នុងការកំណត់។", "Parol bir necha marta notoʻgʻri kiritildi. Lager joyida. Esdan chiqsa, sozlamalarda yangilang.", "Нууц үг хэд хэдэн удаа буруу орлоо. Бааз хэвээрээ. Мартсан бол тохиргоонд шинэчилнэ үү.", "धेरै पटक पासवर्ड मिलेन। क्याम्प यथावत् छ। बिर्सिए सेटिङमा नयाँ सेट गर्नुहोस्।"],
+    "delws.empty": ["삭제 비밀번호를 입력해 주세요.", "Enter the delete password.", "Hãy nhập mật khẩu xóa.", "请输入删除密码。", "กรอกรหัสผ่านลบ", "Masukkan kata sandi hapus.", "សូមបញ្ចូលពាក្យសម្ងាត់លុប។", "Oʻchirish parolini kiriting.", "Устгах нууц үгээ оруулна уу.", "मेट्ने पासवर्ड हाल्नुहोस्।"],
+    "delws.done": ["베이스캠프를 삭제했어요.", "Base camp deleted.", "Đã xóa base camp.", "已删除营地。", "ลบแคมป์แล้ว", "Base camp dihapus.", "បានលុបជំរុំហើយ។", "Lager oʻchirildi.", "Бааз устгагдлаа.", "क्याम्प मेटियो।"],
+    "delws.pass_hint": ["비밀번호를 잊었다면 ⚙ 설정 → 🔐 삭제 비밀번호에서 새로 정할 수 있어요.", "Forgot it? Set a new one in ⚙ Settings → 🔐 Delete password.", "Quên mật khẩu? Đặt lại ở ⚙ Cài đặt → 🔐 Mật khẩu xóa.", "忘记密码？在 ⚙ 设置 → 🔐 删除密码 重新设置。", "ลืมรหัส? ตั้งใหม่ได้ที่ ⚙ ตั้งค่า → 🔐 รหัสผ่านลบ", "Lupa? Atur ulang di ⚙ Pengaturan → 🔐 Kata sandi hapus.", "ភ្លេច? កំណត់ថ្មីនៅ ⚙ ការកំណត់ → 🔐 ពាក្យសម្ងាត់លុប", "Esdan chiqdimu? ⚙ Sozlamalar → 🔐 Oʻchirish parolida yangilang.", "Мартсан уу? ⚙ Тохиргоо → 🔐 Устгах нууц үг дээр шинэчилнэ үү.", "बिर्सनुभयो? ⚙ सेटिङ → 🔐 मेट्ने पासवर्ड मा नयाँ सेट गर्नुहोस्।"],
+    "help.set.delpass": ["1) 캠프를 지울 때 물어보는 비밀번호를 정해요.\n2) 맞아야만 삭제할 수 있어 실수로 지우는 일을 막아요.\n3) 잊었다면 여기서 새로 정하면 돼요.", "1) Set the password asked when you delete a camp.\n2) Deleting works only with the right password, so a slip cannot erase a camp.\n3) If you forget it, set a new one here.", "1) Đặt mật khẩu được hỏi khi xóa camp.\n2) Chỉ đúng mật khẩu mới xóa được nên không sợ xóa nhầm.\n3) Nếu quên, hãy đặt lại tại đây.", "1) 设置删除营地时询问的密码。\n2) 只有密码正确才能删除，避免误删。\n3) 忘记可在这里重新设置。", "1) ตั้งรหัสที่ถามเมื่อลบแคมป์\n2) ต้องถูกต้องจึงจะลบได้ ป้องกันการลบพลาด\n3) ถ้าลืม ตั้งใหม่ได้ที่นี่", "1) Atur kata sandi yang ditanyakan saat menghapus camp.\n2) Hanya kata sandi yang benar bisa menghapus, jadi tidak terhapus tanpa sengaja.\n3) Jika lupa, atur ulang di sini.", "1) កំណត់ពាក្យសម្ងាត់ដែលសួរពេលលុបជំរុំ។\n2) ត្រូវតែត្រូវទើបលុបបាន ការពារការលុបដោយអចេតនា។\n3) បើភ្លេច កំណត់ថ្មីនៅទីនេះ។", "1) Lager oʻchirishda soʻraladigan parolni belgilang.\n2) Toʻgʻri parol bilangina oʻchiriladi, bexosdan oʻchirib yuborishdan saqlaydi.\n3) Esdan chiqsa, shu yerda yangilang.", "1) Бааз устгахад асуух нууц үгээ тогтооно.\n2) Зөв нууц үгээр л устгагдах тул санамсаргүй устгалаас хамгаална.\n3) Мартвал энд шинээр тогтооно.", "1) क्याम्प मेट्दा सोधिने पासवर्ड सेट गर्नुहोस्।\n2) सही पासवर्डले मात्र मेटिन्छ, बेवास्ताले मेटिनबाट जोगाउँछ।\n3) बिर्सिए यहीँ नयाँ सेट गर्नुहोस्।"],
     "help.set.danger": ["1) 회원 탈퇴는 계정과 기록을 지워요.\n2) 한 번 지우면 되돌릴 수 없어요.\n3) 탈퇴 전에 월 정산서를 먼저 내려받아 두세요.", "1) Withdrawal deletes your account and records.\n2) Once deleted, it cannot be undone.\n3) Download your monthly report before you leave.", "1) Xóa tài khoản sẽ xóa tài khoản và dữ liệu.\n2) Đã xóa thì không thể hoàn tác.\n3) Hãy tải báo cáo tháng trước khi rời đi.", "1) 注销会删除账号和记录。\n2) 一旦删除无法恢复。\n3) 注销前请先下载月度结算书。", "1) การลบบัญชีจะลบบัญชีและข้อมูล\n2) ลบแล้วกู้คืนไม่ได้\n3) ดาวน์โหลดใบสรุปรายเดือนก่อนออก", "1) Menghapus akun menghapus akun dan data.\n2) Sekali dihapus tidak bisa dikembalikan.\n3) Unduh laporan bulanan sebelum keluar.", "1) លុបគណនី នឹងលុបគណនី និងទិន្នន័យ។\n2) លុបហើយ មិនអាចត្រឡប់វិញ។\n3) ទាញយករបាយការណ៍ខែ មុនពេលចាកចេញ។", "1) Hisobni oʻchirish hisob va yozuvlarni oʻchiradi.\n2) Bir marta oʻchirilsa, qaytarib boʻlmaydi.\n3) Ketishdan oldin oylik hisobotni yuklab oling.", "1) Бүртгэл устгах нь бүртгэл, бичлэгийг устгана.\n2) Нэг удаа устгавал буцаах боломжгүй.\n3) Явахаасаа өмнө сарын тайлангаа татаж авна уу.", "1) खाता हटाउँदा खाता र अभिलेख मेटिन्छ।\n2) एकचोटि मेटिए फर्काउन सकिँदैन।\n3) जानुअघि मासिक प्रतिवेदन डाउनलोड गर्नुहोस्।"],
   };
 
@@ -1914,6 +2037,9 @@
     applyHeroTitle();
     if (isAvatarPickerOpen()) renderAvatarPicker();
     if (isHelpOpen()) renderHelp();
+    try { paintDelPassRow(); } catch (e) {}
+    if (isDeleteWsOpen()) renderDeleteWsModal();
+    if (isDelPassOpen()) renderDelPassModal();
   }
   function setLang(code) {
     if (!LANG_LIST.some(l => l.code === code)) code = "ko";
@@ -1976,6 +2102,7 @@
   function applySettings() {
     const s = getSettings();
     applyTheme(s.theme);
+    try { paintDelPassRow(); } catch (e) {}
     document.documentElement.classList.toggle("simple-mode", !!s.simple);
     paintThemeGrid(s.theme);
     setSwitch("swSimple", s.simple);
@@ -2483,8 +2610,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.14 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.14 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.15 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.15 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -3174,7 +3301,7 @@
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "defaultPayRates"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "defaultPayRates", "delPassHash"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -3932,9 +4059,202 @@
     showToast(gps ? "워크스페이스 + GPS + 일일 QR 생성 완료!" : "워크스페이스 + 일일 QR 생성 완료!");
   }
 
-  function deleteWorkspace(id) {
-    const target = getWorkspaces().find(w => w.id === id);
-    if (target && wsClosingOf(target)) { showToast("마감된 현장이에요. 마감을 취소한 뒤 삭제해 주세요.", "err"); return; }
+  // ═══════════════════════════════════════════════════════════
+  //  🔐 삭제 비밀번호 (v1.3.15) — 계정 단위 · SHA-256 해시로만 저장
+  //  · 기기: localStorage king_del_pass{계정키:해시} + king_user.delPassHash
+  //  · 공용 DB: king_users.profile jsonb 안에 그대로 (스키마 변경 없음)
+  //  · 원문은 어디에도 저장하지 않는다
+  // ═══════════════════════════════════════════════════════════
+  const DELPASS_KEY = "king_del_pass";
+  const DELPASS_MIN = 4;
+  const DELPASS_MAX = 8;
+  function delPassDigits(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, "").slice(0, DELPASS_MAX); }
+  async function delPassHashOf(pass) {
+    const k = userKeyOf(getUser()) || "guest";
+    const h = await sha256Hex("KING_DELPASS:" + k + ":" + String(pass || ""));
+    return h || "";
+  }
+  function getDelPassHash() {
+    const u = getUser();
+    if (u && u.delPassHash) return String(u.delPassHash);
+    const k = userKeyOf(u);
+    if (!k) return "";
+    try { const m = JSON.parse(localStorage.getItem(DELPASS_KEY) || "{}") || {}; return m[k] ? String(m[k]) : ""; } catch (e) { return ""; }
+  }
+  function hasDelPass() { return !!getDelPassHash(); }
+  async function saveDelPass(pass) {
+    const h = await delPassHashOf(pass);
+    if (!h) return false;
+    const u = getUser();
+    const k = userKeyOf(u) || "guest";
+    try { const m = JSON.parse(localStorage.getItem(DELPASS_KEY) || "{}") || {}; m[k] = h; localStorage.setItem(DELPASS_KEY, JSON.stringify(m)); } catch (e) {}
+    if (u) {
+      u.delPassHash = h;
+      try { localStorage.setItem("king_user", JSON.stringify(u)); } catch (e) {}
+      dbSaveUser(u);   // king_users.profile jsonb 안에 함께 저장
+    }
+    return true;
+  }
+  async function verifyDelPass(pass) {
+    const h = getDelPassHash();
+    if (!h) return false;
+    const c = await delPassHashOf(pass);
+    return !!c && c === h;
+  }
+  function paintDelPassRow() {
+    const state = document.getElementById("delPassState");
+    const btn = document.getElementById("delPassBtn");
+    const on = hasDelPass();
+    if (state) { state.textContent = on ? t("set.delpass_on") : t("set.delpass_off"); state.className = "dp-state" + (on ? " on" : ""); }
+    if (btn) btn.textContent = on ? t("btn.dp_change") : t("btn.dp_set");
+  }
+
+  // ── 삭제 비밀번호 설정·변경 모달 ──
+  let delPassFromDelete = false;
+  function isDelPassOpen() { const m = document.getElementById("delPassModal"); return !!(m && m.classList.contains("open")); }
+  function isDeleteWsOpen() { const m = document.getElementById("deleteWsModal"); return !!(m && m.classList.contains("open")); }
+  function renderDelPassModal() {
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("dpTitle", "🔐 " + t("dp.title"));
+    set("dpDesc", t("dp.desc"));
+    set("dpNewLabel", t("dp.new"));
+    set("dpConfirmLabel", t("dp.confirm"));
+    set("dpSaveBtn", t("dp.save"));
+    set("dpCancel", t("btn.cancel"));
+  }
+  function openDelPassModal(fromDelete) {
+    delPassFromDelete = !!fromDelete;
+    const m = document.getElementById("delPassModal");
+    if (!m) return;
+    renderDelPassModal();
+    const a = document.getElementById("dpNew"); const b = document.getElementById("dpConfirm");
+    if (a) { a.value = ""; a.type = "password"; }
+    if (b) { b.value = ""; b.type = "password"; }
+    const err = document.getElementById("dpErr"); if (err) err.textContent = "";
+    m.classList.add("open");
+    setTimeout(() => { const el = document.getElementById("dpNew"); if (el) { try { el.focus(); } catch (e) {} } }, 160);
+  }
+  function closeDelPass() {
+    const m = document.getElementById("delPassModal");
+    if (m) m.classList.remove("open");
+    delPassFromDelete = false;
+  }
+  function delPassBackdrop(e) { if (e && e.target && e.target.id === "delPassModal") closeDelPass(); }
+  function onDelPassInput() {
+    ["dpNew", "dpConfirm"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { const v = delPassDigits(el.value); if (el.value !== v) el.value = v; }
+    });
+    const err = document.getElementById("dpErr"); if (err) err.textContent = "";
+  }
+  async function saveDelPassFromModal() {
+    const a = delPassDigits((document.getElementById("dpNew") || {}).value);
+    const b = delPassDigits((document.getElementById("dpConfirm") || {}).value);
+    const err = document.getElementById("dpErr");
+    if (a.length < DELPASS_MIN) { if (err) err.textContent = t("dp.err_len"); return; }
+    if (a !== b) { if (err) err.textContent = t("dp.err_match"); return; }
+    const ok = await saveDelPass(a);
+    if (!ok) { if (err) err.textContent = t("dp.err_save"); return; }
+    paintDelPassRow();
+    showToast(t("dp.saved"));
+    const back = delPassFromDelete;
+    closeDelPass();
+    // 캠프 삭제 중에 설정했다면 그대로 삭제 확인으로 이어진다
+    if (back && deleteWsId) {
+      renderDeleteWsModal();
+      const inp = document.getElementById("dwsPass");
+      if (inp) { try { inp.focus(); } catch (e) {} }
+    }
+  }
+
+  // ── 베이스캠프 삭제 안전 확인 모달 ──
+  let deleteWsId = null;
+  let deleteWsFails = 0;
+  function openDeleteWsModal(id) {
+    const ws = getWorkspaces().find(w => w.id === id);
+    if (!ws) return;
+    if (wsClosingOf(ws)) { showToast("마감된 현장이에요. 마감을 취소한 뒤 삭제해 주세요.", "err"); return; }
+    deleteWsId = id;
+    deleteWsFails = 0;
+    renderDeleteWsModal();
+    const m = document.getElementById("deleteWsModal");
+    if (m) m.classList.add("open");
+    setTimeout(() => {
+      const el = document.getElementById(hasDelPass() ? "dwsPass" : "dwsSetNowBtn");
+      if (el) { try { el.focus(); } catch (e) {} }
+    }, 160);
+  }
+  function renderDeleteWsModal() {
+    const ws = getWorkspaces().find(w => w.id === deleteWsId);
+    if (!ws) { closeDeleteWs(); return; }
+    const inNow = campInCount(ws);
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("dwsTitle", "🗑️ " + t("delws.title"));
+    set("dwsName", campNameLabel(ws.name));
+    set("dwsDateK", t("create.date"));
+    set("dwsDate", ws.date || "-");
+    set("dwsAddrK", t("col.addr"));
+    set("dwsAddr", shortAddrOfCamp(ws) || t("camps.none"));
+    set("dwsInK", t("delws.in_now"));
+    set("dwsIn", t("delws.people", { n: inNow }));
+    set("dwsWarn", "⚠️ " + t("delws.warn"));
+    const need = !hasDelPass();
+    set("dwsNeedPassText", t("delws.no_pass"));
+    set("dwsSetNowBtn", t("btn.dp_setup_now"));
+    set("dwsNeedCancel", t("btn.cancel"));
+    set("dwsPassLabel", t("delws.pass_label"));
+    set("dwsCancel", t("btn.cancel"));
+    set("dwsDelBtn", t("btn.delete_forever"));
+    set("dwsHint", need ? "" : t("delws.pass_hint"));
+    set("dwsErr", "");
+    const np = document.getElementById("dwsNeedPass"); if (np) np.style.display = need ? "block" : "none";
+    const pb = document.getElementById("dwsPassBox"); if (pb) pb.style.display = need ? "none" : "block";
+    const inp = document.getElementById("dwsPass"); if (inp) { inp.value = ""; inp.placeholder = t("delws.pass_ph"); }
+    setDeleteWsBtn(false);
+  }
+  function setDeleteWsBtn(on) { const b = document.getElementById("dwsDelBtn"); if (b) b.disabled = !on; }
+  function onDeleteWsPassInput() {
+    const inp = document.getElementById("dwsPass");
+    if (!inp) return;
+    const v = delPassDigits(inp.value);
+    if (inp.value !== v) inp.value = v;
+    const err = document.getElementById("dwsErr"); if (err) err.textContent = "";
+    setDeleteWsBtn(v.length >= DELPASS_MIN);
+  }
+  function closeDeleteWs() {
+    const m = document.getElementById("deleteWsModal");
+    if (m) m.classList.remove("open");
+    deleteWsId = null;
+    deleteWsFails = 0;
+  }
+  function deleteWsBackdrop(e) { if (e && e.target && e.target.id === "deleteWsModal") closeDeleteWs(); }
+  async function confirmDeleteWs() {
+    const ws = getWorkspaces().find(w => w.id === deleteWsId);
+    if (!ws) { closeDeleteWs(); return; }
+    if (!hasDelPass()) { renderDeleteWsModal(); return; }
+    const inp = document.getElementById("dwsPass");
+    const err = document.getElementById("dwsErr");
+    const pass = delPassDigits((inp || {}).value);
+    setDeleteWsBtn(false);
+    if (pass.length < DELPASS_MIN) { if (err) err.textContent = t("delws.empty"); return; }
+    const ok = await verifyDelPass(pass);
+    if (!ok) {
+      // 틀리면 절대 지우지 않는다 — 입력만 비우고 남은 시도를 알린다
+      deleteWsFails += 1;
+      const left = Math.max(0, 5 - deleteWsFails);
+      if (err) err.textContent = left > 0 ? t("delws.wrong", { n: left }) : t("delws.wrong_many");
+      if (inp) { inp.value = ""; try { inp.focus(); } catch (e) {} }
+      try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+      setDeleteWsBtn(false);
+      return;
+    }
+    const id = deleteWsId;
+    closeDeleteWs();
+    performDeleteWorkspace(id);
+    showToast(t("delws.done"));
+  }
+  // 실제 삭제는 삭제 비밀번호가 맞은 뒤에만 부른다
+  function performDeleteWorkspace(id) {
     const list = getWorkspaces().filter(w => w.id !== id);
     saveWorkspaces(list);
     saveLogs(getLogs().filter(l => l.wsId !== id));
@@ -3942,8 +4262,9 @@
     dbDeleteWorkspace(id);
     renderWorkspaces();
     renderAdminPaySummary();
-    showToast("워크스페이스를 삭제했어요.");
   }
+  // 캠프 카드의 `삭제` 버튼 → 먼저 안전 확인 모달을 연다
+  function deleteWorkspace(id) { openDeleteWsModal(id); }
 
   function showQr(id) {
     const ws = getWorkspaces().find(w => w.id === id);
@@ -4153,6 +4474,19 @@
   }
 
   // 📁 캠프 현황 · 현장별 하루 실시간 출근 인원 (출근 중 / 퇴근 완료 / 대기)
+  // 캠프 카드의 `출근 {a}명` 과 같은 기준 — 출근 기록 인원 + 출근 확정된 등록 인원
+  function campInCount(w) {
+    if (!w) return 0;
+    const logs = getLogs().filter(l => (l.wsId && l.wsId === w.id) || (!l.wsId && l.date === w.date && l.wsName === w.name));
+    const keyOf = l => dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""));
+    const seen = new Set();
+    logs.filter(l => l.mode === "출근").forEach(l => seen.add(keyOf(l)));
+    const confirmed = getPreRegs().filter(r => r.wsId === w.id)
+      .filter(r => !seen.has(dg(r.userPhone) || ("nm:" + (r.userName || r.name || ""))))
+      .filter(r => !!r.confirmed).length;
+    return seen.size + confirmed;
+  }
+
   function campRosterHtml(w) {
     const logs = getLogs().filter(l => (l.wsId && l.wsId === w.id) || (!l.wsId && l.date === w.date && l.wsName === w.name));
     const outMap = {};
@@ -5158,6 +5492,8 @@
   document.addEventListener("keydown", e => {
     if (!e) return;
     if (e.key !== "Escape") return;
+    if (isDelPassOpen()) { closeDelPass(); return; }
+    if (isDeleteWsOpen()) { closeDeleteWs(); return; }
     if (isHelpOpen()) { closeHelp(); return; }
     if (isAvatarPickerOpen()) closeAvatarPicker();
   });
@@ -5187,7 +5523,8 @@
     "set.simple": "set.simple",
     "set.haptic": "set.haptic",
     "set.reminder": "set.reminder",
-    "set.danger": "set.danger"
+    "set.danger": "set.danger",
+    "set.delpass": "set.delpass"
   };
   let helpKeyNow = "home.admin";
   function isHelpOpen() {

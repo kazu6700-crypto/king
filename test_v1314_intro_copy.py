@@ -1,4 +1,4 @@
-"""v1.3.14 — 인트로 화면 2안(명쾌·직관) 문구·레이아웃 검증.
+"""v1.3.15 — 인트로 화면 2안(명쾌·직관) 문구·레이아웃 검증.
 
 - 상단 알약 뱃지 `일용직 출퇴근 · 정산 통합 관리` (반투명·네이비 배경에 어울리는 스타일)
 - 메인 카피 `출근은 가볍게,` / `정산은 정확하게` (두 줄, 360px에서 자연스럽게)
@@ -137,7 +137,7 @@ async def main():
             print("   INTRO", json.dumps({k: d[k] for k in ("ver", "badge", "head", "logo", "sub", "primary", "ghost",
                                                             "footerQ", "footerA", "contDisp")}, ensure_ascii=False))
             check("인트로 화면 표시", d["visible"] == "flex", d["visible"])
-            check("버전 v1.3.14", d["ver"] == "v1.3.14", d["ver"])
+            check("버전 v1.3.15", d["ver"] == "v1.3.15", d["ver"])
             check("뱃지 문구 = 일용직 출퇴근 · 정산 통합 관리", d["badge"] == EXPECT_KO["badge"], d["badge"])
             check("메인 카피 1줄 = 출근은 가볍게,", d["head"] == [EXPECT_KO["head_a"], EXPECT_KO["head_b"]], d["head"])
             check("로고 = 👑 + 출근왕", (d["logoEmoji"] or "").strip() == "👑" and d["logo"] == "출근왕", (d["logoEmoji"], d["logo"]))
