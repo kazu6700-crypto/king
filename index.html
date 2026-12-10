@@ -286,6 +286,8 @@
   .btn-sm { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; white-space: nowrap; }
 
   .role-stack { display: flex; flex-direction: column; gap: 12px; }
+  /* v1.3.19 — 사업자용/근무자용 카드 사이를 띄운다 (기존 0px → 24px) */
+  #screenHome .role-big-btn + .role-big-btn { margin-top: 24px; }
   .role-big-btn {
     width: 100%;
     padding: 24px 20px;
@@ -301,7 +303,10 @@
   .role-admin { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd; color: #1e3a8a; }
   .role-worker { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-color: #6ee7b7; color: #064e3b; }
   .role-big-btn h3 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
-  .role-big-btn p { font-size: 13px; opacity: 0.85; }
+  /* v1.3.19 — 카드 부연설명: 짧은 행동 안내를 진한 톤으로 (가독성 ↑) */
+  .role-big-btn p { font-size: 13.5px; font-weight: 800; opacity: 1; letter-spacing: -0.01em; line-height: 1.35; }
+  .role-big-btn.role-admin p { color: var(--role-admin-desc, #1d4ed8); }
+  .role-big-btn.role-worker p { color: var(--role-worker-desc, #047857); }
   .role-icon { font-size: 26px; font-weight: 900; opacity: 0.6; }
 
   .ws-item {
@@ -707,6 +712,7 @@
     --hero-card-bg: linear-gradient(135deg, #33456e 0%, #40598a 55%, #4d6f9f 100%);
     --calc-bg: linear-gradient(135deg, #2f4568 0%, #3f5c86 100%);
     --role-admin-bg: linear-gradient(135deg, #eef3fa, #dfe8f4); --role-admin-border: #aec2da; --role-admin-text: #33496b;
+    --role-admin-desc: #1d4ed8; --role-worker-desc: #047857;
     --role-worker-bg: linear-gradient(135deg, #edf6ef, #dcebe1); --role-worker-border: #a9c9b3; --role-worker-text: #2f5138;
     --warm-bg: #fdf8ec; --warm-line: #f0dfb0; --warm-text: #7d6428;
     --badge-bg: #e3ecf8; --badge-text: #3b5d8c;
@@ -723,6 +729,7 @@
     --hero-card-bg: linear-gradient(135deg, #274a38 0%, #33604a 55%, #3f7457 100%);
     --calc-bg: linear-gradient(135deg, #2b4a3a 0%, #37604a 100%);
     --role-admin-bg: linear-gradient(135deg, #eef5f0, #ddebe2); --role-admin-border: #b0cbbb; --role-admin-text: #2b4a38;
+    --role-admin-desc: #1d4ed8; --role-worker-desc: #047857;
     --role-worker-bg: linear-gradient(135deg, #ecf7ef, #d8ecdf); --role-worker-border: #9dcaaf; --role-worker-text: #255338;
     --warm-bg: #fbf8ea; --warm-line: #ecdfae; --warm-text: #756427;
     --badge-bg: #dceee3; --badge-text: #2f6347;
@@ -739,6 +746,7 @@
     --hero-card-bg: linear-gradient(135deg, #182740 0%, #22385a 55%, #2c4a75 100%);
     --calc-bg: linear-gradient(135deg, #182339 0%, #1f3350 100%);
     --role-admin-bg: linear-gradient(135deg, #1d2a3d, #22334c); --role-admin-border: #3a5075; --role-admin-text: #cfe0f7;
+    --role-admin-desc: #93bbff; --role-worker-desc: #63e0a8;
     --role-worker-bg: linear-gradient(135deg, #182b26, #1e3a31); --role-worker-border: #356b57; --role-worker-text: #c8ecdb;
     --warm-bg: #2a2517; --warm-line: #5a4d22; --warm-text: #f0d68f;
     --badge-bg: #1f3350; --badge-text: #a8c8f0;
@@ -755,6 +763,7 @@
     --hero-card-bg: linear-gradient(135deg, #14291e 0%, #1d3b2b 55%, #265039 100%);
     --calc-bg: linear-gradient(135deg, #15251d 0%, #1d3a2c 100%);
     --role-admin-bg: linear-gradient(135deg, #1a2822, #20332b); --role-admin-border: #37564a; --role-admin-text: #cfe8db;
+    --role-admin-desc: #93bbff; --role-worker-desc: #63e0a8;
     --role-worker-bg: linear-gradient(135deg, #16301f, #1d3f2c); --role-worker-border: #35714f; --role-worker-text: #c9efd8;
     --warm-bg: #282315; --warm-line: #575022; --warm-text: #efd894;
     --badge-bg: #1c3a2b; --badge-text: #a5dcc0;
@@ -1107,7 +1116,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.18</div>
+    <div class="intro-ver">v1.3.19</div>
   </div>
 </div>
 
@@ -1127,7 +1136,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.18 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.19 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1300,7 +1309,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.18
+      👑 출근왕 v1.3.19
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1408,8 +1417,8 @@
 
       <button class="role-big-btn role-admin" onclick="enterAdmin()">
         <div>
-          <h3 class="role-h3"><span data-i18n="home.admin_title">관리자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.admin" onclick="openHelp(event,'home.admin')" onkeydown="helpKey(event,'home.admin')">?</span></h3>
-          <p data-i18n="home.admin_desc">캠프 관리 · QR 및 GPS 설정</p>
+          <h3 class="role-h3"><span data-i18n="home.admin_title">사업자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.admin" onclick="openHelp(event,'home.admin')" onkeydown="helpKey(event,'home.admin')">?</span></h3>
+          <p data-i18n="home.admin_desc">관리자만 클릭하세요</p>
         </div>
         <span class="role-icon">〉</span>
       </button>
@@ -1417,7 +1426,7 @@
       <button class="role-big-btn role-worker" onclick="openRole('worker')">
         <div>
           <h3 class="role-h3"><span data-i18n="home.worker_title">근무자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.worker" onclick="openHelp(event,'home.worker')" onkeydown="helpKey(event,'home.worker')">?</span></h3>
-          <p data-i18n="home.worker_desc">QR 촬영 · GPS 인증 · 출퇴근</p>
+          <p data-i18n="home.worker_desc">출퇴근 시 클릭하세요</p>
         </div>
         <span class="role-icon">〉</span>
       </button>
@@ -1696,7 +1705,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.18 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.19 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -2001,10 +2010,11 @@
     "avatar.picked": ["🎨 {name} 이미지로 바꿨어요. 등급·레벨은 그대로입니다.", "🎨 Switched to the {name} image. Tier and level stay the same.", "🎨 Đã đổi sang ảnh {name}. Cấp và độ không đổi.", "🎨 已换成{name}形象，等级不变。", "🎨 เปลี่ยนเป็นรูป {name} แล้ว ระดับไม่เปลี่ยน", "🎨 Diganti ke gambar {name}. Tingkat tetap.", "🎨 ប្តូរទៅរូប {name} ហើយ ថ្នាក់មិនប្តូរ។", "🎨 {name} rasmiga oʻtildi. Daraja oʻzgarmaydi.", "🎨 {name} зурагт шилжлээ. Шат өөрчлөгдөхгүй.", "🎨 {name} तस्बिरमा परिवर्तन भयो। स्तर उही रहन्छ।"],
     "avatar.reverted": ["🎨 이미지를 현재 등급(자동)으로 되돌렸어요.", "🎨 Reset the image to your current tier (auto).", "🎨 Đã trả ảnh về cấp hiện tại (tự động).", "🎨 已恢复为当前等级形象(自动)。", "🎨 กลับไปรูปตามระดับปัจจุบัน (อัตโนมัติ) แล้ว", "🎨 Gambar dikembalikan ke tingkat ini (otomatis).", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន (ស្វ័យប្រវត្តិ) ហើយ។", "🎨 Rasm joriy daraja (avtomatik) ga qaytarildi.", "🎨 Зургийг одоогийн шат (авто) руу буцаалаа.", "🎨 तस्बिर हालको स्तर (स्वतः) मा फर्कियो।"],
     "avatar.locked": ["🔒 {name} 이미지는 누적 {need} 달성 시 해금됩니다. (지금 {now})", "🔒 The {name} image unlocks at {need} total. (now {now})", "🔒 Ảnh {name} mở khi tích lũy {need}. (hiện {now})", "🔒 {name}形象需累计{need}解锁。(当前{now})", "🔒 รูป {name} ปลดล็อกที่ {need} (ตอนนี้ {now})", "🔒 Gambar {name} terbuka di {need}. (kini {now})", "🔒 រូប {name} បើកនៅ {need} (ឥឡូវ {now})", "🔒 {name} rasmi {need} da ochiladi. (hozir {now})", "🔒 {name} зураг {need} үед нээгдэнэ. (одоо {now})", "🔒 {name} तस्बिर {need} मा खुल्छ। (अहिले {now})"],
-    "home.admin_title": ["관리자용", "For business", "Dành cho doanh nghiệp", "管理者用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
-    "home.admin_desc": ["캠프 관리 · QR 및 GPS 설정", "Camps · QR & GPS settings", "Quản lý camp · Cài đặt QR & GPS", "营地管理 · QR与GPS设置", "จัดการแคมป์ · ตั้งค่า QR และ GPS", "Kelola camp · Pengaturan QR & GPS", "គ្រប់គ្រងជំរុំ · ការកំណត់ QR និង GPS", "Lager · QR va GPS sozlamalari", "Бааз · QR болон GPS тохиргоо", "क्याम्प · QR र GPS सेटिङ"],
+    // v1.3.19 — 첫 화면 카드 워딩: 라벨이 아니라 '무엇을 하는 곳인지'를 한 줄로
+    "home.admin_title": ["사업자용", "For business", "Dành cho doanh nghiệp", "企业用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
+    "home.admin_desc": ["관리자만 클릭하세요", "Managers only — tap here", "Chỉ quản lý bấm vào đây", "仅管理员点击", "เฉพาะผู้จัดการกดที่นี่", "Hanya pengelola yang menekan", "មានតែអ្នកគ្រប់គ្រងទេដែលចុច", "Faqat menejer bosadi", "Зөвхөн менежер дарна", "प्रबन्धकले मात्र थिच्नुहोस्"],
     "home.worker_title": ["근무자용", "For workers", "Dành cho lao động", "工人用", "สำหรับพนักงาน", "Untuk pekerja", "សម្រាប់កម្មករ", "Ishchilar uchun", "Ажилчдад", "कामदारका लागि"],
-    "home.worker_desc": ["QR 촬영 · GPS 인증 · 출퇴근", "Scan QR · GPS verify · Check in/out", "Chụp QR · Xác minh GPS · Chấm công", "拍摄QR · GPS认证 · 上下班", "ถ่าย QR · ยืนยัน GPS · เข้า-ออกงาน", "Foto QR · Verifikasi GPS · Absen", "ថត QR · ផ្ទៀងផ្ទាត់ GPS · ចុះវត្តមាន", "QR · GPS tasdiq · Davomat", "QR · GPS баталгаажуулалт · Ирц", "QR · GPS प्रमाणीकरण · उपस्थिति"],
+    "home.worker_desc": ["출퇴근 시 클릭하세요", "Tap when checking in or out", "Bấm khi chấm công vào/ra", "上下班时点击", "กดเมื่อเข้า-ออกงาน", "Tekan saat absen masuk/pulang", "ចុចពេលចុះវត្តមានចូល-ចេញ", "Kirish-chiqishda bosing", "Ирц, гаралтын үед дарна", "आउँदा-जाँदा थिच्नुहोस्"],
     "tab.daily": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.title": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.date": ["날짜", "Date", "Ngày", "日期", "วันที่", "Tanggal", "កាលបរិច្ឆេទ", "Sana", "Огноо", "मिति"],
@@ -2180,8 +2190,8 @@
     // ── v1.3.12 — 메뉴 `?` 도움말 팝업 ──
     "help.kicker": ["❓ 도움말", "❓ Help", "❓ Trợ giúp", "❓ 帮助", "❓ ช่วยเหลือ", "❓ Bantuan", "❓ ជំនួយ", "❓ Yordam", "❓ Тусламж", "❓ सहयोग"],
     "help.ok": ["확인", "OK", "Đã hiểu", "知道了", "รับทราบ", "Mengerti", "យល់ព្រម", "Tushundim", "Ойлголоо", "बुझें"],
-    "help.home.admin": ["1) 사업자(관리자) 메뉴로 들어가요.\n2) 현장(캠프)을 만들고 일일 QR·GPS 반경을 정해요.\n3) 근무자 출근 현황과 일당 정산을 관리해요.\n※ 사업자 인증이 없으면 가입 신청 창이 먼저 열려요.", "1) Opens the business (admin) menu.\n2) Create a camp and set its daily QR and GPS radius.\n3) Manage check-ins and daily pay settlement.\n※ Without business verification, the sign-up window opens first.", "1) Mở menu doanh nghiệp (quản trị).\n2) Tạo công trường, đặt QR ngày và bán kính GPS.\n3) Quản lý điểm danh và tính lương ngày.\n※ Chưa xác minh doanh nghiệp thì cửa sổ đăng ký mở trước.", "1) 进入企业(管理者)菜单。\n2) 创建现场并设置每日QR与GPS范围。\n3) 管理出勤情况和日薪结算。\n※ 未完成企业认证时先打开注册窗口。", "1) เข้าสู่เมนูผู้ประกอบการ (ผู้ดูแล)\n2) สร้างแคมป์และตั้ง QR รายวันกับรัศมี GPS\n3) ดูแลการเข้างานและการคำนวณค่าจ้างรายวัน\n※ ยังไม่ยืนยันผู้ประกอบการ หน้าสมัครจะเปิดก่อน", "1) Masuk menu pengusaha (admin).\n2) Buat lokasi kerja dan atur QR harian serta radius GPS.\n3) Kelola absensi dan perhitungan upah harian.\n※ Tanpa verifikasi usaha, jendela pendaftaran terbuka lebih dulu.", "1) ចូលម៉ឺនុយអាជីវករ (អ្នកគ្រប់គ្រង)។\n2) បង្កើតទីតាំង និងកំណត់ QR ប្រចាំថ្ងៃ និងរង្វង់ GPS។\n3) គ្រប់គ្រងវត្តមាន និងការគណនាប្រាក់ឈ្នួល។\n※ បើមិនទាន់ផ្ទៀងផ្ទាត់អាជីវកម្ម ផ្ទាំងចុះឈ្មោះនឹងបើកមុន។", "1) Tadbirkor (admin) menyusiga kiradi.\n2) Joy yaratib, kunlik QR va GPS radiusini belgilang.\n3) Davomat va kunlik ish haqini boshqaring.\n※ Biznes tasdiqlanmagan boʻlsa, avval roʻyxatdan oʻtish oynasi ochiladi.", "1) Бизнес (админ) цэс рүү орно.\n2) Бааз үүсгэж, өдрийн QR болон GPS радиусыг тохируулна.\n3) Ирц, өдрийн хөлсийн тооцоог удирдана.\n※ Бизнес баталгаажуулалт байхгүй бол эхлээд бүртгэлийн цонх нээгдэнэ.", "1) व्यवसायी (एडमिन) मेनु खोल्छ।\n2) स्थल बनाएर दैनिक QR र GPS दायरा तोक्नुहोस्।\n3) हाजिरी र दैनिक ज्याला हिसाब व्यवस्थापन गर्नुहोस्।\n※ व्यवसाय प्रमाणित नभए पहिले दर्ता विन्डो खुल्छ।"],
-    "help.home.worker": ["1) 근무자 메뉴로 들어가요.\n2) 현장 QR을 찍어 출근·퇴근을 기록해요.\n3) 이번 달 예상 급여와 내 출퇴근 기록을 봐요.", "1) Opens the worker menu.\n2) Scan the site QR to record check-in and check-out.\n3) See this month's expected pay and your records.", "1) Mở menu người lao động.\n2) Quét QR công trường để ghi vào/ra ca.\n3) Xem lương dự kiến tháng này và lịch sử chấm công.", "1) 进入工人菜单。\n2) 扫描现场QR记录上下班。\n3) 查看本月预计工资和出勤记录。", "1) เข้าสู่เมนูพนักงาน\n2) สแกน QR สถานที่เพื่อบันทึกเข้า-ออกงาน\n3) ดูค่าจ้างคาดการณ์เดือนนี้และประวัติการเข้างาน", "1) Masuk menu pekerja.\n2) Pindai QR lokasi untuk mencatat masuk dan pulang.\n3) Lihat perkiraan upah bulan ini dan riwayat absensi.", "1) ចូលម៉ឺនុយកម្មករ។\n2) ស្កេន QR ទីតាំង ដើម្បីកត់ត្រាចូល និងចេញ។\n3) មើលប្រាក់ឈ្នួលប៉ាន់ស្មានខែនេះ និងប្រវត្តិវត្តមាន។", "1) Ishchi menyusiga kiradi.\n2) Joy QR kodini skanerlab, kirish-chiqishni qayd eting.\n3) Bu oyning taxminiy ish haqi va davomat tarixini koʻring.", "1) Ажилтны цэс рүү орно.\n2) Газрын QR-ыг уншуулж ирц, гаралтыг бүртгэнэ.\n3) Энэ сарын хөлс болон ирцийн түүхээ харна.", "1) कामदार मेनु खोल्छ।\n2) स्थलको QR स्क्यान गरी आउने-जाने अभिलेख गर्नुहोस्।\n3) यो महिनाको अनुमानित ज्याला र हाजिरी विवरण हेर्नुहोस्।"],
+    "help.home.admin": ["이 버튼 안에서 하는 일: 캠프 관리 · QR 및 GPS 설정\n1) 현장(캠프)을 만들고 일일 QR·GPS 반경을 정해요.\n2) 근무자 출근 현황과 일당 정산을 관리해요.\n※ 사업자 인증이 없으면 가입 신청 창이 먼저 열려요.", "In this button: camp management · QR and GPS settings\n1) Create a site (camp) and set its daily QR and GPS radius.\n2) Manage check-ins and daily pay settlement.\n※ Without business verification, the sign-up window opens first.", "Trong nút này: quản lý công trường · cài đặt QR và GPS\n1) Tạo công trường (camp), đặt QR ngày và bán kính GPS.\n2) Quản lý điểm danh và tính lương ngày.\n※ Chưa xác minh doanh nghiệp thì cửa sổ đăng ký mở trước.", "此按钮内：现场管理 · QR与GPS设置\n1) 创建现场(营地)，设置每日QR与GPS范围。\n2) 管理出勤情况和日薪结算。\n※ 未完成企业认证时先打开注册窗口。", "ในปุ่มนี้: จัดการแคมป์ · ตั้งค่า QR และ GPS\n1) สร้างแคมป์และตั้ง QR รายวันกับรัศมี GPS\n2) ดูแลการเข้างานและการคำนวณค่าจ้างรายวัน\n※ ยังไม่ยืนยันผู้ประกอบการ หน้าสมัครจะเปิดก่อน", "Di tombol ini: kelola camp · atur QR dan GPS\n1) Buat lokasi kerja (camp) dan atur QR harian serta radius GPS.\n2) Kelola absensi dan perhitungan upah harian.\n※ Tanpa verifikasi usaha, jendela pendaftaran terbuka lebih dulu.", "ក្នុងប៊ូតុងនេះ៖ គ្រប់គ្រងជំរុំ · កំណត់ QR និង GPS\n1) បង្កើតជំរុំ និងកំណត់ QR ប្រចាំថ្ងៃ និងរង្វង់ GPS។\n2) គ្រប់គ្រងវត្តមាន និងការគណនាប្រាក់ឈ្នួល។\n※ បើមិនទាន់ផ្ទៀងផ្ទាត់អាជីវកម្ម ផ្ទាំងចុះឈ្មោះនឹងបើកមុន។", "Bu tugma ichida: lagerni boshqarish · QR va GPS sozlamalari\n1) Lager yaratib, kunlik QR va GPS radiusini belgilang.\n2) Davomat va kunlik ish haqini boshqaring.\n※ Biznes tasdiqlanmagan boʻlsa, avval roʻyxatdan oʻtish oynasi ochiladi.", "Энэ товч дотор: бааз удирдах · QR болон GPS тохиргоо\n1) Бааз үүсгэж, өдрийн QR болон GPS радиусыг тохируулна.\n2) Ирц, өдрийн хөлсийн тооцоог удирдана.\n※ Бизнес баталгаажуулалт байхгүй бол эхлээд бүртгэлийн цонх нээгдэнэ.", "यो बटनभित्र: क्याम्प व्यवस्थापन · QR र GPS सेटिङ\n1) क्याम्प बनाएर दैनिक QR र GPS दायरा तोक्नुहोस्।\n2) हाजिरी र दैनिक ज्याला हिसाब व्यवस्थापन गर्नुहोस्।\n※ व्यवसाय प्रमाणित नभए पहिले दर्ता विन्डो खुल्छ।"],
+    "help.home.worker": ["이 버튼 안에서 하는 일: QR 촬영 · GPS 인증 · 출퇴근 기록\n1) 현장 QR을 찍어 출근·퇴근을 기록해요.\n2) 이번 달 예상 급여와 내 출퇴근 기록을 봐요.", "In this button: scan QR · GPS check · check in and out\n1) Scan the site QR to record check-in and check-out.\n2) See this month's expected pay and your records.", "Trong nút này: quét QR · xác minh GPS · chấm công vào/ra\n1) Quét QR công trường để ghi vào/ra ca.\n2) Xem lương dự kiến tháng này và lịch sử chấm công.", "此按钮内：拍摄QR · GPS认证 · 上下班记录\n1) 扫描现场QR记录上下班。\n2) 查看本月预计工资和出勤记录。", "ในปุ่มนี้: ถ่าย QR · ยืนยัน GPS · บันทึกเข้า-ออกงาน\n1) สแกน QR สถานที่เพื่อบันทึกเข้า-ออกงาน\n2) ดูค่าจ้างคาดการณ์เดือนนี้และประวัติการเข้างาน", "Di tombol ini: foto QR · verifikasi GPS · absen masuk/pulang\n1) Pindai QR lokasi untuk mencatat masuk dan pulang.\n2) Lihat perkiraan upah bulan ini dan riwayat absensi.", "ក្នុងប៊ូតុងនេះ៖ ថត QR · ផ្ទៀងផ្ទាត់ GPS · កត់ត្រាចូល-ចេញ\n1) ស្កេន QR ទីតាំង ដើម្បីកត់ត្រាចូល និងចេញ។\n2) មើលប្រាក់ឈ្នួលប៉ាន់ស្មានខែនេះ និងប្រវត្តិវត្តមាន។", "Bu tugma ichida: QR skanerlash · GPS tasdiqlash · kirish-chiqish qaydi\n1) Joy QR kodini skanerlab, kirish-chiqishni qayd eting.\n2) Bu oyning taxminiy ish haqi va davomat tarixini koʻring.", "Энэ товч дотор: QR унших · GPS баталгаажуулалт · ирц бүртгэл\n1) Газрын QR-ыг уншуулж ирц, гаралтыг бүртгэнэ.\n2) Энэ сарын хөлс болон ирцийн түүхээ харна.", "यो बटनभित्र: QR स्क्यान · GPS प्रमाणीकरण · हाजिरी अभिलेख\n1) स्थलको QR स्क्यान गरी आउने-जाने अभिलेख गर्नुहोस्।\n2) यो महिनाको अनुमानित ज्याला र हाजिरी विवरण हेर्नुहोस्।"],
     "help.home.tier": ["1) 누적 급여가 쌓이면 캐릭터 레벨이 올라가요.\n2) 10레벨마다 모습이 바뀌고 계급장이 붙어요.\n3) 캐릭터 그림을 누르면 열린 단계 이미지로 바꿀 수 있어요.", "1) Your character levels up as total pay grows.\n2) Its look changes and a rank badge appears every 10 levels.\n3) Tap the character picture to switch to any unlocked tier image.", "1) Nhân vật lên cấp khi lương tích lũy tăng.\n2) Cứ 10 cấp đổi diện mạo và thêm cấp hiệu.\n3) Nhấn vào ảnh nhân vật để đổi sang ảnh cấp đã mở.", "1) 累计工资增加，角色等级随之提升。\n2) 每10级更换形象并加上阶级徽章。\n3) 点击角色图片可换成已解锁的等级形象。", "1) ตัวละครเลเวลเพิ่มเมื่อค่าจ้างสะสมมากขึ้น\n2) ทุก 10 เลเวล รูปจะเปลี่ยนและได้ตราชั้น\n3) แตะรูปตัวละครเพื่อเปลี่ยนเป็นรูปขั้นที่ปลดล็อก", "1) Karakter naik level seiring total upah bertambah.\n2) Tampilan berubah dan lencana pangkat muncul tiap 10 level.\n3) Ketuk gambar karakter untuk memakai gambar tingkat yang terbuka.", "1) តួអង្គឡើងកម្រិត ពេលប្រាក់ឈ្នួលសរុបកើន។\n2) រាល់ 10 កម្រិត រូបភាពប្តូរ និងបានសញ្ញាឋានៈ។\n3) ចុចរូបតួអង្គ ដើម្បីប្តូរទៅរូបកម្រិតដែលបានបើក។", "1) Jami ish haqi oshgani sari qahramon darajasi koʻtariladi.\n2) Har 10 darajada qiyofasi oʻzgarib, daraja belgisi qoʻshiladi.\n3) Qahramon rasmini bosib, ochilgan daraja rasmini tanlang.", "1) Нийт хөлс нэмэгдэхэд баатрын түвшин өснө.\n2) 10 түвшин тутамд дүр төрх өөрчлөгдөж, цолны тэмдэг нэмэгдэнэ.\n3) Баатрын зургийг дарж нээлттэй шатын зургийг сонгоно.", "1) कुल ज्याला बढ्दै जाँदा पात्रको स्तर बढ्छ।\n2) हरेक १० स्तरमा रूप फेरिन्छ र दर्जा चिन्ह थपिन्छ।\n3) पात्रको तस्बिर थिचेर खुलेको स्तरको तस्बिर रोज्नुहोस्।"],
     "help.admin.camps": ["1) 캠프별로 오늘 출근·대기 인원을 확인해요.\n2) 명단에서 '확정'을 누르면 출근으로 잡히고, '취소'로 되돌려요.\n3) QR·GPS·PIN·마감·초대 링크로 캠프를 관리해요.", "1) See today's checked-in and waiting people for each camp.\n2) Tap 'Confirm' in the list to mark a check-in, 'Cancel' to undo it.\n3) Manage each camp with QR, GPS, PIN, closing, and invite link.", "1) Xem số người đã vào và đang chờ của từng công trường.\n2) Nhấn 'Xác nhận' để tính là đi làm, 'Hủy' để trả lại.\n3) Quản lý bằng QR, GPS, PIN, chốt ngày và link mời.", "1) 查看各现场今天已出勤和等待的人数。\n2) 点名单中的“确认”即记为出勤，点“取消”可还原。\n3) 用QR、GPS、PIN、截止和邀请链接管理现场。", "1) ดูจำนวนคนเข้างานและรอของแต่ละแคมป์\n2) กด 'ยืนยัน' ในรายชื่อเพื่อนับเป็นการเข้างาน กด 'ยกเลิก' เพื่อคืนสถานะ\n3) จัดการด้วย QR, GPS, PIN, ปิดวัน และลิงก์เชิญ", "1) Lihat jumlah yang sudah masuk dan menunggu per lokasi.\n2) Ketuk 'Konfirmasi' di daftar untuk menghitung masuk, 'Batal' untuk membatalkan.\n3) Kelola dengan QR, GPS, PIN, tutup hari, dan tautan undangan.", "1) មើលចំនួនអ្នកចូលហើយ និងកំពុងរង់ចាំ តាមទីតាំង។\n2) ចុច 'បញ្ជាក់' ក្នុងបញ្ជី ដើម្បីរាប់ជាចូល ចុច 'បោះបង់' ដើម្បីត្រឡប់។\n3) គ្រប់គ្រងដោយ QR, GPS, PIN, បិទថ្ងៃ និងតំណអញ្ជើញ។", "1) Har bir joy uchun bugun kelgan va kutayotganlar sonini koʻring.\n2) Roʻyxatda 'Tasdiqlash' bosilsa keldi hisoblanadi, 'Bekor' bilan qaytariladi.\n3) QR, GPS, PIN, kunni yopish va taklif havolasi bilan boshqaring.", "1) Бааз тус бүрийн өнөөдрийн ирсэн, хүлээж буй тоог харна.\n2) Жагсаалтад 'Батлах' дарвал ирсэн гэж тооцогдоно, 'Цуцлах'-аар буцаана.\n3) QR, GPS, PIN, өдөр хаах, урилгын холбоосоор удирдана.", "1) हरेक स्थलको आज आएका र पर्खिरहेको संख्या हेर्नुहोस्।\n2) सूचीमा 'पुष्टि' थिचे हाजिर गनिन्छ, 'रद्द' ले फर्काउँछ।\n3) QR, GPS, PIN, दिन बन्द र निमन्त्रणा लिंकले व्यवस्थापन गर्नुहोस्।"],
     "help.admin.daily": ["1) 날짜와 현장을 골라 그날 출근 명단을 봐요.\n2) 위쪽 요약에서 출근·퇴근·대기 인원을 한눈에 봐요.\n3) 성함·나이·국적·특수직 순서로 정리돼요.", "1) Pick a date and camp to see that day's attendance.\n2) The summary on top shows checked-in, checked-out, and waiting counts.\n3) The list shows name, age, country, and job type.", "1) Chọn ngày và công trường để xem điểm danh ngày đó.\n2) Phần tóm tắt phía trên hiện số đã vào, đã ra và đang chờ.\n3) Danh sách gồm tên, tuổi, quốc tịch và vị trí.", "1) 选择日期和现场，查看当天出勤名单。\n2) 上方摘要显示已出勤、已下班和等待人数。\n3) 按姓名、年龄、国籍、工种整理。", "1) เลือกวันที่และแคมป์เพื่อดูการเข้างานวันนั้น\n2) สรุปด้านบนแสดงจำนวนเข้างาน ออกงาน และรอ\n3) จัดเรียงตามชื่อ อายุ สัญชาติ และตำแหน่ง", "1) Pilih tanggal dan lokasi untuk melihat absensi hari itu.\n2) Ringkasan di atas menampilkan jumlah masuk, pulang, dan menunggu.\n3) Daftar memuat nama, usia, negara, dan jenis pekerjaan.", "1) ជ្រើសកាលបរិច្ឆេទ និងទីតាំង ដើម្បីមើលវត្តមានថ្ងៃនោះ។\n2) សេចក្តីសង្ខេបខាងលើបង្ហាញចំនួនចូល ចេញ និងរង់ចាំ។\n3) បញ្ជីបង្ហាញឈ្មោះ អាយុ សញ្ជាតិ និងមុខតំណែង។", "1) Sana va joyni tanlab, oʻsha kunning davomatini koʻring.\n2) Yuqoridagi jamlanmada kelgan, chiqqan va kutayotganlar soni chiqadi.\n3) Roʻyxatda ism, yosh, davlat va lavozim koʻrsatiladi.", "1) Огноо, баазаа сонгож тухайн өдрийн ирцийг харна.\n2) Дээд хэсгийн хураангуйд ирсэн, гарсан, хүлээж буй тоо харагдана.\n3) Жагсаалтад нэр, нас, улс, ажлын төрөл байна.", "1) मिति र स्थल छानेर त्यो दिनको हाजिरी हेर्नुहोस्।\n2) माथिको सारांशले आएको, गएको र पर्खिरहेको संख्या देखाउँछ।\n3) सूचीमा नाम, उमेर, देश र पद देखिन्छ।"],
@@ -2961,8 +2971,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.18 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.18 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.19 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.19 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
