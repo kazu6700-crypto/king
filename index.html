@@ -246,6 +246,13 @@
   .btn-green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25); }
   .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25); }
   .btn-outline { background: #fff; color: #0f172a; border: 1.5px solid #cbd5e1; box-shadow: none; }
+  /* v1.3.10 — 홈 화면으로 · 초기화면으로 공통 두 버튼 (폰 360px 한 줄 2열) */
+  .nav-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .nav-duo .btn { padding: 11px 6px; font-size: 12.5px; border-radius: 12px; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-align: center; }
+  .nav-duo .nav-wide { grid-column: 1 / -1; }
+  /* v1.3.10 — 새 캠프 생성: GPS 좌표·주소 입력이 360px에서 화면을 밀어내지 않게 */
+  #wsGpsLat, #wsGpsLng, #wsAddrQuery, #wsSiteNewName { min-width: 0; }
   .btn-sm { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; white-space: nowrap; }
 
   .role-stack { display: flex; flex-direction: column; gap: 12px; }
@@ -820,8 +827,9 @@
   <div class="intro-cta">
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
+    <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.9</div>
+    <div class="intro-ver">v1.3.10</div>
   </div>
 </div>
 
@@ -840,7 +848,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.9 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.10 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -900,7 +908,11 @@
 
   <!-- 설정 -->
   <div id="screenSettings" style="display:none;">
-    <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="closeSettings()" data-i18n="btn.back">← 뒤로</button>
+    <div class="nav-duo" id="settingsNavDuo">
+      <button type="button" class="btn btn-outline" onclick="closeSettings()" data-i18n="btn.back">← 뒤로</button>
+      <button type="button" class="btn btn-outline" id="settingsHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+      <button type="button" class="btn btn-outline nav-wide" id="settingsIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
       <h2 data-i18n="set.lang">🌐 언어 (Language)</h2>
@@ -970,7 +982,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.9
+      👑 출근왕 v1.3.10
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1069,11 +1081,17 @@
         <span class="role-icon">〉</span>
       </button>
     </div>
+
+    <!-- v1.3.10 — 홈 화면(역할 선택)에서 인트로 첫 화면으로 -->
+    <button type="button" class="btn btn-outline" id="homeIntroBtn" style="margin-top:14px;padding:12px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
   </div>
 
   <!-- 3. 관리자용 화면 -->
   <div id="screenAdmin" style="display:none;">
-    <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="goHome()" data-i18n="btn.back_role">← 역할 선택으로</button>
+    <div class="nav-duo" id="adminNavDuo">
+      <button type="button" class="btn btn-outline" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+      <button type="button" class="btn btn-outline" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    </div>
 
     <div class="seg-wrap admin-tabs" style="margin-bottom:12px;gap:4px;">
       <button type="button" class="seg-btn active-admin" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.camps">📁 캠프 현황</button>
@@ -1254,7 +1272,10 @@
 
   <!-- 4. 근무자용 화면 -->
   <div id="screenWorker" style="display:none;">
-    <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="stopCameraAndHome()" data-i18n="btn.back_role">← 역할 선택으로</button>
+    <div class="nav-duo" id="workerNavDuo">
+      <button type="button" class="btn btn-outline" id="workerHomeBtn" onclick="stopCameraAndHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+      <button type="button" class="btn btn-outline" id="workerIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    </div>
 
     <!-- 내 성장 캐릭터 (근무자 화면 맨 상단) -->
     <div class="card" style="margin-bottom:12px;">
@@ -1323,7 +1344,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.9 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.10 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1400,7 +1421,11 @@
     "btn.cancel": ["취소", "Cancel", "Hủy", "取消", "ยกเลิก", "Batal", "បោះបង់", "Bekor qilish", "Цуцлах", "रद्द"],
     "btn.save": ["저장", "Save", "Lưu", "保存", "บันทึก", "Simpan", "រក្សាទុក", "Saqlash", "Хадгалах", "सुरक्षित"],
     "btn.refresh": ["🔄 새로고침", "🔄 Refresh", "🔄 Làm mới", "🔄 刷新", "🔄 รีเฟรช", "🔄 Muat ulang", "🔄 ផ្ទុកឡើងវិញ", "🔄 Yangilash", "🔄 Сэргээх", "🔄 रिफ्रेस"],
-    "btn.back_role": ["← 역할 선택으로", "← Back to roles", "← Về chọn vai trò", "← 返回角色选择", "← กลับเลือกบทบาท", "← Kembali pilih peran", "← ត្រឡប់ជ្រើសតួនាទី", "← Rolga qaytish", "← Дүр сонгох", "← भूमिकामा फर्क"],
+    "btn.back_role": ["🏠 홈 화면으로", "🏠 Home screen", "🏠 Về trang chủ", "🏠 返回首页", "🏠 กลับหน้าแรก", "🏠 Ke beranda", "🏠 ទៅទំព័រដើម", "🏠 Bosh sahifa", "🏠 Нүүр хуудас", "🏠 गृह स्क्रिन"],
+    // v1.3.10 — 하위 화면 공통: 홈 화면 · 첫 화면(초기화면)으로
+    "btn.home": ["🏠 홈 화면으로", "🏠 Home screen", "🏠 Về trang chủ", "🏠 返回首页", "🏠 กลับหน้าแรก", "🏠 Ke beranda", "🏠 ទៅទំព័រដើម", "🏠 Bosh sahifa", "🏠 Нүүр хуудас", "🏠 गृह स्क्रिन"],
+    "btn.intro": ["⏮ 초기화면으로", "⏮ Start screen", "⏮ Về màn hình đầu", "⏮ 返回初始界面", "⏮ กลับหน้าเริ่มต้น", "⏮ Ke layar awal", "⏮ ទៅអេក្រង់ចាប់ផ្តើម", "⏮ Boshlangʻich ekran", "⏮ Эхлэх дэлгэц", "⏮ सुरु स्क्रिन"],
+    "intro.continue": ["👑 출근왕 계속하기", "👑 Continue", "👑 Tiếp tục", "👑 继续使用", "👑 ดำเนินการต่อ", "👑 Lanjutkan", "👑 បន្ត", "👑 Davom etish", "👑 Үргэлжлүүлэх", "👑 जारी राख्नुहोस्"],
     "common.member": ["사업자", "Business", "Doanh nghiệp", "企业", "ผู้ประกอบการ", "Pengusaha", "អាជីវករ", "Tadbirkor", "Бизнес", "व्यवसायी"],
     "common.worker": ["근무자", "Worker", "Người lao động", "工人", "พนักงาน", "Pekerja", "កម្មករ", "Ishchi", "Ажилтан", "कामदार"],
     // ── 로그인/가입 ──
@@ -2178,8 +2203,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.9 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.9 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.10 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.10 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2932,6 +2957,24 @@
     document.getElementById("screenHome").style.display = "block";
     applyHeroTitle("title.home");
     renderHomeCharacter();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // v1.3.10 — 초기화면(인트로 첫 화면)으로. 로그아웃·데이터 삭제 없이 화면만 바꾼다.
+  //   로그인 상태면 인트로에 `👑 출근왕 계속하기`가 보여서 바로 돌아올 수 있다.
+  function goIntroScreen() {
+    try { stopCamera(); } catch (e) { console.warn(e); }
+    hideAllScreens();
+    const shell = document.getElementById("appShell");
+    if (shell) shell.style.display = "none";
+    const foot = document.querySelector(".app-foot");
+    if (foot) foot.style.display = "none";
+    const intro = document.getElementById("screenIntro");
+    if (intro) intro.style.display = "flex";
+    const cont = document.getElementById("introContinueBtn");
+    if (cont) cont.style.display = getUser() ? "block" : "none";
+    applyHeroTitle("title.home");
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   function enterAdmin() {
