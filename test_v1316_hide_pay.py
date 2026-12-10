@@ -1,4 +1,4 @@
-"""v1.3.16 — 금액 숨기기(기본 잠금 · 비밀번호 해제) + 근무자 화면 전 금액 마스킹 검증.
+"""v1.3.17 — 금액 숨기기(기본 잠금 · 비밀번호 해제) + 근무자 화면 전 금액 마스킹 검증.
 
 - 앱을 열면 **항상 기본 잠금**: 홈 캐릭터 카드(누적·다음 레벨)·근무자 급여 계산기·사업장별 누적·
   출근 등록 일당·인증서 누적·직종 선택 일당이 모두 `***원`(다른 언어 `*** KRW`)
@@ -403,7 +403,7 @@ async def main():
             check("설정 후 버튼 = 변경하기", g0["btn"] == "변경하기", g0["btn"])
             check("설정 항목 ? 도움말 존재", g0["help"] is True, g0["help"])
             check("설정 화면에서는 상단 금액 버튼 숨김", g0["lockBtn"] == "none", g0["lockBtn"])
-            check("설정 하단 버전 v1.3.16", "v1.3.16" in (g0["foot"] or ""), g0["foot"])
+            check("설정 하단 버전 v1.3.17", "v1.3.17" in (g0["foot"] or ""), g0["foot"])
             await pg.screenshot(path=f"{OUT}/11-settings-paypass.png", full_page=True)
 
             await pg.click("#payPassBtn")

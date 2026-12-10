@@ -185,12 +185,19 @@
   }
   .hero-btns .save-btn:active { transform: scale(0.97); }
   .hero-btns .save-btn[disabled] { opacity: 0.6; }
-  .hero h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+  /* v1.3.16 — 상단 금액 숨기기 토글: [화면명][🔒 숨김][💾 저장][⚙ 설정] 360px 한 줄 */
+  .hero-top { gap: 8px; }
+  .hero-btns .pay-lock-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); }
+  .hero-btns .pay-lock-btn.on { background: #ffffff; color: #0f172a; border-color: transparent; }
+  .hero-btns .pay-lock-btn:active { transform: scale(0.97); }
   @media (max-width: 430px) {
-    /* 폰 360px 폭: 헤더는 [저장][설정]만 남기고 로그아웃은 설정 화면 안에서 (중복 제거) */
+    /* 폰 360px 폭: 헤더는 [금액][저장][설정]만 남기고 로그아웃은 설정 화면 안에서 (중복 제거) */
     .hero-btns #logoutBtn { display: none !important; }
     .hero { padding: 14px 14px; }
-    .hero-btns .logout-btn { padding: 6px 9px; font-size: 11.5px; }
+    .hero-btns { gap: 4px; }
+    .hero-btns .logout-btn { padding: 6px 8px; font-size: 11.5px; }
+    .hero-btns .pay-lock-btn { padding: 6px 7px; }
   }
   /* 테마 카드 설명 (v1.3.9 다국어) */
   .theme-desc { display: block; font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.4; margin-top: 2px; }
@@ -851,7 +858,8 @@
   /* v1.3.15 — 삭제 비밀번호 모달 · 베이스캠프 안전 삭제 모달 */
   #deleteWsModal { z-index: 1130; }
   #delPassModal { z-index: 1140; }
-  #deleteWsModal .modal-card, #delPassModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
+  #payPassModal { z-index: 1150; }
+  #deleteWsModal .modal-card, #delPassModal .modal-card, #payPassModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
   .dws-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .dws-title { font-size: 16px; font-weight: 900; color: var(--text); margin: 0; }
   .dws-close { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--soft-line); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1; cursor: pointer; }
@@ -986,6 +994,49 @@
   .help-ok:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }
   html.simple-mode .help-line { font-size: 15px; }
 
+  /* ══ v1.3.17 — master(대표님) 전용 사업자 승인 관리 ══ */
+  .master-banner {
+    display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box;
+    margin: 0 0 10px; padding: 11px 12px; text-align: left; font-family: inherit;
+    border-radius: 16px; border: 1.5px solid #f0c860; cursor: pointer;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); color: #4a3406;
+    box-shadow: 0 2px 8px rgba(180, 130, 10, 0.14);
+  }
+  .master-banner:active { transform: scale(0.99); }
+  .master-banner .mb-ico { flex: 0 0 auto; font-size: 19px; line-height: 1; }
+  .master-banner .mb-tt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .master-banner .mb-tt b { font-size: 13px; font-weight: 900; line-height: 1.3; }
+  .master-banner .mb-tt small { font-size: 10.5px; font-weight: 600; color: #7a5a08; line-height: 1.4; word-break: keep-all; }
+  .master-banner .mb-badge { flex: 0 0 auto; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .master-banner .role-icon { flex: 0 0 auto; font-size: 13px; color: #a47c11;}
+  #approveModal { z-index: 1160; }
+  #pendingModal { z-index: 1170; }
+  #approveModal .modal-card, #pendingModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
+  .ap-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .ap-tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-radius: 10px; border: 1.5px solid var(--soft-line); background: var(--bg-soft); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .ap-tab.on { background: var(--card); color: var(--accent); border-color: var(--accent); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+  .ap-tab b { font-size: 11px; font-weight: 900; }
+  .ap-list { display: flex; flex-direction: column; gap: 7px; max-height: 44vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 1px; }
+  .ap-empty { font-size: 11.5px; color: var(--muted); font-weight: 700; text-align: center; padding: 16px 6px; line-height: 1.6; word-break: keep-all; }
+  .ap-row { border: 1px solid var(--line); background: var(--bg-soft); border-radius: 13px; padding: 9px 10px; display: flex; align-items: center; gap: 8px; }
+  .ap-main { flex: 1 1 auto; min-width: 0; }
+  .ap-name { font-size: 13px; font-weight: 900; color: var(--text); line-height: 1.35; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .ap-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; line-height: 1.5; margin-top: 1px; word-break: break-all; }
+  .ap-badge { flex: 0 0 auto; font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; }
+  .ap-badge.pending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .ap-badge.approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .ap-badge.none { background: #eef2f7; color: #64748b; border: 1px solid #dbe3ec; }
+  html[data-theme$="-dark"] .ap-badge.pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(252, 211, 77, 0.5); }
+  html[data-theme$="-dark"] .ap-badge.approved { background: rgba(22, 163, 74, 0.22); color: #86efac; border-color: rgba(134, 239, 172, 0.5); }
+  html[data-theme$="-dark"] .master-banner { background: linear-gradient(135deg, #2a2410 0%, #3a3013 100%); border-color: #6b5518; color: #fde68a; }
+  html[data-theme$="-dark"] .master-banner .mb-tt small { color: #d6b45a; }
+  .ap-btn { flex: 0 0 auto; border: none; border-radius: 10px; padding: 8px 10px; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; background: var(--accent); color: var(--accent-text); white-space: nowrap; }
+  .ap-btn:active { transform: scale(0.97); }
+  .ap-btn.revoke { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .ap-btn:disabled { opacity: 0.6; cursor: default; }
+  .ap-guard { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #a47c11; white-space: nowrap; }
+  #adminMasterRow { margin: 0 0 8px; text-align: right; }
+
 </style>
 <script>
   // 테마·간단 모드를 첫 그리기 전에 적용 (깜박임 방지)
@@ -1019,7 +1070,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.15</div>
+    <div class="intro-ver">v1.3.17</div>
   </div>
 </div>
 
@@ -1029,6 +1080,7 @@
     <div class="hero-top">
       <h1 id="heroTitle">출근왕</h1>
       <div class="hero-btns">
+        <button class="logout-btn pay-lock-btn" id="payLockBtn" style="display:none;" onclick="togglePayHide()" title="금액 숨기기" aria-label="금액 숨기기">🔒 숨김</button>
         <button class="logout-btn save-btn" id="saveInfoBtn" onclick="saveCurrentInfo()" data-i18n="btn.save_info">💾 저장</button>
         <button class="logout-btn" id="settingsBtn" onclick="openSettings()" data-i18n="btn.settings">⚙ 설정</button>
         <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()" data-i18n="btn.logout">로그아웃</button>
@@ -1038,7 +1090,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.15 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.17 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1174,6 +1226,26 @@
       </div>
     </div>
 
+    <!-- v1.3.16 — 금액 숨기기 비밀번호 (근무자끼리 급여 노출 방지) -->
+    <div class="card set-card" id="payPassCard" style="margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="set.paypass">💰 금액 숨기기 비밀번호</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.paypass" onclick="openHelp(event,'set.paypass')" onkeydown="helpKey(event,'set.paypass')">?</span></div>
+      <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.paypass_note">동료에게 내 급여가 보이지 않게 금액을 가려 두고, 비밀번호로만 열어요. 앱을 다시 열면 자동으로 잠깁니다.</p>
+      <div class="set-row">
+        <div class="dp-state" id="payPassState">아직 설정 안 함</div>
+        <button type="button" class="btn" id="payPassBtn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="openPayPassModal('change')" data-i18n="btn.dp_set">설정하기</button>
+      </div>
+    </div>
+
+    <!-- v1.3.17 — master 전용: 사업자 승인 관리 진입 (설정에서도 열린다) -->
+    <div class="card set-card" id="masterSetCard" style="display:none;margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="master.set_card">👑 사업자 승인 관리</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="master.set" onclick="openHelp(event,'master.set')" onkeydown="helpKey(event,'master.set')">?</span></div>
+      <p class="set-desc" style="margin-bottom:10px;" data-i18n="master.set_note">사업자 권한을 신청한 계정을 보고 승인·해제해요.</p>
+      <div class="set-row">
+        <div class="dp-state" id="masterSetState">승인 대기 0명</div>
+        <button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="openApprove()" data-i18n="master.open_btn">👑 승인 관리 열기</button>
+      </div>
+    </div>
+
     <div class="card set-card danger-card" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.danger">⚠️ 위험 구역</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.danger" onclick="openHelp(event,'set.danger')" onkeydown="helpKey(event,'set.danger')">?</span></div>
       <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.danger_note">계정을 지우면 되돌릴 수 없어요.</p>
@@ -1181,7 +1253,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.15
+      👑 출근왕 v1.3.17
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1266,6 +1338,17 @@
       </details>
     </div>
 
+    <!-- 👑 사업자 승인 관리 (v1.3.17) — master(대표님) 계정에만 보인다 -->
+    <button type="button" class="master-banner" id="masterBanner" style="display:none;" onclick="openApprove()">
+      <span class="mb-ico">👑</span>
+      <span class="mb-tt">
+        <b data-i18n="master.title">👑 사업자 승인 관리</b>
+        <small id="masterBannerSub" data-i18n="master.banner_desc">승인한 사업자만 관리자 기능을 쓸 수 있어요.</small>
+      </span>
+      <span class="mb-badge" id="masterBannerBadge" style="display:none;">0</span>
+      <span class="role-icon">〉</span>
+    </button>
+
     <div class="role-stack">
       <button class="role-big-btn role-admin" onclick="enterAdmin()">
         <div>
@@ -1293,6 +1376,11 @@
     <div class="nav-duo" id="adminNavDuo">
       <button type="button" class="btn btn-outline" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
       <button type="button" class="btn btn-outline" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    </div>
+
+    <!-- v1.3.17 — master 전용: 관리자 화면에서도 승인 관리 바로 열기 -->
+    <div id="adminMasterRow" style="display:none;">
+      <button type="button" class="btn" style="width:auto;padding:8px 12px;font-size:12px;" onclick="openApprove()">👑 <span data-i18n="admin.master_btn">승인 관리</span></button>
     </div>
 
     <div class="seg-wrap admin-tabs" style="margin-bottom:12px;gap:4px;">
@@ -1551,7 +1639,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.15 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.17 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1677,6 +1765,73 @@
     <div class="dws-actions">
       <button type="button" class="dws-cancel" id="dpCancel" onclick="closeDelPass()">취소</button>
       <button type="button" class="dws-set" id="dpSaveBtn" onclick="saveDelPassFromModal()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 💰 금액 숨기기 비밀번호 (v1.3.16) — 계정 단위 · 해시로만 저장 · 기본 잠금 -->
+<div class="modal-bg" id="payPassModal" onclick="payPassBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="dws-head">
+      <h2 class="dws-title" id="ppTitle">🔒 금액 숨기기</h2>
+      <button type="button" class="dws-close" onclick="closePayPass()" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <p class="dws-hint" id="ppDesc" style="margin:0 0 10px;"></p>
+    <div id="ppCurBox" style="display:none;">
+      <label class="dws-pass-label" for="ppCur" id="ppCurLabel">지금 비밀번호</label>
+      <input class="dws-input" id="ppCur" type="password" inputmode="numeric" autocomplete="off" maxlength="8" oninput="onPayPassInput()">
+    </div>
+    <div id="ppNewBox">
+      <label class="dws-pass-label" for="ppNew" id="ppNewLabel">새 비밀번호</label>
+      <input class="dws-input" id="ppNew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" oninput="onPayPassInput()">
+      <label class="dws-pass-label" for="ppConfirm" id="ppConfirmLabel">한 번 더 입력</label>
+      <input class="dws-input" id="ppConfirm" type="password" inputmode="numeric" autocomplete="off" maxlength="8" oninput="onPayPassInput()">
+    </div>
+    <div id="ppUnlockBox" style="display:none;">
+      <label class="dws-pass-label" for="ppPass" id="ppPassLabel">비밀번호</label>
+      <input class="dws-input" id="ppPass" type="password" inputmode="numeric" autocomplete="off" maxlength="8" oninput="onPayPassInput()">
+    </div>
+    <div class="dws-err" id="ppErr"></div>
+    <div class="dws-actions">
+      <button type="button" class="dws-cancel" id="ppCancel" onclick="closePayPass()">취소</button>
+      <button type="button" class="dws-set" id="ppSaveBtn" onclick="submitPayPass()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 👑 사업자 승인 관리 (v1.3.17) — master(대표님) 계정에만 열린다 -->
+<div class="modal-bg" id="approveModal" onclick="approveBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="apTitle">
+    <div class="dws-head">
+      <h2 class="dws-title" id="apTitle">👑 사업자 승인 관리</h2>
+      <button type="button" class="dws-close" onclick="closeApprove()" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <p class="dws-hint" id="apDesc" style="margin:0 0 10px;"></p>
+    <div class="ap-tabs">
+      <button type="button" class="ap-tab on" id="apTabPending" onclick="setApproveFilter('pending')"><span data-i18n="ap.tab_pending">승인 대기</span><b id="apCntPending">0</b></button>
+      <button type="button" class="ap-tab" id="apTabApproved" onclick="setApproveFilter('approved')"><span data-i18n="ap.tab_approved">승인됨</span><b id="apCntApproved">0</b></button>
+      <button type="button" class="ap-tab" id="apTabAll" onclick="setApproveFilter('all')"><span data-i18n="ap.tab_all">전체</span><b id="apCntAll">0</b></button>
+    </div>
+    <input class="dws-input" id="apSearch" type="text" autocomplete="off" placeholder="이름·전화번호 검색" style="font-size:13px;font-weight:700;letter-spacing:0;" oninput="renderApproveList()">
+    <div class="ap-list" id="apList"></div>
+    <div class="dws-actions" style="margin-top:10px;">
+      <button type="button" class="dws-cancel" onclick="closeApprove()" data-i18n="btn.close">닫기</button>
+      <button type="button" class="dws-set" id="apReloadBtn" onclick="loadApproveUsers()" data-i18n="btn.refresh">🔄 새로고침</button>
+    </div>
+  </div>
+</div>
+
+<!-- ⏳ 사업자 권한 승인 대기 안내 (v1.3.17) -->
+<div class="modal-bg" id="pendingModal" onclick="pendingBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pendTitle" style="text-align:left;">
+    <div class="dws-head">
+      <h2 class="dws-title" id="pendTitle">⏳ 사업자 권한 승인 대기</h2>
+      <button type="button" class="dws-close" onclick="closePending()" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <p class="set-desc" id="pendBody" style="font-size:12.5px;line-height:1.65;white-space:pre-line;word-break:keep-all;"></p>
+    <div class="dws-actions" style="margin-top:12px;">
+      <button type="button" class="dws-cancel" onclick="closePending()" data-i18n="btn.close">닫기</button>
+      <button type="button" class="dws-set" id="pendApplyBtn" style="display:none;" onclick="applyFromPending()" data-i18n="pending.apply">사업자 가입신청</button>
     </div>
   </div>
 </div>
@@ -1991,6 +2146,70 @@
     "delws.pass_hint": ["비밀번호를 잊었다면 ⚙ 설정 → 🔐 삭제 비밀번호에서 새로 정할 수 있어요.", "Forgot it? Set a new one in ⚙ Settings → 🔐 Delete password.", "Quên mật khẩu? Đặt lại ở ⚙ Cài đặt → 🔐 Mật khẩu xóa.", "忘记密码？在 ⚙ 设置 → 🔐 删除密码 重新设置。", "ลืมรหัส? ตั้งใหม่ได้ที่ ⚙ ตั้งค่า → 🔐 รหัสผ่านลบ", "Lupa? Atur ulang di ⚙ Pengaturan → 🔐 Kata sandi hapus.", "ភ្លេច? កំណត់ថ្មីនៅ ⚙ ការកំណត់ → 🔐 ពាក្យសម្ងាត់លុប", "Esdan chiqdimu? ⚙ Sozlamalar → 🔐 Oʻchirish parolida yangilang.", "Мартсан уу? ⚙ Тохиргоо → 🔐 Устгах нууц үг дээр шинэчилнэ үү.", "बिर्सनुभयो? ⚙ सेटिङ → 🔐 मेट्ने पासवर्ड मा नयाँ सेट गर्नुहोस्।"],
     "help.set.delpass": ["1) 캠프를 지울 때 물어보는 비밀번호를 정해요.\n2) 맞아야만 삭제할 수 있어 실수로 지우는 일을 막아요.\n3) 잊었다면 여기서 새로 정하면 돼요.", "1) Set the password asked when you delete a camp.\n2) Deleting works only with the right password, so a slip cannot erase a camp.\n3) If you forget it, set a new one here.", "1) Đặt mật khẩu được hỏi khi xóa camp.\n2) Chỉ đúng mật khẩu mới xóa được nên không sợ xóa nhầm.\n3) Nếu quên, hãy đặt lại tại đây.", "1) 设置删除营地时询问的密码。\n2) 只有密码正确才能删除，避免误删。\n3) 忘记可在这里重新设置。", "1) ตั้งรหัสที่ถามเมื่อลบแคมป์\n2) ต้องถูกต้องจึงจะลบได้ ป้องกันการลบพลาด\n3) ถ้าลืม ตั้งใหม่ได้ที่นี่", "1) Atur kata sandi yang ditanyakan saat menghapus camp.\n2) Hanya kata sandi yang benar bisa menghapus, jadi tidak terhapus tanpa sengaja.\n3) Jika lupa, atur ulang di sini.", "1) កំណត់ពាក្យសម្ងាត់ដែលសួរពេលលុបជំរុំ។\n2) ត្រូវតែត្រូវទើបលុបបាន ការពារការលុបដោយអចេតនា។\n3) បើភ្លេច កំណត់ថ្មីនៅទីនេះ។", "1) Lager oʻchirishda soʻraladigan parolni belgilang.\n2) Toʻgʻri parol bilangina oʻchiriladi, bexosdan oʻchirib yuborishdan saqlaydi.\n3) Esdan chiqsa, shu yerda yangilang.", "1) Бааз устгахад асуух нууц үгээ тогтооно.\n2) Зөв нууц үгээр л устгагдах тул санамсаргүй устгалаас хамгаална.\n3) Мартвал энд шинээр тогтооно.", "1) क्याम्प मेट्दा सोधिने पासवर्ड सेट गर्नुहोस्।\n2) सही पासवर्डले मात्र मेटिन्छ, बेवास्ताले मेटिनबाट जोगाउँछ।\n3) बिर्सिए यहीँ नयाँ सेट गर्नुहोस्।"],
     "help.set.danger": ["1) 회원 탈퇴는 계정과 기록을 지워요.\n2) 한 번 지우면 되돌릴 수 없어요.\n3) 탈퇴 전에 월 정산서를 먼저 내려받아 두세요.", "1) Withdrawal deletes your account and records.\n2) Once deleted, it cannot be undone.\n3) Download your monthly report before you leave.", "1) Xóa tài khoản sẽ xóa tài khoản và dữ liệu.\n2) Đã xóa thì không thể hoàn tác.\n3) Hãy tải báo cáo tháng trước khi rời đi.", "1) 注销会删除账号和记录。\n2) 一旦删除无法恢复。\n3) 注销前请先下载月度结算书。", "1) การลบบัญชีจะลบบัญชีและข้อมูล\n2) ลบแล้วกู้คืนไม่ได้\n3) ดาวน์โหลดใบสรุปรายเดือนก่อนออก", "1) Menghapus akun menghapus akun dan data.\n2) Sekali dihapus tidak bisa dikembalikan.\n3) Unduh laporan bulanan sebelum keluar.", "1) លុបគណនី នឹងលុបគណនី និងទិន្នន័យ។\n2) លុបហើយ មិនអាចត្រឡប់វិញ។\n3) ទាញយករបាយការណ៍ខែ មុនពេលចាកចេញ។", "1) Hisobni oʻchirish hisob va yozuvlarni oʻchiradi.\n2) Bir marta oʻchirilsa, qaytarib boʻlmaydi.\n3) Ketishdan oldin oylik hisobotni yuklab oling.", "1) Бүртгэл устгах нь бүртгэл, бичлэгийг устгана.\n2) Нэг удаа устгавал буцаах боломжгүй.\n3) Явахаасаа өмнө сарын тайлангаа татаж авна уу.", "1) खाता हटाउँदा खाता र अभिलेख मेटिन्छ।\n2) एकचोटि मेटिए फर्काउन सकिँदैन।\n3) जानुअघि मासिक प्रतिवेदन डाउनलोड गर्नुहोस्।"],
+    // ══ v1.3.16 — 금액 숨기기(기본 잠금 · 비밀번호 해제) ══
+    "pay.hide": ["🔒 숨김", "🔒 Hide", "🔒 Ẩn", "🔒 隐藏", "🔒 ซ่อน", "🔒 Sembunyi", "🔒 លាក់", "🔒 Yashirish", "🔒 Нуух", "🔒 लुकाउ"],
+    "pay.show": ["🔓 표시", "🔓 Show", "🔓 Hiện", "🔓 显示", "🔓 แสดง", "🔓 Tampil", "🔓 បង្ហាញ", "🔓 Koʻrsatish", "🔓 Харуулах", "🔓 देखाउ"],
+    "pay.unlock_title": ["금액 숨김 · 눌러서 금액 보기", "Amounts hidden · tap to show", "Đang ẩn tiền · nhấn để xem", "金额已隐藏 · 点按查看", "ซ่อนยอดเงิน · แตะเพื่อดู", "Nominal disembunyikan · ketuk untuk lihat", "បានលាក់ទឹកប្រាក់ · ចុចដើម្បីមើល", "Summalar yashirilgan · koʻrish uchun bosing", "Дүн нуугдсан · харах бол дарна", "रकम लुकेको · हेर्न थिच्नुहोस्"],
+    "pay.relock_title": ["금액 보임 · 눌러서 다시 숨기기", "Amounts shown · tap to hide again", "Đang hiện tiền · nhấn để ẩn lại", "金额显示中 · 点按重新隐藏", "แสดงยอดเงิน · แตะเพื่อซ่อนอีกครั้ง", "Nominal tampil · ketuk untuk sembunyikan lagi", "បង្ហាញទឹកប្រាក់ · ចុចដើម្បីលាក់វិញ", "Summalar koʻrinadi · yana yashirish uchun bosing", "Дүн харагдаж байна · дахин нуух бол дарна", "रकम देखिएको · फेरि लुकाउन थिच्नुहोस्"],
+    "pay.locked_toast": ["금액을 다시 가렸어요.", "Amounts are hidden again.", "Đã ẩn lại số tiền.", "已重新隐藏金额。", "ซ่อนยอดเงินอีกครั้งแล้ว", "Nominal disembunyikan lagi.", "បានលាក់ទឹកប្រាក់វិញ។", "Summalar yana yashirildi.", "Дүн дахин нуугдлаа.", "रकम फेरि लुकाइयो।"],
+    "pp.unlock_title": ["금액 보기", "Show amounts", "Xem số tiền", "查看金额", "ดูยอดเงิน", "Lihat nominal", "មើលទឹកប្រាក់", "Summalarni koʻrish", "Дүн харах", "रकम हेर्नुहोस्"],
+    "pp.unlock_desc": ["비밀번호를 입력하면 이번 화면에서 금액이 보여요. 앱을 다시 열거나 새로고침하면 다시 잠깁니다.", "Enter your password to show amounts on this screen. They hide again when the app reopens or reloads.", "Nhập mật khẩu để xem số tiền trên màn hình này. Khi mở lại hoặc tải lại ứng dụng, số tiền sẽ ẩn lại.", "输入密码即可在本屏幕查看金额。重新打开或刷新应用后会再次隐藏。", "กรอกรหัสเพื่อดูยอดเงินในหน้านี้ เมื่อเปิดแอปใหม่หรือรีเฟรชจะซ่อนอีกครั้ง", "Masukkan kata sandi untuk melihat nominal di layar ini. Saat aplikasi dibuka lagi atau dimuat ulang, nominal disembunyikan lagi.", "បញ្ចូលពាក្យសម្ងាត់ ដើម្បីមើលទឹកប្រាក់នៅអេក្រង់នេះ។ ពេលបើកកម្មវិធីឡើងវិញ ឬផ្ទុកឡើងវិញ នឹងលាក់វិញ។", "Bu ekranda summalarni koʻrish uchun parolni kiriting. Ilova qayta ochilsa yoki yangilansa, yana yashiriladi.", "Энэ дэлгэц дээр дүн харахын тулд нууц үгээ оруулна уу. Апп дахин нээгдэх эсвэл сэргээхэд дахин нуугдана.", "यो स्क्रिनमा रकम हेर्न पासवर्ड हाल्नुहोस्। एप फेरि खोल्दा वा रिफ्रेस गर्दा फेरि लुक्छ।"],
+    "pp.setup_title": ["금액 숨기기 비밀번호 설정", "Set a hide password", "Đặt mật khẩu ẩn tiền", "设置隐藏金额密码", "ตั้งรหัสซ่อนยอดเงิน", "Atur kata sandi sembunyi", "កំណត់ពាក្យសម្ងាត់លាក់", "Yashirish parolini oʻrnatish", "Нуух нууц үг тогтоох", "लुकाउने पासवर्ड सेट गर्नुहोस्"],
+    "pp.setup_desc": ["금액을 보려면 비밀번호를 먼저 설정해 주세요. 4~8자리 숫자를 권장해요. 정하고 나면 바로 금액이 보여요.", "Set a password first to see amounts. 4–8 digits is recommended. Once set, amounts show right away.", "Hãy đặt mật khẩu trước để xem số tiền. Nên dùng 4–8 chữ số. Đặt xong là thấy ngay.", "查看金额前请先设置密码。建议4~8位数字。设置后立即显示金额。", "ตั้งรหัสก่อนเพื่อดูยอดเงิน แนะนำ 4–8 หลัก เมื่อตั้งแล้วจะเห็นยอดเงินทันที", "Atur kata sandi dulu untuk melihat nominal. Disarankan 4–8 digit. Setelah diatur, nominal langsung tampil.", "កំណត់ពាក្យសម្ងាត់ជាមុន ដើម្បីមើលទឹកប្រាក់។ ណែនាំ 4–8 ខ្ទង់។ កំណត់រួច នឹងឃើញភ្លាម។", "Summalarni koʻrish uchun avval parol oʻrnating. 4–8 raqam tavsiya etiladi. Oʻrnatilgach darhol koʻrinadi.", "Дүн харахын тулд эхлээд нууц үг тогтооно уу. 4–8 орон тоо зөвлөнө. Тогтоосны дараа шууд харагдана.", "रकम हेर्न पहिले पासवर्ड सेट गर्नुहोस्। ४–८ अंक सिफारिस गरिन्छ। सेट भएपछि तुरुन्त देखिन्छ।"],
+    "pp.change_title": ["금액 숨기기 비밀번호 변경", "Change the hide password", "Đổi mật khẩu ẩn tiền", "修改隐藏金额密码", "เปลี่ยนรหัสซ่อนยอดเงิน", "Ubah kata sandi sembunyi", "ប្តូរពាក្យសម្ងាត់លាក់", "Yashirish parolini oʻzgartirish", "Нуух нууц үгийг солих", "लुकाउने पासवर्ड बदल्नुहोस्"],
+    "pp.change_desc": ["지금 비밀번호를 몰라도 새 비밀번호만 정할 수 있어요. 새 비밀번호가 기존 비밀번호를 대신합니다.", "Even if you forgot the current password, you can set a new one. The new one replaces the old.", "Dù quên mật khẩu hiện tại, bạn vẫn có thể đặt mật khẩu mới. Mật khẩu mới thay thế mật khẩu cũ.", "即使忘记当前密码，也可以只设置新密码。新密码将替代旧密码。", "ถ้าลืมรหัสเดิม ก็ตั้งรหัสใหม่ได้ รหัสใหม่จะแทนรหัสเดิม", "Walau lupa kata sandi lama, Anda bisa mengatur yang baru. Kata sandi baru menggantikan yang lama.", "បើភ្លេចពាក្យសម្ងាត់បច្ចុប្បន្ន អាចកំណត់ថ្មីបាន។ ពាក្យសម្ងាត់ថ្មីនឹងជំនួសចាស់។", "Joriy parolni esdan chiqargan boʻlsangiz ham, yangisini oʻrnatishingiz mumkin. Yangisi eskisining oʻrnini bosadi.", "Одоогийн нууц үгээ мартсан ч шинийг тогтоож болно. Шинэ нууц үг хуучингийн оронд хүчинтэй.", "अहिलेको पासवर्ड बिर्सिए पनि नयाँ सेट गर्न सकिन्छ। नयाँले पुरानोलाई प्रतिस्थापन गर्छ।"],
+    "pp.cur": ["지금 비밀번호 (모르면 비워 두세요)", "Current password (leave blank if forgotten)", "Mật khẩu hiện tại (để trống nếu quên)", "当前密码（忘记可留空）", "รหัสปัจจุบัน (ลืมให้เว้นว่าง)", "Kata sandi sekarang (kosongkan jika lupa)", "ពាក្យសម្ងាត់បច្ចុប្បន្ន (ទុកទទេបើភ្លេច)", "Joriy parol (esdan chiqsa boʻsh qoldiring)", "Одоогийн нууц үг (мартвал хоосон орхино)", "अहिलेको पासवर्ड (बिर्सिए खाली छोड्नुहोस्)"],
+    "pp.new": ["새 비밀번호", "New password", "Mật khẩu mới", "新密码", "รหัสใหม่", "Kata sandi baru", "ពាក្យសម្ងាត់ថ្មី", "Yangi parol", "Шинэ нууц үг", "नयाँ पासवर्ड"],
+    "pp.confirm": ["한 번 더 입력", "Type it again", "Nhập lại", "再输入一次", "กรอกอีกครั้ง", "Ketik sekali lagi", "បញ្ចូលម្តងទៀត", "Yana bir marta kiriting", "Дахин оруулна уу", "फेरि हाल्नुहोस्"],
+    "pp.pass": ["비밀번호", "Password", "Mật khẩu", "密码", "รหัสผ่าน", "Kata sandi", "ពាក្យសម្ងាត់", "Parol", "Нууц үг", "पासवर्ड"],
+    "pp.open": ["열기", "Open", "Mở", "打开", "เปิด", "Buka", "បើក", "Ochish", "Нээх", "खोल्नुहोस्"],
+    "pp.save": ["저장", "Save", "Lưu", "保存", "บันทึก", "Simpan", "រក្សាទុក", "Saqlash", "Хадгалах", "सुरक्षित"],
+    "pp.err_len": ["비밀번호는 4~8자리 숫자로 정해 주세요.", "Use 4–8 digits.", "Hãy dùng 4–8 chữ số.", "请使用4~8位数字。", "ใช้ตัวเลข 4–8 หลัก", "Gunakan 4–8 digit angka.", "សូមប្រើលេខ 4–8 ខ្ទង់។", "4–8 raqamdan foydalaning.", "4–8 орон тоо ашиглана уу.", "४–८ अंक प्रयोग गर्नुहोस्।"],
+    "pp.err_match": ["두 번 입력한 비밀번호가 서로 달라요.", "The two passwords do not match.", "Hai lần nhập không giống nhau.", "两次输入不一致。", "รหัสที่กรอกสองครั้งไม่ตรงกัน", "Dua kata sandi tidak sama.", "ពាក្យសម្ងាត់ពីរដងមិនដូចគ្នា។", "Ikki marta kiritilgan parol mos kelmadi.", "Хоёр удаагийн нууц үг таарахгүй байна.", "दुई पटक हालेको पासवर्ड मिलेन।"],
+    "pp.err_cur": ["지금 비밀번호가 맞지 않아요. 새 비밀번호도 저장하지 않았어요.", "The current password is wrong. The new password was not saved either.", "Mật khẩu hiện tại không đúng. Mật khẩu mới cũng chưa được lưu.", "当前密码不正确，新密码也未保存。", "รหัสปัจจุบันไม่ถูกต้อง และยังไม่ได้บันทึกรหัสใหม่", "Kata sandi sekarang salah. Kata sandi baru juga tidak disimpan.", "ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រូវ។ ពាក្យសម្ងាត់ថ្មីក៏មិនបានរក្សាទុក។", "Joriy parol notoʻgʻri. Yangi parol ham saqlanmadi.", "Одоогийн нууц үг буруу. Шинэ нууц үг ч хадгалагдсангүй.", "अहिलेको पासवर्ड मिलेन। नयाँ पासवर्ड पनि सुरक्षित भएन।"],
+    "pp.err_wrong": ["비밀번호가 맞지 않아요. 금액은 계속 가려져 있어요. (남은 시도 {n}번)", "Wrong password. Amounts stay hidden. ({n} tries left)", "Mật khẩu không đúng. Số tiền vẫn bị ẩn. (Còn {n} lần)", "密码不正确，金额仍然隐藏。(还剩{n}次)", "รหัสไม่ถูกต้อง ยอดเงินยังถูกซ่อน (เหลือ {n} ครั้ง)", "Kata sandi salah. Nominal tetap tersembunyi. (Sisa {n} kali)", "ពាក្យសម្ងាត់មិនត្រូវ។ ទឹកប្រាក់នៅលាក់។ (សល់ {n} ដង)", "Parol notoʻgʻri. Summalar yashirin qoladi. ({n} urinish qoldi)", "Нууц үг буруу. Дүн нуугдсан хэвээр. ({n} оролдлого үлдлээ)", "पासवर्ड मिलेन। रकम लुकेकै छ। ({n} प्रयास बाँकी)"],
+    "pp.err_wrong_many": ["비밀번호가 여러 번 맞지 않았어요. 금액은 계속 가려져 있어요. 잊었다면 ⚙ 설정에서 새로 정해 주세요.", "Wrong password several times. Amounts stay hidden. If you forgot it, set a new one in ⚙ Settings.", "Sai mật khẩu nhiều lần. Số tiền vẫn bị ẩn. Nếu quên, hãy đặt lại trong ⚙ Cài đặt.", "多次输入错误，金额仍然隐藏。忘记可在 ⚙ 设置 中重新设置。", "กรอกรหัสผิดหลายครั้ง ยอดเงินยังถูกซ่อน ถ้าลืมให้ตั้งใหม่ใน ⚙ ตั้งค่า", "Kata sandi salah berkali-kali. Nominal tetap tersembunyi. Jika lupa, atur ulang di ⚙ Pengaturan.", "ខុសច្រើនដង។ ទឹកប្រាក់នៅលាក់។ បើភ្លេច សូមកំណត់ថ្មីក្នុង ⚙ ការកំណត់។", "Parol bir necha marta notoʻgʻri. Summalar yashirin qoladi. Esdan chiqsa, ⚙ Sozlamalarda yangilang.", "Нууц үг хэд хэдэн удаа буруу. Дүн нуугдсан хэвээр. Мартсан бол ⚙ Тохиргоонд шинэчилнэ үү.", "धेरै पटक पासवर्ड मिलेन। रकम लुकेकै छ। बिर्सिए ⚙ सेटिङमा नयाँ सेट गर्नुहोस्।"],
+    "pp.err_save": ["비밀번호를 저장하지 못했어요. 다시 시도해 주세요.", "Could not save the password. Please try again.", "Không lưu được mật khẩu. Hãy thử lại.", "未能保存密码，请重试。", "บันทึกรหัสไม่ได้ กรุณาลองอีกครั้ง", "Gagal menyimpan kata sandi. Coba lagi.", "រក្សាទុកពាក្យសម្ងាត់មិនបាន។ សូមព្យាយាមម្តងទៀត។", "Parolni saqlab boʻlmadi. Qayta urinib koʻring.", "Нууц үгийг хадгалж чадсангүй. Дахин оролдоно уу.", "पासवर्ड सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"],
+    "pp.unlocked": ["비밀번호가 맞아요. 금액을 보여 드릴게요.", "Password confirmed. Showing your amounts.", "Mật khẩu đúng. Đang hiện số tiền.", "密码正确，正在显示金额。", "รหัสถูกต้อง กำลังแสดงยอดเงิน", "Kata sandi benar. Menampilkan nominal.", "ពាក្យសម្ងាត់ត្រូវ។ កំពុងបង្ហាញទឹកប្រាក់។", "Parol toʻgʻri. Summalar koʻrsatilmoqda.", "Нууц үг зөв. Дүнг харуулж байна.", "पासवर्ड मिल्यो। रकम देखाइँदै छ।"],
+    "pp.saved": ["금액 숨기기 비밀번호를 저장했어요.", "Hide password saved.", "Đã lưu mật khẩu ẩn tiền.", "已保存隐藏金额密码。", "บันทึกรหัสซ่อนยอดเงินแล้ว", "Kata sandi sembunyi tersimpan.", "បានរក្សាទុកពាក្យសម្ងាត់លាក់។", "Yashirish paroli saqlandi.", "Нуух нууц үг хадгалагдлаа.", "लुकाउने पासवर्ड सुरक्षित भयो।"],
+    "pp.saved_open": ["비밀번호를 저장했어요. 금액을 보여 드릴게요.", "Password saved. Showing your amounts now.", "Đã lưu mật khẩu. Đang hiện số tiền.", "已保存密码，正在显示金额。", "บันทึกรหัสแล้ว กำลังแสดงยอดเงิน", "Kata sandi tersimpan. Nominal ditampilkan.", "បានរក្សាទុកពាក្យសម្ងាត់។ កំពុងបង្ហាញទឹកប្រាក់។", "Parol saqlandi. Summalar koʻrsatilmoqda.", "Нууц үг хадгалагдлаа. Дүнг харуулж байна.", "पासवर्ड सुरक्षित भयो। रकम देखाइँदै छ।"],
+    "set.paypass": ["💰 금액 숨기기 비밀번호", "💰 Hide-amounts password", "💰 Mật khẩu ẩn số tiền", "💰 隐藏金额密码", "💰 รหัสซ่อนยอดเงิน", "💰 Kata sandi sembunyi nominal", "💰 ពាក្យសម្ងាត់លាក់ទឹកប្រាក់", "💰 Summalarni yashirish paroli", "💰 Дүн нуух нууц үг", "💰 रकम लुकाउने पासवर्ड"],
+    "set.paypass_note": ["동료에게 내 급여가 보이지 않게 금액을 가려 두고, 비밀번호로만 열어요. 앱을 다시 열면 자동으로 잠깁니다.", "Keeps your pay covered from coworkers and opens only with your password. It locks again when the app reopens.", "Che số tiền để đồng nghiệp không thấy lương của bạn, chỉ mở bằng mật khẩu. Khi mở lại ứng dụng sẽ tự khóa.", "把金额遮住，不让同事看到你的工资，只能用密码打开。重新打开应用会自动锁上。", "ปิดยอดเงินไม่ให้เพื่อนร่วมงานเห็นค่าจ้าง เปิดได้ด้วยรหัสเท่านั้น เปิดแอปใหม่จะล็อกอัตโนมัติ", "Menutup nominal agar rekan kerja tidak melihat upah Anda, hanya terbuka dengan kata sandi. Terkunci lagi saat aplikasi dibuka.", "បិទបាំងទឹកប្រាក់ កុំឱ្យសហការីឃើញប្រាក់ខែ បើកបានតែដោយពាក្យសម្ងាត់។ បើកកម្មវិធីឡើងវិញ នឹងចាក់សោវិញ។", "Ish haqingiz hamkasblarga koʻrinmasligi uchun summalar yopiq turadi, faqat parol bilan ochiladi. Ilova qayta ochilsa, yana qulflanadi.", "Хамт олонд цалин харагдахгүйн тулд дүнг бүрхэж, зөвхөн нууц үгээр нээнэ. Апп дахин нээгдэхэд дахин түгжигдэнэ.", "सहकर्मीले तपाईंको ज्याला नदेखून रकम छोपेर राख्छ, पासवर्डले मात्र खुल्छ। एप फेरि खोल्दा स्वतः लक हुन्छ।"],
+    "set.paypass_on": ["✅ 설정됨 · 금액을 볼 때 입력해요", "✅ Set · asked when showing amounts", "✅ Đã đặt · hỏi khi xem số tiền", "✅ 已设置 · 查看金额时输入", "✅ ตั้งแล้ว · ต้องกรอกเมื่อดูยอดเงิน", "✅ Sudah diatur · diminta saat melihat nominal", "✅ កំណត់រួច · ត្រូវបញ្ចូលពេលមើលទឹកប្រាក់", "✅ Oʻrnatilgan · summalarni koʻrishda soʻraladi", "✅ Тогтоосон · дүн харахад асууна", "✅ सेट भयो · रकम हेर्दा सोधिन्छ"],
+    "set.paypass_off": ["아직 설정 안 함 · 금액은 가려진 채로 보여요", "Not set · amounts stay covered", "Chưa đặt · số tiền vẫn bị che", "尚未设置 · 金额保持遮盖", "ยังไม่ตั้ง · ยอดเงินถูกปิดไว้", "Belum diatur · nominal tetap tertutup", "មិនទាន់កំណត់ · ទឹកប្រាក់នៅបិទបាំង", "Oʻrnatilmagan · summalar yopiq turadi", "Тогтоогоогүй · дүн бүрхэгдсэн хэвээр", "सेट भएको छैन · रकम छोपिएकै रहन्छ"],
+    "help.set.paypass": ["1) 근무자 화면의 급여 금액을 기본으로 가려 둬요.\n2) 상단 🔒 버튼 → 비밀번호로 열면 이번 화면에서만 보여요.\n3) 앱을 다시 열면 자동으로 잠기고, 바로 다시 잠글 수도 있어요.", "1) Pay amounts on worker screens are covered by default.\n2) Tap 🔒 at the top and enter your password to show them on this screen only.\n3) They lock again when the app reopens, and you can re-lock any time.", "1) Số tiền lương trên màn hình lao động được che mặc định.\n2) Nhấn 🔒 ở trên và nhập mật khẩu để xem chỉ trên màn hình này.\n3) Mở lại ứng dụng sẽ tự khóa, và có thể khóa lại bất cứ lúc nào.", "1) 工人画面的工资金额默认遮盖。\n2) 点按顶部 🔒 并输入密码，只在本次画面显示。\n3) 重新打开应用会自动锁上，也可随时再锁。", "1) ยอดค่าจ้างบนหน้าจอพนักงานถูกปิดไว้เป็นค่าเริ่มต้น\n2) แตะ 🔒 ด้านบนแล้วกรอกรหัสเพื่อดูเฉพาะหน้านี้\n3) เปิดแอปใหม่จะล็อกอัตโนมัติ และล็อกกลับได้ทุกเมื่อ", "1) Nominal upah di layar pekerja tertutup secara default.\n2) Ketuk 🔒 di atas dan masukkan kata sandi untuk melihat hanya di layar ini.\n3) Terkunci lagi saat aplikasi dibuka, dan bisa dikunci ulang kapan saja.", "1) ទឹកប្រាក់ឈ្នួលលើអេក្រង់កម្មករ ត្រូវបិទបាំងតាមលំនាំដើម។\n2) ចុច 🔒 ខាងលើ ហើយបញ្ចូលពាក្យសម្ងាត់ ដើម្បីមើលតែលើអេក្រង់នេះ។\n3) បើកកម្មវិធីឡើងវិញ នឹងចាក់សោវិញ ហើយអាចចាក់សោវិញបានគ្រប់ពេល។", "1) Ishchi ekranlaridagi ish haqi summalari odatda yopiq turadi.\n2) Yuqoridagi 🔒 ni bosib parolni kiriting — faqat shu ekranda koʻrinadi.\n3) Ilova qayta ochilsa yana qulflanadi va istalgan vaqtda qayta yopish mumkin.", "1) Ажилтны дэлгэц дээрх цалингийн дүн анхдагчаар бүрхэгдсэн байна.\n2) Дээд талын 🔒 дарж нууц үгээ оруулбал зөвхөн энэ дэлгэц дээр харагдана.\n3) Апп дахин нээгдэхэд дахин түгжигдэх бөгөөд хүссэн үедээ дахин түгжиж болно.", "1) कामदार स्क्रिनका ज्याला रकम पूर्वनिर्धारित रूपमा छोपिएको हुन्छ।\n2) माथिको 🔒 थिचेर पासवर्ड हाल्नुहोस्, यही स्क्रिनमा मात्र देखिन्छ।\n3) एप फेरि खोल्दा स्वतः लक हुन्छ र जुनसुकै बेला फेरि लक गर्न सकिन्छ।"],
+    // ══ v1.3.17 — master 전용 사업자 승인 관리 ══
+    "master.title": ["👑 사업자 승인 관리", "👑 Business approvals", "👑 Duyệt doanh nghiệp", "👑 企业审批", "👑 อนุมัติผู้ประกอบการ", "👑 Persetujuan usaha", "👑 ការអនុម័តអាជីវកម្ម", "👑 Tadbirkor tasdiqlash", "👑 Бизнес зөвшөөрөл", "👑 व्यवसाय स्वीकृति"],
+    "master.banner_desc": ["승인한 사업자만 관리자 기능을 쓸 수 있어요.", "Only approved businesses can use admin features.", "Chỉ doanh nghiệp được duyệt mới dùng được chức năng quản lý.", "只有获批准的企业才能使用管理功能。", "เฉพาะผู้ประกอบการที่อนุมัติแล้วเท่านั้นที่ใช้ฟังก์ชันผู้ดูแลได้", "Hanya usaha yang disetujui bisa memakai fitur admin.", "មានតែអាជីវកម្មដែលបានអនុម័តទេ ទើបប្រើមុខងារអ្នកគ្រប់គ្រងបាន។", "Faqat tasdiqlangan tadbirkor admin funksiyalaridan foydalanadi.", "Зөвшөөрөгдсөн бизнес л админ функцийг ашиглана.", "स्वीकृत व्यवसायले मात्र एड्मिन सुविधा प्रयोग गर्न सक्छ।"],
+    "master.set_card": ["👑 사업자 승인 관리", "👑 Business approvals", "👑 Duyệt doanh nghiệp", "👑 企业审批", "👑 อนุมัติผู้ประกอบการ", "👑 Persetujuan usaha", "👑 ការអនុម័តអាជីវកម្ម", "👑 Tadbirkor tasdiqlash", "👑 Бизнес зөвшөөрөл", "👑 व्यवसाय स्वीकृति"],
+    "master.set_note": ["사업자 권한을 신청한 계정을 보고 승인·해제해요.", "Review requests and approve or revoke business access.", "Xem các tài khoản xin quyền doanh nghiệp và duyệt hoặc thu hồi.", "查看申请企业权限的账号，进行批准或取消。", "ดูบัญชีที่ขอสิทธิ์ผู้ประกอบการ แล้วอนุมัติหรือถอนสิทธิ์", "Lihat akun yang meminta akses usaha, lalu setujui atau cabut.", "មើលគណនីដែលស្នើសិទ្ធិអាជីវកម្ម ហើយអនុម័ត ឬដកសិទ្ធិ។", "Tadbirkor huquqini soʻragan hisoblarni koʻrib, tasdiqlang yoki bekor qiling.", "Бизнес эрх хүссэн бүртгэлүүдийг харж, зөвшөөрөх эсвэл цуцлах.", "व्यवसाय अधिकार मागेका खाता हेरेर स्वीकृत वा रद्द गर्नुहोस्।"],
+    "master.open_btn": ["👑 승인 관리 열기", "👑 Open approvals", "👑 Mở duyệt", "👑 打开审批", "👑 เปิดหน้าอนุมัติ", "👑 Buka persetujuan", "👑 បើកការអនុម័ត", "👑 Tasdiqlashni ochish", "👑 Зөвшөөрөл нээх", "👑 स्वीकृति खोल्नुहोस्"],
+    "master.pending_n": ["승인 대기 {n}명", "{n} waiting", "{n} chờ duyệt", "{n}个待批", "รออนุมัติ {n}", "{n} menunggu", "រង់ចាំ {n}", "{n} kutmoqda", "{n} хүлээж байна", "{n} पर्खाइमा"],
+    "admin.master_btn": ["승인 관리", "Approvals", "Duyệt", "审批", "อนุมัติ", "Persetujuan", "អនុម័ត", "Tasdiqlash", "Зөвшөөрөл", "स्वीकृति"],
+    "ap.desc": ["사업자 가입신청한 계정을 승인하면 관리자 기능이 열립니다. 승인 해제하면 다시 잠깁니다.", "Approving an account that applied as a business opens admin features. Revoking locks it again.", "Duyệt tài khoản đã đăng ký doanh nghiệp sẽ mở chức năng quản lý. Thu hồi sẽ khóa lại.", "批准已申请企业注册的账号后，管理功能才会开启。取消批准会立即再次锁定。", "อนุมัติบัญชีที่สมัครเป็นผู้ประกอบการเพื่อเปิดฟังก์ชันผู้ดูแล ถ้าถอนสิทธิ์จะถูกล็อกอีกครั้ง", "Setujui akun yang mendaftar sebagai usaha agar fitur admin terbuka. Mencabut akan mengunci lagi.", "អនុម័តគណនីដែលបានចុះឈ្មោះជាអាជីវកម្ម ដើម្បីបើកមុខងារអ្នកគ្រប់គ្រង។ ការដកសិទ្ធិ នឹងចាក់សោវិញ។", "Tadbirkor sifatida roʻyxatdan oʻtgan hisobni tasdiqlasangiz, admin funksiyalari ochiladi. Bekor qilsangiz yana qulflanadi.", "Бизнесээр бүртгүүлсэн бүртгэлийг зөвшөөрвөл админ функц нээгдэнэ. Цуцалбал дахин түгжигдэнэ.", "व्यवसायका रूपमा दर्ता भएको खाता स्वीकृत गरेपछि एड्मिन सुविधा खुल्छ। रद्द गरेपछि फेरि लक हुन्छ।"],
+    "ap.tab_pending": ["승인 대기", "Waiting", "Chờ duyệt", "待批准", "รออนุมัติ", "Menunggu", "រង់ចាំ", "Kutmoqda", "Хүлээж буй", "पर्खाइमा"],
+    "ap.tab_approved": ["승인됨", "Approved", "Đã duyệt", "已批准", "อนุมัติแล้ว", "Disetujui", "បានអនុម័ត", "Tasdiqlangan", "Зөвшөөрсөн", "स्वीकृत"],
+    "ap.tab_all": ["전체", "All", "Tất cả", "全部", "ทั้งหมด", "Semua", "ទាំងអស់", "Barchasi", "Бүгд", "सबै"],
+    "ap.search": ["이름·전화번호 검색", "Search name or phone", "Tìm tên, số điện thoại", "搜索姓名·电话", "ค้นหาชื่อ เบอร์โทร", "Cari nama atau nomor HP", "ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទ", "Ism yoki telefon qidirish", "Нэр, утсаар хайх", "नाम वा फोन खोज्नुहोस्"],
+    "ap.approve": ["승인", "Approve", "Duyệt", "批准", "อนุมัติ", "Setujui", "អនុម័ត", "Tasdiqlash", "Зөвшөөрөх", "स्वीकृत"],
+    "ap.revoke": ["승인 해제", "Revoke", "Thu hồi", "取消批准", "ถอนสิทธิ์", "Cabut", "ដកសិទ្ធិ", "Bekor qilish", "Цуцлах", "रद्द"],
+    "ap.st_pending": ["승인 대기", "Waiting", "Chờ duyệt", "待批准", "รออนุมัติ", "Menunggu", "រង់ចាំ", "Kutmoqda", "Хүлээж буй", "पर्खाइमा"],
+    "ap.st_approved": ["승인됨", "Approved", "Đã duyệt", "已批准", "อนุมัติแล้ว", "Disetujui", "បានអនុម័ត", "Tasdiqlangan", "Зөвшөөрсөн", "स्वीकृत"],
+    "ap.st_none": ["신청 전", "Not applied", "Chưa xin", "未申请", "ยังไม่ขอ", "Belum daftar", "មិនបានស្នើ", "Soʻramagan", "Хүсээгүй", "माग नगरेको"],
+    "ap.st_master": ["마스터", "Master", "Master", "主账号", "มาสเตอร์", "Master", "ម៉ាស្ទ័រ", "Master", "Мастер", "मास्टर"],
+    "ap.empty": ["표시할 계정이 없어요.", "No accounts to show.", "Không có tài khoản nào.", "没有可显示的账号。", "ไม่มีบัญชีที่แสดง", "Tidak ada akun untuk ditampilkan.", "គ្មានគណនីត្រូវបង្ហាញ។", "Koʻrsatadigan hisob yoʻq.", "Харуулах бүртгэл байхгүй.", "देखाउने खाता छैन।"],
+    "ap.loading": ["가입자 목록을 불러오는 중...", "Loading accounts...", "Đang tải danh sách...", "正在加载账号列表...", "กำลังโหลดรายชื่อ...", "Memuat daftar akun...", "កំពុងផ្ទុកបញ្ជីគណនី...", "Hisoblar roʻyxati yuklanmoqda...", "Бүртгэлийн жагсаалт ачаалж байна...", "खाता सूची लोड हुँदै..."],
+    "ap.fail": ["목록을 불러오지 못했어요. 다시 시도해 주세요.", "Could not load the list. Please try again.", "Không tải được danh sách. Vui lòng thử lại.", "无法加载列表，请重试。", "โหลดรายชื่อไม่สำเร็จ กรุณาลองใหม่", "Gagal memuat daftar. Coba lagi.", "ផ្ទុកបញ្ជីមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Roʻyxatni yuklab boʻlmadi. Qayta urinib koʻring.", "Жагсаалтыг ачаалж чадсангүй. Дахин оролдоно уу.", "सूची लोड भएन। फेरि प्रयास गर्नुहोस्।"],
+    "ap.approved_toast": ["{name} 사업자 권한을 승인했어요.", "{name} is approved for business access.", "Đã duyệt quyền doanh nghiệp cho {name}.", "已批准{name}的企业权限。", "อนุมัติสิทธิ์ผู้ประกอบการของ {name} แล้ว", "Akses usaha {name} disetujui.", "បានអនុម័តសិទ្ធិអាជីវកម្មរបស់ {name}។", "{name} tadbirkor huquqi tasdiqlandi.", "{name}-ийн бизнес эрхийг зөвшөөрлөө.", "{name} को व्यवसाय अधिकार स्वीकृत भयो।"],
+    "ap.revoked_toast": ["{name} 사업자 권한을 해제했어요.", "{name}'s business access was revoked.", "Đã thu hồi quyền doanh nghiệp của {name}.", "已取消{name}的企业权限。", "ถอนสิทธิ์ผู้ประกอบการของ {name} แล้ว", "Akses usaha {name} dicabut.", "បានដកសិទ្ធិអាជីវកម្មរបស់ {name}។", "{name} tadbirkor huquqi bekor qilindi.", "{name}-ийн бизнес эрхийг цуцаллаа.", "{name} को व्यवसाय अधिकार रद्द भयो।"],
+    "ap.master_guard": ["대표님(마스터) 계정은 해제할 수 없어요.", "The master account cannot be revoked.", "Không thể thu hồi tài khoản master.", "主账号无法取消批准。", "ไม่สามารถถอนสิทธิ์บัญชีมาสเตอร์ได้", "Akun master tidak bisa dicabut.", "មិនអាចដកសិទ្ធិគណនីម៉ាស្ទ័របានទេ។", "Master hisobini bekor qilib boʻlmaydi.", "Мастер бүртгэлийг цуцалж болохгүй.", "मास्टर खाता रद्द गर्न मिल्दैन।"],
+    "ap.save_fail": ["승인 상태를 저장하지 못했어요. 다시 시도해 주세요.", "Could not save the approval. Please try again.", "Không lưu được trạng thái duyệt. Vui lòng thử lại.", "未能保存审批状态，请重试。", "บันทึกสถานะอนุมัติไม่สำเร็จ กรุณาลองใหม่", "Gagal menyimpan status. Coba lagi.", "រក្សាទុកស្ថានភាពមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Holatni saqlab boʻlmadi. Qayta urinib koʻring.", "Төлвийг хадгалж чадсангүй. Дахин оролдоно уу.", "स्थिति सुरक्षित भएन। फेरि प्रयास गर्नुहोस्।"],
+    "ap.pending_at": ["신청일 {d}", "Applied {d}", "Xin ngày {d}", "申请日 {d}", "ขอล้วน {d}", "Diajukan {d}", "ស្នើ {d}", "Soʻralgan {d}", "Хүссэн {d}", "मागिएको {d}"],
+    "pending.title": ["⏳ 사업자 권한 승인 대기", "⏳ Waiting for approval", "⏳ Chờ duyệt quyền doanh nghiệp", "⏳ 等待企业权限审批", "⏳ รออนุมัติสิทธิ์ผู้ประกอบการ", "⏳ Menunggu persetujuan usaha", "⏳ រង់ចាំការអនុម័តសិទ្ធិអាជីវកម្ម", "⏳ Tadbirkor huquqi kutilmoqda", "⏳ Бизнес эрхийн зөвшөөрөл хүлээж байна", "⏳ व्यवसाय अधिकार स्वीकृतिको पर्खाइमा"],
+    "pending.body": ["사업자 권한 승인 대기 중이에요. 관리자 승인 후 사용할 수 있어요.", "Your business access is waiting for approval. You can use it after the admin approves.", "Quyền doanh nghiệp đang chờ duyệt. Bạn dùng được sau khi quản trị viên duyệt.", "企业权限正在等待审批。管理员批准后即可使用。", "สิทธิ์ผู้ประกอบการกำลังรออนุมัติ ใช้ได้หลังผู้ดูแลอนุมัติ", "Akses usaha Anda menunggu persetujuan. Bisa dipakai setelah admin menyetujui.", "សិទ្ធិអាជីវកម្មកំពុងរង់ចាំការអនុម័ត។ អាចប្រើបានបន្ទាប់ពីអ្នកគ្រប់គ្រងអនុម័ត។", "Tadbirkor huquqingiz tasdiqlashni kutmoqda. Administrator tasdiqlagach foydalanasiz.", "Бизнес эрх зөвшөөрөл хүлээж байна. Админ зөвшөөрсний дараа ашиглана.", "व्यवसाय अधिकार स्वीकृतिको पर्खाइमा छ। एड्मिनले स्वीकृत गरेपछि प्रयोग गर्न सकिन्छ।"],
+    "pending.body_none": ["아직 사업자 가입신청이 없어요. 사업자 가입신청을 먼저 해 주세요.", "No business request yet. Please apply for business sign-up first.", "Chưa có đơn đăng ký doanh nghiệp. Hãy đăng ký doanh nghiệp trước.", "还没有企业注册申请，请先申请企业注册。", "ยังไม่มีคำขอสมัครผู้ประกอบการ กรุณาสมัครก่อน", "Belum ada permintaan usaha. Daftar usaha terlebih dahulu.", "មិនទាន់មានការស្នើអាជីវកម្មទេ។ សូមស្នើចុះឈ្មោះអាជីវកម្មជាមុន។", "Hali tadbirkor soʻrovi yoʻq. Avval tadbirkor roʻyxatidan oʻting.", "Бизнесийн хүсэлт байхгүй. Эхлээд бизнесээр бүртгүүлнэ үү.", "अझै व्यवसाय दर्ता माग छैन। पहिले व्यवसाय दर्ता गर्नुहोस्।"],
+    "pending.apply": ["사업자 가입신청", "Business sign-up", "Đăng ký doanh nghiệp", "企业注册申请", "สมัครผู้ประกอบการ", "Daftar usaha", "ចុះឈ្មោះអាជីវកម្ម", "Tadbirkor roʻyxati", "Бизнес бүртгэл", "व्यवसाय दर्ता"],
+    "help.master.set": ["1) 사업자 가입신청한 계정을 한곳에 모아 봐요.\n2) 승인을 누르면 그 계정에서 관리자용 기능이 열려요.\n3) 승인 해제를 누르면 바로 다시 잠겨요.", "1) Every account that applied as a business is gathered here.\n2) Approving opens admin features for that account.\n3) Revoking locks it again right away.", "1) Mọi tài khoản đã đăng ký doanh nghiệp được gom ở đây.\n2) Nhấn Duyệt để mở chức năng quản lý cho tài khoản đó.\n3) Nhấn Thu hồi để khóa lại ngay.", "1) 所有申请企业权限的账号都集中在这里。\n2) 点击批准，该账号即可使用管理功能。\n3) 点击取消批准会立即再次锁定。", "1) รวมบัญชีที่สมัครผู้ประกอบการไว้ที่นี่\n2) กดอนุมัติเพื่อเปิดฟังก์ชันผู้ดูแลให้บัญชีนั้น\n3) กดถอนสิทธิ์เพื่อล็อกกลับทันที", "1) Semua akun yang mendaftar usaha dikumpulkan di sini.\n2) Tekan Setujui untuk membuka fitur admin akun itu.\n3) Tekan Cabut untuk mengunci lagi seketika.", "1) គណនីទាំងអស់ដែលបានស្នើអាជីវកម្ម មូលនៅទីនេះ។\n2) ចុចអនុម័ត ដើម្បីបើកមុខងារអ្នកគ្រប់គ្រងឱ្យគណនីនោះ។\n3) ចុចដកសិទ្ធិ ដើម្បីចាក់សោវិញភ្លាម។", "1) Tadbirkor soʻragan barcha hisoblar shu yerda.\n2) Tasdiqlashni bossangiz, oʻsha hisobda admin funksiyalari ochiladi.\n3) Bekor qilishni bossangiz, darhol qulflanadi.", "1) Бизнес хүссэн бүх бүртгэл энд цуглана.\n2) Зөвшөөрөхийг дарвал тухайн бүртгэлд админ функц нээгдэнэ.\n3) Цуцлахыг дарвал шууд дахин түгжигдэнэ.", "1) व्यवसाय अधिकार मागेका सबै खाता यहाँ जम्मा हुन्छन्।\n2) स्वीकृत थिच्दा त्यो खातामा एड्मिन सुविधा खुल्छ।\n3) रद्द थिच्दा तुरुन्तै फेरि लक हुन्छ।"],
   };
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -2038,8 +2257,15 @@
     if (isAvatarPickerOpen()) renderAvatarPicker();
     if (isHelpOpen()) renderHelp();
     try { paintDelPassRow(); } catch (e) {}
+    try { paintPayPassRow(); } catch (e) {}
     if (isDeleteWsOpen()) renderDeleteWsModal();
     if (isDelPassOpen()) renderDelPassModal();
+    if (isPayPassOpen()) renderPayPassModal();
+    try { updatePayLockBtn(); } catch (e) {}
+    try { updateMasterUI(); } catch (e) {}
+    if (isApproveOpen()) { apSetText("apDesc", t("ap.desc")); const s = document.getElementById("apSearch"); if (s) s.setAttribute("placeholder", t("ap.search")); paintApproveTabs(); renderApproveList(); }
+    const pendM = document.getElementById("pendingModal");
+    if (pendM && pendM.classList.contains("open")) showAdminPending(getUser());
   }
   function setLang(code) {
     if (!LANG_LIST.some(l => l.code === code)) code = "ko";
@@ -2161,6 +2387,9 @@
     if (foot) foot.style.display = "none";
     applySettings();
     paintNatForm();
+    try { paintPayPassRow(); } catch (e) {}
+    try { updateMasterUI(); } catch (e) { console.warn(e); }
+    updatePayLockBtn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   function closeSettings() { initScreen(); }
@@ -2244,9 +2473,9 @@
       title: "출근 직종 선택",
       body: `${esc(parsed.name)}<br>오늘 일할 직종을 골라 주세요. 특수보직은 사업자 PIN이 필요해요.`,
       choices: [
-        { value: "일반직", label: `일반직 · ${fmtWon(p["일반직"])}` },
-        { value: "특수보직1", label: `특수보직1 · ${fmtWon(p["특수보직1"])} 🔒` },
-        { value: "특수보직2", label: `특수보직2 · ${fmtWon(p["특수보직2"])} 🔒` }
+        { value: "일반직", label: `일반직 · ${payFmtWon(p["일반직"])}` },
+        { value: "특수보직1", label: `특수보직1 · ${payFmtWon(p["특수보직1"])} 🔒` },
+        { value: "특수보직2", label: `특수보직2 · ${payFmtWon(p["특수보직2"])} 🔒` }
       ],
       cancelText: "취소"
     });
@@ -2601,6 +2830,12 @@
     if (!u) return false;
     return String(u.name || "").trim() === "유용호" && (dg(u.phone) === "01067001331" || dg(u.bizNo) === "01067001331");
   }
+  // v1.3.17 — 사업자 권한은 master 승인제. master 본인은 항상 승인 상태로 본다.
+  function adminApprovedOf(u) {
+    if (!u) return false;
+    if (isMasterUser(u)) return true;
+    return u.adminApproved === true;
+  }
   function dbOn() { return !!(KING_DB.url && KING_DB.key); }
 
   let _dbOk = null, _dbMsg = "";
@@ -2610,8 +2845,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.15 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.15 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.17 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.17 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2702,6 +2937,32 @@
       const rows = await dbReq("king_users?user_key=eq." + encodeURIComponent(key) + "&select=*");
       return rows && rows[0] ? rowToUser(rows[0]) : null;
     } catch (e) { console.warn(e); return null; }
+  }
+
+  // v1.3.17 — 내 계정의 사업자 승인 상태만 DB에서 다시 받아 기기에 반영한다.
+  //   (대표님이 승인/해제하면 다음 동기화 때 바로 적용된다. 스키마 변경 없음 · profile jsonb)
+  async function dbSyncMyApproval() {
+    const u = getUser();
+    if (!u || !dbOn() || isMasterUser(u)) return;
+    const key = userKeyOf(u);
+    if (!key) return;
+    try {
+      const rows = await dbReq("king_users?user_key=eq." + encodeURIComponent(key) + "&select=profile,role");
+      const row = rows && rows[0];
+      if (!row) return;
+      const p = (row.profile && typeof row.profile === "object") ? row.profile : {};
+      let changed = false;
+      const put = (k, v) => { if (v !== undefined && u[k] !== v) { u[k] = v; changed = true; } };
+      if (typeof p.adminApproved === "boolean") put("adminApproved", p.adminApproved);
+      if (typeof p.adminRequested === "boolean") put("adminRequested", p.adminRequested);
+      if (typeof p.adminRequestedAt === "string" && p.adminRequestedAt) put("adminRequestedAt", p.adminRequestedAt);
+      if (p.adminApprovedAt) put("adminApprovedAt", p.adminApprovedAt);
+      if (row.role === "admin" || p.role === "admin") put("role", "admin");
+      if (changed) {
+        localStorage.setItem("king_user", JSON.stringify(u));
+        if (u.kakaoId) { try { saveKakaoProfile(u.kakaoId, u); } catch (e) { console.warn(e); } }
+      }
+    } catch (e) { console.warn("approval sync", e); }
   }
 
   // ── 베이스캠프 ──
@@ -2878,10 +3139,12 @@
   }
 
   async function syncAll(reason) {
-    const user = getUser();
-    if (!user || !dbOn() || syncInFlight) return;
+    const user0 = getUser();
+    if (!user0 || !dbOn() || syncInFlight) return;
     syncInFlight = true;
-    const myKey = userKeyOf(user);
+    const myKey = userKeyOf(user0);
+    await dbSyncMyApproval();   // v1.3.17 — 사업자 승인 상태를 먼저 맞춘 뒤 저장한다
+    const user = getUser() || user0;   // 승인 상태가 갱신된 최신 기기 정보로 진행
     if (!lastSyncAt) dbSaveUser(user);   // 페이지 첫 동기화 때 계정도 DB에 남긴다
     try {
       if (user.role === "admin") {
@@ -3206,8 +3469,8 @@
       const cleanUrl = window.location.origin + window.location.pathname;
       window.history.replaceState({}, "", cleanUrl);
 
-      let saved = getKakaoProfiles()[kakaoId];
-      if (!saved) saved = await dbLoadUser("kakao:" + kakaoId);
+      let saved = await dbLoadUser("kakao:" + kakaoId);
+      if (!saved) saved = getKakaoProfiles()[kakaoId];
       if (saved) {
         localStorage.setItem("king_user", JSON.stringify(saved));
         sessionStorage.setItem("king_intro_seen", "1");
@@ -3301,7 +3564,7 @@
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "defaultPayRates", "delPassHash"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -3360,6 +3623,7 @@
     const foot0 = document.querySelector(".app-foot");
     if (foot0) foot0.style.display = "block";
     hideAllScreens();
+    try { updateMasterUI(); } catch (e) { console.warn(e); }
     if (!user) {
       document.getElementById("screenAuth").style.display = "block";
       document.getElementById("logoutBtn").style.display = "none";
@@ -3368,6 +3632,7 @@
       { const ub = document.getElementById("userBanner"); if (ub) ub.textContent = t("app.tagline"); }
       { const sb = document.getElementById("saveInfoBtn"); if (sb) sb.style.display = "none"; }
       applyHeroTitle("title.home");
+      updatePayLockBtn();
     } else {
       document.getElementById("screenHome").style.display = "block";
       document.getElementById("logoutBtn").style.display = "block";
@@ -3377,6 +3642,7 @@
       updateUserBanner();
       applyHeroTitle("title.home");
       renderHomeCharacter();
+      updatePayLockBtn();
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("boot"); }, 80);
     }
   }
@@ -3386,6 +3652,8 @@
     document.getElementById("screenHome").style.display = "block";
     applyHeroTitle("title.home");
     renderHomeCharacter();
+    updatePayLockBtn();
+    try { updateMasterUI(); } catch (e) { console.warn(e); }
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -3403,7 +3671,17 @@
     const cont = document.getElementById("introContinueBtn");
     if (cont) cont.style.display = getUser() ? "block" : "none";
     applyHeroTitle("title.home");
+    updatePayLockBtn();
     try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // v1.3.17 — 사업자 가입신청 모달 (기존 로직을 함수로 분리)
+  function openBizUpgradeModal() {
+    const user = getUser();
+    if (!user) return;
+    document.getElementById("upgradeBizName").value = user.bizName || user.name || "";
+    document.getElementById("upgradeBizNo").value = user.bizNo || "";
+    document.getElementById("bizUpgradeModal").classList.add("open");
   }
 
   function enterAdmin() {
@@ -3412,13 +3690,10 @@
       showToast("먼저 로그인해 주세요.", "err");
       return;
     }
-    if (user.role !== "admin") {
-      document.getElementById("upgradeBizName").value = user.bizName || user.name || "";
-      document.getElementById("upgradeBizNo").value = user.bizNo || "";
-      document.getElementById("bizUpgradeModal").classList.add("open");
-      return;
-    }
-    openRole("admin");
+    // master · 승인된 사업자만 관리자 화면으로 들어간다
+    if (adminApprovedOf(user)) { openRole("admin"); return; }
+    if (user.role === "admin") { showAdminPending(user); return; }
+    openBizUpgradeModal();
   }
 
   function closeBizUpgradeModal() {
@@ -3434,23 +3709,286 @@
     if (!bizName) { showToast("대표자 성명을 입력해 주세요.", "err"); return; }
     const bRes = await verifyBizWithNts(bizNo, bizName, bizStart);
     if (!bRes.ok) { showToast(bRes.msg, "err"); return; }
+    // v1.3.17 — 진위확인만으로 관리자 화면을 열지 않는다. 신청만 접수하고 master 승인을 기다린다.
     user.role = "admin";
     user.bizName = bizName;
     user.bizNo = bRes.formatted;
     user.bizStartDt = bRes.startDt;
     user.bizVerified = bRes.apiVerified;
     user.bizRegisteredAt = new Date().toISOString();
+    user.adminRequested = true;
+    user.adminRequestedAt = new Date().toISOString();
+    user.adminApproved = adminApprovedOf(user);   // master 본인만 자동 승인
     localStorage.setItem("king_user", JSON.stringify(user));
     if (user.kakaoId) saveKakaoProfile(user.kakaoId, user);
     closeBizUpgradeModal();
     initScreen();
-    showToast("사업자 가입 완료! 관리자용으로 입장합니다.");
-    dbSaveUser(user);
-    openRole("admin");
+    await dbSaveUser(user);
+    if (adminApprovedOf(user)) {
+      showToast("사업자 가입 완료! 관리자용으로 입장합니다.");
+      openRole("admin");
+    } else {
+      showToast("사업자 가입신청을 접수했어요. 승인 후 관리자 기능을 쓸 수 있어요.");
+      showAdminPending(user);
+    }
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  //  👑 사업자 승인 관리 (v1.3.17) — master(대표님) 계정에만 보인다
+  //  · 목록: king_users (이름·연락처·사업자번호·상호·상태)
+  //  · 승인/해제: king_users.profile jsonb 의 adminApproved (스키마 변경 없음)
+  // ═══════════════════════════════════════════════════════════════
+  const AP_STATE = { filter: "pending", users: [], loaded: false, busy: "", asked: false };
+  function isApproveOpen() {
+    const m = document.getElementById("approveModal");
+    return !!(m && m.classList.contains("open"));
+  }
+  function apProfileOf(r) { return (r && r.profile && typeof r.profile === "object") ? r.profile : {}; }
+  function apIsMasterRow(r) {
+    if (!r) return false;
+    if (r.is_master === true) return true;
+    return isMasterUser({ name: r.name || (apProfileOf(r).name || ""), phone: r.phone || (apProfileOf(r).phone || ""), bizNo: r.biz_no || "" });
+  }
+  function apApproved(r) {
+    if (!r) return false;
+    if (apIsMasterRow(r)) return true;
+    const p = apProfileOf(r);
+    const v = (p.adminApproved !== undefined) ? p.adminApproved : r.admin_approved;
+    return v === true || v === "true";
+  }
+  function apRequested(r) {
+    if (!r) return false;
+    const p = apProfileOf(r);
+    const v = (p.adminRequested !== undefined) ? p.adminRequested : r.admin_requested;
+    return v === true || v === "true" || r.role === "admin";
+  }
+  function apStatusOf(r) { return apApproved(r) ? "approved" : (apRequested(r) ? "pending" : "none"); }
+  function apWhen(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    const p = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+  function apCountOf(f) {
+    const list = AP_STATE.users || [];
+    if (f === "all") return list.length;
+    return list.filter(r => apStatusOf(r) === f).length;
+  }
+  function apSetText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+  function paintApproveCounts() {
+    apSetText("apCntPending", String(apCountOf("pending")));
+    apSetText("apCntApproved", String(apCountOf("approved")));
+    apSetText("apCntAll", String(apCountOf("all")));
+    const pending = apCountOf("pending");
+    const badge = document.getElementById("masterBannerBadge");
+    if (badge) { badge.textContent = String(pending); badge.style.display = pending > 0 ? "flex" : "none"; }
+    const st = document.getElementById("masterSetState");
+    if (st) { st.textContent = t("master.pending_n", { n: pending }); st.className = "dp-state" + (pending > 0 ? " on" : ""); }
+  }
+  function paintApproveTabs() {
+    [
+      ["apTabPending", "pending"],
+      ["apTabApproved", "approved"],
+      ["apTabAll", "all"]
+    ].forEach(([id, f]) => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.className = "ap-tab" + ((AP_STATE.filter || "pending") === f ? " on" : "");
+    });
+  }
+  async function fetchApproveUsers() {
+    const base = "name,phone,role,biz_no,biz_name,profile";
+    try {
+      return await dbReq("king_users?select=user_key," + base + ",is_master&order=created_at.desc");
+    } catch (e) {
+      console.warn("approve list fallback", e);
+      return await dbReq("king_users?select=user_key," + base);
+    }
+  }
+  async function loadApproveUsers(opts) {
+    const silent = !!(opts && opts.silent);
+    if (!isMasterUser(getUser())) return;
+    const list = document.getElementById("apList");
+    if (list && !silent) list.innerHTML = `<div class="ap-empty">${escapeHtml(t("ap.loading"))}</div>`;
+    try {
+      const rows = await fetchApproveUsers();
+      AP_STATE.users = (rows || []).filter(r => r && r.user_key);
+      AP_STATE.loaded = true;
+      paintApproveCounts();
+      paintApproveTabs();
+      if (isApproveOpen()) renderApproveList();
+    } catch (e) {
+      console.warn("approve load", e);
+      if (list && !silent) list.innerHTML = `<div class="ap-empty">${escapeHtml(t("ap.fail"))}</div>`;
+    }
+  }
+  function setApproveFilter(f) {
+    AP_STATE.filter = (f === "approved" || f === "all") ? f : "pending";
+    paintApproveTabs();
+    renderApproveList();
+  }
+  function renderApproveList() {
+    const box = document.getElementById("apList");
+    if (!box) return;
+    const raw = String((document.getElementById("apSearch") || {}).value || "").trim().toLowerCase();
+    const filter = AP_STATE.filter || "pending";
+    let list = (AP_STATE.users || []).filter(r => {
+      const st = apStatusOf(r);
+      if (filter === "pending" && st !== "pending") return false;
+      if (filter === "approved" && st !== "approved") return false;
+      if (!raw) return true;
+      const hay = [r.name, r.phone, r.biz_name, r.biz_no, r.user_key].join(" ").toLowerCase();
+      return hay.indexOf(raw) >= 0;
+    });
+    if (!list.length) {
+      box.innerHTML = `<div class="ap-empty">${escapeHtml(t("ap.empty"))}</div>`;
+      return;
+    }
+    const capped = list.slice(0, 60);
+    box.innerHTML = capped.map(r => {
+      const p = apProfileOf(r);
+      const st = apStatusOf(r);
+      const masterRow = apIsMasterRow(r);
+      const name = r.name || p.name || r.user_key;
+      const phone = r.phone || p.phone || "";
+      const biz = r.biz_no || p.bizNo || "";
+      const bizName = r.biz_name || p.bizName || "";
+      const when = apWhen(p.adminRequestedAt || p.bizRegisteredAt || "");
+      const badgeCls = st === "approved" ? "approved" : (st === "pending" ? "pending" : "none");
+      const badgeTxt = st === "approved" ? t("ap.st_approved") : (st === "pending" ? t("ap.st_pending") : t("ap.st_none"));
+      const sub = [phone, biz, bizName].filter(Boolean).map(x => escapeHtml(x)).join(" · ") + (when ? " · " + escapeHtml(t("ap.pending_at", { d: when })) : "");
+      const arg = escapeHtml(JSON.stringify(String(r.user_key)));
+      const action = masterRow
+        ? `<span class="ap-guard">👑 ${escapeHtml(t("ap.st_master"))}</span>`
+        : (st === "approved"
+          ? `<button type="button" class="ap-btn revoke" onclick='approveUser(${arg},0)'>${escapeHtml(t("ap.revoke"))}</button>`
+          : `<button type="button" class="ap-btn" onclick='approveUser(${arg},1)'>${escapeHtml(t("ap.approve"))}</button>`);
+      return `<div class="ap-row" data-key="${escapeHtml(String(r.user_key))}">
+        <div class="ap-main">
+          <div class="ap-name">${escapeHtml(name)}<span class="ap-badge ${badgeCls}">${escapeHtml(badgeTxt)}</span></div>
+          <div class="ap-sub">${sub}</div>
+        </div>
+        ${action}
+      </div>`;
+    }).join("") + (list.length > capped.length ? `<div class="ap-empty">+${list.length - capped.length}</div>` : "");
+  }
+  async function approveUser(key, approve) {
+    if (!isMasterUser(getUser())) return;
+    const row = (AP_STATE.users || []).find(r => String(r.user_key) === String(key));
+    if (!row) return;
+    if (apIsMasterRow(row)) { showToast(t("ap.master_guard"), "err"); return; }
+    const on = !!Number(approve || 0);
+    if (AP_STATE.busy) return;
+    AP_STATE.busy = String(key) + (on ? ":on" : ":off");
+    const btns = document.querySelectorAll("#apList .ap-btn");
+    btns.forEach(b => { b.disabled = true; });
+    try {
+      const nowIso = new Date().toISOString();
+      const patch = Object.assign({}, apProfileOf(row), {
+        role: "admin",
+        adminApproved: on,
+        adminApprovedAt: nowIso
+      });
+      if (on) { patch.adminRequested = false; }
+      await dbReq("king_users?user_key=eq." + encodeURIComponent(String(key)), {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: { role: "admin", profile: patch }
+      });
+      row.profile = patch;
+      row.role = "admin";
+      AP_STATE.busy = "";
+      paintApproveCounts();
+      renderApproveList();
+      showToast(t(on ? "ap.approved_toast" : "ap.revoked_toast", { name: row.name || row.user_key }), "ok");
+    } catch (e) {
+      console.warn("approve save", e);
+      showToast(t("ap.save_fail"), "err");
+    } finally {
+      AP_STATE.busy = "";
+      document.querySelectorAll("#apList .ap-btn").forEach(b => { b.disabled = false; });
+    }
+  }
+  function openApprove() {
+    if (!isMasterUser(getUser())) { showToast("대표님(마스터) 계정에서만 열 수 있어요.", "err"); return; }
+    AP_STATE.filter = "pending";
+    const s = document.getElementById("apSearch");
+    if (s) { s.value = ""; s.setAttribute("placeholder", t("ap.search")); }
+    apSetText("apDesc", t("ap.desc"));
+    paintApproveTabs();
+    paintApproveCounts();
+    const m = document.getElementById("approveModal");
+    if (m) m.classList.add("open");
+    loadApproveUsers();
+  }
+  function closeApprove() {
+    const m = document.getElementById("approveModal");
+    if (m) m.classList.remove("open");
+  }
+  function approveBackdrop(e) {
+    if (e && e.target && e.target.id === "approveModal") closeApprove();
+  }
+  // v1.3.17 — 승인되지 않은 사업자에게 보여 주는 안내
+  function showAdminPending(u) {
+    u = u || getUser() || {};
+    const requested = u.adminRequested === true || u.role === "admin";
+    const when = apWhen(u.adminRequestedAt || u.bizRegisteredAt || "");
+    const body = document.getElementById("pendBody");
+    if (body) {
+      body.textContent = requested
+        ? (t("pending.body") + (when ? "\n\n" + t("ap.pending_at", { d: when }) : ""))
+        : t("pending.body_none");
+    }
+    apSetText("pendTitle", t("pending.title"));
+    const btn = document.getElementById("pendApplyBtn");
+    if (btn) btn.style.display = requested ? "none" : "block";
+    const m = document.getElementById("pendingModal");
+    if (m) m.classList.add("open");
+  }
+  function closePending() {
+    const m = document.getElementById("pendingModal");
+    if (m) m.classList.remove("open");
+  }
+  function pendingBackdrop(e) {
+    if (e && e.target && e.target.id === "pendingModal") closePending();
+  }
+  function applyFromPending() {
+    closePending();
+    openBizUpgradeModal();
+  }
+  function adminGate() {
+    const u = getUser();
+    if (!u) { showToast("먼저 로그인해 주세요.", "err"); return false; }
+    if (adminApprovedOf(u)) return true;
+    showAdminPending(u);
+    return false;
+  }
+  // v1.3.17 — master 전용 UI(배너·설정 카드·관리자 상단 버튼)는 master 에게만
+  function updateMasterUI() {
+    const master = isMasterUser(getUser());
+    const banner = document.getElementById("masterBanner");
+    if (banner) banner.style.display = master ? "flex" : "none";
+    const setCard = document.getElementById("masterSetCard");
+    if (setCard) setCard.style.display = master ? "block" : "none";
+    const row = document.getElementById("adminMasterRow");
+    if (row) row.style.display = master ? "block" : "none";
+    if (master) {
+      if (AP_STATE.loaded) paintApproveCounts();
+      refreshMasterBadge();
+    }
+  }
+  async function refreshMasterBadge() {
+    if (AP_STATE.asked || !dbOn() || !isMasterUser(getUser())) return;
+    AP_STATE.asked = true;
+    await loadApproveUsers({ silent: true });
   }
 
   function openRole(role) {
+    // v1.3.17 — 관리자 화면은 master · 승인된 사업자만
+    if (role === "admin" && !adminGate()) return;
     hideAllScreens();
+    try { updateMasterUI(); } catch (e) { console.warn(e); }
     if (role === "admin") {
       document.getElementById("screenAdmin").style.display = "block";
       document.getElementById("wsDate").value = todayStr();
@@ -3459,6 +3997,7 @@
       renderAdminPaySummary();
       switchAdminTab("list");
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("admin-open"); }, 50);
+      updatePayLockBtn();
     } else {
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
@@ -3466,6 +4005,7 @@
       document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
       renderPreRegsWorker();
       renderMyLogs();
+      updatePayLockBtn();
     }
   }
 
@@ -4013,6 +4553,8 @@
   }
 
   async function createWorkspace() {
+    // v1.3.17 — 승인되지 않은 계정은 캠프를 만들 수 없다
+    if (!adminGate()) return;
     const date = document.getElementById("wsDate").value;
     const name = document.getElementById("wsName").value.trim();
     const payNormal = Math.max(0, Number(document.getElementById("wsPayNormal").value || 0));
@@ -4168,6 +4710,198 @@
       const inp = document.getElementById("dwsPass");
       if (inp) { try { inp.focus(); } catch (e) {} }
     }
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  💰 금액 숨기기 (v1.3.16) — 근무자끼리 급여가 보이지 않게 기본 잠금
+  //  · 기본값은 항상 잠금. 해제 상태는 이 화면(페이지) 메모리에만 두어
+  //    새로고침 · 앱 재실행 시 자동으로 다시 잠긴다(localStorage/sessionStorage 미사용)
+  //  · 비밀번호는 SHA-256 해시로만 저장(평문 0): king_user.payHidePassHash
+  //    → king_users.profile jsonb + 기기 localStorage king_pay_pass{계정키:해시}
+  // ═══════════════════════════════════════════════════════════
+  let PAY_UNLOCKED = false;
+  const PAYPASS_KEY = "king_pay_pass";
+  const PAYPASS_MIN = 4;
+  const PAYPASS_MAX = 8;
+  function isPayHidden() { return !PAY_UNLOCKED; }
+  function maskWon() { return getLang() === "ko" ? "***원" : "*** KRW"; }
+  // 한국어 라벨 문장 안에 들어가는 금액 (단위 원)
+  function payWonK(n) { return isPayHidden() ? "***원" : Number(n || 0).toLocaleString() + "원"; }
+  // 언어별 단위를 따르는 금액 (누적 · 다음 레벨)
+  function payWonN(n) { return isPayHidden() ? maskWon() : Number(n || 0).toLocaleString() + (getLang() === "ko" ? "원" : " KRW"); }
+  // 200만원 · 1억 2,000만원 형태(fmtWon) + 가림
+  function payFmtWon(n) { return isPayHidden() ? maskWon() : fmtWon(n); }
+
+  function payPassDigits(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, "").slice(0, PAYPASS_MAX); }
+  async function payPassHashOf(pass) {
+    const k = userKeyOf(getUser()) || "guest";
+    return (await sha256Hex("KING_PAYPASS:" + k + ":" + String(pass || ""))) || "";
+  }
+  function getPayPassHash() {
+    const u = getUser();
+    if (u && u.payHidePassHash) return String(u.payHidePassHash);
+    const k = userKeyOf(u);
+    if (!k) return "";
+    try { const m = JSON.parse(localStorage.getItem(PAYPASS_KEY) || "{}") || {}; return m[k] ? String(m[k]) : ""; } catch (e) { return ""; }
+  }
+  function hasPayPass() { return !!getPayPassHash(); }
+  async function savePayPass(pass) {
+    const h = await payPassHashOf(pass);
+    if (!h) return false;
+    const u = getUser();
+    const k = userKeyOf(u) || "guest";
+    try { const m = JSON.parse(localStorage.getItem(PAYPASS_KEY) || "{}") || {}; m[k] = h; localStorage.setItem(PAYPASS_KEY, JSON.stringify(m)); } catch (e) {}
+    if (u) {
+      u.payHidePassHash = h;
+      try { localStorage.setItem("king_user", JSON.stringify(u)); } catch (e) {}
+      dbSaveUser(u);   // king_users.profile jsonb 안에 함께 저장
+    }
+    return true;
+  }
+  async function verifyPayPass(pass) {
+    const h = getPayPassHash();
+    if (!h) return false;
+    const c = await payPassHashOf(pass);
+    return !!c && c === h;
+  }
+
+  // ── 상단 헤더 토글 버튼 ──
+  function paintPayLockBtn() {
+    const btn = document.getElementById("payLockBtn");
+    if (!btn) return;
+    const shown = !isPayHidden();   // 금액이 보이는 중이면 🔓
+    btn.textContent = t(shown ? "pay.show" : "pay.hide");
+    btn.classList.toggle("on", shown);
+    const label = t(shown ? "pay.relock_title" : "pay.unlock_title");
+    btn.setAttribute("title", label);
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("aria-pressed", shown ? "true" : "false");
+  }
+  // 금액이 나오는 근무자 화면(홈 · 근무자)에서만 보인다. 관리자 · 설정 · 로그인 전에는 숨김
+  function updatePayLockBtn() {
+    const btn = document.getElementById("payLockBtn");
+    if (!btn) return;
+    const isBlock = (id) => { const el = document.getElementById(id); return !!(el && el.style.display === "block"); };
+    const show = !!getUser() && (isBlock("screenHome") || isBlock("screenWorker"));
+    btn.style.display = show ? "block" : "none";
+    if (show) paintPayLockBtn();
+  }
+  // 잠금 ↔ 해제를 바꾼 뒤 금액이 보이는 화면들을 다시 그린다
+  function refreshPayViews() {
+    try { if (getUser() && (document.getElementById("screenHome") || {}).style.display === "block") renderHomeCharacter(); } catch (e) { console.warn(e); }
+    try {
+      if ((document.getElementById("screenWorker") || {}).style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
+    } catch (e) { console.warn(e); }
+    try { if (document.getElementById("certModal").classList.contains("open")) openCert99(); } catch (e) { console.warn(e); }
+  }
+  function togglePayHide() {
+    if (!isPayHidden()) {          // 지금 보이는 중 → 비밀번호 없이 바로 다시 잠금
+      PAY_UNLOCKED = false;
+      refreshPayViews();
+      paintPayLockBtn();
+      showToast(t("pay.locked_toast"));
+      return;
+    }
+    openPayPassModal(hasPayPass() ? "unlock" : "setup");
+  }
+
+  // ── 금액 숨기기 비밀번호 모달 (unlock · setup · change) ──
+  let payPassMode = "unlock";
+  let payPassFails = 0;
+  function isPayPassOpen() { const m = document.getElementById("payPassModal"); return !!(m && m.classList.contains("open")); }
+  function renderPayPassModal() {
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    const cur = payPassMode === "change" && hasPayPass();
+    const editing = payPassMode !== "unlock";
+    set("ppTitle", "🔒 " + t(payPassMode === "unlock" ? "pp.unlock_title" : (payPassMode === "setup" ? "pp.setup_title" : "pp.change_title")));
+    set("ppDesc", t(payPassMode === "unlock" ? "pp.unlock_desc" : (payPassMode === "setup" ? "pp.setup_desc" : "pp.change_desc")));
+    set("ppCurLabel", t("pp.cur"));
+    set("ppNewLabel", t("pp.new"));
+    set("ppConfirmLabel", t("pp.confirm"));
+    set("ppPassLabel", t("pp.pass"));
+    set("ppSaveBtn", t(payPassMode === "unlock" ? "pp.open" : "pp.save"));
+    set("ppCancel", t("btn.cancel"));
+    const curBox = document.getElementById("ppCurBox"); if (curBox) curBox.style.display = cur ? "block" : "none";
+    const nBox = document.getElementById("ppNewBox"); if (nBox) nBox.style.display = editing ? "block" : "none";
+    const uBox = document.getElementById("ppUnlockBox"); if (uBox) uBox.style.display = editing ? "none" : "block";
+  }
+  function openPayPassModal(mode) {
+    payPassMode = mode || "unlock";
+    payPassFails = 0;
+    const m = document.getElementById("payPassModal");
+    if (!m) return;
+    renderPayPassModal();
+    ["ppCur", "ppNew", "ppConfirm", "ppPass"].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ""; el.type = "password"; } });
+    const err = document.getElementById("ppErr"); if (err) err.textContent = "";
+    m.classList.add("open");
+    setTimeout(() => {
+      const el = document.getElementById(payPassMode === "unlock" ? "ppPass" : (payPassMode === "change" && hasPayPass() ? "ppCur" : "ppNew"));
+      if (el) { try { el.focus(); } catch (e) {} }
+    }, 160);
+  }
+  function closePayPass() {
+    const m = document.getElementById("payPassModal");
+    if (m) m.classList.remove("open");
+  }
+  function payPassBackdrop(e) { if (e && e.target && e.target.id === "payPassModal") closePayPass(); }
+  function onPayPassInput() {
+    ["ppCur", "ppNew", "ppConfirm", "ppPass"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { const v = payPassDigits(el.value); if (el.value !== v) el.value = v; }
+    });
+    const err = document.getElementById("ppErr"); if (err) err.textContent = "";
+  }
+  async function submitPayPass() {
+    const err = document.getElementById("ppErr");
+    if (payPassMode === "unlock") {
+      const pass = payPassDigits((document.getElementById("ppPass") || {}).value);
+      if (pass.length < PAYPASS_MIN) { if (err) err.textContent = t("pp.err_len"); return; }
+      const ok = await verifyPayPass(pass);
+      if (!ok) {
+        // 틀리면 금액은 그대로 가려 둔다 — 입력만 비우고 남은 시도를 알린다
+        payPassFails += 1;
+        const left = Math.max(0, 5 - payPassFails);
+        if (err) err.textContent = left > 0 ? t("pp.err_wrong", { n: left }) : t("pp.err_wrong_many");
+        const inp = document.getElementById("ppPass"); if (inp) { inp.value = ""; try { inp.focus(); } catch (e) {} }
+        try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+        return;
+      }
+      closePayPass();
+      PAY_UNLOCKED = true;
+      refreshPayViews();
+      paintPayLockBtn();
+      showToast(t("pp.unlocked"));
+      return;
+    }
+    // setup / change — 새 비밀번호 저장
+    const a = payPassDigits((document.getElementById("ppNew") || {}).value);
+    const b = payPassDigits((document.getElementById("ppConfirm") || {}).value);
+    if (payPassMode === "change" && hasPayPass()) {
+      const cur = payPassDigits((document.getElementById("ppCur") || {}).value);
+      if (cur && !(await verifyPayPass(cur))) { if (err) err.textContent = t("pp.err_cur"); return; }
+    }
+    if (a.length < PAYPASS_MIN) { if (err) err.textContent = t("pp.err_len"); return; }
+    if (a !== b) { if (err) err.textContent = t("pp.err_match"); return; }
+    const fromLock = payPassMode === "setup";
+    const ok = await savePayPass(a);
+    if (!ok) { if (err) err.textContent = t("pp.err_save"); return; }
+    closePayPass();
+    paintPayPassRow();
+    if (fromLock) {
+      PAY_UNLOCKED = true;
+      refreshPayViews();
+      paintPayLockBtn();
+      showToast(t("pp.saved_open"));
+    } else {
+      showToast(t("pp.saved"));
+    }
+  }
+  function paintPayPassRow() {
+    const state = document.getElementById("payPassState");
+    const btn = document.getElementById("payPassBtn");
+    const on = hasPayPass();
+    if (state) { state.textContent = on ? t("set.paypass_on") : t("set.paypass_off"); state.className = "dp-state" + (on ? " on" : ""); }
+    if (btn) btn.textContent = on ? t("btn.dp_change") : t("btn.dp_set");
   }
 
   // ── 베이스캠프 삭제 안전 확인 모달 ──
@@ -5028,7 +5762,7 @@
           <div>
             <strong>[${w.date}] ${esc(campNameLabel(w.name))}</strong>
             ${addrLineHtml(shortAddrOfCamp(w), "prereg-addr")}
-            <div style="font-size:11px;color:#64748b;">내 직종(${esc(user.workerType || "일반직")}) 일당 ${myPay.toLocaleString()}원</div>
+            <div style="font-size:11px;color:#64748b;">내 직종(${esc(user.workerType || "일반직")}) 일당 ${payWonK(myPay)}</div>
             <div style="margin-top:4px;">${joined ? `<span class="cp-badge ${myReg && myReg.confirmed ? "cp-in" : "cp-wait"}">${myReg && myReg.confirmed ? t("status.confirmed") : t("status.wait")}</span>` : ""}</div>
           </div>
           <button class="btn-sm" style="background:${joined ? "#e2e8f0" : "#2563eb"};color:${joined ? "#475569" : "#fff"};" onclick="togglePreReg('${w.id}')">${joined ? t("btn.prereg_off") : t("btn.prereg_on")}</button>
@@ -5257,12 +5991,12 @@
     const fill = document.getElementById(prefix + "CharFill");
     if (fill) fill.style.width = `${s.pct}%`;
     const earnedEl = document.getElementById(prefix + "CharEarned");
-    const wonTxt = s.totalEarned.toLocaleString() + (getLang() === "ko" ? "원" : " KRW");
+    const wonTxt = payWonN(s.totalEarned);
     if (earnedEl) earnedEl.textContent = t("home.earned", { won: wonTxt, tier: s.tier.tier });
     const nextEl = document.getElementById(prefix + "CharNext");
     if (nextEl) nextEl.textContent = s.maxed
       ? t("home.max", { tier: getLang() === "ko" ? tierName(s.tier, gender) : "Lv." + s.lv })
-      : t("home.next_level", { v: s.rem.toLocaleString() + (getLang() === "ko" ? "원" : " KRW") });
+      : t("home.next_level", { v: payWonN(s.rem) });
     renderTierGuide(prefix + "TierGrid", s, gender);
   }
 
@@ -5309,7 +6043,7 @@
     const tier = tierByNo(tierNo);
     const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(user.phone)));
     if (tier.tier > s.tier.tier) {
-      showToast(t("avatar.locked", { name: tier.name, need: fmtWon(tier.min), now: fmtWon(s.totalEarned) }), "err");
+      showToast(t("avatar.locked", { name: tier.name, need: fmtWon(tier.min), now: payFmtWon(s.totalEarned) }), "err");
       return;
     }
     const revert = tier.tier === s.tier.tier;
@@ -5495,6 +6229,10 @@
   document.addEventListener("keydown", e => {
     if (!e) return;
     if (e.key !== "Escape") return;
+    if (isApproveOpen()) { closeApprove(); return; }
+    const pendM = document.getElementById("pendingModal");
+    if (pendM && pendM.classList.contains("open")) { closePending(); return; }
+    if (isPayPassOpen()) { closePayPass(); return; }
     if (isDelPassOpen()) { closeDelPass(); return; }
     if (isDeleteWsOpen()) { closeDeleteWs(); return; }
     if (isHelpOpen()) { closeHelp(); return; }
@@ -5527,7 +6265,9 @@
     "set.haptic": "set.haptic",
     "set.reminder": "set.reminder",
     "set.danger": "set.danger",
-    "set.delpass": "set.delpass"
+    "set.delpass": "set.delpass",
+    "set.paypass": "set.paypass",
+    "master.set": "master.set_card"
   };
   let helpKeyNow = "home.admin";
   function isHelpOpen() {
@@ -5713,7 +6453,7 @@
     const gender = u.gender || "M";
     // 인증서도 지금 상태(레벨·등급·누적·고른 아바타)를 그대로 보여준다 (v1.3.9)
     document.getElementById("certAvatar").innerHTML = buildCharImg(gender, s.lv, 110, s.shownTier);
-    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${s.totalEarned.toLocaleString()}원</strong>을 달성하여<br><strong>Lv.${s.maxed ? "MAX" : s.lv} ${tierName(s.tier, gender)}</strong>에 등극했습니다!`;
+    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${payWonK(s.totalEarned)}</strong>을 달성하여<br><strong>Lv.${s.maxed ? "MAX" : s.lv} ${tierName(s.tier, gender)}</strong>에 등극했습니다!`;
     document.getElementById("certModal").classList.add("open");
   }
 
@@ -5742,16 +6482,16 @@
         <div class="calc-site-row">
           <div>
             <strong>${esc(site)}</strong>
-            <div style="font-size:11px;color:#64748b;">${days}일 × ${info.pay.toLocaleString()}원</div>
+            <div style="font-size:11px;color:#64748b;">${days}일 × ${payWonK(info.pay)}</div>
           </div>
-          <strong style="color:#059669;font-size:15px;">${sum.toLocaleString()}원</strong>
+          <strong style="color:#059669;font-size:15px;">${payWonK(sum)}</strong>
         </div>`;
     }).join("");
 
     document.getElementById("calcMonthLabel").textContent = `${ym.replace("-", "년 ")}월 총 예상 급여`;
-    document.getElementById("calcTotalPay").textContent = `${totalPay.toLocaleString()}원`;
+    document.getElementById("calcTotalPay").textContent = payWonK(totalPay);
     const netPay = Math.round(totalPay * 0.967);
-    document.getElementById("calcNetPay").textContent = `3.3% 공제 후 예상 실수령: ${netPay.toLocaleString()}원`;
+    document.getElementById("calcNetPay").textContent = `3.3% 공제 후 예상 실수령: ${payWonK(netPay)}`;
     document.getElementById("workerSiteCalc").innerHTML = siteRows || '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">이번 달 출근 시 사업장별 누적 금액이 자동 계산됩니다.</p>';
 
     const el = document.getElementById("myLogList");

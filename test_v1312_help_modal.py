@@ -128,7 +128,7 @@ async def main():
 
             # ══ A. 홈 — 역할 버튼 `?` : 팝업만 열리고 화면 이동 없음 ══════
             print("[A] 홈 화면 역할 버튼")
-            check("버전 v1.3.16 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.16")
+            check("버전 v1.3.17 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.17")
             check("시작: 홈 화면", (await pg.evaluate("() => document.getElementById('screenHome').style.display")) == "block")
             q_all = await pg.evaluate("() => document.querySelectorAll('.help-q').length")
             check("홈에서 ? 버튼 3개 이상", q_all >= 3, q_all)
@@ -328,7 +328,8 @@ async def main():
             sh = await pg.evaluate("""() => [...document.querySelectorAll('#screenSettings .card-head')].map(h => ({
               t:h.querySelector('h2').textContent.trim(), q:!!h.querySelector('.help-q')}))""")
             print("   SET", json.dumps(sh, ensure_ascii=False))
-            check("설정 섹션 9개 모두 ? 있음", len(sh) == 9 and all(x["q"] for x in sh), sh)
+            # v1.3.17 — master 계정에는 '👑 사업자 승인 관리' 카드가 하나 더 보인다(총 10개)
+            check("설정 섹션 10개(master) 모두 ? 있음", len(sh) == 10 and all(x["q"] for x in sh), sh)
             simple0 = await pg.evaluate("() => document.documentElement.classList.contains('simple-mode')")
             await pg.click("xpath=//h2[@data-i18n='set.simple']/parent::div/span[contains(@class,'help-q')]")
             await pg.wait_for_timeout(400)
