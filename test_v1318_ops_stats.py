@@ -259,7 +259,7 @@ async def main():
             check("기존 승인 관리 배너도 유지", s["masterBanner"] == "flex", s["masterBanner"])
             check("배너 360px 안", s["bannerBox"] and s["bannerBox"]["w"] <= 360 and s["bannerBox"]["right"] <= 360.5, s["bannerBox"])
             check("360px 넘침 없음", s["docW"] <= 360, s["docW"])
-            check("버전 v1.3.20 DB 배지", "v1.3.20" in (s["dbBadge"] or ""), s["dbBadge"])
+            check("버전 v1.3.21 DB 배지", "v1.3.21" in (s["dbBadge"] or ""), s["dbBadge"])
             await pg.screenshot(path=f"{OUT}/01-master-home.png")
 
             await pg.evaluate("() => openSettings()")

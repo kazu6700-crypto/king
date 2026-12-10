@@ -83,7 +83,7 @@ async def main():
     local = open(LOCAL, "rb").read()
     check("라이브 MD5 = 로컬 MD5", hashlib.md5(live).hexdigest() == hashlib.md5(local).hexdigest(),
           (hashlib.md5(live).hexdigest(), hashlib.md5(local).hexdigest()))
-    check("라이브 HTML 에 v1.3.20", b"v1.3.20" in live)
+    check("라이브 HTML 에 v1.3.21", b"v1.3.21" in live)
     check("라이브 HTML 에 잠금 패널(🔒 급여 보기)", "🔒 급여 보기".encode() in live)
     open(f"{OUT}/live_index.html", "wb").write(live)
 
@@ -125,7 +125,7 @@ async def main():
             docW: document.documentElement.scrollWidth, html: w ? w.innerHTML : '', text: w ? w.innerText : '' };
         }""")
         print("   ", json.dumps({k: s[k] for k in ("ver", "panel", "body", "amt", "view", "total")}, ensure_ascii=False))
-        check("라이브 버전 v1.3.20", (s["ver"] or "").strip() == "v1.3.20", s["ver"])
+        check("라이브 버전 v1.3.21", (s["ver"] or "").strip() == "v1.3.21", s["ver"])
         check("잠금 패널 표시", s["panel"] == "flex", s["panel"])
         check("금액 영역 숨김", s["body"] == "none", s["body"])
         check("가린 금액 ●●●,●●● 원", s["amt"] == "●●●,●●● 원", s["amt"])

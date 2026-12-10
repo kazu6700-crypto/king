@@ -259,6 +259,22 @@
   }
   .field input:focus { border-color: #2563eb; background: #fff; }
   .row-flex { display: flex; gap: 8px; }
+  /* v1.3.21 — 주 업무 1·2·3 (근무자 가입·설정) : 360px 폰 폭에서 라벨과 셀렉트가 한 줄에 들어간다 */
+  .skill-grid { display: grid; gap: 8px; margin-top: 2px; }
+  .skill-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 8px; }
+  .skill-row > span { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .skill-row select {
+    width: 100%; min-width: 0; padding: 11px 10px; border-radius: 11px;
+    border: 1.5px solid var(--soft-line); background: var(--input-bg); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 700; outline: none;
+  }
+  .skill-row select.on { border-color: var(--accent); color: var(--accent); font-weight: 800; }
+  .skill-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .dr-skill {
+    display: inline-block; max-width: 100%; overflow-wrap: anywhere;
+    font-size: 10.5px; font-weight: 800; color: #1d4ed8;
+    background: #eff6ff; border-radius: 7px; padding: 2px 7px; margin-top: 4px;
+  }
 
   .btn {
     width: 100%;
@@ -1184,7 +1200,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.20</div>
+    <div class="intro-ver">v1.3.21</div>
   </div>
 </div>
 
@@ -1204,7 +1220,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.20 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.21 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1241,6 +1257,16 @@
           <label for="authBirth" data-i18n="auth.birth">생년월일 (앞 6자리, 선택)</label>
           <input id="authBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918 (선택)">
           <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="authCareer" data-i18n="auth.career">근무 이력 (선택)</label>
+          <input id="authCareer" type="text" maxlength="40" data-i18n-ph="auth.career_ph" placeholder="예: 물류센터 3년, 식품센터 피킹">
+        </div>
+        <div class="field">
+          <label data-i18n="auth.skills">주 업무 (최대 3개, 선택)</label>
+          <div class="skill-grid" id="authSkillGrid"></div>
+          <input id="authSkillEtc" type="text" maxlength="20" data-i18n-ph="auth.skill_etc_ph" placeholder="기타 업무 직접 입력 (예: 크레인)" style="display:none;margin-top:8px;">
+          <p class="skill-note" data-i18n="auth.skills_note">주로 하는 일을 적어 주세요. 하나만 적어도 되고, 비워도 괜찮아요.</p>
         </div>
         <p style="font-size:11px;color:var(--muted);margin:8px 0 12px;line-height:1.55;">직종은 QR을 찍고 출근할 때 고릅니다. 특수보직은 현장 사업자의 PIN이 있어야 그 일당이 적용돼요. (외국인 가입은 별도)</p>
       </div>
@@ -1331,6 +1357,20 @@
       <div class="set-note" id="reminderNote">알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.</div>
     </div>
 
+    <!-- v1.3.21 — 내 이력·주 업무 (근무자 전용 · 사업자 화면에서는 숨김) -->
+    <div class="card set-card" id="setSkillCard" style="display:none;margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="set.skill">🧰 내 이력·주 업무</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.skill" onclick="openHelp(event,'set.skill')" onkeydown="helpKey(event,'set.skill')">?</span></div>
+      <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.skill_note">사업자가 일을 배치할 때 참고하는 정보예요. 언제든 고칠 수 있어요.</p>
+      <label for="setCareer" data-i18n="auth.career" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--muted);">근무 이력 (선택)</label>
+      <input id="setCareer" type="text" maxlength="40" data-i18n-ph="auth.career_ph" placeholder="예: 물류센터 3년, 식품센터 피킹" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+      <div class="skill-grid" id="setSkillGrid" style="margin-top:10px;"></div>
+      <input id="setSkillEtc" type="text" maxlength="20" data-i18n-ph="auth.skill_etc_ph" placeholder="기타 업무 직접 입력 (예: 크레인)" style="display:none;margin-top:8px;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+      <div class="set-row" style="margin-top:10px;align-items:center;">
+        <div class="set-desc" id="setSkillNow" style="flex:1 1 auto;min-width:0;">-</div>
+        <button type="button" class="btn" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 14px;font-size:12.5px;" onclick="saveCurrentInfo()" data-i18n="btn.save">저장</button>
+      </div>
+    </div>
+
     <div class="card set-card" id="delPassCard" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.delpass">🔐 삭제 비밀번호</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.delpass" onclick="openHelp(event,'set.delpass')" onkeydown="helpKey(event,'set.delpass')">?</span></div>
       <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.delpass_note">베이스캠프를 지울 때 한 번 더 확인하는 비밀번호예요.</p>
@@ -1377,7 +1417,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.20
+      👑 출근왕 v1.3.21
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1791,7 +1831,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.20 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.21 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -2429,6 +2469,28 @@
     "ops.rows_n": ["캠프 {n}회", "{n} camp days", "{n} ngày", "{n} 场", "{n} วัน", "{n} hari", "{n} ថ្ងៃ", "{n} kun", "{n} өдөр", "{n} दिन"],
     "ops.set_state": ["회원 {n}명 · 캠프 {c}개", "{n} members · {c} camps", "{n} thành viên · {c} điểm", "{n}名会员 · {c}个营地", "สมาชิก {n} · แคมป์ {c}", "{n} anggota · {c} kamp", "សមាជិក {n} · ជំរុំ {c}", "{n} aʼzo · {c} joy", "{n} гишүүн · {c} бааз", "{n} सदस्य · {c} स्थल"],
     "help.ops": ["1) 전체 회원수를 무료·유료로 나눠 보여 줘요.\n2) 캠프별 위치·인원·무료/유료 인원을 한 줄씩 보여 줘요.\n3) 활성은 오늘 이후 날짜의 캠프예요.\n4) 읽기 전용이라 DB를 바꾸지 않아요.", "1) Total members split into free and paid.\n2) Each camp's location, headcount and free/paid split.\n3) Active means a camp dated today or later.\n4) Read-only; it never changes the DB.", "1) Tổng thành viên chia miễn phí và trả phí.\n2) Mỗi điểm làm hiển thị vị trí, số người và số miễn phí/trả phí.\n3) Đang chạy là điểm làm có ngày hôm nay trở đi.\n4) Chỉ đọc, không thay đổi DB.", "1) 全体会员按免费、付费分开显示。\n2) 每个营地显示位置、人数及免费/付费人数。\n3) 进行中是指今天及以后日期的营地。\n4) 只读，不会更改数据库。", "1) แสดงสมาชิกทั้งหมดแยกฟรี/เสียเงิน\n2) แต่ละแคมป์แสดงตำแหน่ง จำนวนคน และจำนวนฟรี/เสียเงิน\n3) ใช้งานอยู่หมายถึงแคมป์ที่มีวันที่วันนี้หรือหลังจากนี้\n4) อ่านอย่างเดียว ไม่เปลี่ยนฐานข้อมูล", "1) Total anggota dipisah gratis dan berbayar.\n2) Tiap kamp menampilkan lokasi, jumlah orang, dan gratis/berbayar.\n3) Aktif berarti kamp bertanggal hari ini atau setelahnya.\n4) Hanya baca; tidak mengubah DB.", "1) ចំនួនសមាជិកសរុប បែងចែកឥតគិតថ្លៃ និងបង់ថ្លៃ។\n2) ជំរុំនីមួយៗបង្ហាញទីតាំង ចំនួនមនុស្ស និងចំនួនឥតគិតថ្លៃ/បង់ថ្លៃ។\n3) សកម្ម មានន័យថាជំរុំដែលមានកាលបរិច្ឆេទថ្ងៃនេះ ឬក្រោយ។\n4) អានតែប៉ុណ្ណោះ មិនផ្លាស់ប្តូរ DB ទេ។", "1) Jami aʼzolar bepul va toʻlovli boʻlib koʻrsatiladi.\n2) Har bir joyda joylashuv, odam soni va bepul/toʻlovli soni.\n3) Faol — bugun yoki keyingi sanadagi joy.\n4) Faqat oʻqish; DBni oʻzgartirmaydi.", "1) Нийт гишүүдийг үнэгүй, төлбөртэй гэж харуулна.\n2) Бааз бүрийн байршил, хүн, үнэгүй/төлбөртэй тоо.\n3) Идэвхтэй гэдэг нь өнөөдөр буюу дараагийн огноотой бааз.\n4) Зөвхөн уншина; DB-г өөрчлөхгүй.", "1) कुल सदस्यलाई निःशुल्क र सशुल्क गरी देखाउँछ।\n2) प्रत्येक स्थलको स्थान, जनसंख्या र निःशुल्क/सशुल्क संख्या।\n3) सक्रिय भन्नाले आज वा पछिको मितिको स्थल।\n4) पढ्ने मात्र; DB बदल्दैन।"],
+
+    // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 (근무자 가입·설정) ──
+    "auth.career": ["근무 이력 (선택)", "Work history (optional)", "Kinh nghiệm làm việc (không bắt buộc)", "工作经历（选填）", "ประวัติการทำงาน (ไม่บังคับ)", "Riwayat kerja (opsional)", "ប្រវត្តិការងារ (ស្រេចចិត្ត)", "Ish tajribasi (ixtiyoriy)", "Ажлын түүх (сонголтоор)", "कामको इतिहास (वैकल्पिक)"],
+    "auth.career_ph": ["예: 물류센터 3년, 식품센터 피킹", "e.g. 3 years at a logistics center", "VD: 3 năm ở trung tâm logistics", "例：物流中心3年", "เช่น ศูนย์โลจิสติกส์ 3 ปี", "Mis. 3 tahun di pusat logistik", "ឧ. មជ្ឈមណ្ឌលឡូជីស្ទីក ៣ ឆ្នាំ", "Mas. logistika markazida 3 yil", "Жишээ: логистикийн төвд 3 жил", "उदाहरण: लजिस्टिक केन्द्रमा ३ वर्ष"],
+    "auth.skills": ["주 업무 (최대 3개, 선택)", "Main tasks (up to 3, optional)", "Việc chính (tối đa 3, không bắt buộc)", "主要工作（最多3项，选填）", "งานหลัก (ไม่เกิน 3 อย่าง)", "Pekerjaan utama (maks. 3)", "ការងារចម្បង (អតិបរមា ៣)", "Asosiy ishlar (3 tagacha)", "Үндсэн ажил (3 хүртэл)", "मुख्य काम (३ सम्म)"],
+    "auth.skills_note": ["주로 하는 일을 적어 주세요. 하나만 적어도 되고, 비워도 괜찮아요.", "Write what you usually do. One is enough and you can skip it.", "Ghi việc bạn thường làm. Một việc là đủ và có thể bỏ trống.", "填写你平时做的工作。只填一项也可以，留空也行。", "เขียนงานที่คุณทำเป็นประจำ หนึ่งอย่างก็พอ หรือเว้นว่างได้", "Tulis pekerjaan yang biasa Anda lakukan. Satu saja cukup dan boleh dikosongkan.", "សរសេរការងារដែលអ្នកធ្វើជាញឹកញាប់។ មួយគឺគ្រប់គ្រាន់ ហើយអាចទុកទទេបាន។", "Odatda qiladigan ishingizni yozing. Bittasi yetarli, boʻsh qoldirsangiz ham boʻladi.", "Ихэвчлэн хийдэг ажлаа бичнэ үү. Нэг нь хангалттай, хоосон орхиж болно.", "तपाईं प्रायः गर्ने काम लेख्नुहोस्। एउटा भए पुग्छ, खाली पनि छोड्न सकिन्छ।"],
+    "auth.skill_etc_ph": ["기타 업무 직접 입력 (예: 크레인)", "Other task (e.g. crane)", "Việc khác (VD: cần cẩu)", "其他工作（例：吊车）", "งานอื่น (เช่น เครน)", "Pekerjaan lain (mis. crane)", "ការងារផ្សេង (ឧ. ស្ទូច)", "Boshqa ish (mas. kran)", "Бусад ажил (жишээ: кран)", "अन्य काम (उदाहरण: क्रेन)"],
+    "skill.label_n": ["주 업무 {n}", "Task {n}", "Việc {n}", "工作{n}", "งาน {n}", "Kerja {n}", "ការងារ {n}", "Ish {n}", "Ажил {n}", "काम {n}"],
+    "skill.none": ["선택 안 함", "Not set", "Không chọn", "不选", "ไม่เลือก", "Tidak dipilih", "មិនជ្រើស", "Tanlanmagan", "Сонгоогүй", "नछानिएको"],
+    "skill.none_now": ["아직 정하지 않았어요", "Not set yet", "Chưa chọn", "还未设置", "ยังไม่ได้ตั้ง", "Belum diisi", "មិនទាន់កំណត់", "Hali belgilanmagan", "Хараахан тохируулаагүй", "अझै तोकिएको छैन"],
+    "skill.dup": ["이미 고른 업무예요. 다른 걸 골라 주세요.", "You already picked that. Choose another.", "Bạn đã chọn việc này rồi. Chọn việc khác.", "已经选过了，请选别的。", "เลือกงานนี้แล้ว กรุณาเลือกอย่างอื่น", "Sudah dipilih. Pilih yang lain.", "អ្នកបានជ្រើសរួចហើយ។ សូមជ្រើសផ្សេង។", "Bu allaqachon tanlangan. Boshqasini tanlang.", "Аль хэдийн сонгосон байна. Өөрийг сонгоно уу.", "पहिले नै छानिएको छ। अर्को छान्नुहोस्।"],
+    "skill.load": ["상하차", "Loading/unloading", "Bốc xếp", "装卸", "ยกขนสินค้า", "Bongkar muat", "ផ្ទុកចុះឡើង", "Yuklash-tushirish", "Ачих буулгах", "लोड/अनलोड"],
+    "skill.pick": ["피킹", "Picking", "Lấy hàng", "拣货", "หยิบสินค้า", "Picking", "រើសទំនិញ", "Yigʻish (picking)", "Пикинг", "पिकिङ"],
+    "skill.pack": ["패킹", "Packing", "Đóng gói", "包装", "แพ็คสินค้า", "Packing", "វេចខ្ចប់", "Qadoqlash", "Багцлах", "प्याकिङ"],
+    "skill.sort": ["분류", "Sorting", "Phân loại", "分拣", "คัดแยก", "Sortir", "ចាត់ថ្នាក់", "Saralash", "Ангилах", "छुट्याउने"],
+    "skill.stock": ["재고관리", "Inventory", "Quản lý tồn kho", "库存管理", "จัดการสต็อก", "Manajemen stok", "គ្រប់គ្រងស្តុក", "Ombor boshqaruvi", "Нөөцийн менежмент", "मौज्दात व्यवस्थापन"],
+    "skill.fork_reach": ["지게차(리치)", "Forklift (reach)", "Xe nâng (reach)", "叉车（前移式）", "โฟล์คลิฟท์ (รีช)", "Forklift (reach)", "រថយន្តលើក (reach)", "Forklift (rich)", "Өргөгч (рич)", "फोर्कलिफ्ट (रिच)"],
+    "skill.fork_counter": ["지게차(카운터)", "Forklift (counter)", "Xe nâng (counter)", "叉车（平衡式）", "โฟล์คลิฟท์ (เคาน์เตอร์)", "Forklift (counter)", "រថយន្តលើក (counter)", "Forklift (kounter)", "Өргөгч (каунтер)", "फोर्कलिफ्ट (काउन्टर)"],
+    "skill.etc": ["기타", "Other", "Khác", "其他", "อื่น ๆ", "Lainnya", "ផ្សេង", "Boshqa", "Бусад", "अन्य"],
+    "set.skill": ["🧰 내 이력·주 업무", "🧰 My history & tasks", "🧰 Kinh nghiệm & việc chính", "🧰 经历与主要工作", "🧰 ประวัติและงานหลัก", "🧰 Riwayat & pekerjaan", "🧰 ប្រវត្តិ និងការងារ", "🧰 Tajriba va ishlar", "🧰 Туршлага ба ажил", "🧰 इतिहास र काम"],
+    "set.skill_note": ["사업자가 일을 배치할 때 참고하는 정보예요. 언제든 고칠 수 있어요.", "Businesses use this when assigning work. You can change it anytime.", "Doanh nghiệp dùng thông tin này khi phân công việc. Bạn có thể sửa bất cứ lúc nào.", "企业安排工作时会参考这些信息，随时可以修改。", "ผู้ประกอบการใช้ข้อมูลนี้ในการจัดงาน แก้ไขได้ตลอด", "Pengusaha memakai ini saat membagi kerja. Bisa diubah kapan saja.", "អាជីវករប្រើព័ត៌មាននេះពេលចាត់ការងារ។ កែបានគ្រប់ពេល។", "Tadbirkor ish taqsimlashda shundan foydalanadi. Istalgan payt oʻzgartirsangiz boʻladi.", "Ажил хуваарилахда ашиглагдана. Хэзээ ч засаж болно.", "काम बाँड्दा यसलाई हेरिन्छ। जुनसुकै बेला परिवर्तन गर्न सक्नुहुन्छ।"],
+    "help.set.skill": ["1) 주 업무(주로 하는 일)를 세 개까지 쉽게 골라요.\n2) 근무 이력은 짧게 한 줄이면 충분해요.\n3) 사업자는 이 정보를 보고 일을 배치해요.\n4) 고른 뒤 저장을 눌러 주세요.", "1) Pick up to three tasks you usually do.\n2) One short line of work history is enough.\n3) Businesses use this to assign work.\n4) Press Save after choosing.", "1) Chọn tối đa ba việc bạn thường làm.\n2) Kinh nghiệm chỉ cần một dòng ngắn.\n3) Doanh nghiệp dựa vào đây để phân công.\n4) Nhấn Lưu sau khi chọn.", "1) 最多选三项你常做的工作。\n2) 工作经历写一行就够。\n3) 企业据此安排工作。\n4) 选好后点保存。", "1) เลือกงานที่ทำประจำได้ไม่เกิน 3 อย่าง\n2) ประวัติการทำงานเขียนสั้น ๆ บรรทัดเดียวพอ\n3) ผู้ประกอบการใช้ข้อมูลนี้จัดงาน\n4) เลือกแล้วกดบันทึก", "1) Pilih maksimal tiga pekerjaan yang biasa Anda lakukan.\n2) Riwayat kerja cukup satu baris singkat.\n3) Pengusaha memakainya untuk membagi kerja.\n4) Tekan Simpan setelah memilih.", "1) ជ្រើសការងារដែលអ្នកធ្វើជាញឹកញាប់បានដល់ ៣។\n2) ប្រវត្តិការងារសរសេរបន្ទាត់ខ្លីមួយគឺគ្រប់គ្រាន់។\n3) អាជីវករប្រើព័ត៌មាននេះដើម្បីចាត់ការងារ។\n4) ជ្រើសរួចហើយចុចរក្សាទុក។", "1) Odatda qiladigan ishlaringizdan uchtagacha tanlang.\n2) Ish tajribasi uchun qisqa bir qator yetarli.\n3) Tadbirkor shunga qarab ish taqsimlaydi.\n4) Tanlagach Saqlashni bosing.", "1) Ихэвчлэн хийдэг ажлаасаа гурв хүртэл сонгоно.\n2) Ажлын түүх богино нэг мөр хангалттай.\n3) Ажил олгогч үүгээр ажил хуваарилна.\n4) Сонгосны дараа Хадгалахыг дарна.", "1) प्रायः गर्ने काममध्ये तीनसम्म छान्नुहोस्।\n2) कामको इतिहास छोटो एक लाइन भए पुग्छ।\n3) रोजगारदाताले यसैअनुसार काम बाँड्छ।\n4) छानिसकेपछि सुरक्षित थिच्नुहोस्।"],
   };
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -2451,6 +2513,124 @@
     if (name === "특수보직2") return t("job.sp2");
     if (name === "일반직") return t("job.normal");
     return name || "";
+  }
+
+  // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 ──────────────────────────────
+  //  근무자는 가입할 때(그리고 설정에서) '주로 하는 일'을 세 개까지 적는다.
+  //  사업자는 이 값을 출근 현황·정산에서 보고 일을 배치한다. (순위 개념 아님)
+  const SKILL_CODES = ["상하차", "피킹", "패킹", "분류", "재고관리", "지게차(리치)", "지게차(카운터)", "기타"];
+  const SKILL_KEYS = {
+    "상하차": "skill.load", "피킹": "skill.pick", "패킹": "skill.pack", "분류": "skill.sort",
+    "재고관리": "skill.stock", "지게차(리치)": "skill.fork_reach", "지게차(카운터)": "skill.fork_counter", "기타": "skill.etc"
+  };
+  function tSkill(code) {
+    const v = String(code || "").trim();
+    if (!v) return "";
+    if (v.indexOf("기타:") === 0) return t("skill.etc") + " " + v.slice(3);
+    const k = SKILL_KEYS[v];
+    return k ? t(k) : v;
+  }
+  // '주 업무 1 피킹 · 주 업무 2 지게차(리치)' — 비어 있는 칸은 건너뛴다
+  function skillLineOf(u) {
+    const src = u || {};
+    return [1, 2, 3].map(n => {
+      const c = String(src["skill" + n] || "").trim();
+      return c ? `${t("skill.label_n", { n })} ${tSkill(c)}` : "";
+    }).filter(Boolean).join(" · ");
+  }
+  function skillsOf(u) {
+    const src = u || {};
+    return [1, 2, 3].map(n => String(src["skill" + n] || "").trim()).filter(Boolean);
+  }
+  function getWorkerSkillCache() { try { return JSON.parse(localStorage.getItem("king_worker_skills") || "{}"); } catch (e) { return {}; } }
+  function saveWorkerSkillCache(map) { try { localStorage.setItem("king_worker_skills", JSON.stringify(map || {})); } catch (e) {} }
+  // 기록(출근 로그·출근대기)에서 그 사람의 주 업무를 찾는다 — 기록에 실린 값 우선, 없으면 캐시
+  function skillSrcOf(rec) {
+    if (!rec) return {};
+    if (rec.skill1 || rec.skill2 || rec.skill3 || rec.career) return rec;
+    const cache = getWorkerSkillCache();
+    const k = userKeyOf({ phone: rec.userPhone || rec.phone || rec.worker_phone || "" });
+    return (k && cache[k]) || {};
+  }
+  // 세 칸 셀렉트를 그린다 (prefix: 'auth' 가입 / 'set' 설정)
+  function paintSkillSelects(prefix, u) {
+    const box = document.getElementById(prefix + "SkillGrid");
+    if (!box) return;
+    const src = u || {};
+    const cur = [1, 2, 3].map(n => String(src["skill" + n] || "").trim());
+    box.innerHTML = [1, 2, 3].map(n => {
+      const v = cur[n - 1];
+      const base = v.indexOf("기타:") === 0 ? "기타" : v;
+      const opts = [`<option value="">${escapeHtml(t("skill.none"))}</option>`].concat(
+        SKILL_CODES.map(c => `<option value="${escapeHtml(c)}"${c === base ? " selected" : ""}>${escapeHtml(tSkill(c))}</option>`)
+      ).join("");
+      return `<div class="skill-row"><span>${escapeHtml(t("skill.label_n", { n }))}</span>` +
+        `<select id="${prefix}Skill${n}" onchange="onSkillChange('${prefix}',${n})"${base ? ' class="on"' : ""}>${opts}</select></div>`;
+    }).join("");
+    const etcEl = document.getElementById(prefix + "SkillEtc");
+    if (etcEl) {
+      const etcCode = cur.find(v => v.indexOf("기타") === 0) || "";
+      etcEl.style.display = etcCode ? "block" : "none";
+      etcEl.value = etcCode.indexOf("기타:") === 0 ? etcCode.slice(3) : "";
+    }
+  }
+  function onSkillChange(prefix, n) {
+    const el = document.getElementById(prefix + "Skill" + n);
+    if (!el) return;
+    const val = el.value || "";
+    if (val) {
+      let dup = false;
+      [1, 2, 3].forEach(m => {
+        if (m === n) return;
+        const o = document.getElementById(prefix + "Skill" + m);
+        if (o && o.value === val) {
+          o.value = "";
+          o.className = "";
+          o.style.borderColor = "";
+          dup = true;
+        }
+      });
+      if (dup) showToast(t("skill.dup"), "err");
+    }
+    el.className = val ? "on" : "";
+    const etcEl = document.getElementById(prefix + "SkillEtc");
+    if (etcEl) {
+      const anyEtc = [1, 2, 3].some(m => { const o = document.getElementById(prefix + "Skill" + m); return o && o.value === "기타"; });
+      etcEl.style.display = anyEtc ? "block" : "none";
+      if (!anyEtc) etcEl.value = "";
+    }
+  }
+  // 화면에서 세 칸을 읽어 저장용 값으로 만든다 (기타 → '기타:직접입력')
+  function readSkillValues(prefix) {
+    const etcRaw = String((document.getElementById(prefix + "SkillEtc") || {}).value || "").trim().slice(0, 20);
+    const out = {};
+    [1, 2, 3].forEach(n => {
+      const el = document.getElementById(prefix + "Skill" + n);
+      let v = el ? String(el.value || "").trim() : "";
+      if (v === "기타") v = etcRaw ? ("기타:" + etcRaw) : "기타";
+      out["skill" + n] = v;
+    });
+    const seen = {};
+    [1, 2, 3].forEach(n => { const v = out["skill" + n]; if (!v) return; if (seen[v]) out["skill" + n] = ""; else seen[v] = 1; });
+    return out;
+  }
+  // 설정 화면 카드: 근무자에게만 보이고, 저장된 값으로 채운다
+  function paintSkillSetting(preserve) {
+    const card = document.getElementById("setSkillCard");
+    const user = getUser();
+    if (!card) return;
+    const isWorker = !!user && user.role !== "admin";
+    card.style.display = isWorker ? "block" : "none";
+    if (!isWorker) return;
+    const src = preserve ? Object.assign({}, user || {}, readSkillValues("set")) : (user || {});
+    const cEl = document.getElementById("setCareer");
+    if (cEl) cEl.value = preserve ? String(cEl.value || "") : String(user.career || "");
+    paintSkillSelects("set", src);
+    const now = document.getElementById("setSkillNow");
+    if (now) {
+      const line = skillLineOf(preserve ? Object.assign({}, user || {}, readSkillValues("set")) : user);
+      now.textContent = line ? line : t("skill.none_now");
+    }
   }
   function paintLangGrid() {
     const box = document.getElementById("langGrid");
@@ -2477,6 +2657,8 @@
     if (isHelpOpen()) renderHelp();
     try { paintDelPassRow(); } catch (e) {}
     try { paintPayPassRow(); } catch (e) {}
+    try { paintSkillSetting(true); } catch (e) {}
+    try { if (document.getElementById("authSkillGrid")) paintSkillSelects("auth", readSkillValues("auth")); } catch (e) {}
     if (isDeleteWsOpen()) renderDeleteWsModal();
     if (isDelPassOpen()) renderDelPassModal();
     if (isPayPassOpen()) renderPayPassModal();
@@ -2607,6 +2789,7 @@
     if (foot) foot.style.display = "none";
     applySettings();
     paintNatForm();
+    try { paintSkillSetting(); } catch (e) {}
     try { paintPayPassRow(); } catch (e) {}
     try { updateMasterUI(); } catch (e) { console.warn(e); }
     updatePayLockBtn();
@@ -3065,8 +3248,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.20 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.20 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.21 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.21 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -3137,6 +3320,34 @@
       cache[k] = { code: r.nat || (r.nationality || ""), name: r.natName || (r.nationalityName || "") };
     });
     saveWorkerNatCache(cache);
+  }
+
+  // 사업자 화면용: 근무자 이력·주 업무를 king_users.profile(jsonb)에서 받아 기기에 캐시한다
+  async function dbFetchWorkerSkills(keys) {
+    const uniq = [...new Set((keys || []).filter(Boolean))];
+    if (!uniq.length) return;
+    let rows = [];
+    try {
+      rows = await dbReq("king_users?user_key=in.(" + uniq.map(encodeURIComponent).join(",") + ")&select=user_key,phone,career:profile->>career,skill1:profile->>skill1,skill2:profile->>skill2,skill3:profile->>skill3");
+    } catch (e) {
+      console.warn("skill select fallback", e);
+      rows = await dbReq("king_users?user_key=in.(" + uniq.map(encodeURIComponent).join(",") + ")&select=user_key,profile");
+      rows = (rows || []).map(r => {
+        const p = r.profile || {};
+        return { user_key: r.user_key, phone: r.phone || p.phone || "", career: p.career || "", skill1: p.skill1 || "", skill2: p.skill2 || "", skill3: p.skill3 || "" };
+      });
+    }
+    const cache = getWorkerSkillCache();
+    (rows || []).forEach(r => {
+      const k = r.user_key || "";
+      if (!k) return;
+      const entry = { career: r.career || "", skill1: r.skill1 || "", skill2: r.skill2 || "", skill3: r.skill3 || "" };
+      cache[k] = entry;
+      // 카카오 가입자는 계정 키가 'kakao:...' 이라, 출근 기록에 실린 휴대폰 번호로도 찾을 수 있게 함께 담는다
+      const ph = dg(r.phone || "");
+      if (ph) cache[ph] = entry;
+    });
+    saveWorkerSkillCache(cache);
   }
 
   async function dbSaveUser(u) {
@@ -3290,6 +3501,9 @@
     const alias = { userName: base.name, userPhone: base.phone, pay: base.dailyPay, wsDate: base.date, gpsText: r.dist_text || "" };
     const natCache = getWorkerNatCache()[userKeyOf({ phone: base.phone })] || null;
     if (natCache) { base.nationality = natCache.code || "KR"; base.nationalityName = natCache.name || ""; }
+    // v1.3.21 — 그 근무자의 이력·주 업무(캐시)를 기록에 붙여 사업자 화면에서 보이게 한다
+    const skCache = getWorkerSkillCache()[userKeyOf({ phone: base.phone })] || null;
+    if (skCache) { base.career = skCache.career || ""; base.skill1 = skCache.skill1 || ""; base.skill2 = skCache.skill2 || ""; base.skill3 = skCache.skill3 || ""; }
     if (r.check_in_time) logs.push(Object.assign({}, base, { time: r.check_in_time, mode: "출근", distText: r.dist_text || "" }, alias));
     if (r.check_out_time) logs.push(Object.assign({}, base, { time: r.check_out_time, mode: "퇴근", distText: "" }, alias));
     if (r.status === "waiting" || r.status === "confirmed") regs.push(Object.assign({}, base, alias, { confirmed: r.status === "confirmed" }));
@@ -3381,7 +3595,10 @@
         if (ids.length) {
           const rows = await dbReq("king_attendance?ws_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=*");
           await applyAttendanceRows(rows, ids, myKey, true);
-          try { await dbFetchWorkerNats(rows.map(r => userKeyOf({ phone: r.worker_phone || "" }))); } catch (e) { console.warn(e); }
+          // v1.3.21 — 근무자 계정 키는 카카오 가입이면 'kakao:...' 이므로 행의 worker_key 를 먼저 쓴다
+          const wKeys = rows.map(r => r.worker_key || userKeyOf({ phone: r.worker_phone || "" }));
+          try { await dbFetchWorkerNats(wKeys); } catch (e) { console.warn(e); }
+          try { await dbFetchWorkerSkills(wKeys); } catch (e) { console.warn(e); }
         }
       } else {
         const rows = await dbReq("king_attendance?worker_key=eq." + encodeURIComponent(myKey) + "&select=*");
@@ -3443,6 +3660,13 @@
     document.getElementById("roleBtnAdmin").className = "seg-btn" + (r === "admin" ? " active-admin" : "");
     document.getElementById("bizNoGroup").style.display = r === "admin" ? "block" : "none";
     document.getElementById("workerTypeGroup").style.display = r === "worker" ? "block" : "none";
+    if (r === "worker") paintAuthSkills();
+  }
+  // v1.3.21 — 가입 화면의 주 업무 세 칸은 한 번만 그린다 (입력 중에는 다시 그리지 않는다)
+  function paintAuthSkills() {
+    const grid = document.getElementById("authSkillGrid");
+    if (!grid || grid.childElementCount) return;
+    paintSkillSelects("auth", {});
   }
 
   function validateBizNo(raw) {
@@ -3766,6 +3990,14 @@
     }
 
     const natSel = document.getElementById("authNat");
+    // v1.3.21 — 근무 이력(한 줄) + 주 업무 1·2·3 (근무자만)
+    let career = "";
+    let skillVals = { skill1: "", skill2: "", skill3: "" };
+    if (signupRole === "worker") {
+      career = String((document.getElementById("authCareer") || {}).value || "").trim().slice(0, 40);
+      skillVals = readSkillValues("auth");
+    }
+
     const natCode = (natSel && natSel.value) || "KR";
     const natOtherEl = document.getElementById("authNatOther");
     const natCustom = natCode === "ETC" ? String((natOtherEl && natOtherEl.value) || "").trim() : "";
@@ -3776,6 +4008,7 @@
       gender, idMasked, idHash,
       birthDate: window._kakaoBirthDate || "",
       birth6: birth6 || "",
+      career, skill1: skillVals.skill1, skill2: skillVals.skill2, skill3: skillVals.skill3,
       kakaoId: kakaoSession ? kakaoSession.kakaoId : "",
       authProvider: kakaoSession ? "kakao" : "test"
     };
@@ -3788,6 +4021,8 @@
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
+      // v1.3.21 — 이력·주 업무: 이번에 입력한 값이 있으면 그대로, 비어 있으면 기존 값을 이어받는다
+      ["career", "skill1", "skill2", "skill3"].forEach(k => { if (!userObj[k] && prev[k]) userObj[k] = prev[k]; });
       restored = true;
     }
 
@@ -3846,6 +4081,7 @@
     try { updateMasterUI(); } catch (e) { console.warn(e); }
     if (!user) {
       document.getElementById("screenAuth").style.display = "block";
+      try { paintAuthSkills(); } catch (e) { console.warn(e); }
       document.getElementById("logoutBtn").style.display = "none";
       const sLogout0 = document.getElementById("settingsLogout");
       if (sLogout0) sLogout0.style.display = "none";
@@ -4088,6 +4324,8 @@
         <div class="ap-main">
           <div class="ap-name">${escapeHtml(name)}<span class="ap-badge ${badgeCls}">${escapeHtml(badgeTxt)}</span></div>
           <div class="ap-sub">${sub}</div>
+          ${skillLineOf(p) ? `<div class="ap-sub" style="color:#1d4ed8;font-weight:800;">${escapeHtml(skillLineOf(p))}</div>` : ""}
+          ${p.career ? `<div class="ap-sub">📋 ${escapeHtml(String(p.career))}</div>` : ""}
         </div>
         ${action}
       </div>`;
@@ -5680,6 +5918,7 @@
         seen.add(w.id + "|" + k);
         push({ camp: w.name, name: l.userName || l.name || "-", age: ageBandOf(l),
                nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
+               skill: skillLineOf(skillSrcOf(l)),
                inAt: l.time || "", outAt: outMap[k] || "", pay: Number(l.pay || l.dailyPay || 0),
                addr: shortAddrOfCamp(w), status: outMap[k] ? "done" : "in", sortKey: l.time || "" });
       });
@@ -5689,6 +5928,7 @@
         seen.add(w.id + "|" + k);
         push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOf(r),
                nat: natLabelForRecord(r) || "-", job: r.workerType || "일반직", pin: false,
+               skill: skillLineOf(skillSrcOf(r)),
                inAt: "", outAt: "", pay: 0, addr: shortAddrOfCamp(w), status: r.confirmed ? "confirmed" : "wait", sortKey: "99:99" });
       });
     });
@@ -5700,6 +5940,7 @@
       seen.add((l.wsId || l.wsName) + "|" + k);
       push({ camp: l.wsName || "-", name: l.userName || l.name || "-", age: ageBandOf(l),
              nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
+             skill: skillLineOf(skillSrcOf(l)),
              inAt: l.time || "", outAt: "", pay: Number(l.pay || l.dailyPay || 0),
              addr: shortAddrByCampName(l.wsName, dateStr), status: "in", sortKey: l.time || "" });
     });
@@ -5768,6 +6009,7 @@
               <span class="dr-meta">${escapeHtml(r.age || "-")} · ${escapeHtml(r.nat)} · ${escapeHtml(tJob(r.job))}${r.pin ? " 🔒" : ""}</span>
             </div>
             <div class="dr-camp">${escapeHtml(campNameLabel(r.camp))}${r.addr ? " · 📍 " + escapeHtml(r.addr) : ""}</div>
+            ${r.skill ? `<div class="dr-skill">${escapeHtml(r.skill)}</div>` : ""}
             <div class="dr-sub">${escapeHtml(r.inAt || "-")}${r.outAt ? " ~ " + escapeHtml(r.outAt) : ""}${r.pay ? " · " + r.pay.toLocaleString() + (getLang() === "ko" ? "원" : " KRW") : ""}</div>
           </div>
           <div class="dr-badge">${badge(r)}</div>
@@ -5955,7 +6197,8 @@
           name: l.name,
           wt: l.workerType || "일반직",
           days: new Set(),
-          pay: Number(l.dailyPay || 0)
+          pay: Number(l.dailyPay || 0),
+          skill: skillLineOf(skillSrcOf(l))
         };
       }
       byWorker[k].days.add(l.date);
@@ -5975,6 +6218,7 @@
           <div>
             <strong>${esc(info.site)} · ${esc(info.name)}</strong>${spBadge}
             <div style="font-size:11px;color:#64748b;">${cnt}일 × ${info.pay.toLocaleString()}원</div>
+            ${info.skill ? `<div style="font-size:10.5px;color:#1d4ed8;font-weight:800;overflow-wrap:anywhere;">${esc(info.skill)}</div>` : ""}
           </div>
           <strong style="color:#1d4ed8;">${amt.toLocaleString()}원</strong>
         </div>`;
@@ -6121,6 +6365,8 @@
       birth6: user.birth6 || "",
       nationality: user.nationality || "KR",
       nationalityName: user.nationalityName || "",
+      career: user.career || "",
+      skill1: user.skill1 || "", skill2: user.skill2 || "", skill3: user.skill3 || "",
       dailyPay: appliedPay,
       distText,
       userName: user.name,
@@ -6687,6 +6933,12 @@
         user.nationalityName = code === "ETC" ? String((other && other.value) || "").trim() : "";
       }
     }
+    if (screen === "settings" && user && user.role !== "admin") {
+      // v1.3.21 — 설정의 '내 이력·주 업무' 카드
+      const cEl = document.getElementById("setCareer");
+      if (cEl) user.career = String(cEl.value || "").trim().slice(0, 40);
+      Object.assign(user, readSkillValues("set"));
+    }
     if (screen === "create" && user) {
       const r = payRatesOfUser(user);
       ["wsPayNormal", "wsPaySp1", "wsPaySp2"].forEach((id, i) => {
@@ -6844,6 +7096,7 @@
     "set.lang": "set.lang",
     "set.theme": "set.theme",
     "set.nat": "set.nat",
+    "set.skill": "set.skill",
     "set.simple": "set.simple",
     "set.haptic": "set.haptic",
     "set.reminder": "set.reminder",

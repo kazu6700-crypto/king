@@ -122,3 +122,21 @@ alter table public.king_users add column if not exists birth_date date;
 alter table public.king_users add column if not exists birth6   text;
 -- 적용 전에도 앱이 죽지 않도록, 현재 앱은 위 두 컬럼이 아니라 profile jsonb 안에도 같은 값을 함께 저장한다.
 -- (컬럼이 생기면 DB 조회 화면·통계에서 바로 쓸 수 있다. 이 파일의 ALTER는 대시보드에서 직접 실행해야 반영된다.)
+
+-- ─────────────────────────────────────────────────────────────
+-- v1.3.21 메모 — 근무자 '근무 이력 · 주 업무 1·2·3'
+--   가입·설정 화면에서 받는 값은 king_users.profile(jsonb) 안에 그대로 들어간다(스키마 변경 없음).
+--     profile->>'career'  근무 이력 한 줄 (예: '물류센터 3년, 식품센터 피킹')
+--     profile->>'skill1'  주 업무 1
+--     profile->>'skill2'  주 업무 2
+--     profile->>'skill3'  주 업무 3
+--   값: 상하차 · 피킹 · 패킹 · 분류 · 재고관리 · 지게차(리치) · 지게차(카운터) · '기타:직접입력'
+--   앱은 profile jsonb 를 통째로 읽고 써서 저장·조회가 그대로 된다.
+--   사업자가 업무별 검색·집계를 자주 하게 되면 아래처럼 컬럼으로 승격하면 인덱스를 쓸 수 있다.
+--   (지금은 적용하지 않았다. 적용할 때는 앱의 userToRow/rowToUser 에도 같은 키를 넣어야 한다.)
+--   alter table public.king_users add column if not exists career text;
+--   alter table public.king_users add column if not exists skill1 text;
+--   alter table public.king_users add column if not exists skill2 text;
+--   alter table public.king_users add column if not exists skill3 text;
+--   create index if not exists king_users_skill1_idx on public.king_users (skill1);
+--   create index if not exists king_users_skill2_idx on public.king_users (skill2);

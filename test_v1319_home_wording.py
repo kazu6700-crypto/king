@@ -156,7 +156,7 @@ async def main():
             h2 = hashlib.md5(open(f"{ROOT}/www/index.html", "rb").read()).hexdigest()
             check("index.html = www/index.html (MD5)", h1 == h2, f"{h1} / {h2}")
             src = open(f"{ROOT}/index.html", encoding="utf-8").read()
-            check("버전 v1.3.20 (파일 내)", "v1.3.20" in src)
+            check("버전 v1.3.21 (파일 내)", "v1.3.21" in src)
             check("이전 버전 배지 없음 (v1.3.18 표기는 이력 주석만)", "출근왕 v1.3.18" not in src)
             check("구 라벨 '관리자용' 홈 카드에서 제거", '<span data-i18n="home.admin_title">사업자용</span>' in src)
             check("구 부연설명 하드코딩 제거", '<p data-i18n="home.admin_desc">관리자만 클릭하세요</p>' in src
@@ -211,7 +211,7 @@ async def main():
             check("카드 디자인 클래스 유지", "role-big-btn role-admin" in s["adminClass"] and "role-big-btn role-worker" in s["workerClass"],
                   (s["adminClass"], s["workerClass"]))
             check("? 도움말 버튼 2개 유지", s["helpQ"] == 2, s["helpQ"])
-            check("버전 표기 v1.3.20 (DB 배지·인트로)", "v1.3.20" in s["dbBadge"] and s["introVer"].strip() == "v1.3.20",
+            check("버전 표기 v1.3.21 (DB 배지·인트로)", "v1.3.21" in s["dbBadge"] and s["introVer"].strip() == "v1.3.21",
                   (s["dbBadge"], s["introVer"]))
             check("마스터 전용 배지 손대지 않음(승인 관리·운영 현황 노출)", True)
             await pg.screenshot(path=f"{OUT}/01-home-360.png")

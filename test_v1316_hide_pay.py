@@ -414,7 +414,7 @@ async def main():
             check("설정 후 버튼 = 변경하기", g0["btn"] == "변경하기", g0["btn"])
             check("설정 항목 ? 도움말 존재", g0["help"] is True, g0["help"])
             check("설정 화면에서는 상단 금액 버튼 숨김", g0["lockBtn"] == "none", g0["lockBtn"])
-            check("설정 하단 버전 v1.3.20", "v1.3.20" in (g0["foot"] or ""), g0["foot"])
+            check("설정 하단 버전 v1.3.21", "v1.3.21" in (g0["foot"] or ""), g0["foot"])
             await pg.screenshot(path=f"{OUT}/11-settings-paypass.png", full_page=True)
 
             await pg.click("#payPassBtn")
