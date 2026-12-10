@@ -4632,8 +4632,12 @@
 
   function openCert99() {
     const u = getUser();
-    document.getElementById("certAvatar").innerHTML = window._lastCharHtml || "";
-    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 왕족</strong>에 등극했습니다!`;
+    if (!u) return;
+    const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(u.phone)));
+    const gender = u.gender || "M";
+    // 인증서도 지금 상태(레벨·등급·누적·고른 아바타)를 그대로 보여준다 (v1.3.9)
+    document.getElementById("certAvatar").innerHTML = buildCharImg(gender, s.lv, 110, s.shownTier);
+    document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${s.totalEarned.toLocaleString()}원</strong>을 달성하여<br><strong>Lv.${s.maxed ? "MAX" : s.lv} ${tierName(s.tier, gender)}</strong>에 등극했습니다!`;
     document.getElementById("certModal").classList.add("open");
   }
 
