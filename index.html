@@ -36,23 +36,44 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 44px 22px 26px;
+    padding: 28px 22px 20px;
     text-align: center;
   }
   .intro-header { width: 100%; max-width: 420px; }
-  .intro-headline {
-    font-size: 20px;
+  /* v1.3.14 — 상단 알약형 뱃지(반투명) */
+  .intro-badge {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 auto 11px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 10px rgba(9, 22, 54, 0.26);
+    color: #dbeafe;
+    font-size: 11px;
     font-weight: 800;
-    line-height: 1.42;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    word-break: keep-all;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .intro-headline {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
     color: #f8fafc;
     letter-spacing: -0.02em;
+    word-break: keep-all;
   }
+  .intro-headline > span { display: block; }
   .intro-logo-row {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 10px;
   }
   .intro-logo-text {
     font-size: 40px;
@@ -64,15 +85,17 @@
     filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
   }
   .intro-sub {
-    font-size: 14px;
+    font-size: 13.5px;
     color: #e2e8f0;
-    margin-top: 6px;
+    margin-top: 7px;
     font-weight: 600;
+    line-height: 1.5;
+    word-break: keep-all;
   }
   .intro-art-wrap {
     width: 100%;
-    max-width: 340px;
-    margin: 10px auto 6px;
+    max-width: 300px;
+    margin: 8px auto 4px;
     position: relative;
   }
   .intro-art {
@@ -949,12 +972,13 @@
 <!-- 0. 인트로 온보딩 화면 -->
 <div id="screenIntro" class="intro-screen" style="display:none;">
   <div class="intro-header">
-    <div class="intro-headline">현장 출퇴근부터<br>일당 정산까지 한 번에!</div>
+    <div class="intro-badge" data-i18n="intro.badge">일용직 출퇴근 · 정산 통합 관리</div>
+    <div class="intro-headline"><span data-i18n="intro.head_a">출근은 가볍게,</span><span data-i18n="intro.head_b">정산은 정확하게</span></div>
     <div class="intro-logo-row">
       <span style="font-size:38px;filter:drop-shadow(0 3px 8px rgba(0,0,0,0.3));">👑</span>
       <span class="intro-logo-text">출근왕</span>
     </div>
-    <div class="intro-sub">일용직 맞춤 출퇴근·급여 정산 서비스</div>
+    <div class="intro-sub" data-i18n="intro.sub">현장 출퇴근 확인부터 일당 계산·정산까지 한곳에서</div>
   </div>
 
   <div class="intro-art-wrap">
@@ -962,11 +986,11 @@
   </div>
 
   <div class="intro-cta">
-    <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
-    <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
+    <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()" data-i18n="intro.kakao">💬 카카오톡으로 시작하기</button>
+    <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
-    <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.13</div>
+    <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
+    <div class="intro-ver">v1.3.14</div>
   </div>
 </div>
 
@@ -985,7 +1009,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.13 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.14 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1119,7 +1143,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.13
+      👑 출근왕 v1.3.14
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1489,14 +1513,14 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.13 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.14 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
 <div class="modal-bg" id="certModal">
   <div class="modal-card" style="background:linear-gradient(160deg,#1e1b4b,#312e81);color:#fff;border:2px solid #fbbf24;">
     <div style="font-size:12px;color:#fde68a;font-weight:800;letter-spacing:0.08em;">OFFICIAL CERTIFICATE</div>
-    <h2 style="font-size:22px;color:#fbbf24;margin:6px 0;">🏆 전설의 Lv.99 출근왕</h2>
+    <h2 style="font-size:22px;color:#fbbf24;margin:6px 0;" data-i18n="cert.title">🏆 불멸의 출근왕</h2>
     <div id="certAvatar" style="margin:12px auto;width:110px;height:110px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.1);border-radius:24px;border:2px solid #fbbf24;"></div>
     <p id="certInfo" style="font-size:14px;line-height:1.6;margin-bottom:14px;color:#e2e8f0;"></p>
     <button class="btn-intro-primary" style="margin-bottom:8px;" id="shareScreenBtn" onclick="shareThisScreen()" data-i18n="share.screen">📤 이 화면 공유하기</button>
@@ -1602,6 +1626,17 @@
     "btn.home": ["🏠 홈 화면으로", "🏠 Home screen", "🏠 Về trang chủ", "🏠 返回首页", "🏠 กลับหน้าแรก", "🏠 Ke beranda", "🏠 ទៅទំព័រដើម", "🏠 Bosh sahifa", "🏠 Нүүр хуудас", "🏠 गृह स्क्रिन"],
     "btn.intro": ["⏮ 초기화면으로", "⏮ Start screen", "⏮ Về màn hình đầu", "⏮ 返回初始界面", "⏮ กลับหน้าเริ่มต้น", "⏮ Ke layar awal", "⏮ ទៅអេក្រង់ចាប់ផ្តើម", "⏮ Boshlangʻich ekran", "⏮ Эхлэх дэлгэц", "⏮ सुरु स्क्रिन"],
     "intro.continue": ["👑 출근왕 계속하기", "👑 Continue", "👑 Tiếp tục", "👑 继续使用", "👑 ดำเนินการต่อ", "👑 Lanjutkan", "👑 បន្ត", "👑 Davom etish", "👑 Үргэлжлүүлэх", "👑 जारी राख्नुहोस्"],
+    // v1.3.14 — 인트로 2안(명쾌·직관) 문구
+    "intro.badge": ["일용직 출퇴근 · 정산 통합 관리", "Day-labor attendance & payroll, all in one", "Chấm công & quyết toán lao động ngày", "日工考勤 · 结算一体化管理", "ลงเวลา-ค่าจ้างรายวัน ครบในที่เดียว", "Absen & upah harian, satu tempat", "ចុះវត្តមាន និងប្រាក់ឈ្នួល ក្នុងមួយកន្លែង", "Kunlik ish davomati va hisob — bir joyda", "Өдрийн ажлын ирц, цалингийн тооцоо нэг дор", "दैनिक ज्याला हाजिरी र भुक्तानी एकै ठाउँमा"],
+    "intro.head_a": ["출근은 가볍게,", "Clock in with ease,", "Chấm công nhẹ nhàng,", "上班轻松，", "ลงเวลาง่าย ๆ", "Absen terasa ringan,", "ចុះវត្តមានដោយងាយ,", "Davomat oson,", "Ирц хялбар,", "हाजिरी सजिलो,"],
+    "intro.head_b": ["정산은 정확하게", "get paid accurately", "tính lương chính xác", "结算准确。", "จ่ายค่าจ้างแม่นยำ", "upah dihitung akurat", "គណនាប្រាក់ឈ្នួលច្បាស់លាស់", "hisob-kitob aniq", "цалин нарийн", "हिसाब ठ्याक्कै"],
+    "intro.sub": ["현장 출퇴근 확인부터 일당 계산·정산까지 한곳에서", "Site check-in, daily pay calculation and settlement — all in one place", "Từ chấm công tại công trường đến tính và quyết toán lương ngày — tất cả một nơi", "从现场考勤到日薪计算、结算，一站完成", "ลงเวลาหน้างาน ถึงคำนวณและสรุปค่าจ้างรายวัน ในที่เดียว", "Dari absen di lokasi sampai hitung dan penyelesaian upah harian, satu tempat", "ពីចុះវត្តមាននៅកន្លែងការងារ ដល់គណនា និងទូទាត់ប្រាក់ឈ្នួលប្រចាំថ្ងៃ", "Ish joyidagi davomatdan kunlik haq hisobi va yakunigacha — bir joyda", "Газар дээрх ирцээс өдрийн цалингийн тооцоо хүртэл нэг дор", "साइटको हाजिरीदेखि दैनिक ज्याला गणना र भुक्तानीसम्म एकै ठाउँमा"],
+    "intro.kakao": ["💬 카카오톡으로 시작하기", "💬 Start with KakaoTalk", "💬 Bắt đầu với KakaoTalk", "💬 用KakaoTalk开始", "💬 เริ่มด้วย KakaoTalk", "💬 Mulai dengan KakaoTalk", "💬 ចាប់ផ្តើមជាមួយ KakaoTalk", "💬 KakaoTalk bilan boshlash", "💬 KakaoTalk-оор эхлэх", "💬 KakaoTalk बाट सुरु"],
+    "intro.phone": ["휴대폰 번호로 직접 입력하기", "Enter your phone number instead", "Tự nhập số điện thoại", "直接输入手机号码", "กรอกเบอร์โทรเอง", "Masukkan nomor HP sendiri", "បញ្ចូលលេខទូរស័ព្ទដោយខ្លួនឯង", "Telefon raqamini oʻzim kiritaman", "Утасны дугаараа өөрөө оруулах", "फोन नम्बर आफैं हाल्नुहोस्"],
+    "intro.member_q": ["이미 회원이신가요?", "Already a member?", "Đã là thành viên?", "已经是会员？", "เป็นสมาชิกอยู่แล้ว?", "Sudah jadi anggota?", "ជាសមាជិករួចហើយ?", "Aʼzomisiz?", "Гишүүн болсон уу?", "पहिले नै सदस्य?"],
+    "intro.login_link": ["카카오 로그인", "Kakao login", "Đăng nhập Kakao", "Kakao登录", "เข้าสู่ระบบ Kakao", "Masuk Kakao", "ចូលដោយ Kakao", "Kakao orqali kirish", "Kakao-оор нэвтрэх", "Kakao लगइन"],
+    // v1.3.14 — Lv.99 인증서 제목(전설의 Lv.99 → 불멸의)
+    "cert.title": ["🏆 불멸의 출근왕", "🏆 Immortal Attendance King", "🏆 Vua chấm công bất diệt", "🏆 不朽的出勤王", "🏆 ราชาแห่งการเข้างานอมตะ", "🏆 Raja Absen Abadi", "🏆 ស្តេចចុះវត្តមានអមតៈ", "🏆 Abadiy davomat shohi", "🏆 Үхэшгүй ирцийн хаан", "🏆 अमर हाजिरी राजा"],
     "common.member": ["사업자", "Business", "Doanh nghiệp", "企业", "ผู้ประกอบการ", "Pengusaha", "អាជីវករ", "Tadbirkor", "Бизнес", "व्यवसायी"],
     "common.worker": ["근무자", "Worker", "Người lao động", "工人", "พนักงาน", "Pekerja", "កម្មករ", "Ishchi", "Ажилтан", "कामदार"],
     // ── 로그인/가입 ──
@@ -2448,8 +2483,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.13 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.13 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.14 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.14 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
