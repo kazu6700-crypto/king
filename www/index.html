@@ -1331,6 +1331,8 @@
     hideAllScreens();
     const scr = document.getElementById("screenSettings");
     if (scr) scr.style.display = "block";
+    const foot = document.querySelector(".app-foot");
+    if (foot) foot.style.display = "none";
     applySettings();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -2273,6 +2275,8 @@
     }
     document.getElementById("screenIntro").style.display = "none";
     document.getElementById("appShell").style.display = "flex";
+    const foot0 = document.querySelector(".app-foot");
+    if (foot0) foot0.style.display = "block";
     hideAllScreens();
     if (!user) {
       document.getElementById("screenAuth").style.display = "block";
