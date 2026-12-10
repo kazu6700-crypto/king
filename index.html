@@ -2912,10 +2912,12 @@
       const sLogout0 = document.getElementById("settingsLogout");
       if (sLogout0) sLogout0.style.display = "none";
       { const ub = document.getElementById("userBanner"); if (ub) ub.textContent = t("app.tagline"); }
+      { const sb = document.getElementById("saveInfoBtn"); if (sb) sb.style.display = "none"; }
       applyHeroTitle("title.home");
     } else {
       document.getElementById("screenHome").style.display = "block";
       document.getElementById("logoutBtn").style.display = "block";
+      { const sb = document.getElementById("saveInfoBtn"); if (sb) sb.style.display = "block"; }
       const sLogout = document.getElementById("settingsLogout");
       if (sLogout) sLogout.style.display = "inline-block";
       updateUserBanner();
