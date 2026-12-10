@@ -182,6 +182,8 @@
   }
   .seg-btn.active-worker { background: #fff; color: #059669; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
   .seg-btn.active-admin { background: #fff; color: #1d4ed8; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+  /* 관리자 4탭: 📁 캠프 현황 · ➕ 생성 · 📊 데이터 누적 · 💰 일당 정산 */
+  .admin-tabs { grid-template-columns: 1.12fr auto 1fr 1fr; }
 
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #475569; }
@@ -244,6 +246,40 @@
   .ws-name { font-size: 15px; font-weight: 800; }
   .ws-date { font-size: 12px; color: #64748b; font-family: monospace; }
   .ws-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+  /* 📁 캠프 현황 · 데일리 실시간 출근 인원 (v1.3.6) */
+  .camp-live { margin-top: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); padding: 9px 10px; }
+  .camp-live-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .camp-live-head strong { font-size: 12px; color: var(--text); }
+  .camp-live-sum { font-size: 11px; font-weight: 800; color: var(--accent); }
+  .camp-person { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+  .camp-person:first-of-type { border-top: none; }
+  .camp-person-main { min-width: 0; flex: 1 1 auto; }
+  .camp-person-name { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .camp-person-meta { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .camp-person-time { display: block; font-size: 10.5px; color: var(--text); font-family: monospace; font-weight: 700; margin-top: 1px; }
+  .cp-badge { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .cp-badge.cp-in { background: var(--accent-soft); color: var(--accent); }
+  .cp-badge.cp-done { background: var(--chip-bg); color: var(--muted); }
+  .cp-badge.cp-wait { background: var(--warm-bg); color: var(--warm-text); }
+  .camp-live-empty { font-size: 11px; color: var(--muted); padding: 4px 0; }
+
+  /* 📋 일일 출근현황 요약 (관리자 첫 화면 최상단) */
+  .camp-daily { border-radius: 14px; padding: 11px 12px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
+  .camp-daily-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+  .camp-daily-top strong { font-size: 15px; color: var(--text); letter-spacing: -0.2px; }
+  .camp-daily-top span { font-size: 11px; color: var(--muted); font-weight: 800; white-space: nowrap; }
+  .camp-daily-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .cdn { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 7px 2px; text-align: center; }
+  .cdn b { display: block; font-size: 20px; font-weight: 900; line-height: 1.12; color: var(--text); font-variant-numeric: tabular-nums; }
+  .cdn span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 800; white-space: nowrap; }
+  .cdn.in b { color: var(--accent); }
+  .cdn.done b { color: var(--muted); }
+  .cdn.wait b { color: var(--warm-text); }
+  .camp-daily-camps { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .camp-daily-row { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; }
+  .camp-daily-row .cdr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .camp-daily-row .cdr-nums { color: var(--accent); font-weight: 900; white-space: nowrap; }
 
   .modal-bg {
     display: none;
@@ -501,7 +537,7 @@
     border-radius: 10px;
     margin-bottom: 12px;
   }
-  /* ===== 테마 토큰 (v1.3.5) ===== */
+  /* ===== 테마 토큰 (v1.3.6) ===== */
   :root, html[data-theme="blue-light"] {
     --bg: #f1f4f9; --bg-soft: #f7f9fc; --card: #ffffff; --text: #26324a; --muted: #6b7a90;
     --line: #dfe6ef; --soft-line: #ccd6e2; --chip-bg: #eef2f8; --input-bg: #f7f9fc;
@@ -577,7 +613,7 @@
   .card h2 { color: var(--text); }
   .seg-wrap { background: var(--chip-bg); }
   .seg-btn { color: var(--muted); }
-  .seg-btn.active-worker, .seg-btn.active-admin { background: var(--card); }
+  .seg-btn.active-worker, .seg-btn.active-admin { background: var(--card); color: var(--accent); }
   .field label { color: var(--muted); }
   .field input { background: var(--input-bg); border-color: var(--soft-line); color: var(--text); }
   .field input:focus { border-color: var(--accent); background: var(--bg-soft); }
@@ -727,7 +763,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.5</div>
+    <div class="intro-ver">v1.3.6</div>
   </div>
 </div>
 
@@ -751,7 +787,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.5 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.6 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -792,6 +828,12 @@
         <p style="font-size:11px;color:var(--muted);margin:8px 0 12px;line-height:1.55;">직종은 QR을 찍고 출근할 때 고릅니다. 특수보직은 현장 사업자의 PIN이 있어야 그 일당이 적용돼요. (외국인 가입은 별도)</p>
       </div>
       <div class="field">
+        <label for="authNat">국가 (국적)</label>
+        <select id="authNat" onchange="toggleNatOther('auth')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
+        <input id="authNatOther" type="text" placeholder="국가명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;">
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">비자·외국인등록번호는 받지 않아요. 나라만 골라 주세요. (나중에 ⚙ 설정에서 바꿀 수 있어요)</p>
+      </div>
+      <div class="field">
         <label for="authName">이름</label>
         <input id="authName" type="text" placeholder="예: 홍길동">
       </div>
@@ -811,6 +853,17 @@
       <h2>🎨 테마</h2>
       <p class="set-desc" style="margin-bottom:10px;">화면 색을 골라 주세요. 누르면 바로 바뀌고, 앱을 다시 열어도 유지됩니다.</p>
       <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <div class="card set-card" style="margin-bottom:12px;">
+      <h2>🌍 국가 (국적)</h2>
+      <p class="set-desc" style="margin-bottom:8px;">출근 현황·정산서에 표시될 나라예요. 비자·외국인등록번호는 묻지 않습니다.</p>
+      <select id="setNat" onchange="toggleNatOther('set')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
+      <input id="setNatOther" type="text" placeholder="국가명 직접 입력" style="display:none;margin-top:8px;">
+      <div class="set-row" style="margin-top:10px;align-items:center;">
+        <div class="set-desc" id="setNatNow">현재: 🇰🇷 한국</div>
+        <button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="saveNationality()">저장</button>
+      </div>
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
@@ -858,7 +911,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.5
+      👑 출근왕 v1.3.6
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -963,14 +1016,14 @@
   <div id="screenAdmin" style="display:none;">
     <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="goHome()">← 역할 선택으로</button>
 
-    <div class="seg-wrap" style="margin-bottom:12px;gap:4px;">
-      <button type="button" class="seg-btn active-admin" id="adminMenuCreate" onclick="switchAdminTab('create')" style="font-size:12px;padding:9px 4px;">📅 캠프 생성</button>
-      <button type="button" class="seg-btn" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:12px;padding:9px 4px;">🗂️ 현장·QR</button>
-      <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:12px;padding:9px 4px;">📊 데이터 누적</button>
-      <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:12px;padding:9px 4px;">💰 일당 정산</button>
+    <div class="seg-wrap admin-tabs" style="margin-bottom:12px;gap:4px;">
+      <button type="button" class="seg-btn active-admin" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:11px;padding:9px 2px;">📁 캠프 현황</button>
+      <button type="button" class="seg-btn" id="adminMenuCreate" onclick="switchAdminTab('create')" title="캠프 생성" aria-label="캠프 생성" style="font-size:15px;padding:9px 7px;line-height:1;">➕</button>
+      <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:11px;padding:9px 2px;">📊 데이터 누적</button>
+      <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:11px;padding:9px 2px;">💰 일당 정산</button>
     </div>
 
-    <div id="adminPanelCreate" class="card" style="margin-bottom:12px;">
+    <div id="adminPanelCreate" class="card" style="margin-bottom:12px;display:none;">
       <h2>📅 일자별 워크스페이스 생성</h2>
       <div class="field">
         <label for="wsDate">날짜</label>
@@ -1000,7 +1053,7 @@
       <div class="field">
         <label for="wsSpPin">🔒 특수보직 비밀번호(PIN) · 선택</label>
         <input id="wsSpPin" type="password" inputmode="numeric" maxlength="6" placeholder="4~6자리 숫자 (비우면 특수보직 잠금)">
-        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">PIN이 없으면 근무자는 특수보직 일당을 받을 수 없어요. 현장·QR 목록에서 나중에 바꿀 수 있어요.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">PIN이 없으면 근무자는 특수보직 일당을 받을 수 없어요. 📁 캠프 현황에서 나중에 바꿀 수 있어요.</p>
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -1064,8 +1117,13 @@
       <button class="btn" onclick="createWorkspace()">워크스페이스 + 일일 QR 생성</button>
     </div>
 
-    <div id="adminPanelList" class="card" style="margin-bottom:12px;display:none;">
-      <h2>🗂️ 생성된 워크스페이스 목록</h2>
+    <div id="adminPanelList" class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <h2 style="margin:0;">📁 캠프 현황</h2>
+        <button type="button" id="campRefreshBtn" onclick="refreshCampList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;">🔄 새로고침</button>
+      </div>
+      <div id="campDailySummary" style="margin-bottom:10px;"></div>
+      <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5;">현장별 실시간 출근 인원<span id="campListStamp"></span></div>
       <div id="wsList"></div>
     </div>
 
@@ -1185,7 +1243,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.5 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.6 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1249,7 +1307,7 @@
     setTimeout(() => { t.style.display = "none"; }, 3200);
   }
 
-  // ===== 설정 (테마 · 간단 모드 · 진동/소리 · 출근 리마인더) v1.3.5 =====
+  // ===== 설정 (테마 · 간단 모드 · 진동/소리 · 출근 리마인더) v1.3.6 =====
   const THEME_LIST = [
     { id: "blue-light", name: "블루 라이트", sw: ["#f1f4f9", "#5b7fae", "#3b5580"] },
     { id: "green-light", name: "그린 라이트", sw: ["#f1f6f2", "#4f8a68", "#2f5741"] },
@@ -1334,6 +1392,7 @@
     const foot = document.querySelector(".app-foot");
     if (foot) foot.style.display = "none";
     applySettings();
+    paintNatForm();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   function closeSettings() { initScreen(); }
@@ -1691,8 +1750,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.5 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.3.5 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.6 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.6 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -1744,6 +1803,27 @@
       kakaoId: r.kakao_id || p.kakaoId || ""
     });
   }
+  // 근무자 국적을 king_users.profile(jsonb)에서 국적 필드만 받아와 기기에 캐시한다 (스키마 변경 없음)
+  async function dbFetchWorkerNats(keys) {
+    const uniq = [...new Set((keys || []).filter(Boolean))];
+    if (!uniq.length) return;
+    let rows = [];
+    try {
+      rows = await dbReq("king_users?user_key=in.(" + uniq.map(encodeURIComponent).join(",") + ")&select=user_key,nat:profile->>nationality,natName:profile->>nationalityName");
+    } catch (e) {
+      console.warn("nat select fallback", e);
+      rows = await dbReq("king_users?user_key=in.(" + uniq.map(encodeURIComponent).join(",") + ")&select=user_key,profile");
+      rows = (rows || []).map(r => ({ user_key: r.user_key, nat: (r.profile || {}).nationality || "", natName: (r.profile || {}).nationalityName || "" }));
+    }
+    const cache = getWorkerNatCache();
+    (rows || []).forEach(r => {
+      const k = r.user_key || "";
+      if (!k) return;
+      cache[k] = { code: r.nat || (r.nationality || ""), name: r.natName || (r.nationalityName || "") };
+    });
+    saveWorkerNatCache(cache);
+  }
+
   async function dbSaveUser(u) {
     if (!dbOn() || !u) return;
     try {
@@ -1850,6 +1930,8 @@
       workerType: r.job_type || "일반직", dailyPay: Number(r.daily_pay || 0)
     };
     const alias = { userName: base.name, userPhone: base.phone, pay: base.dailyPay, wsDate: base.date, gpsText: r.dist_text || "" };
+    const natCache = getWorkerNatCache()[userKeyOf({ phone: base.phone })] || null;
+    if (natCache) { base.nationality = natCache.code || "KR"; base.nationalityName = natCache.name || ""; }
     if (r.check_in_time) logs.push(Object.assign({}, base, { time: r.check_in_time, mode: "출근", distText: r.dist_text || "" }, alias));
     if (r.check_out_time) logs.push(Object.assign({}, base, { time: r.check_out_time, mode: "퇴근", distText: "" }, alias));
     if (r.status === "waiting") regs.push(Object.assign({}, base, alias));
@@ -1933,6 +2015,7 @@
         if (ids.length) {
           const rows = await dbReq("king_attendance?ws_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=*");
           await applyAttendanceRows(rows, ids, myKey, true);
+          try { await dbFetchWorkerNats(rows.map(r => userKeyOf({ phone: r.worker_phone || "" }))); } catch (e) { console.warn(e); }
         }
       } else {
         const rows = await dbReq("king_attendance?worker_key=eq." + encodeURIComponent(myKey) + "&select=*");
@@ -2093,6 +2176,94 @@
     if (now.getMonth() + 1 < b.m || (now.getMonth() + 1 === b.m && now.getDate() < b.d)) age -= 1;
     return age >= 0 && age < 120 ? age : null;
   }
+  // ── 국가(국적) : 나라만 고른다. 비자·외국인등록번호는 받지 않는다 ──
+  const NATIONALITIES = [
+    { code: "KR", flag: "🇰🇷", name: "한국" },
+    { code: "VN", flag: "🇻🇳", name: "베트남" },
+    { code: "CN", flag: "🇨🇳", name: "중국" },
+    { code: "TH", flag: "🇹🇭", name: "태국" },
+    { code: "ID", flag: "🇮🇩", name: "인도네시아" },
+    { code: "KH", flag: "🇰🇭", name: "캄보디아" },
+    { code: "UZ", flag: "🇺🇿", name: "우즈베키스탄" },
+    { code: "PH", flag: "🇵🇭", name: "필리핀" },
+    { code: "MN", flag: "🇲🇳", name: "몽골" },
+    { code: "NP", flag: "🇳🇵", name: "네팔" },
+    { code: "MM", flag: "🇲🇲", name: "미얀마" },
+    { code: "LK", flag: "🇱🇰", name: "스리랑카" },
+    { code: "BD", flag: "🇧🇩", name: "방글라데시" },
+    { code: "KZ", flag: "🇰🇿", name: "카자흐스탄" },
+    { code: "RU", flag: "🇷🇺", name: "러시아" },
+    { code: "ETC", flag: "🌐", name: "기타(직접 입력)" }
+  ];
+  function natByCode(code) { return NATIONALITIES.find(n => n.code === code) || null; }
+  function natLabel(code, custom) {
+    const n = natByCode(code);
+    if (!n) return "";
+    if (n.code === "ETC") return "🌐 " + (String(custom || "").trim() || "기타");
+    return n.flag + " " + n.name;
+  }
+  function userNatLabel(u) { return natLabel(u && u.nationality, u && u.nationalityName); }
+  function getWorkerNatCache() { try { return JSON.parse(localStorage.getItem("king_worker_nats") || "{}"); } catch (e) { return {}; } }
+  function saveWorkerNatCache(map) { try { localStorage.setItem("king_worker_nats", JSON.stringify(map || {})); } catch (e) {} }
+  // 기록에 국적이 없으면(다른 기기에서 올라온 출근 기록 등) 기기에 캐시된 근무자 국적을 쓴다
+  function natLabelForRecord(rec) {
+    const direct = natLabel(rec && rec.nationality, rec && rec.nationalityName);
+    if (direct) return direct;
+    const keys = [];
+    if (rec && (rec.phone || rec.userPhone)) keys.push(userKeyOf({ phone: rec.phone || rec.userPhone }));
+    if (rec && rec.kakaoId) keys.push("kakao:" + rec.kakaoId);
+    const cache = getWorkerNatCache();
+    for (const k of keys) {
+      if (k && cache[k]) return natLabel(cache[k].code, cache[k].name);
+    }
+    return "";
+  }
+  function natOptionsHtml(selected) {
+    const sel = selected || "KR";
+    return NATIONALITIES.map(n => `<option value="${n.code}"${n.code === sel ? " selected" : ""}>${n.flag} ${n.name}</option>`).join("");
+  }
+  function paintNatForm() {
+    const u = getUser() || {};
+    const code = u.nationality || "KR";
+    const cs = document.getElementById("authNat");
+    if (cs) { if (!cs.options.length) cs.innerHTML = natOptionsHtml(code); cs.value = code; }
+    const co = document.getElementById("authNatOther");
+    if (co) {
+      co.style.display = code === "ETC" ? "block" : "none";
+      if (document.activeElement !== co) co.value = u.nationalityName || "";
+    }
+    const ss = document.getElementById("setNat");
+    if (ss) { if (!ss.options.length) ss.innerHTML = natOptionsHtml(code); ss.value = code; }
+    const so = document.getElementById("setNatOther");
+    if (so) {
+      so.style.display = code === "ETC" ? "block" : "none";
+      if (document.activeElement !== so) so.value = u.nationalityName || "";
+    }
+    const now = document.getElementById("setNatNow");
+    if (now) now.textContent = userNatLabel(u) ? `현재: ${userNatLabel(u)}` : "현재: 🇰🇷 한국";
+  }
+  function toggleNatOther(which) {
+    const code = ((document.getElementById(which === "auth" ? "authNat" : "setNat") || {}).value) || "KR";
+    const el = document.getElementById(which === "auth" ? "authNatOther" : "setNatOther");
+    if (el) el.style.display = code === "ETC" ? "block" : "none";
+  }
+  // ⚙ 설정에서 국적 변경 — 계정(profile jsonb)에 저장하고 로그에도 이어 반영
+  function saveNationality() {
+    const sel = document.getElementById("setNat");
+    const other = document.getElementById("setNatOther");
+    const code = (sel && sel.value) || "KR";
+    const custom = code === "ETC" ? String((other && other.value) || "").trim() : "";
+    const user = getUser();
+    if (!user) return;
+    user.nationality = code;
+    user.nationalityName = custom;
+    localStorage.setItem("king_user", JSON.stringify(user));
+    if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
+    dbSaveUser(user);
+    paintNatForm();
+    showToast(`🌍 국가를 ${natLabel(code, custom)}로 저장했어요.`);
+  }
+
   function ageBandOf(src) {
     const a = ageOf(src);
     return a === null ? "" : `${Math.floor(a / 10) * 10}대`;
@@ -2223,7 +2394,13 @@
       }
     }
 
+    const natSel = document.getElementById("authNat");
+    const natCode = (natSel && natSel.value) || "KR";
+    const natOtherEl = document.getElementById("authNatOther");
+    const natCustom = natCode === "ETC" ? String((natOtherEl && natOtherEl.value) || "").trim() : "";
     const userObj = {
+      nationality: natCode || "KR",
+      nationalityName: natCustom,
       name, phone, role: signupRole, bizNo: formattedBizNo || bizNo,
       gender, idMasked, idHash,
       birthDate: window._kakaoBirthDate || "",
@@ -2236,7 +2413,7 @@
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "nationality", "nationalityName"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -2354,7 +2531,7 @@
       renderWorkspaces();
       renderAdminStats();
       renderAdminPaySummary();
-      switchAdminTab("create");
+      switchAdminTab("list");
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("admin-open"); }, 50);
     } else {
       const u = getUser();
@@ -2458,7 +2635,7 @@
       rowsHtml += `<div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <strong style="font-size:13px;">${escapeHtml(l.userName || "-")}</strong>
-          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")})${l.pinVerified ? " 🔒 PIN 인증" : ""}${ageBandOf(l) ? " · " + ageBandOf(l) : ""} · ${escapeHtml(l.wsName || "")}</span>
+          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")})${ageBandOf(l) ? " · " + ageBandOf(l) : ""}${natLabelForRecord(l) ? " · " + escapeHtml(natLabelForRecord(l)) : ""}${l.pinVerified ? " 🔒 PIN 인증" : ""} · ${escapeHtml(l.wsName || "")}</span>
           <div style="font-size:11px;color:#475569;">출근 ${escapeHtml(l.time || "-")}${outTime ? ` · 퇴근 ${escapeHtml(outTime)}` : ""}</div>
         </div>
         <div style="text-align:right;">
@@ -2471,7 +2648,7 @@
       rowsHtml += `<div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <strong style="font-size:13px;">${escapeHtml(p.userName || "-")}</strong>
-          <span style="font-size:11px;color:#64748b;">(${escapeHtml(p.workerType || "일반직")}) · ${escapeHtml(p.wsName || "")}</span>
+          <span style="font-size:11px;color:#64748b;">(${escapeHtml(p.workerType || "일반직")})${natLabelForRecord(p) ? " · " + escapeHtml(natLabelForRecord(p)) : ""} · ${escapeHtml(p.wsName || "")}</span>
           <div style="font-size:11px;color:#64748b;">사전 등록 완료</div>
         </div>
         <span class="tag" style="background:#fef3c7;color:#92400e;">출근대기</span>
@@ -2800,6 +2977,7 @@
     if (pinEl) pinEl.value = "";
     renderWorkspaces();
     renderAdminPaySummary();
+    switchAdminTab("list");
     showQr(id);
     showToast(gps ? "워크스페이스 + GPS + 일일 QR 생성 완료!" : "워크스페이스 + 일일 QR 생성 완료!");
   }
@@ -2862,9 +3040,140 @@
     showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 근무자에게 보여주세요.");
   }
 
+  // 한 캠프의 하루 출근/퇴근/대기 인원수
+  function campCounts(w) {
+    const logs = getLogs().filter(l => (l.wsId && l.wsId === w.id) || (!l.wsId && l.date === w.date && l.wsName === w.name));
+    const inKeys = new Set();
+    logs.filter(l => l.mode === "출근").forEach(l => inKeys.add(dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""))));
+    const outKeys = new Set();
+    logs.filter(l => l.mode === "퇴근").forEach(l => outKeys.add(dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""))));
+    let done = 0;
+    inKeys.forEach(k => { if (outKeys.has(k)) done += 1; });
+    const wait = getPreRegs().filter(r => r.wsId === w.id &&
+      !inKeys.has(dg(r.userPhone) || ("nm:" + (r.userName || r.name || "")))).length;
+    return { in: inKeys.size, done, wait, active: inKeys.size - done };
+  }
+
+  // 📋 일일 출근현황 — 오늘 전체 + 현장별 (관리자 첫 화면 최상단)
+  function renderCampDailySummary() {
+    const box = document.getElementById("campDailySummary");
+    if (!box) return;
+    const today = todayStr();
+    const todays = getWorkspaces().filter(w => w.date === today);
+    let inN = 0, doneN = 0, waitN = 0;
+    const rows = todays.map(w => {
+      const c = campCounts(w);
+      inN += c.in; doneN += c.done; waitN += c.wait;
+      return { w, c };
+    });
+    const activeN = inN - doneN;
+    const wd = (() => { try { return new Date(today + "T00:00:00").toLocaleDateString("ko-KR", { weekday: "short" }); } catch (e) { return ""; } })();
+    box.innerHTML = `
+      <div class="camp-daily">
+        <div class="camp-daily-top">
+          <strong>📋 일일 출근현황</strong>
+          <span>${escapeHtml(today)}${wd ? " (" + escapeHtml(wd) + ")" : ""}</span>
+        </div>
+        <div class="camp-daily-nums">
+          <div class="cdn in"><b>${activeN}</b><span>출근 중</span></div>
+          <div class="cdn done"><b>${doneN}</b><span>퇴근 완료</span></div>
+          <div class="cdn wait"><b>${waitN}</b><span>출근 대기</span></div>
+          <div class="cdn all"><b>${inN}</b><span>오늘 출근</span></div>
+        </div>
+        ${rows.length
+          ? `<div class="camp-daily-camps">${rows.map(r => `
+              <div class="camp-daily-row">
+                <span class="cdr-name">${escapeHtml(r.w.name)}</span>
+                <span class="cdr-nums">출근 ${r.c.in} · 퇴근 ${r.c.done} · 대기 ${r.c.wait}</span>
+              </div>`).join("")}</div>`
+          : `<div class="camp-daily-camps"><div class="camp-live-empty" style="background:var(--card);border-radius:9px;padding:7px 9px;">오늘(${escapeHtml(today)}) 캠프가 아직 없습니다. ➕ 로 캠프를 만들면 여기에 바로 표시됩니다.</div></div>`}
+      </div>`;
+  }
+
+  // 📁 캠프 현황 · 현장별 하루 실시간 출근 인원 (출근 중 / 퇴근 완료 / 대기)
+  function campRosterHtml(w) {
+    const logs = getLogs().filter(l => (l.wsId && l.wsId === w.id) || (!l.wsId && l.date === w.date && l.wsName === w.name));
+    const outMap = {};
+    logs.filter(l => l.mode === "퇴근").forEach(l => {
+      const k = dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""));
+      const prev = outMap[k];
+      if (!prev || String(l.time || "") > String(prev)) outMap[k] = l.time || "";
+    });
+    const seen = new Set();
+    const people = [];
+    logs.filter(l => l.mode === "출근").forEach(l => {
+      const k = dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""));
+      if (seen.has(k)) return;
+      seen.add(k);
+      people.push({
+        name: l.userName || l.name || "-",
+        type: l.workerType || "일반직",
+        age: ageBandOf(l),
+        pin: !!l.pinVerified,
+        nat: natLabelForRecord(l),
+        inAt: l.time || "",
+        outAt: outMap[k] || "",
+        pay: Number(l.pay || l.dailyPay || 0)
+      });
+    });
+    people.sort((a, b) => (a.outAt ? 1 : 0) - (b.outAt ? 1 : 0) || String(a.inAt).localeCompare(String(b.inAt)));
+    const waiting = getPreRegs().filter(r => r.wsId === w.id)
+      .filter(r => !seen.has(dg(r.userPhone) || ("nm:" + (r.userName || r.name || ""))));
+    const done = people.filter(p => p.outAt).length;
+    const rows = people.map(p => `
+      <div class="camp-person">
+        <div class="camp-person-main">
+          <span class="camp-person-name">${escapeHtml(p.name)}</span><span class="camp-person-meta">${escapeHtml(p.type)}${p.age ? " · " + p.age : ""}${p.nat ? " · " + escapeHtml(p.nat) : ""}${p.pin ? " · 🔒 PIN" : ""}</span>
+          <span class="camp-person-time">출근 ${escapeHtml(p.inAt || "-")}${p.outAt ? " → 퇴근 " + escapeHtml(p.outAt) : ""}${p.pay ? " · " + p.pay.toLocaleString() + "원" : ""}</span>
+        </div>
+        <span class="cp-badge ${p.outAt ? "cp-done" : "cp-in"}">${p.outAt ? "퇴근 완료" : "출근 중"}</span>
+      </div>`).join("") + waiting.map(r => `
+      <div class="camp-person">
+        <div class="camp-person-main">
+          <span class="camp-person-name">${escapeHtml(r.userName || r.name || "-")}</span><span class="camp-person-meta">${escapeHtml(r.workerType || "일반직")}${natLabelForRecord(r) ? " · " + escapeHtml(natLabelForRecord(r)) : ""}</span>
+          <span class="camp-person-time">사전 등록 · 출근 전</span>
+        </div>
+        <span class="cp-badge cp-wait">대기</span>
+      </div>`).join("");
+    return `
+      <div class="camp-live">
+        <div class="camp-live-head">
+          <strong>🕒 실시간 출근 인원</strong>
+          <span class="camp-live-sum">출근 ${people.length}명 · 퇴근완료 ${done}명 · 대기 ${waiting.length}명</span>
+        </div>
+        ${rows || `<div class="camp-live-empty">아직 출근한 인원이 없습니다. 근무자가 QR을 찍으면 여기에 바로 표시됩니다.</div>`}
+      </div>`;
+  }
+
+  function stampCampList() {
+    const el = document.getElementById("campListStamp");
+    if (el) el.textContent = " · 마지막 갱신 " + new Date().toLocaleTimeString("ko-KR", { hour12: false });
+  }
+
+  // 🔄 새로고침: 공용 DB에서 즉시 다시 받아와 출근 인원을 갱신
+  async function refreshCampList() {
+    const btn = document.getElementById("campRefreshBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "🔄 동기화 중..."; }
+    let ok = true;
+    try {
+      if (dbOn()) await syncAll("camp-list-refresh");
+      renderWorkspaces();
+    } catch (e) {
+      ok = false;
+      console.warn(e);
+      showToast("새로고침 실패: " + (e.message || "네트워크"), "err");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 새로고침"; }
+      stampCampList();
+    }
+    if (ok) showToast(dbOn() ? "🔄 최신 출근 현황으로 갱신했어요." : "이 기기 기록 기준으로 갱신했어요.");
+  }
+
   function renderWorkspaces() {
     const list = getWorkspaces();
     const el = document.getElementById("wsList");
+    stampCampList();
+    renderCampDailySummary();
     if (!list.length) {
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">생성된 워크스페이스가 없습니다.</p>';
       return;
@@ -2881,6 +3190,7 @@
           <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만 · ${w.spPinHash ? "🔒 특수 PIN 설정됨" : "🔓 특수 PIN 없음"}</div>
           <div class="ws-date" style="margin-top:2px;">${closingBadge(w)}</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">👥 출근대기 ${regs.length}명: ${regNames}</div>
+          ${campRosterHtml(w)}
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 ${w.gpsRadius || 150}m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
@@ -3073,6 +3383,8 @@
       pinVerified,
       birthDate: user.birthDate || "",
       birth6: user.birth6 || "",
+      nationality: user.nationality || "KR",
+      nationalityName: user.nationalityName || "",
       dailyPay: appliedPay,
       distText,
       userName: user.name,
@@ -3330,7 +3642,7 @@
     const u = getUser();
     let totalEarned = 0;
     if (isMasterUser(u)) {
-      totalEarned = 19700000;   // 마스터 바이패스: 대표님 계정은 Lv.99(왕족) 고정
+      totalEarned = 100000000;  // 마스터 바이패스: 대표님 계정 누적 1억 원 고정 → 신계 15단계 '출근왕' · 전 등급 해금
     } else {
       const seen = new Set();
       (allUserLogs || []).forEach(l => {
@@ -3716,6 +4028,7 @@
       name: l.name || l.userName || "",
       phone: l.phone || l.userPhone || "",
       jobType: l.workerType || "일반직",
+      nat: natLabelForRecord(l),
       inTime: l.time || "",
       outTime: outMap[`${l.wsId}_${(l.phone || l.userPhone || "")}`] || "",
       pay: Number(l.dailyPay || l.pay || 0),
@@ -3727,14 +4040,14 @@
     const map = {};
     included.forEach(r => {
       const k = `${r.name}|${r.phone}`;
-      if (!map[k]) map[k] = { name: r.name, phone: r.phone, days: new Set(), pay: 0, types: new Set(), closedDays: new Set() };
+      if (!map[k]) map[k] = { name: r.name, phone: r.phone, nat: r.nat || "", days: new Set(), pay: 0, types: new Set(), closedDays: new Set() };
       map[k].days.add(r.date);
       map[k].pay += r.pay;
       map[k].types.add(r.jobType);
       if (r.closed === "마감") map[k].closedDays.add(r.date);
     });
     const summary = Object.values(map).map(m => ({
-      name: m.name, phone: includeContact ? m.phone : "", days: m.days.size,
+      name: m.name, nat: m.nat || "", phone: includeContact ? m.phone : "", days: m.days.size,
       jobType: [...m.types].join("/"), pay: m.pay, closedDays: m.closedDays.size
     })).sort((a, b) => b.pay - a.pay);
     return { rows: included, summary, ym, unclosedCount, includeContact };
@@ -3744,13 +4057,13 @@
     const esc2 = v => `"${String(v === undefined || v === null ? "" : v).replace(/"/g, '""')}"`;
     const lines = [];
     lines.push(["출근왕 월 정산서", report.ym].map(esc2).join(","));
-    lines.push(["근무자", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"].map(esc2).join(","));
-    report.summary.forEach(r => lines.push([r.name, r.phone || "-", r.days, r.jobType, r.pay, r.closedDays].map(esc2).join(",")));
-    lines.push(["합계", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""].map(esc2).join(","));
+    lines.push(["근무자", "국적", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"].map(esc2).join(","));
+    report.summary.forEach(r => lines.push([r.name, r.nat || "", r.phone || "-", r.days, r.jobType, r.pay, r.closedDays].map(esc2).join(",")));
+    lines.push(["합계", "", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""].map(esc2).join(","));
     lines.push("");
-    lines.push(["날짜", "현장", "근무자", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"].map(esc2).join(","));
+    lines.push(["날짜", "현장", "근무자", "국적", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"].map(esc2).join(","));
     report.rows.slice().sort((a, b) => a.date === b.date ? String(a.name).localeCompare(String(b.name)) : a.date.localeCompare(b.date))
-      .forEach(r => lines.push([r.date, r.wsName, r.name, r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin].map(esc2).join(",")));
+      .forEach(r => lines.push([r.date, r.wsName, r.name, r.nat || "", r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin].map(esc2).join(",")));
     return new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   }
 
@@ -3758,17 +4071,17 @@
     if (!window.XLSX) return null;
     const wb = XLSX.utils.book_new();
     const aoaS = [["출근왕 월 정산서", report.ym],
-      ["근무자", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"]];
-    report.summary.forEach(r => aoaS.push([r.name, r.phone || "-", r.days, r.jobType, r.pay, r.closedDays]));
-    aoaS.push(["합계", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""]);
+      ["근무자", "국적", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"]];
+    report.summary.forEach(r => aoaS.push([r.name, r.nat || "", r.phone || "-", r.days, r.jobType, r.pay, r.closedDays]));
+    aoaS.push(["합계", "", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""]);
     const ws1 = XLSX.utils.aoa_to_sheet(aoaS);
-    ws1["!cols"] = [{ wch: 12 }, { wch: 16 }, { wch: 9 }, { wch: 16 }, { wch: 14 }, { wch: 9 }];
+    ws1["!cols"] = [{ wch: 12 }, { wch: 14 }, { wch: 16 }, { wch: 9 }, { wch: 16 }, { wch: 14 }, { wch: 9 }];
     XLSX.utils.book_append_sheet(wb, ws1, "요약");
-    const aoaD = [["날짜", "현장", "근무자", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"]];
+    const aoaD = [["날짜", "현장", "근무자", "국적", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"]];
     report.rows.slice().sort((a, b) => a.date === b.date ? String(a.name).localeCompare(String(b.name)) : a.date.localeCompare(b.date))
-      .forEach(r => aoaD.push([r.date, r.wsName, r.name, r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin]));
+      .forEach(r => aoaD.push([r.date, r.wsName, r.name, r.nat || "", r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin]));
     const ws2 = XLSX.utils.aoa_to_sheet(aoaD);
-    ws2["!cols"] = [{ wch: 11 }, { wch: 20 }, { wch: 10 }, { wch: 14 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 11 }, { wch: 7 }, { wch: 9 }];
+    ws2["!cols"] = [{ wch: 11 }, { wch: 20 }, { wch: 10 }, { wch: 14 }, { wch: 14 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 11 }, { wch: 7 }, { wch: 9 }];
     XLSX.utils.book_append_sheet(wb, ws2, "상세");
     const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
     return new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
@@ -3828,6 +4141,7 @@
 
   importInviteFromUrl();
   applySettings();
+  paintNatForm();
   initScreen();
   handleKakaoCallback();
   const pendingInv = sessionStorage.getItem("king_pending_invite");
