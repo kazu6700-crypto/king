@@ -157,7 +157,7 @@ async def main():
             html = await pg.evaluate("() => document.documentElement.outerHTML")
             check("옛 버튼 문구 '역할 선택으로' 없음", "역할 선택으로" not in html)
             ver = await pg.evaluate("() => (document.querySelector('.intro-ver')||{}).textContent")
-            check("버전 표기 v1.3.13", ver == "v1.3.13", ver)
+            check("버전 표기 v1.3.14", ver == "v1.3.14", ver)
 
             # ── 2) 홈 화면: 초기화면으로 → 계속하기 ───────────────────
             print("[2] 홈 화면 초기화면으로")
