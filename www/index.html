@@ -1200,7 +1200,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.21</div>
+    <div class="intro-ver">v1.3.22</div>
   </div>
 </div>
 
@@ -1220,7 +1220,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.21 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.22 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1417,7 +1417,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.21
+      👑 출근왕 v1.3.22
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1831,7 +1831,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.21 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.22 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -2491,6 +2491,8 @@
     "set.skill": ["🧰 내 이력·주 업무", "🧰 My history & tasks", "🧰 Kinh nghiệm & việc chính", "🧰 经历与主要工作", "🧰 ประวัติและงานหลัก", "🧰 Riwayat & pekerjaan", "🧰 ប្រវត្តិ និងការងារ", "🧰 Tajriba va ishlar", "🧰 Туршлага ба ажил", "🧰 इतिहास र काम"],
     "set.skill_note": ["사업자가 일을 배치할 때 참고하는 정보예요. 언제든 고칠 수 있어요.", "Businesses use this when assigning work. You can change it anytime.", "Doanh nghiệp dùng thông tin này khi phân công việc. Bạn có thể sửa bất cứ lúc nào.", "企业安排工作时会参考这些信息，随时可以修改。", "ผู้ประกอบการใช้ข้อมูลนี้ในการจัดงาน แก้ไขได้ตลอด", "Pengusaha memakai ini saat membagi kerja. Bisa diubah kapan saja.", "អាជីវករប្រើព័ត៌មាននេះពេលចាត់ការងារ។ កែបានគ្រប់ពេល។", "Tadbirkor ish taqsimlashda shundan foydalanadi. Istalgan payt oʻzgartirsangiz boʻladi.", "Ажил хуваарилахда ашиглагдана. Хэзээ ч засаж болно.", "काम बाँड्दा यसलाई हेरिन्छ। जुनसुकै बेला परिवर्तन गर्न सक्नुहुन्छ।"],
     "help.set.skill": ["1) 주 업무(주로 하는 일)를 세 개까지 쉽게 골라요.\n2) 근무 이력은 짧게 한 줄이면 충분해요.\n3) 사업자는 이 정보를 보고 일을 배치해요.\n4) 고른 뒤 저장을 눌러 주세요.", "1) Pick up to three tasks you usually do.\n2) One short line of work history is enough.\n3) Businesses use this to assign work.\n4) Press Save after choosing.", "1) Chọn tối đa ba việc bạn thường làm.\n2) Kinh nghiệm chỉ cần một dòng ngắn.\n3) Doanh nghiệp dựa vào đây để phân công.\n4) Nhấn Lưu sau khi chọn.", "1) 最多选三项你常做的工作。\n2) 工作经历写一行就够。\n3) 企业据此安排工作。\n4) 选好后点保存。", "1) เลือกงานที่ทำประจำได้ไม่เกิน 3 อย่าง\n2) ประวัติการทำงานเขียนสั้น ๆ บรรทัดเดียวพอ\n3) ผู้ประกอบการใช้ข้อมูลนี้จัดงาน\n4) เลือกแล้วกดบันทึก", "1) Pilih maksimal tiga pekerjaan yang biasa Anda lakukan.\n2) Riwayat kerja cukup satu baris singkat.\n3) Pengusaha memakainya untuk membagi kerja.\n4) Tekan Simpan setelah memilih.", "1) ជ្រើសការងារដែលអ្នកធ្វើជាញឹកញាប់បានដល់ ៣។\n2) ប្រវត្តិការងារសរសេរបន្ទាត់ខ្លីមួយគឺគ្រប់គ្រាន់។\n3) អាជីវករប្រើព័ត៌មាននេះដើម្បីចាត់ការងារ។\n4) ជ្រើសរួចហើយចុចរក្សាទុក។", "1) Odatda qiladigan ishlaringizdan uchtagacha tanlang.\n2) Ish tajribasi uchun qisqa bir qator yetarli.\n3) Tadbirkor shunga qarab ish taqsimlaydi.\n4) Tanlagach Saqlashni bosing.", "1) Ихэвчлэн хийдэг ажлаасаа гурв хүртэл сонгоно.\n2) Ажлын түүх богино нэг мөр хангалттай.\n3) Ажил олгогч үүгээр ажил хуваарилна.\n4) Сонгосны дараа Хадгалахыг дарна.", "1) प्रायः गर्ने काममध्ये तीनसम्म छान्नुहोस्।\n2) कामको इतिहास छोटो एक लाइन भए पुग्छ।\n3) रोजगारदाताले यसैअनुसार काम बाँड्छ।\n4) छानिसकेपछि सुरक्षित थिच्नुहोस्।"],
+    // ══ v1.3.22 — 안드로이드 뒤로가기 안내 ══
+    "back.twice": ["한 번 더 누르면 종료됩니다", "Press back again to exit", "Nhấn quay lại lần nữa để thoát", "再按一次返回即可退出", "กดย้อนกลับอีกครั้งเพื่อออก", "Tekan kembali lagi untuk keluar", "ចុចត្រឡប់ម្តងទៀត ដើម្បីចាកចេញ", "Chiqish uchun yana bir marta bosing", "Гарахын тулд дахин нэг дарна уу", "बाहिरिन फेरि एकपटक थिच्नुहोस्"],
   };
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -3248,8 +3250,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.21 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.21 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.22 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.22 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -7623,6 +7625,166 @@
     location.href = `mailto:?subject=${encodeURIComponent("출근왕 월 정산서 " + ym)}&body=${encodeURIComponent(body)}`;
   }
 
+  // ═════════════════════════════════════════════════════════════════════
+  //  v1.3.22 — 안드로이드 뒤로가기: 앱을 닫지 않고 '직전 화면'으로
+  //   (1) 열린 팝업/모달이 있으면 그것만 닫는다
+  //   (2) 아니면 직전에 보던 화면으로 한 단계씩 돌아간다
+  //   (3) 첫 화면(홈)에서는 한 번 더 눌러야 종료된다 (토스트 안내)
+  //  웹뷰 뒤로가기는 history 한 칸을 늘 비워 두는(센티널) 방식으로 받아,
+  //  페이지를 떠나지 않고 popstate 로 들어오게 한다.
+  //  Capacitor 앱에서는 @capacitor/app 의 기본 백버튼 처리가 webView.goBack() 을
+  //  부르므로 같은 popstate 경로로 들어온다. (외부 카카오 화면에서도 앱으로 돌아온다)
+  // ═════════════════════════════════════════════════════════════════════
+  const BACK_DOUBLE_MS = 2000;
+  const BACK = {
+    screens: [],   // 지나온 화면 키 (마지막 = 지금 화면)
+    modals: [],    // 열린 팝업 id (마지막 = 가장 위)
+    homeAt: 0,     // 첫 화면에서 두 번 누르기 판정 시각
+    exitAsked: 0   // 종료 요청 횟수 (테스트·디버그용)
+  };
+
+  // 지금 보이는 화면 키 (없으면 빈 값)
+  function backScreenKey() {
+    const vis = id => {
+      const el = document.getElementById(id);
+      if (!el || !el.style || !el.style.display || el.style.display === "none") return false;
+      return el.getClientRects().length > 0;
+    };
+    if (vis("screenIntro")) return "intro";
+    if (vis("screenSettings")) return "settings";
+    if (vis("screenAdmin")) return "admin";
+    if (vis("screenWorker")) return "worker";
+    if (vis("screenHome")) return "home";
+    if (vis("screenAuth")) return "auth";
+    return "";
+  }
+
+  // 화면이 바뀌면 이력에 쌓는다. 이미 지나온 화면으로 돌아온 것이면 그 위는 버린다.
+  function backRecordScreen() {
+    const key = backScreenKey();
+    if (!key) return;
+    const top = BACK.screens[BACK.screens.length - 1];
+    if (top === key) return;
+    const i = BACK.screens.lastIndexOf(key);
+    if (i >= 0) BACK.screens.length = i + 1;
+    else BACK.screens.push(key);
+  }
+
+  function backTopModal() {
+    for (let i = BACK.modals.length - 1; i >= 0; i -= 1) {
+      const el = document.getElementById(BACK.modals[i]);
+      if (el && el.classList.contains("open")) return BACK.modals[i];
+    }
+    return "";
+  }
+
+  function backCloseModal(id) {
+    try {
+      // 질문 모달은 취소 버튼을 눌러 약속(Promise)까지 정상 종료시킨다
+      if (id === "askModal") {
+        const b = document.getElementById("askCancel");
+        if (b) { b.click(); return; }
+        document.getElementById("askModal").classList.remove("open");
+        return;
+      }
+      if (id === "certModal") { document.getElementById("certModal").classList.remove("open"); return; }
+      const fnName = {
+        helpModal: "closeHelp", avatarPickerModal: "closeAvatarPicker", deleteWsModal: "closeDeleteWs",
+        delPassModal: "closeDelPass", payPassModal: "closePayPass", approveModal: "closeApprove",
+        opsStatsModal: "closeOps", pendingModal: "closePending", bizUpgradeModal: "closeBizUpgradeModal",
+        withdrawModal: "closeWithdraw", qrModal: "closeQrModal", exportModal: "closeExport"
+      }[id];
+      if (fnName && typeof window[fnName] === "function") { window[fnName](); return; }
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    } catch (e) { console.warn("back close", id, e); }
+  }
+
+  // 화면 키로 실제 이동 — 이동했으면 true
+  function backShowScreen(key) {
+    try {
+      if (key === "home") goHome();
+      else if (key === "admin") openRole("admin");
+      else if (key === "worker") openRole("worker");
+      else if (key === "settings") openSettings();
+      else if (key === "intro") goIntroScreen();
+      else if (key === "auth") initScreen();
+    } catch (e) { console.warn("back nav", key, e); }
+    return backScreenKey() === key;
+  }
+
+  // 앱 종료 (앱: Capacitor App.exitApp / 브라우저: 창 닫기 시도)
+  function backExitApp() {
+    BACK.exitAsked += 1;
+    try {
+      const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (App && typeof App.exitApp === "function") { App.exitApp(); return "app"; }
+    } catch (e) { console.warn("exitApp", e); }
+    try { window.close(); } catch (e) { console.warn(e); }
+    return "web";
+  }
+
+  // 뒤로가기 한 번 = 아래 세 가지 중 하나
+  function kingBackAction() {
+    try {
+      const modalId = backTopModal();
+      if (modalId) { backCloseModal(modalId); return "modal"; }
+
+      backRecordScreen();
+      while (BACK.screens.length > 1) {
+        const target = BACK.screens[BACK.screens.length - 2];
+        if (backShowScreen(target)) { BACK.screens.length -= 1; return "screen"; }
+        // 권한 등으로 갈 수 없는 화면은 이력에서 빼고 한 칸 더 내려간다
+        BACK.screens.splice(BACK.screens.length - 2, 1);
+      }
+
+      const now = Date.now();
+      if (BACK.homeAt && now - BACK.homeAt <= BACK_DOUBLE_MS) {
+        BACK.homeAt = 0;
+        backExitApp();
+        return "exit";
+      }
+      BACK.homeAt = now;
+      showToast(t("back.twice"));
+      return "home";
+    } catch (e) {
+      console.warn("back", e);
+      return "error";
+    }
+  }
+
+  // 뒤로가기가 페이지를 떠나지 않도록 history 한 칸을 늘 채워 둔다
+  function backArmSentinel() {
+    try { window.history.pushState({ king: "back" }, ""); } catch (e) { console.warn("pushState", e); }
+  }
+
+  function backInstall() {
+    backRecordScreen();
+    backArmSentinel();
+    window.addEventListener("popstate", () => {
+      backArmSentinel();
+      kingBackAction();
+    });
+    // 화면 표시가 바뀌면 이력에 기록
+    const mo = new MutationObserver(() => backRecordScreen());
+    ["screenIntro", "screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) mo.observe(el, { attributes: true, attributeFilter: ["style"] });
+    });
+    // 팝업이 열리고 닫히는 순서를 기억 (가장 위 팝업부터 닫기 위해)
+    document.querySelectorAll(".modal-bg").forEach(el => {
+      new MutationObserver(() => {
+        const open = el.classList.contains("open");
+        const i = BACK.modals.indexOf(el.id);
+        if (open && i === -1) BACK.modals.push(el.id);
+        else if (!open && i >= 0) BACK.modals.splice(i, 1);
+      }).observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
+
+  // 테스트·디버그용 손잡이
+  window.KingBack = { action: kingBackAction, state: BACK, screen: backScreenKey, exit: backExitApp, arm: backArmSentinel };
+
   importInviteFromUrl();
   applySettings();
   paintNatForm();
@@ -7630,6 +7792,7 @@
   if (footTop0) footTop0.textContent = `👑 ${t("db.ok")} · Supabase · Seoul`;
   applyLang();
   initScreen();
+  backInstall();
   handleKakaoCallback();
   const pendingInv = sessionStorage.getItem("king_pending_invite");
   if (pendingInv && getUser()) {

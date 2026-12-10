@@ -11,5 +11,10 @@
       "accounts.kakao.com",
       "*.kakao.com"
     ]
+  },
+  "plugins": {
+    "App": {
+      "disableBackButtonHandler": false
+    }
   }
 }
