@@ -179,7 +179,7 @@ async def main():
             b, pg, errs = await boot(p, db, MASTER, WS, [], [])
             st = await pg.evaluate("() => (document.getElementById('screenHome').style.display)")
             check("시작: 홈 화면", st == "block", st)
-            check("버전 v1.3.15 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.15")
+            check("버전 v1.3.16 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.16")
             cur = await pg.evaluate("""() => {
               const img = document.getElementById('homeCharImg');
               const badge = img.parentElement.querySelector('.avatar-edit-badge');

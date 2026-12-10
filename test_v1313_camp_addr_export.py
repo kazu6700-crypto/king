@@ -195,8 +195,8 @@ async def main():
             print("[A] 버전 · 캠프 현황")
             db, geo = FakeDB(), FakeGeo()
             b, pg, errs, dls = await boot(p, db, geo, MASTER, WS, [], [], share=True)
-            check("버전 v1.3.15(인트로)", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")).strip() == "v1.3.15")
-            check("버전 v1.3.15(DB 배지)", "v1.3.15" in (await pg.evaluate("() => document.getElementById('dbBadge').textContent")))
+            check("버전 v1.3.16(인트로)", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")).strip() == "v1.3.16")
+            check("버전 v1.3.16(DB 배지)", "v1.3.16" in (await pg.evaluate("() => document.getElementById('dbBadge').textContent")))
             await pg.evaluate("() => enterAdmin()")
             await pg.wait_for_timeout(1800)
 
