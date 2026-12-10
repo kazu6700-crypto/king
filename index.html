@@ -500,7 +500,205 @@
     border-radius: 10px;
     margin-bottom: 12px;
   }
+  /* ===== 테마 토큰 (v1.3.4) ===== */
+  :root, html[data-theme="blue-light"] {
+    --bg: #f1f4f9; --bg-soft: #f7f9fc; --card: #ffffff; --text: #26324a; --muted: #6b7a90;
+    --line: #dfe6ef; --soft-line: #ccd6e2; --chip-bg: #eef2f8; --input-bg: #f7f9fc;
+    --accent: #5b7fae; --accent-2: #4a6b96; --accent-text: #ffffff;
+    --accent-soft: rgba(91, 127, 174, 0.22); --accent-shadow: rgba(74, 107, 150, 0.22);
+    --header-bg: linear-gradient(135deg, #3b5580 0%, #4c6d99 58%, #5d82ad 100%);
+    --header-sub: #dbe6f5;
+    --hero-card-bg: linear-gradient(135deg, #33456e 0%, #40598a 55%, #4d6f9f 100%);
+    --calc-bg: linear-gradient(135deg, #2f4568 0%, #3f5c86 100%);
+    --role-admin-bg: linear-gradient(135deg, #eef3fa, #dfe8f4); --role-admin-border: #aec2da; --role-admin-text: #33496b;
+    --role-worker-bg: linear-gradient(135deg, #edf6ef, #dcebe1); --role-worker-border: #a9c9b3; --role-worker-text: #2f5138;
+    --warm-bg: #fdf8ec; --warm-line: #f0dfb0; --warm-text: #7d6428;
+    --badge-bg: #e3ecf8; --badge-text: #3b5d8c;
+    --danger: #b4453f; --danger-line: #e8c4c0;
+    --shadow: rgba(30, 45, 70, 0.07);
+  }
+  html[data-theme="green-light"] {
+    --bg: #f1f6f2; --bg-soft: #f7fbf8; --card: #ffffff; --text: #22322a; --muted: #68796f;
+    --line: #dde8e1; --soft-line: #c9dbd0; --chip-bg: #eaf3ed; --input-bg: #f6fbf8;
+    --accent: #4f8a68; --accent-2: #3f7354; --accent-text: #ffffff;
+    --accent-soft: rgba(79, 138, 104, 0.22); --accent-shadow: rgba(63, 115, 84, 0.22);
+    --header-bg: linear-gradient(135deg, #2f5741 0%, #3e7154 58%, #4c8663 100%);
+    --header-sub: #d9ece1;
+    --hero-card-bg: linear-gradient(135deg, #274a38 0%, #33604a 55%, #3f7457 100%);
+    --calc-bg: linear-gradient(135deg, #2b4a3a 0%, #37604a 100%);
+    --role-admin-bg: linear-gradient(135deg, #eef5f0, #ddebe2); --role-admin-border: #b0cbbb; --role-admin-text: #2b4a38;
+    --role-worker-bg: linear-gradient(135deg, #ecf7ef, #d8ecdf); --role-worker-border: #9dcaaf; --role-worker-text: #255338;
+    --warm-bg: #fbf8ea; --warm-line: #ecdfae; --warm-text: #756427;
+    --badge-bg: #dceee3; --badge-text: #2f6347;
+    --danger: #a84a44; --danger-line: #dfc6c3;
+    --shadow: rgba(30, 60, 40, 0.07);
+  }
+  html[data-theme="blue-dark"] {
+    --bg: #0f1522; --bg-soft: #18202f; --card: #1a2231; --text: #e7edf7; --muted: #9aabc2;
+    --line: #2a3446; --soft-line: #33415a; --chip-bg: #202b3d; --input-bg: #141c29;
+    --accent: #7aa2dc; --accent-2: #6489bd; --accent-text: #101726;
+    --accent-soft: rgba(122, 162, 220, 0.28); --accent-shadow: rgba(0, 0, 0, 0.35);
+    --header-bg: linear-gradient(135deg, #16223a 0%, #1d2f4d 58%, #264064 100%);
+    --header-sub: #b9c9e0;
+    --hero-card-bg: linear-gradient(135deg, #182740 0%, #22385a 55%, #2c4a75 100%);
+    --calc-bg: linear-gradient(135deg, #182339 0%, #1f3350 100%);
+    --role-admin-bg: linear-gradient(135deg, #1d2a3d, #22334c); --role-admin-border: #3a5075; --role-admin-text: #cfe0f7;
+    --role-worker-bg: linear-gradient(135deg, #182b26, #1e3a31); --role-worker-border: #356b57; --role-worker-text: #c8ecdb;
+    --warm-bg: #2a2517; --warm-line: #5a4d22; --warm-text: #f0d68f;
+    --badge-bg: #1f3350; --badge-text: #a8c8f0;
+    --danger: #ef8f8a; --danger-line: #5d3330;
+    --shadow: rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="green-dark"] {
+    --bg: #0e1613; --bg-soft: #16211c; --card: #18241f; --text: #e4f1e9; --muted: #98b3a4;
+    --line: #26362e; --soft-line: #2f4239; --chip-bg: #1c2a24; --input-bg: #131d18;
+    --accent: #78c49a; --accent-2: #5fad82; --accent-text: #0e1613;
+    --accent-soft: rgba(120, 196, 154, 0.26); --accent-shadow: rgba(0, 0, 0, 0.35);
+    --header-bg: linear-gradient(135deg, #14251c 0%, #1b3328 58%, #234434 100%);
+    --header-sub: #bcd9c9;
+    --hero-card-bg: linear-gradient(135deg, #14291e 0%, #1d3b2b 55%, #265039 100%);
+    --calc-bg: linear-gradient(135deg, #15251d 0%, #1d3a2c 100%);
+    --role-admin-bg: linear-gradient(135deg, #1a2822, #20332b); --role-admin-border: #37564a; --role-admin-text: #cfe8db;
+    --role-worker-bg: linear-gradient(135deg, #16301f, #1d3f2c); --role-worker-border: #35714f; --role-worker-text: #c9efd8;
+    --warm-bg: #282315; --warm-line: #575022; --warm-text: #efd894;
+    --badge-bg: #1c3a2b; --badge-text: #a5dcc0;
+    --danger: #ef918c; --danger-line: #5f3733;
+    --shadow: rgba(0, 0, 0, 0.45);
+  }
+
+  /* ===== 테마 적용 레이어 ===== */
+  body { background: var(--bg); color: var(--text); }
+  .hero { background: var(--header-bg); }
+  .hero p { color: var(--header-sub); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero h1 { font-size: 20px; }
+  .hero-btns { flex-shrink: 0; }
+  .card { background: var(--card); border-color: var(--line); box-shadow: 0 4px 16px var(--shadow); }
+  .card h2 { color: var(--text); }
+  .seg-wrap { background: var(--chip-bg); }
+  .seg-btn { color: var(--muted); }
+  .seg-btn.active-worker, .seg-btn.active-admin { background: var(--card); }
+  .field label { color: var(--muted); }
+  .field input { background: var(--input-bg); border-color: var(--soft-line); color: var(--text); }
+  .field input:focus { border-color: var(--accent); background: var(--bg-soft); }
+  .btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-text); box-shadow: 0 6px 14px var(--accent-shadow); }
+  .btn-outline { background: var(--card); color: var(--text); border-color: var(--soft-line); }
+  .role-admin { background: var(--role-admin-bg); border-color: var(--role-admin-border); color: var(--role-admin-text); }
+  .role-worker { background: var(--role-worker-bg); border-color: var(--role-worker-border); color: var(--role-worker-text); }
+  .ws-item { background: var(--bg-soft); border-color: var(--line); }
+  .ws-date { color: var(--muted); }
+  .modal-card { background: var(--card); color: var(--text); }
+  .log-row { background: var(--bg-soft); border-color: var(--line); }
+  .badge { background: var(--badge-bg); color: var(--badge-text); }
+  .calc-site-row { background: var(--bg-soft); border-color: var(--line); }
+  .calc-box { background: var(--calc-bg); }
+  .home-hero, .hero-char-card { background: var(--hero-card-bg); }
+  .demo-hint { background: var(--warm-bg); border-color: var(--warm-line); color: var(--warm-text); }
+  .gps-pill { background: var(--badge-bg); color: var(--badge-text); }
+  #qrBox { background: #ffffff; border-color: var(--accent); }
+  .cam-wrap { background: #0b1220; }
+
+  /* ===== 설정 화면 · 테마 선택 ===== */
+  .hero-btns { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .hero-btns .logout-btn { padding: 6px 8px; font-size: 11px; }
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .theme-chip {
+    display: flex; flex-direction: column; gap: 6px; align-items: stretch;
+    background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 9px; font-family: inherit; font-size: 12px; font-weight: 800;
+    color: var(--text); cursor: pointer; text-align: left;
+  }
+  .theme-chip.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .theme-chip .theme-name { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .theme-chip .theme-check { color: var(--accent); font-size: 11px; }
+  .theme-swatch { display: flex; gap: 3px; height: 24px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .theme-swatch i { flex: 1; display: block; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .set-row b { font-size: 14px; color: var(--text); }
+  .set-desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .set-card + .set-card { margin-top: 12px; }
+  .switch {
+    width: 46px; height: 26px; border-radius: 999px; border: none; background: var(--soft-line);
+    position: relative; cursor: pointer; flex-shrink: 0; padding: 0;
+  }
+  .switch span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; transition: left .15s; }
+  .switch.on { background: var(--accent); }
+  .switch.on span { left: 23px; }
+  .set-time { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .set-time input { padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--soft-line); background: var(--input-bg); color: var(--text); font-size: 14px; font-family: inherit; }
+  .set-note { margin-top: 8px; font-size: 11px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+  .settings-foot { text-align: center; font-size: 11px; color: var(--muted); line-height: 1.9; padding: 2px 0 6px; }
+  .settings-foot button { background: none; border: 1px solid var(--soft-line); color: var(--muted); border-radius: 8px; font-size: 10px; padding: 3px 8px; cursor: pointer; font-family: inherit; }
+  .danger-card { border-color: var(--danger-line); }
+  .danger-card h2 { color: var(--danger); }
+  .danger-btn {
+    width: 100%; padding: 12px; border-radius: 12px; font-family: inherit;
+    border: 1.5px solid var(--danger); background: transparent; color: var(--danger);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .danger-btn.solid { background: var(--danger); color: #ffffff; }
+  .danger-btn:disabled { opacity: 0.45; cursor: default; }
+  .wd-scope { font-size: 11.5px; color: var(--text); line-height: 1.65; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+  .wd-scope b { color: var(--danger); }
+  .wd-scope ul { margin: 4px 0 8px 16px; }
+  .wd-scope li { margin-bottom: 2px; }
+  .wd-input { width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--soft-line); background: var(--input-bg); color: var(--text); font-size: 14px; font-family: inherit; margin: 6px 0 10px; }
+  .wd-actions { display: flex; gap: 8px; }
+  .wd-actions .btn { padding: 12px; font-size: 14px; border-radius: 12px; }
+  .wd-result { font-size: 11.5px; line-height: 1.6; margin-top: 8px; }
+  .wd-result .ok { color: var(--muted); }
+  .wd-result .fail { color: var(--danger); font-weight: 700; }
+  .ask-choice { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--soft-line); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .ask-choice:active { border-color: var(--accent); }
+  .ask-choices { margin-bottom: 10px; }
+  html.simple-mode body { zoom: 1.07; }
+  html.simple-mode .tier-guide, html.simple-mode #dbBadge, html.simple-mode .simple-hide, html.simple-mode .app-foot { display: none !important; }
+  html.simple-mode .card { padding: 16px; }
+
+  /* 다크 테마에서 인라인 밝은 배경·진한 글자 보정 */
+  html[data-theme$="-dark"] [style*="background:#f8fafc"],
+  html[data-theme$="-dark"] [style*="background:#fff"],
+  html[data-theme$="-dark"] [style*="background:#ffffff"],
+  html[data-theme$="-dark"] .ws-item, html[data-theme$="-dark"] .log-row {
+    background: var(--bg-soft) !important; border-color: var(--line) !important; color: var(--text);
+  }
+  html[data-theme$="-dark"] [style*="background:#eef2f7"],
+  html[data-theme$="-dark"] [style*="background:#e2e8f0"] { background: var(--chip-bg) !important; border-color: var(--line) !important; color: var(--text); }
+  html[data-theme$="-dark"] [style*="background:#eff6ff"] { background: #1b2a40 !important; border-color: #33507a !important; }
+  html[data-theme$="-dark"] [style*="background:#f0fdf4"] { background: #1a2f26 !important; border-color: #356552 !important; }
+  html[data-theme$="-dark"] [style*="background:#fefce8"] { background: #2b2618 !important; border-color: #5a4d22 !important; }
+  html[data-theme$="-dark"] [style*="background:#fef3c7"] { background: #33290f !important; border-color: #5f4b1c !important; }
+  html[data-theme$="-dark"] [style*="color:#0f172a"],
+  html[data-theme$="-dark"] [style*="color:#111827"] { color: var(--text) !important; }
+  html[data-theme$="-dark"] [style*="color:#334155"],
+  html[data-theme$="-dark"] [style*="color:#475569"],
+  html[data-theme$="-dark"] [style*="color:#64748b"],
+  html[data-theme$="-dark"] [style*="color:#94a3b8"] { color: var(--muted) !important; }
+  html[data-theme$="-dark"] [style*="color:#1e40af"],
+  html[data-theme$="-dark"] [style*="color:#1e3a8a"] { color: #b9d3f7 !important; }
+  html[data-theme$="-dark"] [style*="color:#166534"],
+  html[data-theme$="-dark"] [style*="color:#14532d"] { color: #a9dfbf !important; }
+  html[data-theme$="-dark"] [style*="color:#854d0e"],
+  html[data-theme$="-dark"] [style*="color:#713f12"],
+  html[data-theme$="-dark"] [style*="color:#92400e"],
+  html[data-theme$="-dark"] [style*="color:#b45309"] { color: #f0d79a !important; }
+  html[data-theme$="-dark"] [style*="color:#0369a1"] { color: #9fd0ea !important; }
+  html[data-theme$="-dark"] [style*="color:#2563eb"],
+  html[data-theme$="-dark"] [style*="color:#1d4ed8"] { color: var(--accent) !important; }
+  html[data-theme$="-dark"] [style*="border:1px solid #e2e8f0"],
+  html[data-theme$="-dark"] [style*="border:1px solid #cbd5e1"],
+  html[data-theme$="-dark"] [style*="border:1.5px solid #cbd5e1"] { border-color: var(--line) !important; }
+  html[data-theme$="-dark"] input::placeholder, html[data-theme$="-dark"] textarea::placeholder { color: var(--muted); opacity: 0.8; }
+  html[data-theme$="-dark"] select { background: var(--input-bg) !important; color: var(--text) !important; border-color: var(--line) !important; }
+
 </style>
+<script>
+  // 테마·간단 모드를 첫 그리기 전에 적용 (깜박임 방지)
+  try {
+    var _st = JSON.parse(localStorage.getItem("king_settings") || "{}");
+    document.documentElement.dataset.theme = _st.theme || "blue-light";
+    if (_st.simple) document.documentElement.classList.add("simple-mode");
+  } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -523,7 +721,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.3</div>
+    <div class="intro-ver">v1.3.4</div>
   </div>
 </div>
 
@@ -531,20 +729,23 @@
 <div id="appShell" class="app-shell" style="display:none;">
   <div class="hero">
     <div class="hero-top">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <img src="icon.png" alt="출근왕" style="width:48px;height:48px;border-radius:12px;border:2px solid rgba(255,255,255,0.28);flex-shrink:0;">
-        <div>
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+        <img src="icon.png" alt="출근왕" style="width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,0.28);flex-shrink:0;">
+        <div style="min-width:0;">
           <h1>출근왕</h1>
           <p id="userBanner">휴대폰 인증으로 간편 시작</p>
         </div>
       </div>
-      <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
+      <div class="hero-btns">
+        <button class="logout-btn" id="settingsBtn" onclick="openSettings()">⚙ 설정</button>
+        <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
+      </div>
     </div>
   </div>
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.3 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.4 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -578,43 +779,11 @@
       </div>
       <div id="workerTypeGroup">
         <div class="field">
-          <label>국적 구분</label>
-          <div class="seg-wrap" style="margin-bottom:8px;">
-            <button type="button" class="seg-btn active-worker" id="natLocalBtn" onclick="pickNationality('내국인')">🇰🇷 내국인</button>
-            <button type="button" class="seg-btn" id="natForeignBtn" onclick="pickNationality('외국인')">🌏 외국인</button>
-          </div>
+          <label for="authBirth">생년월일 (주민번호 앞 6자리)</label>
+          <input id="authBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918 (선택)">
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
         </div>
-        <div class="field" id="rrnGroup">
-          <label for="authRrn">주민등록번호 (13자리 · 암호화 저장)</label>
-          <input id="authRrn" type="password" inputmode="numeric" maxlength="14" placeholder="예: 830918-1234567">
-        </div>
-        <div id="foreignGroup" style="display:none;">
-          <div class="field">
-            <label for="authFrn">외국인등록번호 (13자리 · 암호화 저장)</label>
-            <input id="authFrn" type="password" inputmode="numeric" maxlength="14" placeholder="예: 900101-5234567">
-          </div>
-          <div class="field">
-            <label for="authVisa">체류자격 (비자 종류)</label>
-            <select id="authVisa" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:15px;">
-              <option value="">비자 종류를 선택하세요</option>
-              <option value="F-4 (재외동포)">F-4 (재외동포)</option>
-              <option value="H-2 (방문취업)">H-2 (방문취업)</option>
-              <option value="E-9 (비전문취업)">E-9 (비전문취업)</option>
-              <option value="F-2 (거주)">F-2 (거주)</option>
-              <option value="F-5 (영주)">F-5 (영주)</option>
-              <option value="F-6 (결혼이민)">F-6 (결혼이민)</option>
-              <option value="기타">기타 (취업가능 확인 필요)</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label>근무자 직종 선택</label>
-          <div class="seg-wrap" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:6px;">
-            <button type="button" class="seg-btn active-worker" id="wtNormalBtn" onclick="pickWorkerType('일반직')">일반직</button>
-            <button type="button" class="seg-btn" id="wtSp1Btn" onclick="pickWorkerType('특수보직1')">특수보직1</button>
-            <button type="button" class="seg-btn" id="wtSp2Btn" onclick="pickWorkerType('특수보직2')">특수보직2</button>
-          </div>
-        </div>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 12px;line-height:1.55;">직종은 QR을 찍고 출근할 때 고릅니다. 특수보직은 현장 사업자의 PIN이 있어야 그 일당이 적용돼요. (외국인 가입은 별도)</p>
       </div>
       <div class="field">
         <label for="authName">이름</label>
@@ -628,12 +797,101 @@
     </div>
   </div>
 
+  <!-- 설정 -->
+  <div id="screenSettings" style="display:none;">
+    <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;" onclick="closeSettings()">← 뒤로</button>
+
+    <div class="card set-card" style="margin-bottom:12px;">
+      <h2>🎨 테마</h2>
+      <p class="set-desc" style="margin-bottom:10px;">화면 색을 골라 주세요. 누르면 바로 바뀌고, 앱을 다시 열어도 유지됩니다.</p>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <div class="card set-card" style="margin-bottom:12px;">
+      <h2>🔤 간단 모드</h2>
+      <div class="set-row" style="margin-top:4px;">
+        <div>
+          <b>글자는 크게, 화면은 간단히</b>
+          <p class="set-desc">글자를 한 단계 키우고, 등급 안내·상태 표시처럼 부가적인 블록을 접어요.</p>
+        </div>
+        <button class="switch" id="swSimple" type="button" aria-pressed="false" onclick="toggleSetting('simple')"><span></span></button>
+      </div>
+    </div>
+
+    <div class="card set-card" style="margin-bottom:12px;">
+      <h2>📳 진동·소리</h2>
+      <div class="set-row" style="margin-top:4px;">
+        <div>
+          <b>QR 찍을 때 알려주기</b>
+          <p class="set-desc">출퇴근 인식에 성공하면 짧은 비프음, 실패하면 진동으로 알려드려요.</p>
+        </div>
+        <button class="switch" id="swHaptic" type="button" aria-pressed="true" onclick="toggleSetting('haptic')"><span></span></button>
+      </div>
+    </div>
+
+    <div class="card set-card" style="margin-bottom:12px;">
+      <h2>⏰ 출근 리마인더</h2>
+      <div class="set-row" style="margin-top:4px;">
+        <div>
+          <b>정한 시간에 알려주기</b>
+          <p class="set-desc">출근 준비 시간을 놓치지 않게 알림을 보내드려요.</p>
+        </div>
+        <button class="switch" id="swReminder" type="button" aria-pressed="false" onclick="toggleSetting('reminder')"><span></span></button>
+      </div>
+      <div class="set-time">
+        <span>알림 시간</span>
+        <input type="time" id="reminderTime" value="07:00" onchange="changeReminderTime()">
+      </div>
+      <div class="set-note" id="reminderNote">알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.</div>
+    </div>
+
+    <div class="card set-card danger-card" style="margin-bottom:12px;">
+      <h2>⚠️ 위험 구역</h2>
+      <p class="set-desc" style="margin-bottom:10px;">계정을 지우면 되돌릴 수 없어요.</p>
+      <button type="button" class="danger-btn" onclick="openWithdraw()">회원 탈퇴</button>
+    </div>
+
+    <div class="settings-foot">
+      👑 출근왕 v1.3.4
+      <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 공통 질문/직종 선택 -->
+  <div class="modal-bg" id="askModal">
+    <div class="modal-card" style="text-align:left;">
+      <h2 id="askTitle" style="font-size:17px;color:var(--text);">안내</h2>
+      <div id="askBody" class="set-desc" style="font-size:12.5px;line-height:1.6;margin-top:8px;"></div>
+      <div id="askChoices" class="ask-choices"></div>
+      <input type="text" id="askInput" class="wd-input" style="display:none;" autocomplete="off">
+      <div class="wd-actions" id="askActions">
+        <button type="button" class="btn btn-outline" id="askCancel">취소</button>
+        <button type="button" class="btn" id="askOk">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 회원 탈퇴 확인 -->
+  <div class="modal-bg" id="withdrawModal">
+    <div class="modal-card" style="text-align:left;">
+      <h2 style="font-size:18px;color:var(--danger);">회원 탈퇴</h2>
+      <div class="wd-scope" id="withdrawScope"></div>
+      <p class="set-desc">계속하려면 <b>성명 또는 휴대폰 번호</b>를 똑같이 입력해 주세요.</p>
+      <input type="text" id="withdrawConfirm" class="wd-input" autocomplete="off" placeholder="성명 또는 휴대폰 번호" oninput="validateWithdrawInput()">
+      <div class="wd-actions">
+        <button type="button" class="btn btn-outline" onclick="closeWithdraw()">취소</button>
+        <button type="button" class="btn danger-btn solid" id="withdrawDo" disabled onclick="doWithdraw()">탈퇴하기</button>
+      </div>
+      <div class="wd-result" id="withdrawStatus" style="display:none;"></div>
+    </div>
+  </div>
+
   <!-- 2. 위아래 큰 역할 선택 -->
   <div id="screenHome" style="display:none;">
     <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
-        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=133" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=134" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
@@ -709,6 +967,11 @@
             <input id="wsPaySp2" type="number" value="220000" step="10000">
           </div>
         </div>
+      </div>
+      <div class="field">
+        <label for="wsSpPin">🔒 특수보직 비밀번호(PIN) · 선택</label>
+        <input id="wsSpPin" type="password" inputmode="numeric" maxlength="6" placeholder="4~6자리 숫자 (비우면 특수보직 잠금)">
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">PIN이 없으면 근무자는 특수보직 일당을 받을 수 없어요. 현장·QR 목록에서 나중에 바꿀 수 있어요.</p>
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -830,7 +1093,7 @@
       <h2>👑 내 출근왕 캐릭터 성장</h2>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
-          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=133" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=134" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
@@ -892,7 +1155,7 @@
     </div>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.3 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.4 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -939,8 +1202,6 @@
 <script>
   let generatedOtp = null;
   let signupRole = "worker";
-  let workerType = "일반직";
-  let nationality = "내국인";
   let videoStream = null;
   let scanTimer = null;
   let scanMode = "출근";
@@ -956,6 +1217,413 @@
     t.style.background = type === "err" ? "#dc2626" : "#059669";
     t.style.display = "block";
     setTimeout(() => { t.style.display = "none"; }, 3200);
+  }
+
+  // ===== 설정 (테마 · 간단 모드 · 진동/소리 · 출근 리마인더) v1.3.4 =====
+  const THEME_LIST = [
+    { id: "blue-light", name: "블루 라이트", sw: ["#f1f4f9", "#5b7fae", "#3b5580"] },
+    { id: "green-light", name: "그린 라이트", sw: ["#f1f6f2", "#4f8a68", "#2f5741"] },
+    { id: "blue-dark", name: "블루 다크", sw: ["#0f1522", "#7aa2dc", "#22385a"] },
+    { id: "green-dark", name: "그린 다크", sw: ["#0e1613", "#78c49a", "#1d3b2b"] }
+  ];
+  const SETTINGS_KEY = "king_settings";
+  const DEFAULT_SETTINGS = { theme: "blue-light", simple: false, haptic: true, reminder: false, reminderTime: "07:00" };
+
+  function getSettings() {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") || {}; } catch (e) { s = {}; }
+    return Object.assign({}, DEFAULT_SETTINGS, s);
+  }
+  function saveSettings(patch) {
+    const s = Object.assign(getSettings(), patch);
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (e) {}
+    applySettings();
+    return s;
+  }
+  function applyTheme(themeId) {
+    const id = THEME_LIST.some(x => x.id === themeId) ? themeId : "blue-light";
+    document.documentElement.dataset.theme = id;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", id === "green-dark" ? "#0e1613" : (id === "blue-dark" ? "#0f1522" : (id === "green-light" ? "#f1f6f2" : "#f1f4f9")));
+  }
+  function applySettings() {
+    const s = getSettings();
+    applyTheme(s.theme);
+    document.documentElement.classList.toggle("simple-mode", !!s.simple);
+    paintThemeGrid(s.theme);
+    setSwitch("swSimple", s.simple);
+    setSwitch("swHaptic", s.haptic);
+    setSwitch("swReminder", s.reminder);
+    const timeEl = document.getElementById("reminderTime");
+    if (timeEl && document.activeElement !== timeEl) timeEl.value = s.reminderTime || "07:00";
+    scheduleReminder(s);
+  }
+  function setSwitch(id, on) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle("on", !!on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function paintThemeGrid(current) {
+    const box = document.getElementById("themeGrid");
+    if (!box) return;
+    box.innerHTML = THEME_LIST.map(t => `
+      <button type="button" class="theme-chip${t.id === current ? " on" : ""}" onclick="pickTheme('${t.id}')" aria-pressed="${t.id === current ? "true" : "false"}">
+        <span class="theme-swatch">${t.sw.map(c => `<i style="background:${c};"></i>`).join("")}</span>
+        <span class="theme-name">${t.name}${t.id === current ? '<span class="theme-check">✓</span>' : ""}</span>
+      </button>`).join("");
+  }
+  function pickTheme(id) {
+    const t = THEME_LIST.find(x => x.id === id);
+    saveSettings({ theme: id });
+    showToast(`${t ? t.name : "테마"}(으)로 바꿨어요.`);
+  }
+  function toggleSetting(key) {
+    const s = getSettings();
+    if (key === "reminder") {
+      const next = !s.reminder;
+      if (next && typeof Notification === "undefined") { saveSettings({ reminder: false }); showToast("이 기기에서는 알림을 쓸 수 없어요.", "err"); return; }
+      if (next && Notification.permission === "default") {
+        try { Notification.requestPermission().then(() => applySettings()).catch(() => {}); } catch (e) {}
+      }
+      saveSettings({ reminder: next });
+      showToast(next ? "출근 리마인더를 켰어요." : "출근 리마인더를 껐어요.");
+      return;
+    }
+    saveSettings({ [key]: !s[key] });
+  }
+  function changeReminderTime() {
+    const el = document.getElementById("reminderTime");
+    if (!el) return;
+    saveSettings({ reminderTime: el.value || "07:00" });
+  }
+  function openSettings() {
+    hideAllScreens();
+    const scr = document.getElementById("screenSettings");
+    if (scr) scr.style.display = "block";
+    applySettings();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function closeSettings() { initScreen(); }
+
+  // ===== 공통 질문 모달 (직종 선택 · PIN 입력) =====
+  function askDialog(opts) {
+    opts = opts || {};
+    return new Promise(resolve => {
+      const m = document.getElementById("askModal");
+      const titleEl = document.getElementById("askTitle");
+      const bodyEl = document.getElementById("askBody");
+      const choicesEl = document.getElementById("askChoices");
+      const inp = document.getElementById("askInput");
+      const ok = document.getElementById("askOk");
+      const cancel = document.getElementById("askCancel");
+      if (!m || !ok || !cancel) { resolve(null); return; }
+      titleEl.textContent = opts.title || "안내";
+      bodyEl.innerHTML = opts.body || "";
+      choicesEl.innerHTML = "";
+      choicesEl.style.display = opts.choices && opts.choices.length ? "block" : "none";
+      inp.style.display = opts.input ? "block" : "none";
+      inp.value = "";
+      inp.placeholder = opts.placeholder || "";
+      inp.inputMode = opts.inputMode || "text";
+      ok.style.display = opts.choices && opts.choices.length ? "none" : "block";
+      ok.textContent = opts.okText || "확인";
+      cancel.textContent = opts.cancelText || "취소";
+      cancel.style.flex = opts.choices && opts.choices.length ? "1" : "1";
+      const done = (v) => {
+        m.classList.remove("open");
+        ok.onclick = null; cancel.onclick = null;
+        choicesEl.innerHTML = "";
+        resolve(v);
+      };
+      (opts.choices || []).forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ask-choice";
+        btn.textContent = c.label;
+        btn.onclick = () => done(c.value);
+        choicesEl.appendChild(btn);
+      });
+      ok.onclick = () => done(opts.input ? inp.value.trim() : true);
+      cancel.onclick = () => done(null);
+      m.classList.add("open");
+      if (opts.input) setTimeout(() => { try { inp.focus(); } catch (e) {} }, 150);
+    });
+  }
+
+  // ===== 특수보직 PIN (워크스페이스별 · SHA-256 해시로 저장) =====
+  async function sha256Hex(txt) {
+    try {
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+    } catch (e) {}
+    return null;
+  }
+  async function pinHashOf(wsId, pin) {
+    const h = await sha256Hex("KING_PIN_" + String(wsId || "") + ":" + String(pin || ""));
+    return h || "";
+  }
+  function pinFailState() {
+    try { return JSON.parse(localStorage.getItem("king_pin_fail") || "{}") || {}; } catch (e) { return {}; }
+  }
+  function pinLockLeftMs() { return Math.max(0, Number(pinFailState().until || 0) - Date.now()); }
+  function pinRecordFail() {
+    const s = pinFailState();
+    const c = (Number(s.count) || 0) + 1;
+    const next = { count: c };
+    if (c >= 5) { next.count = 0; next.until = Date.now() + 10 * 60 * 1000; }
+    try { localStorage.setItem("king_pin_fail", JSON.stringify(next)); } catch (e) {}
+    return c;
+  }
+  function pinClearFail() { try { localStorage.removeItem("king_pin_fail"); } catch (e) {} }
+
+  async function askJobType(parsed) {
+    const p = parsed.pays || {};
+    return await askDialog({
+      title: "출근 직종 선택",
+      body: `${esc(parsed.name)}<br>오늘 일할 직종을 골라 주세요. 특수보직은 사업자 PIN이 필요해요.`,
+      choices: [
+        { value: "일반직", label: `일반직 · ${fmtWon(p["일반직"])}` },
+        { value: "특수보직1", label: `특수보직1 · ${fmtWon(p["특수보직1"])} 🔒` },
+        { value: "특수보직2", label: `특수보직2 · ${fmtWon(p["특수보직2"])} 🔒` }
+      ],
+      cancelText: "취소"
+    });
+  }
+
+  // 특수직종 선택 시 PIN 검증 — 미설정/잠김/오답이면 일반직으로
+  async function resolveJobType(parsed, requested) {
+    let wt = requested || "일반직";
+    let pinVerified = false;
+    if (wt === "일반직") return { wt, pinVerified };
+    const lockMs = pinLockLeftMs();
+    if (lockMs > 0) {
+      showToast(`PIN 입력이 ${Math.ceil(lockMs / 60000)}분 동안 잠겨 있어 일반직으로 처리해요.`, "err");
+      return { wt: "일반직", pinVerified: false };
+    }
+    if (!parsed.spPinHash) {
+      const go = await askDialog({
+        title: "특수보직 PIN 없음",
+        body: `이 현장은 특수보직 PIN이 설정되지 않았어요.<br>일반직으로 처리됩니다. 특수보직을 쓰려면 사업자에게 문의해 주세요.`,
+        okText: "일반직으로 처리", cancelText: "취소"
+      });
+      if (!go) return null;
+      return { wt: "일반직", pinVerified: false };
+    }
+    const pin = await askDialog({
+      title: "특수보직 PIN",
+      body: `${esc(parsed.name)} · ${esc(requested)} 일당을 받으려면 사업자가 정한 PIN을 입력해 주세요.`,
+      input: true, inputMode: "numeric", placeholder: "4~6자리 숫자", okText: "확인", cancelText: "취소"
+    });
+    if (pin === null) return null;
+    const digits = String(pin).replace(/[^0-9]/g, "");
+    const h = await pinHashOf(parsed.wsId, digits);
+    if (h && h === parsed.spPinHash) {
+      pinClearFail();
+      return { wt: requested, pinVerified: true };
+    }
+    const fails = pinRecordFail();
+    if (pinLockLeftMs() > 0) showToast("PIN을 5번 틀려 이 기기에서 10분 동안 잠겼어요. 일반직으로 처리했어요.", "err");
+    else showToast(`PIN이 맞지 않아 일반직으로 처리했어요. (${Math.max(0, 5 - fails)}번 남음)`, "err");
+    return { wt: "일반직", pinVerified: false };
+  }
+
+  // 관리자: 현장별 특수보직 PIN 설정·변경·해제
+  async function editWsPin(id) {
+    const ws0 = getWorkspaces().find(w => w.id === id);
+    if (!ws0) return;
+    const has = !!ws0.spPinHash;
+    const v = await askDialog({
+      title: "🔒 특수보직 PIN",
+      body: `${esc(ws0.name)}<br>${has ? "PIN이 설정되어 있어요. 새 PIN으로 바꾸거나 비우고 저장하면 해제됩니다." : "PIN이 없어 근무자가 특수보직 일당을 받을 수 없어요."}`,
+      input: true, inputMode: "numeric", placeholder: "4~6자리 숫자 (비우면 해제)", okText: "저장", cancelText: "취소"
+    });
+    if (v === null) return;
+    const pin = String(v).replace(/[^0-9]/g, "");
+    if (pin && (pin.length < 4 || pin.length > 6)) { showToast("PIN은 4~6자리 숫자로 정해 주세요.", "err"); return; }
+    const list = getWorkspaces();
+    const t = list.find(x => x.id === id);
+    if (!t) return;
+    t.spPinHash = pin ? await pinHashOf(t.id, pin) : "";
+    saveWorkspaces(list);
+    await dbSaveWorkspace(t, t.ownerKey || userKeyOf(getUser()));
+    renderWorkspaces();
+    showToast(pin ? "특수보직 PIN을 저장했어요." : "특수보직 PIN을 해제했어요.");
+  }
+
+  // ===== 회원 탈퇴 =====
+  function withdrawInputMatches(u) {
+    const el = document.getElementById("withdrawConfirm");
+    const v = String((el && el.value) || "").trim();
+    if (!u || !v) return false;
+    if (String(u.name || "").trim() && v === String(u.name).trim()) return true;
+    if (dg(v) && dg(v) === dg(u.phone)) return true;
+    return false;
+  }
+  function validateWithdrawInput() {
+    const u = getUser();
+    const btn = document.getElementById("withdrawDo");
+    if (btn) btn.disabled = !withdrawInputMatches(u);
+  }
+  function openWithdraw() {
+    const u = getUser();
+    if (!u) { showToast("먼저 로그인해 주세요.", "err"); return; }
+    const scope = document.getElementById("withdrawScope");
+    if (scope) scope.innerHTML = withdrawScopeHtml(u);
+    const inp = document.getElementById("withdrawConfirm");
+    if (inp) inp.value = "";
+    const st = document.getElementById("withdrawStatus");
+    if (st) { st.style.display = "none"; st.innerHTML = ""; }
+    const btn = document.getElementById("withdrawDo");
+    if (btn) { btn.disabled = true; btn.textContent = "탈퇴하기"; }
+    validateWithdrawInput();
+    document.getElementById("withdrawModal").classList.add("open");
+  }
+  function closeWithdraw() {
+    document.getElementById("withdrawModal").classList.remove("open");
+    const btn = document.getElementById("withdrawDo");
+    if (btn) { btn.disabled = false; btn.textContent = "탈퇴하기"; }
+    const st = document.getElementById("withdrawStatus");
+    if (st) { st.style.display = "none"; st.innerHTML = ""; }
+    initScreen();
+  }
+  function withdrawScopeHtml(u) {
+    const isAdmin = u.role === "admin";
+    return `
+      <b>탈퇴하면 아래가 지워집니다 (되돌릴 수 없어요)</b>
+      <ul>
+        <li>계정 정보 — 이름·휴대폰 번호${isAdmin ? "·사업자 정보" : ""}</li>
+        <li>서버(공용 DB)에 저장된 내 출퇴근 기록</li>
+        <li>이 기기에 저장된 로그인·설정·출퇴근 기록</li>
+      </ul>
+      <b>남을 수 있는 것</b>
+      <ul>
+        <li>${isAdmin ? "내가 만든 현장(베이스캠프)은 함께 지우려고 시도해요. 다른 근무자가 그 현장에 남긴 출퇴근 기록은 남을 수 있어요." : "다른 사람이 만든 현장 정보는 내 것이 아니라서 지워지지 않아요."}</li>
+        <li>서버 권한상 지우지 못한 항목은 처리 결과에 그대로 보여드려요.</li>
+      </ul>`;
+  }
+  async function doWithdraw() {
+    const u = getUser();
+    if (!u || !withdrawInputMatches(u)) return;
+    const btn = document.getElementById("withdrawDo");
+    const st = document.getElementById("withdrawStatus");
+    if (btn) { btn.disabled = true; btn.textContent = "처리 중..."; }
+    if (st) { st.style.display = "block"; st.innerHTML = "서버에서 내 기록을 지우는 중이에요..."; }
+
+    const key = userKeyOf(u);
+    const results = [];
+    const targets = [
+      { label: "출퇴근 기록", q: "king_attendance?worker_key=eq." + encodeURIComponent(key) },
+      { label: "사전등록 기록", q: "king_attendance?worker_phone=eq." + encodeURIComponent(dg(u.phone) || "") },
+      { label: "내가 만든 현장", q: "king_workspaces?owner_key=eq." + encodeURIComponent(key) },
+      { label: "계정 정보", q: "king_users?user_key=eq." + encodeURIComponent(key) }
+    ];
+    if (!dbOn()) {
+      results.push({ label: "서버 기록", ok: false, msg: "공용 DB에 연결되어 있지 않아 서버 기록은 지우지 못했어요." });
+    } else {
+      for (const t of targets) {
+        try {
+          await dbReq(t.q, { method: "DELETE", headers: { "Prefer": "return=minimal" } });
+          results.push({ label: t.label, ok: true });
+        } catch (e) {
+          results.push({ label: t.label, ok: false, msg: String((e && e.message) || e).slice(0, 140) });
+        }
+      }
+    }
+
+    // 이 기기 저장 데이터 정리
+    try {
+      ["king_user", "king_logs", "king_workspaces", "king_prereg", "king_kakao_profiles", "king_settings"].forEach(k => localStorage.removeItem(k));
+      sessionStorage.removeItem("king_pending_invite");
+    } catch (e) {}
+
+    const failed = results.filter(r => !r.ok);
+    if (st) {
+      st.innerHTML = results.map(r => r.ok
+        ? `<div class="ok">✓ ${esc(r.label)} 삭제 완료</div>`
+        : `<div class="fail">✗ ${esc(r.label)} 삭제 실패 — ${esc(r.msg || "알 수 없는 오류")}</div>`
+      ).join("") + (failed.length
+        ? `<div class="fail" style="margin-top:6px;">일부 항목이 남아 있을 수 있어요. 위 내용을 확인해 주세요.</div>`
+        : `<div class="ok" style="margin-top:6px;">탈퇴 처리가 끝났어요. 그동안 고마웠습니다.</div>`);
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = failed.length ? "확인" : "닫기";
+      btn.onclick = function () { closeWithdraw(); };
+    }
+    try { document.documentElement.dataset.theme = "blue-light"; } catch (e) {}
+  }
+
+  // 출근 리마인더: 웹 알림 / Capacitor LocalNotifications가 있으면 그것으로
+  function scheduleReminder(s) {
+    s = s || getSettings();
+    if (window._remTimer) { clearTimeout(window._remTimer); window._remTimer = null; }
+    const note = document.getElementById("reminderNote");
+    const tstr = s.reminderTime || "07:00";
+    if (!s.reminder) {
+      if (note) note.textContent = "알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.";
+      return;
+    }
+    const native = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+    if (native) {
+      try {
+        const [h, m] = tstr.split(":").map(Number);
+        native.requestPermissions && native.requestPermissions();
+        native.schedule({ notifications: [{ id: 1, title: "👑 출근왕", body: "출근 준비 시간이에요. 오늘도 좋은 하루!", schedule: { on: { hour: h || 7, minute: m || 0 }, repeats: true } }] });
+        if (note) note.textContent = `매일 ${tstr}에 알려드려요.`;
+      } catch (e) { if (note) note.textContent = "이 기기에서는 알림을 쓸 수 없어요."; }
+      return;
+    }
+    if (typeof Notification === "undefined") {
+      if (note) note.textContent = "이 기기에서는 알림을 쓸 수 없어요.";
+      return;
+    }
+    if (Notification.permission === "denied") {
+      if (note) note.textContent = "이 기기에서 알림이 차단되어 있어요. 기기 설정에서 출근왕 알림을 허용하면 쓸 수 있어요.";
+      return;
+    }
+    if (Notification.permission === "default") {
+      if (note) note.textContent = "알림을 허용하면 정한 시간에 알려드려요.";
+      return;
+    }
+    const [h, m] = tstr.split(":").map(Number);
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), isNaN(h) ? 7 : h, isNaN(m) ? 0 : m, 0, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    window._remTimer = setTimeout(fireReminder, Math.min(next - now, 2147483000));
+    const hhmm = String(next.getHours()).padStart(2, "0") + ":" + String(next.getMinutes()).padStart(2, "0");
+    if (note) note.textContent = `다음 알림은 ${hhmm} 예정이에요. 앱(탭)이 열려 있을 때만 울리는 알림이에요.`;
+  }
+  function fireReminder() {
+    try { new Notification("👑 출근왕", { body: "출근 준비 시간이에요. 오늘도 좋은 하루!", tag: "king-reminder" }); } catch (e) {}
+    scheduleReminder();
+  }
+
+  // QR 진동·소리 (기기에서 막히면 조용히 무시)
+  function hapticOk() {
+    if (!getSettings().haptic) return;
+    try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
+    beep(880, 0.08);
+  }
+  function hapticErr() {
+    if (!getSettings().haptic) return;
+    try { navigator.vibrate && navigator.vibrate([50, 60, 50]); } catch (e) {}
+    beep(220, 0.22);
+  }
+  function beep(freq, dur) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      window._ac = window._ac || new AC();
+      const ac = window._ac;
+      if (ac.state === "suspended") ac.resume().catch(() => {});
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.value = freq; g.gain.value = 0.05;
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + dur);
+    } catch (e) {}
   }
 
   function getUser() { try { return JSON.parse(localStorage.getItem("king_user") || "null"); } catch { return null; } }
@@ -991,8 +1659,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.3 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.3.3 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.4 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.4 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -1023,7 +1691,7 @@
       biz_name: u.bizName || null,
       biz_start_date: u.bizStartDt || null,
       is_master: isMasterUser(u),
-      job_type: u.workerType || "일반직",
+      job_type: u.workerType || null,
       rrn_hash: u.idHash || null,
       visa: u.visa || null,
       profile: u
@@ -1038,7 +1706,7 @@
       bizNo: r.biz_no || p.bizNo || "",
       bizName: r.biz_name || p.bizName || "",
       bizStartDt: r.biz_start_date || p.bizStartDt || "",
-      workerType: r.job_type || p.workerType || "일반직",
+      workerType: r.job_type || p.workerType || "",
       idHash: r.rrn_hash || p.idHash || "",
       visa: r.visa || p.visa || "",
       kakaoId: r.kakao_id || p.kakaoId || ""
@@ -1073,17 +1741,21 @@
       lat: w.gps ? w.gps.lat : null,
       lng: w.gps ? w.gps.lng : null,
       gps_radius: w.gpsRadius || 150,
-      pay_rates: w.pays || {}
+      pay_rates: Object.assign({}, w.pays || {}, w.spPinHash ? { spPinHash: w.spPinHash } : {})
     };
   }
   function rowToWs(r) {
+    const rates = (r.pay_rates && typeof r.pay_rates === "object") ? Object.assign({}, r.pay_rates) : {};
+    const pinHash = rates.spPinHash || "";
+    delete rates.spPinHash;
     return {
       id: r.id,
       date: r.work_date || "",
       name: r.name || "",
       gps: (r.lat !== null && r.lat !== undefined && r.lng !== null && r.lng !== undefined) ? { lat: Number(r.lat), lng: Number(r.lng) } : null,
       gpsRadius: r.gps_radius || 150,
-      pays: (r.pay_rates && typeof r.pay_rates === "object") ? r.pay_rates : { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 },
+      pays: Object.keys(rates).length ? rates : { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 },
+      spPinHash: pinHash,
       ownerKey: r.owner_key || ""
     };
   }
@@ -1286,14 +1958,6 @@
     document.getElementById("workerTypeGroup").style.display = r === "worker" ? "block" : "none";
   }
 
-  function pickNationality(n) {
-    nationality = n;
-    document.getElementById("natLocalBtn").className = "seg-btn" + (n === "내국인" ? " active-worker" : "");
-    document.getElementById("natForeignBtn").className = "seg-btn" + (n === "외국인" ? " active-admin" : "");
-    document.getElementById("rrnGroup").style.display = n === "내국인" ? "block" : "none";
-    document.getElementById("foreignGroup").style.display = n === "외국인" ? "block" : "none";
-  }
-
   function validateBizNo(raw) {
     const digits = String(raw || "").replace(/[^0-9]/g, "");
     if (digits.length !== 10) return { ok: false, msg: "사업자등록번호 10자리를 정확히 입력해 주세요." };
@@ -1346,24 +2010,6 @@
     }
   }
 
-  function validateKoreanId(raw, isForeign) {
-    const digits = String(raw || "").replace(/[^0-9]/g, "");
-    if (digits.length !== 13) return { ok: false, msg: "13자리 숫자를 정확히 입력해 주세요." };
-    const mm = Number(digits.slice(2, 4));
-    const dd = Number(digits.slice(4, 6));
-    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return { ok: false, msg: "생년월일 형식이 올바르지 않습니다." };
-    const g = Number(digits[6]);
-    if (!isForeign && ![1, 2, 3, 4].includes(g)) return { ok: false, msg: "내국인 주민번호 뒷자리 첫 숫자는 1~4여야 합니다." };
-    if (isForeign && ![5, 6, 7, 8].includes(g)) return { ok: false, msg: "외국인등록번호 뒷자리 첫 숫자는 5~8이어야 합니다." };
-    const weights = [2,3,4,5,6,7,8,9,2,3,4,5];
-    let sum = 0;
-    for (let i = 0; i < 12; i++) sum += Number(digits[i]) * weights[i];
-    const check = isForeign ? ((13 - (sum % 11)) % 10) : ((11 - (sum % 11)) % 10);
-    if (check !== Number(digits[12])) return { ok: false, msg: "유효하지 않은 번호입니다. (검증번호 불일치)" };
-    const gender = [1, 3, 5, 7].includes(g) ? "M" : "F";
-    return { ok: true, digits, gender, masked: `${digits.slice(0, 6)}-${digits[6]}******` };
-  }
-
   async function encryptIdNumber(digits) {
     if (window.crypto && crypto.subtle) {
       const enc = new TextEncoder().encode("KING_SALT_" + digits);
@@ -1371,13 +2017,6 @@
       return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
     return btoa(digits);
-  }
-
-  function pickWorkerType(t) {
-    workerType = t;
-    document.getElementById("wtNormalBtn").className = "seg-btn" + (t === "일반직" ? " active-worker" : "");
-    document.getElementById("wtSp1Btn").className = "seg-btn" + (t === "특수보직1" ? " active-admin" : "");
-    document.getElementById("wtSp2Btn").className = "seg-btn" + (t === "특수보직2" ? " active-admin" : "");
   }
 
   const KAKAO_JS_KEY = "91373d736f7719127a409549d880b156"; // 카카오 디벨로퍼스 JavaScript 키 입력 시 실제 카카오 로그인 활성화
@@ -1391,6 +2030,42 @@
     const map = getKakaoProfiles();
     map[String(kakaoId)] = userObj;
     localStorage.setItem("king_kakao_profiles", JSON.stringify(map));
+  }
+
+  // 생년월일 → 나이·연령대 (숫자 나이는 저장하지 않고 화면에서 계산)
+  function birthPartsOf(src) {
+    const o = src || {};
+    if (o.birthDate && /^\d{4}-\d{2}-\d{2}$/.test(o.birthDate)) {
+      return { y: Number(o.birthDate.slice(0, 4)), m: Number(o.birthDate.slice(5, 7)), d: Number(o.birthDate.slice(8, 10)), exact: true };
+    }
+    const b6 = String(o.birth6 || o.birth || "").replace(/[^0-9]/g, "");
+    if (b6.length === 6) {
+      const yy = Number(b6.slice(0, 2));
+      const nowYY = new Date().getFullYear() % 100;
+      const y = yy <= nowYY ? 2000 + yy : 1900 + yy;
+      return { y, m: Number(b6.slice(2, 4)), d: Number(b6.slice(4, 6)), exact: false };
+    }
+    return null;
+  }
+  function ageOf(src) {
+    const b = birthPartsOf(src);
+    if (!b) return null;
+    const now = new Date();
+    let age = now.getFullYear() - b.y;
+    if (now.getMonth() + 1 < b.m || (now.getMonth() + 1 === b.m && now.getDate() < b.d)) age -= 1;
+    return age >= 0 && age < 120 ? age : null;
+  }
+  function ageBandOf(src) {
+    const a = ageOf(src);
+    return a === null ? "" : `${Math.floor(a / 10) * 10}대`;
+  }
+
+  function formatKakaoPhone(raw) {
+    let d = String(raw || "").replace(/[^0-9]/g, "");
+    if (d.startsWith("82")) d = "0" + d.slice(2);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d;
   }
 
   function loginWithKakao() {
@@ -1446,16 +2121,32 @@
         return;
       }
 
+      const acct = me.kakao_account || {};
+      const kPhone = acct.phone_number || "";
+      const kBirth = (acct.birthyear && acct.birthday) ? (String(acct.birthyear).slice(-2) + String(acct.birthday)) : "";
+      window._kakaoBirthDate = (acct.birthyear && acct.birthday) ? (String(acct.birthyear) + "-" + String(acct.birthday).slice(0, 2) + "-" + String(acct.birthday).slice(2)) : "";
+
       kakaoSession = { kakaoId, nickname };
       sessionStorage.setItem("king_intro_seen", "1");
       initScreen();
       document.getElementById("kakaoBeforeBox").style.display = "none";
       document.getElementById("kakaoAfterBadge").style.display = "block";
       document.getElementById("kakaoNickText").textContent = nickname;
-      if (!document.getElementById("authName").value) {
-        document.getElementById("authName").value = nickname;
+      const fill = (id, v) => { const el = document.getElementById(id); if (el && v && !el.value) el.value = v; };
+      fill("authName", nickname);
+      fill("authPhone", kPhone ? formatKakaoPhone(kPhone) : "");
+      if (kBirth) {
+        fill("authBirth", kBirth);
+        const bEl = document.getElementById("authBirth");
+        const bWrap = bEl && bEl.closest(".field");
+        if (bWrap) bWrap.style.display = "none";
       }
-      showToast("카카오 인증 완료! 추가 정보 1회만 입력해 주세요.");
+      if (kPhone) {
+        showToast("카카오 정보로 바로 입장할게요.");
+        await verifyLogin();
+        return;
+      }
+      showToast("카카오 인증 완료! 연락처만 한 번 입력해 주세요.");
     } catch (e) {
       showToast("카카오 인증 처리 중 오류: " + (e.message || e), "err");
     }
@@ -1478,29 +2169,27 @@
 
     let idHash = "";
     let idMasked = "";
-    let visa = "";
     let gender = "M";
+    let birth6 = "";
     if (signupRole === "worker") {
-      if (nationality === "내국인") {
-        const res = validateKoreanId(document.getElementById("authRrn").value, false);
-        if (!res.ok) { showToast(`주민등록번호 오류: ${res.msg}`, "err"); return; }
-        idMasked = res.masked;
-        gender = res.gender;
-        idHash = await encryptIdNumber(res.digits);
-      } else {
-        const res = validateKoreanId(document.getElementById("authFrn").value, true);
-        if (!res.ok) { showToast(`외국인등록번호 오류: ${res.msg}`, "err"); return; }
-        visa = document.getElementById("authVisa").value;
-        if (!visa) { showToast("체류자격(비자 종류)을 선택해 주세요.", "err"); return; }
-        idMasked = res.masked;
-        gender = res.gender;
-        idHash = await encryptIdNumber(res.digits);
+      const birthEl = document.getElementById("authBirth");
+      const birth = String((birthEl && birthEl.value) || "").replace(/[^0-9]/g, "");
+      if (birth) {
+        if (birth.length !== 6) { showToast("생년월일은 주민번호 앞 6자리(예: 830918)로 입력해 주세요.", "err"); return; }
+        const mm = Number(birth.slice(2, 4));
+        const dd = Number(birth.slice(4, 6));
+        if (mm < 1 || mm > 12 || dd < 1 || dd > 31) { showToast("생년월일을 다시 확인해 주세요.", "err"); return; }
+        idMasked = birth.slice(0, 4) + "**";
+        idHash = await encryptIdNumber("birth6:" + birth);
+        birth6 = birth;
       }
     }
 
     const userObj = {
-      name, phone, role: signupRole, bizNo: formattedBizNo || bizNo, workerType,
-      nationality, gender, idMasked, idHash, visa,
+      name, phone, role: signupRole, bizNo: formattedBizNo || bizNo,
+      gender, idMasked, idHash,
+      birthDate: window._kakaoBirthDate || "",
+      birth6: birth6 || "",
       kakaoId: kakaoSession ? kakaoSession.kakaoId : "",
       authProvider: kakaoSession ? "kakao" : "test"
     };
@@ -1509,7 +2198,7 @@
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "visa", "nationality"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -1518,7 +2207,7 @@
 
     localStorage.setItem("king_user", JSON.stringify(userObj));
     if (kakaoSession) saveKakaoProfile(kakaoSession.kakaoId, userObj);
-    const tag = userObj.role === "admin" ? "사업자" : `${nationality} · ${workerType}`;
+    const tag = userObj.role === "admin" ? "사업자" : "근무자";
     showToast(`${name}님 (${tag}) ${restored ? "기존 계정으로 로그인 · 공용 DB 동기화 중..." : "가입 및 인증 완료!"}`);
     initScreen();
     await dbSaveUser(userObj);
@@ -1532,8 +2221,9 @@
   }
 
   function hideAllScreens() {
-    ["screenAuth", "screenHome", "screenAdmin", "screenWorker"].forEach(id => {
-      document.getElementById(id).style.display = "none";
+    ["screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
     });
   }
 
@@ -1551,11 +2241,15 @@
     if (!user) {
       document.getElementById("screenAuth").style.display = "block";
       document.getElementById("logoutBtn").style.display = "none";
+      const sLogout0 = document.getElementById("settingsLogout");
+      if (sLogout0) sLogout0.style.display = "none";
       document.getElementById("userBanner").textContent = "카카오 인증으로 간편 시작";
     } else {
       document.getElementById("screenHome").style.display = "block";
       document.getElementById("logoutBtn").style.display = "block";
-      const roleLabel = user.role === "admin" ? "🏢 사업자" : `👷 ${user.nationality || "내국인"}${user.visa ? " " + user.visa.split(" ")[0] : ""} · ${user.workerType || "일반직"}`;
+      const sLogout = document.getElementById("settingsLogout");
+      if (sLogout) sLogout.style.display = "inline-block";
+      const roleLabel = user.role === "admin" ? "🏢 사업자" : `👷 근무자`;
       document.getElementById("userBanner").textContent = `${user.name} (${user.phone} · ${roleLabel})`;
       document.getElementById("adminLockTag").textContent = user.role === "admin" ? "(입장 가능)" : "(사업자 가입신청)";
       renderHomeCharacter();
@@ -1724,7 +2418,7 @@
       rowsHtml += `<div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <strong style="font-size:13px;">${escapeHtml(l.userName || "-")}</strong>
-          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")}) · ${escapeHtml(l.wsName || "")}</span>
+          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")})${l.pinVerified ? " 🔒 PIN 인증" : ""}${ageBandOf(l) ? " · " + ageBandOf(l) : ""} · ${escapeHtml(l.wsName || "")}</span>
           <div style="font-size:11px;color:#475569;">출근 ${escapeHtml(l.time || "-")}${outTime ? ` · 퇴근 ${escapeHtml(outTime)}` : ""}</div>
         </div>
         <div style="text-align:right;">
@@ -2054,11 +2748,15 @@
     }
     const list = getWorkspaces();
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 }, ownerKey: userKeyOf(getUser()) };
+    const pinRaw = String((document.getElementById("wsSpPin") || {}).value || "").replace(/[^0-9]/g, "");
+    if (pinRaw && (pinRaw.length < 4 || pinRaw.length > 6)) { showToast("특수보직 PIN은 4~6자리 숫자로 정해 주세요.", "err"); return; }
+    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 }, spPinHash: pinRaw ? await pinHashOf(id, pinRaw) : "", ownerKey: userKeyOf(getUser()) };
     list.unshift(ws);
     saveWorkspaces(list);
     await dbSaveWorkspace(ws, userKeyOf(getUser()));
     document.getElementById("wsName").value = "";
+    const pinEl = document.getElementById("wsSpPin");
+    if (pinEl) pinEl.value = "";
     renderWorkspaces();
     renderAdminPaySummary();
     showQr(id);
@@ -2083,7 +2781,7 @@
     const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng},${rM}` : "";
     const p = ws.pays || { "일반직": ws.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
     const payPart = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
-    const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}`;
+    const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}|${ws.spPinHash || ""}`;
     const box = document.getElementById("qrBox");
     box.innerHTML = "";
     if (typeof qrcode === "undefined") { showToast("QR 생성 모듈 로딩 실패", "err"); return; }
@@ -2096,7 +2794,7 @@
       if (svg) { svg.style.width = "220px"; svg.style.height = "220px"; svg.style.display = "block"; }
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
     document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name}`;
-    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 ${rM}m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만`;
+    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 ${rM}m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만` + (ws.spPinHash ? " · 🔒 특수 PIN" : " · 특수 PIN 없음");
     document.getElementById("qrModal").classList.add("open");
   }
 
@@ -2137,13 +2835,14 @@
       <div class="ws-item">
         <div>
           <div class="ws-name">${esc(w.name)}</div>
-          <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만</div>
+          <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만 · ${w.spPinHash ? "🔒 특수 PIN 설정됨" : "🔓 특수 PIN 없음"}</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">👥 출근대기 ${regs.length}명: ${regNames}</div>
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 ${w.gpsRadius || 150}m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
         <div class="ws-actions">
           <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1 1 calc(50% - 6px);" onclick="showQr('${w.id}')">일일 QR 보기</button>
           <button class="btn-sm" style="background:#e0f2fe;color:#0369a1;flex:1 1 calc(50% - 6px);" onclick="reGpsWorkspace('${w.id}')">🎯 기준점 재설정</button>
+          <button class="btn-sm" style="background:#eef2f7;color:#0369a1;flex:1 1 calc(50% - 6px);" onclick="editWsPin('${w.id}')">🔒 특수 PIN</button>
           <button class="btn-sm" style="background:#0f172a;color:#fff;flex:1 1 calc(50% - 6px);" onclick="copyInviteLink('${w.id}')">초대링크</button>
           <button class="btn-sm" style="background:#fee2e2;color:#dc2626;flex:1 1 calc(50% - 6px);" onclick="deleteWorkspace('${w.id}')">삭제</button>
         </div>
@@ -2229,6 +2928,7 @@
       scanTimer = setInterval(tickScan, 250);
       showToast(`${mode} QR 스캔 중... 현장 QR을 비춰주세요.`);
     } catch (e) {
+      hapticErr();
       showToast("카메라 권한을 허용해 주세요.", "err");
     }
   }
@@ -2263,6 +2963,7 @@
         date: parts[2],
         name: decodeURIComponent(parts[3] || "현장"),
         gps,
+        spPinHash: parts[6] || "",
         pays: { "일반직": payNums[0] || 150000, "특수보직1": payNums[1] || payNums[0] || 180000, "특수보직2": payNums[2] || payNums[0] || 220000 }
       };
     } else {
@@ -2272,6 +2973,7 @@
       } catch {}
     }
     if (!parsed) {
+      hapticErr();
       showToast("출근왕 현장 QR코드가 아닙니다.", "err");
       return;
     }
@@ -2281,12 +2983,14 @@
     if (parsed.gps) {
       const myGps = await getCurrentGps();
       if (!myGps) {
+        hapticErr();
         showToast("현장 위치 확인을 위해 GPS 권한을 켜주세요.", "err");
         return;
       }
       const dist = calcDistMeters(parsed.gps.lat, parsed.gps.lng, myGps.lat, myGps.lng);
       const maxR = parsed.gps.radius || 150;
       if (dist > maxR) {
+        hapticErr();
         showToast(`현장 반경(${maxR}m) 밖이에요! 현재 거리 ${dist}m (대리출석 차단)`, "err");
         return;
       }
@@ -2296,7 +3000,13 @@
     const user = getUser();
     const now = new Date();
     const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0");
-    const wt = user.workerType || "일반직";
+    // 직종은 스캔 시점에 선택 — 특수직종은 사업자 PIN으로 확인
+    const requested = await askJobType(parsed);
+    if (!requested) { showToast("출퇴근 등록을 취소했어요.", "err"); return; }
+    const jobRes = await resolveJobType(parsed, requested);
+    if (!jobRes) { showToast("출퇴근 등록을 취소했어요.", "err"); return; }
+    const wt = jobRes.wt;
+    const pinVerified = jobRes.pinVerified;
     const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || 150000);
     const logs = getLogs();
     logs.unshift({
@@ -2308,6 +3018,9 @@
       name: user.name,
       phone: user.phone,
       workerType: wt,
+      pinVerified,
+      birthDate: user.birthDate || "",
+      birth6: user.birth6 || "",
       dailyPay: appliedPay,
       distText,
       userName: user.name,
@@ -2343,6 +3056,7 @@
     });
 
     showToast(`🎉 [${parsed.name}] ${user.name}님 ${scanMode} 완료! (${timeStr}${distText})`);
+    hapticOk();
   }
 
   function stopCamera() {
@@ -2382,7 +3096,7 @@
       date: ws.date,
       name: user.name,
       phone: user.phone,
-      workerType: user.workerType || "일반직",
+      workerType: "일반직",
       userName: user.name,
       userPhone: user.phone,
       wsDate: ws.date
@@ -2396,8 +3110,8 @@
       await dbSaveAttendance({
         id: rowId, ws_id: ws.id, ws_name: ws.name, worker_key: myKey,
         worker_name: user.name || "", worker_phone: dg(user.phone) || null,
-        job_type: user.workerType || "일반직", work_date: ws.date || null,
-        status: "waiting", daily_pay: Number(pays[user.workerType || "일반직"] || 150000),
+        job_type: "일반직", work_date: ws.date || null,
+        status: "waiting", daily_pay: Number(pays["일반직"] || 150000),
         dist_text: (ex2 && ex2.dist_text) || null
       });
     }
@@ -2885,6 +3599,7 @@
   }
 
   importInviteFromUrl();
+  applySettings();
   initScreen();
   handleKakaoCallback();
   const pendingInv = sessionStorage.getItem("king_pending_invite");

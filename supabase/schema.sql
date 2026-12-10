@@ -113,3 +113,12 @@ create trigger trg_king_workspaces_touch before update on public.king_workspaces
 drop trigger if exists trg_king_attendance_touch on public.king_attendance;
 create trigger trg_king_attendance_touch before update on public.king_attendance
   for each row execute function public.king_touch_updated_at();
+
+-- ─────────────────────────────────────────────────────────────
+-- v1.3.4 추가 : 생년월일 (나이는 숫자로 저장하지 않고 화면에서 계산)
+-- ─────────────────────────────────────────────────────────────
+-- 카카오에서 정확한 생년월일을 받은 경우 birth_date, 앞 6자리만 받은 경우 birth6(yyMMdd, 세기 추정)
+alter table public.king_users add column if not exists birth_date date;
+alter table public.king_users add column if not exists birth6   text;
+-- 적용 전에도 앱이 죽지 않도록, 현재 앱은 위 두 컬럼이 아니라 profile jsonb 안에도 같은 값을 함께 저장한다.
+-- (컬럼이 생기면 DB 조회 화면·통계에서 바로 쓸 수 있다. 이 파일의 ALTER는 대시보드에서 직접 실행해야 반영된다.)
