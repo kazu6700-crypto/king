@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <title>👑 출근왕</title>
 <script src="qrcode-gen.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="window.__xlsxFail=true"></script>
 <script src="jsQR.min.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
 <style>
@@ -500,7 +501,7 @@
     border-radius: 10px;
     margin-bottom: 12px;
   }
-  /* ===== 테마 토큰 (v1.3.4) ===== */
+  /* ===== 테마 토큰 (v1.3.5) ===== */
   :root, html[data-theme="blue-light"] {
     --bg: #f1f4f9; --bg-soft: #f7f9fc; --card: #ffffff; --text: #26324a; --muted: #6b7a90;
     --line: #dfe6ef; --soft-line: #ccd6e2; --chip-bg: #eef2f8; --input-bg: #f7f9fc;
@@ -649,6 +650,11 @@
   .wd-result .fail { color: var(--danger); font-weight: 700; }
   .ask-choice { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--soft-line); background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .ask-choice:active { border-color: var(--accent); }
+  .exp-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text); margin-top: 8px; }
+  .exp-check input { width: 16px; height: 16px; }
+  .exp-warn { color: var(--muted); font-size: 11px; }
+  .close-badge { font-size: 11px; font-weight: 800; }
+
   .ask-choices { margin-bottom: 10px; }
   html.simple-mode body { zoom: 1.07; }
   html.simple-mode .tier-guide, html.simple-mode #dbBadge, html.simple-mode .simple-hide, html.simple-mode .app-foot { display: none !important; }
@@ -721,7 +727,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.4</div>
+    <div class="intro-ver">v1.3.5</div>
   </div>
 </div>
 
@@ -745,7 +751,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.4 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.5 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -852,8 +858,31 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.4
+      👑 출근왕 v1.3.5
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 월 정산서 내보내기 -->
+  <div class="modal-bg" id="exportModal">
+    <div class="modal-card" style="text-align:left;">
+      <h2 style="font-size:17px;">📤 월 정산서</h2>
+      <p class="set-desc">마감된 근무 기록으로 그 달 정산서를 만들어요.</p>
+      <div class="field" style="margin-top:10px;">
+        <label for="exportMonth">정산 연·월</label>
+        <input type="month" id="exportMonth" style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;">
+      </div>
+      <label class="exp-check"><input type="checkbox" id="exportIncludeUnclosed"> 미마감 날짜도 포함 <span class="exp-warn">(확정 전 데이터)</span></label>
+      <label class="exp-check"><input type="checkbox" id="exportContact"> 연락처 포함 <span class="exp-warn">(기본 제외)</span></label>
+      <div class="set-note" id="exportNote">엑셀(.xlsx) 파일로 만들어 공유 시트(메일·카카오톡)로 보낼 수 있어요. 앱에서 자동 메일 발송은 서버(SMTP)가 필요해 이번 버전에는 넣지 않았어요.</div>
+      <div class="wd-actions" style="margin-top:10px;">
+        <button type="button" class="btn btn-outline" onclick="closeExport()">닫기</button>
+        <button type="button" class="btn" id="exportShareBtn" onclick="exportReport('share')">공유하기</button>
+      </div>
+      <div class="wd-actions" style="margin-top:8px;">
+        <button type="button" class="btn btn-outline" style="flex:1;font-size:13px;" onclick="exportReport('csv')">CSV 저장</button>
+        <button type="button" class="btn btn-outline" style="flex:1;font-size:13px;" onclick="mailSummary()">메일 본문</button>
+      </div>
     </div>
   </div>
 
@@ -891,7 +920,7 @@
     <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
-        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=134" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=135" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
@@ -1043,7 +1072,7 @@
     <div id="adminPanelStats" class="card" style="margin-bottom:12px;display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">📊 베이스캠프 데이터 누적</h2>
-        <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV)</button>
+        <button class="btn-sm btn-dark" onclick="openExport()">📤 월 정산서</button>
       </div>
       <div id="adminStatsSummary" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;"></div>
       <div class="field" style="margin-bottom:10px;">
@@ -1073,13 +1102,14 @@
     <div id="adminPanelPay" class="card" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">💰 사업장별 정산 계산기</h2>
-        <button class="btn-sm btn-dark" onclick="exportLogsCsv()">엑셀(CSV)</button>
+        <button class="btn-sm btn-dark" onclick="openExport()">📤 월 정산서</button>
       </div>
       <div class="field" style="margin-bottom:10px;">
         <select id="adminSiteFilter" onchange="renderAdminPaySummary()" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:14px;font-weight:700;">
           <option value="ALL">전체 사업장 보기</option>
         </select>
       </div>
+      <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;font-size:13px;" onclick="openExport()">📤 이번 달 정산서 내보내기 (엑셀 · 공유)</button>
       <div id="adminPaySummary"></div>
     </div>
   </div>
@@ -1093,7 +1123,7 @@
       <h2>👑 내 출근왕 캐릭터 성장</h2>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
-          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=134" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=135" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
@@ -1155,7 +1185,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.4 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.5 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1219,7 +1249,7 @@
     setTimeout(() => { t.style.display = "none"; }, 3200);
   }
 
-  // ===== 설정 (테마 · 간단 모드 · 진동/소리 · 출근 리마인더) v1.3.4 =====
+  // ===== 설정 (테마 · 간단 모드 · 진동/소리 · 출근 리마인더) v1.3.5 =====
   const THEME_LIST = [
     { id: "blue-light", name: "블루 라이트", sw: ["#f1f4f9", "#5b7fae", "#3b5580"] },
     { id: "green-light", name: "그린 라이트", sw: ["#f1f6f2", "#4f8a68", "#2f5741"] },
@@ -1659,8 +1689,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.4 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.3.4 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.5 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.5 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -1741,13 +1771,17 @@
       lat: w.gps ? w.gps.lat : null,
       lng: w.gps ? w.gps.lng : null,
       gps_radius: w.gpsRadius || 150,
-      pay_rates: Object.assign({}, w.pays || {}, w.spPinHash ? { spPinHash: w.spPinHash } : {})
+      pay_rates: Object.assign({}, w.pays || {}, w.spPinHash ? { spPinHash: w.spPinHash } : {}, (w.closing && w.closing.at) ? { closing: w.closing } : {}, (w.closeHistory && w.closeHistory.length) ? { closeHistory: w.closeHistory } : {})
     };
   }
   function rowToWs(r) {
     const rates = (r.pay_rates && typeof r.pay_rates === "object") ? Object.assign({}, r.pay_rates) : {};
     const pinHash = rates.spPinHash || "";
+    const closing = rates.closing || null;
+    const closeHistory = rates.closeHistory || [];
     delete rates.spPinHash;
+    delete rates.closing;
+    delete rates.closeHistory;
     return {
       id: r.id,
       date: r.work_date || "",
@@ -1756,6 +1790,8 @@
       gpsRadius: r.gps_radius || 150,
       pays: Object.keys(rates).length ? rates : { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 },
       spPinHash: pinHash,
+      closing: closing,
+      closeHistory: closeHistory,
       ownerKey: r.owner_key || ""
     };
   }
@@ -2444,6 +2480,7 @@
         <span style="font-size:12px;font-weight:700;color:#2563eb;">출근 ${inLogs.length}명 · 대기 ${waitingPre.length}명</span>
       </div>
       ${wsList.length ? `<div style="font-size:11px;color:#64748b;margin-bottom:8px;">운영 캠프: ${wsList.map(w => escapeHtml(w.name)).join(", ")}</div>` : ""}
+      ${wsList.length ? `<div style="font-size:11px;margin-bottom:8px;">${wsList.map(w => `${escapeHtml(w.name)} ${wsClosingOf(w) ? "🔒 마감" : "미마감"}`).join(" · ")}</div>` : ""}
       ${rowsHtml || `<div class="empty" style="padding:10px;">이 날짜에 등록·출근한 인원이 없습니다.</div>`}
     </div>`;
   }
@@ -2764,6 +2801,8 @@
   }
 
   function deleteWorkspace(id) {
+    const target = getWorkspaces().find(w => w.id === id);
+    if (target && wsClosingOf(target)) { showToast("마감된 현장이에요. 마감을 취소한 뒤 삭제해 주세요.", "err"); return; }
     const list = getWorkspaces().filter(w => w.id !== id);
     saveWorkspaces(list);
     saveLogs(getLogs().filter(l => l.wsId !== id));
@@ -2836,6 +2875,7 @@
         <div>
           <div class="ws-name">${esc(w.name)}</div>
           <div class="ws-date">${w.date} · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만 · ${w.spPinHash ? "🔒 특수 PIN 설정됨" : "🔓 특수 PIN 없음"}</div>
+          <div class="ws-date" style="margin-top:2px;">${closingBadge(w)}</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">👥 출근대기 ${regs.length}명: ${regNames}</div>
           ${w.gps ? `<span class="gps-pill">📍 GPS 반경 ${w.gpsRadius || 150}m (${w.gps.lat}, ${w.gps.lng})</span>` : ""}
         </div>
@@ -2843,6 +2883,9 @@
           <button class="btn-sm" style="background:#2563eb;color:#fff;flex:1 1 calc(50% - 6px);" onclick="showQr('${w.id}')">일일 QR 보기</button>
           <button class="btn-sm" style="background:#e0f2fe;color:#0369a1;flex:1 1 calc(50% - 6px);" onclick="reGpsWorkspace('${w.id}')">🎯 기준점 재설정</button>
           <button class="btn-sm" style="background:#eef2f7;color:#0369a1;flex:1 1 calc(50% - 6px);" onclick="editWsPin('${w.id}')">🔒 특수 PIN</button>
+          ${w.closing && w.closing.at
+            ? `<button class="btn-sm" style="background:#fef3c7;color:#92400e;flex:1 1 calc(50% - 6px);" onclick="toggleWsClose('${w.id}', false)">🔓 마감 취소</button>`
+            : `<button class="btn-sm" style="background:#0f766e;color:#fff;flex:1 1 calc(50% - 6px);" onclick="toggleWsClose('${w.id}', true)">🔒 마감</button>`}
           <button class="btn-sm" style="background:#0f172a;color:#fff;flex:1 1 calc(50% - 6px);" onclick="copyInviteLink('${w.id}')">초대링크</button>
           <button class="btn-sm" style="background:#fee2e2;color:#dc2626;flex:1 1 calc(50% - 6px);" onclick="deleteWorkspace('${w.id}')">삭제</button>
         </div>
@@ -2975,6 +3018,11 @@
     if (!parsed) {
       hapticErr();
       showToast("출근왕 현장 QR코드가 아닙니다.", "err");
+      return;
+    }
+    if (wsClosedFor(parsed.date, parsed.name)) {
+      hapticErr();
+      showToast("마감된 현장이에요. 수정이 필요하면 사업자에게 문의해 주세요.", "err");
       return;
     }
     stopCamera();
@@ -3596,6 +3644,182 @@
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+
+  // ===== 일자 마감 =====
+  function wsClosingOf(w) { return (w && w.closing && w.closing.at) ? w.closing : null; }
+  function closingBadge(w) {
+    const c = wsClosingOf(w);
+    if (!c) return '<span class="close-badge" style="color:#b45309;">미마감</span>';
+    const at = new Date(c.at);
+    const hhmm = String(at.getHours()).padStart(2, "0") + ":" + String(at.getMinutes()).padStart(2, "0");
+    return `<span class="close-badge" style="color:#0f766e;">🔒 마감 ${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")} ${hhmm} · ${esc(c.byName || c.by || "-")}</span>`;
+  }
+  async function toggleWsClose(id, close) {
+    const list = getWorkspaces();
+    const w = list.find(x => x.id === id);
+    if (!w) return;
+    const u = getUser();
+    if (close) {
+      const ok = await askDialog({
+        title: "일자 마감",
+        body: `${esc(w.name)} (${w.date})<br>마감하면 이 날 출퇴근 기록·일당이 확정되고, 이후에는 근무자·관리자 모두 그 날 기록을 수정할 수 없어요.`,
+        okText: "마감하기", cancelText: "취소"
+      });
+      if (!ok) return;
+      w.closing = { at: new Date().toISOString(), by: userKeyOf(u), byName: u.name || "" };
+    } else {
+      const reason = await askDialog({
+        title: "마감 취소",
+        body: `${esc(w.name)} (${w.date})<br>마감을 취소하면 다시 기록을 수정할 수 있게 됩니다. 사유를 적어 주세요. (사업자만 가능)`,
+        input: true, inputMode: "text", placeholder: "취소 사유", okText: "마감 취소", cancelText: "닫기"
+      });
+      if (reason === null) return;
+      w.closing = null;
+      w.closeHistory = (w.closeHistory || []).concat([{
+        action: "cancel", at: new Date().toISOString(), by: userKeyOf(u), byName: u.name || "",
+        reason: String(reason || "").slice(0, 200)
+      }]);
+    }
+    saveWorkspaces(list);
+    await dbSaveWorkspace(w, w.ownerKey || userKeyOf(u));
+    renderWorkspaces(); renderAdminStats(); renderAdminPaySummary();
+    showToast(close ? "마감했어요. 이 날 기록은 확정입니다." : "마감을 취소했어요.");
+  }
+  function wsClosedFor(date, wsName) {
+    return getWorkspaces().some(w => w.date === date && w.name === wsName && wsClosingOf(w));
+  }
+
+  // ===== 월 정산서 (마감된 기록 기준 · XLSX/CSV + 공유) =====
+  function openExport() {
+    const el = document.getElementById("exportMonth");
+    if (el && !el.value) el.value = todayStr().slice(0, 7);
+    document.getElementById("exportModal").classList.add("open");
+  }
+  function closeExport() { document.getElementById("exportModal").classList.remove("open"); }
+  function monthLogs(ym) { return getLogs().filter(l => (l.date || "").startsWith(ym)); }
+
+  function buildMonthReport(ym, includeUnclosed, includeContact) {
+    const logs = monthLogs(ym);
+    const closedKeys = new Set(getWorkspaces().filter(w => wsClosingOf(w)).map(w => `${w.date}|${w.name}`));
+    const inLogs = logs.filter(l => l.mode === "출근");
+    const outMap = {};
+    logs.filter(l => l.mode === "퇴근").forEach(l => { outMap[`${l.wsId}_${(l.phone || l.userPhone || "")}`] = l.time; });
+    const rows = inLogs.map(l => ({
+      date: l.date,
+      wsName: l.wsName || "",
+      name: l.name || l.userName || "",
+      phone: l.phone || l.userPhone || "",
+      jobType: l.workerType || "일반직",
+      inTime: l.time || "",
+      outTime: outMap[`${l.wsId}_${(l.phone || l.userPhone || "")}`] || "",
+      pay: Number(l.dailyPay || l.pay || 0),
+      closed: closedKeys.has(`${l.date}|${l.wsName}`) ? "마감" : "미마감",
+      pin: l.pinVerified ? "PIN 인증" : ""
+    }));
+    const unclosedCount = rows.filter(r => r.closed !== "마감").length;
+    const included = includeUnclosed ? rows : rows.filter(r => r.closed === "마감");
+    const map = {};
+    included.forEach(r => {
+      const k = `${r.name}|${r.phone}`;
+      if (!map[k]) map[k] = { name: r.name, phone: r.phone, days: new Set(), pay: 0, types: new Set(), closedDays: new Set() };
+      map[k].days.add(r.date);
+      map[k].pay += r.pay;
+      map[k].types.add(r.jobType);
+      if (r.closed === "마감") map[k].closedDays.add(r.date);
+    });
+    const summary = Object.values(map).map(m => ({
+      name: m.name, phone: includeContact ? m.phone : "", days: m.days.size,
+      jobType: [...m.types].join("/"), pay: m.pay, closedDays: m.closedDays.size
+    })).sort((a, b) => b.pay - a.pay);
+    return { rows: included, summary, ym, unclosedCount, includeContact };
+  }
+
+  function makeCsvBlob(report) {
+    const esc2 = v => `"${String(v === undefined || v === null ? "" : v).replace(/"/g, '""')}"`;
+    const lines = [];
+    lines.push(["출근왕 월 정산서", report.ym].map(esc2).join(","));
+    lines.push(["근무자", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"].map(esc2).join(","));
+    report.summary.forEach(r => lines.push([r.name, r.phone || "-", r.days, r.jobType, r.pay, r.closedDays].map(esc2).join(",")));
+    lines.push(["합계", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""].map(esc2).join(","));
+    lines.push("");
+    lines.push(["날짜", "현장", "근무자", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"].map(esc2).join(","));
+    report.rows.slice().sort((a, b) => a.date === b.date ? String(a.name).localeCompare(String(b.name)) : a.date.localeCompare(b.date))
+      .forEach(r => lines.push([r.date, r.wsName, r.name, r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin].map(esc2).join(",")));
+    return new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  }
+
+  async function makeXlsxBlob(report) {
+    if (!window.XLSX) return null;
+    const wb = XLSX.utils.book_new();
+    const aoaS = [["출근왕 월 정산서", report.ym],
+      ["근무자", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"]];
+    report.summary.forEach(r => aoaS.push([r.name, r.phone || "-", r.days, r.jobType, r.pay, r.closedDays]));
+    aoaS.push(["합계", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""]);
+    const ws1 = XLSX.utils.aoa_to_sheet(aoaS);
+    ws1["!cols"] = [{ wch: 12 }, { wch: 16 }, { wch: 9 }, { wch: 16 }, { wch: 14 }, { wch: 9 }];
+    XLSX.utils.book_append_sheet(wb, ws1, "요약");
+    const aoaD = [["날짜", "현장", "근무자", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"]];
+    report.rows.slice().sort((a, b) => a.date === b.date ? String(a.name).localeCompare(String(b.name)) : a.date.localeCompare(b.date))
+      .forEach(r => aoaD.push([r.date, r.wsName, r.name, r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin]));
+    const ws2 = XLSX.utils.aoa_to_sheet(aoaD);
+    ws2["!cols"] = [{ wch: 11 }, { wch: 20 }, { wch: 10 }, { wch: 14 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 11 }, { wch: 7 }, { wch: 9 }];
+    XLSX.utils.book_append_sheet(wb, ws2, "상세");
+    const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    return new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+
+  async function exportReport(kind) {
+    const ym = (document.getElementById("exportMonth") || {}).value || todayStr().slice(0, 7);
+    const includeUnclosed = !!((document.getElementById("exportIncludeUnclosed") || {}).checked);
+    const includeContact = !!((document.getElementById("exportContact") || {}).checked);
+    const report = buildMonthReport(ym, includeUnclosed, includeContact);
+    const note = document.getElementById("exportNote");
+    if (!report.rows.length) {
+      const msg = report.unclosedCount
+        ? `이 달은 마감된 기록이 없어요. 미마감 ${report.unclosedCount}건은 '미마감 포함'을 켜야 들어갑니다.`
+        : "이 달에는 근무 기록이 없어요.";
+      if (note) note.textContent = msg;
+      showToast(msg, "err");
+      return;
+    }
+    if (report.unclosedCount && !includeUnclosed && note) note.textContent = `미마감 ${report.unclosedCount}건은 빼고 마감된 기록만 담았어요.`;
+    let blob = null, ext = "xlsx";
+    if (kind === "csv") { blob = makeCsvBlob(report); ext = "csv"; }
+    else {
+      blob = await makeXlsxBlob(report);
+      if (!blob) { blob = makeCsvBlob(report); ext = "csv"; if (note) note.textContent = "엑셀 모듈을 불러오지 못해 CSV로 만들었어요."; }
+    }
+    const fname = `출근왕_월정산_${ym}.${ext}`;
+    const file = new File([blob], fname, { type: blob.type });
+    if (kind === "share" && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: `${ym} 출근왕 월 정산서`, text: `${ym} 월 정산서 (${report.summary.length}명)` });
+        return;
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    downloadBlob(blob, fname);
+    showToast(kind === "share" ? "공유가 안 되는 기기라 파일로 저장했어요. 메일·카톡에 첨부해 보내세요." : "파일을 저장했어요.");
+  }
+
+  function mailSummary() {
+    const ym = (document.getElementById("exportMonth") || {}).value || todayStr().slice(0, 7);
+    const includeUnclosed = !!((document.getElementById("exportIncludeUnclosed") || {}).checked);
+    const report = buildMonthReport(ym, includeUnclosed, false);
+    const total = report.summary.reduce((s, r) => s + r.pay, 0);
+    const body = [`${ym} 출근왕 월 정산서 요약`, "", `근무자 ${report.summary.length}명 · 총 지급액 ${total.toLocaleString()}원`, ""]
+      .concat(report.summary.map(r => `- ${r.name}: ${r.days}일 · ${r.jobType} · ${r.pay.toLocaleString()}원`))
+      .concat(["", "※ 이 메일에는 파일이 첨부되지 않아요. 정산서 파일은 '공유하기'로 보내 주세요."]).join("\n");
+    location.href = `mailto:?subject=${encodeURIComponent("출근왕 월 정산서 " + ym)}&body=${encodeURIComponent(body)}`;
   }
 
   importInviteFromUrl();
