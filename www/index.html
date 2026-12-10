@@ -447,7 +447,7 @@
     background: rgba(255,255,255,0.08);
     flex-shrink: 0;
   }
-  /* v1.3.11 — 캐릭터 이미지가 아바타 선택 버튼임을 알 수 있게 */
+  /* v1.3.12 — 캐릭터 이미지가 아바타 선택 버튼임을 알 수 있게 */
   .home-hero-avatar { position: relative; flex: 0 0 auto; }
   .home-hero-avatar .home-hero-img { cursor: pointer; transition: filter .15s ease, transform .12s ease; }
   .home-hero-avatar .home-hero-img:hover { filter: brightness(1.08); }
@@ -575,7 +575,7 @@
   }
   .tier-guide-note { font-size: 10px; color: #cbd5e1; margin-top: 8px; text-align: center; line-height: 1.55; }
 
-  /* v1.3.11 — 아바타 선택 모달 (simple-mode 에서도 열린다) */
+  /* v1.3.12 — 아바타 선택 모달 (simple-mode 에서도 열린다) */
   #toastBox { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: auto; max-width: calc(100% - 28px); z-index: 1200; box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
   #avatarPickerModal { z-index: 1100; }
   #avatarPickerModal .avatar-ap-card {
@@ -858,6 +858,76 @@
   html[data-theme$="-dark"] input::placeholder, html[data-theme$="-dark"] textarea::placeholder { color: var(--muted); opacity: 0.8; }
   html[data-theme$="-dark"] select { background: var(--input-bg) !important; color: var(--text) !important; border-color: var(--line) !important; }
 
+  /* ═══════════════════════════════════════════════════════════════
+     v1.3.12 — 메뉴 이름 옆 동그란 `?` 도움말 버튼 + 도움말 팝업
+     ═══════════════════════════════════════════════════════════════ */
+  .help-q {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 19px; height: 19px; min-width: 19px; flex: 0 0 19px;
+    border-radius: 50%; border: 1.5px solid currentColor;
+    background: rgba(127, 127, 127, 0.14); color: inherit; opacity: 0.8;
+    font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1;
+    padding: 0; margin-left: 5px; vertical-align: middle;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none; box-sizing: border-box;
+  }
+  .help-q:active { transform: scale(0.9); opacity: 1; }
+  .help-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 제목(h2) 옆에 두는 머리줄 — h2 자체 글자는 번역 그대로 둔다 */
+  .card-head { display: flex; align-items: flex-start; gap: 4px; margin-bottom: 12px; }
+  .card-head > h2 { margin-bottom: 0; min-width: 0; }
+  .role-big-btn h3.role-h3 { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  .role-big-btn h3.role-h3 > span[data-i18n] { min-width: 0; }
+  .tier-guide summary .sum-line { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+  .new-camp-banner .ncb-title { display: inline-flex; align-items: center; gap: 4px; }
+  /* 관리자 탭은 좁은 폰에서 2줄로 깨지지 않게 2×2 로 접는다 */
+  .admin-tabs .seg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  .admin-tabs .seg-btn > span[data-i18n] { overflow: hidden; text-overflow: ellipsis; }
+  .admin-tabs .help-q { width: 18px; height: 18px; min-width: 18px; flex-basis: 18px; font-size: 11px; margin-left: 2px; border-width: 1.3px; }
+  @media (max-width: 430px) {
+    .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; overflow: visible; }
+  }
+
+  /* 도움말 팝업 — 아바타 모달(1100) 위, 토스트(1200) 아래 */
+  #helpModal { z-index: 1150; }
+  #helpModal .help-card {
+    background: var(--card, #fff); color: var(--text, #0f172a);
+    max-width: 400px; max-height: 86vh; text-align: left; padding: 18px 18px 16px;
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1.5px solid var(--soft-line, #e2e8f0);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.36);
+    outline: none;
+  }
+  .help-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex: 0 0 auto; }
+  .help-kicker { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; color: var(--accent, #2563eb); text-transform: uppercase; }
+  .help-title { font-size: 17px; font-weight: 900; margin: 2px 0 0; line-height: 1.3; word-break: keep-all; }
+  .help-close {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--chip-bg, #f1f5f9); border: 1px solid var(--soft-line, #e2e8f0);
+    color: var(--muted, #64748b); font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1;
+    cursor: pointer;
+  }
+  .help-close:active { transform: scale(0.94); }
+  .help-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 12px 0 4px; -webkit-overflow-scrolling: touch; }
+  .help-line { display: flex; gap: 7px; font-size: 13.5px; line-height: 1.62; color: var(--text, #0f172a); margin-bottom: 8px; word-break: keep-all; }
+  .help-line:last-child { margin-bottom: 0; }
+  .help-line .hl-no {
+    flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent, #2563eb); color: var(--accent-text, #fff); font-size: 10.5px; font-weight: 900;
+  }
+  .help-line.hl-note { font-size: 11.5px; color: var(--muted, #64748b); line-height: 1.55; }
+  .help-line.hl-note .hl-no { background: transparent; color: var(--muted, #64748b); font-size: 12px; }
+  .help-ok {
+    flex: 0 0 auto; width: 100%; margin-top: 10px; padding: 12px;
+    border-radius: 12px; border: none; background: var(--accent, #2563eb); color: var(--accent-text, #fff);
+    font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .help-ok:active { transform: scale(0.98); }
+  .help-ok:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }
+  html.simple-mode .help-line { font-size: 15px; }
+
 </style>
 <script>
   // 테마·간단 모드를 첫 그리기 전에 적용 (깜박임 방지)
@@ -890,7 +960,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.11</div>
+    <div class="intro-ver">v1.3.12</div>
   </div>
 </div>
 
@@ -909,7 +979,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.11 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.12 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -976,19 +1046,19 @@
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.lang">🌐 언어 (Language)</h2>
+      <div class="card-head"><h2 data-i18n="set.lang">🌐 언어 (Language)</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.lang" onclick="openHelp(event,'set.lang')" onkeydown="helpKey(event,'set.lang')">?</span></div>
       <p class="set-desc" data-i18n="set.lang_note" style="margin-bottom:10px;">앱 전체 메뉴가 고른 언어로 바뀝니다.</p>
       <div class="lang-grid" id="langGrid"></div>
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.theme">🎨 테마</h2>
+      <div class="card-head"><h2 data-i18n="set.theme">🎨 테마</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.theme" onclick="openHelp(event,'set.theme')" onkeydown="helpKey(event,'set.theme')">?</span></div>
       <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.theme_note">화면 색을 골라 주세요.</p>
       <div class="theme-grid" id="themeGrid"></div>
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.nat">🌍 국가 (국적)</h2>
+      <div class="card-head"><h2 data-i18n="set.nat">🌍 국가 (국적)</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.nat" onclick="openHelp(event,'set.nat')" onkeydown="helpKey(event,'set.nat')">?</span></div>
       <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.nat_note">출근 현황·정산서에 표시될 나라예요.</p>
       <select id="setNat" onchange="toggleNatOther('set')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
       <input id="setNatOther" type="text" placeholder="국가명 직접 입력" style="display:none;margin-top:8px;">
@@ -999,7 +1069,7 @@
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.simple">🔤 간단 모드</h2>
+      <div class="card-head"><h2 data-i18n="set.simple">🔤 간단 모드</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.simple" onclick="openHelp(event,'set.simple')" onkeydown="helpKey(event,'set.simple')">?</span></div>
       <div class="set-row" style="margin-top:4px;">
         <div>
           <b data-i18n="set.simple_note">글자는 크게, 화면은 간단히</b>
@@ -1010,7 +1080,7 @@
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.haptic">📳 진동·소리</h2>
+      <div class="card-head"><h2 data-i18n="set.haptic">📳 진동·소리</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.haptic" onclick="openHelp(event,'set.haptic')" onkeydown="helpKey(event,'set.haptic')">?</span></div>
       <div class="set-row" style="margin-top:4px;">
         <div>
           <b data-i18n="set.haptic_note">QR 찍을 때 알려주기</b>
@@ -1021,7 +1091,7 @@
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.reminder">⏰ 출근 리마인더</h2>
+      <div class="card-head"><h2 data-i18n="set.reminder">⏰ 출근 리마인더</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.reminder" onclick="openHelp(event,'set.reminder')" onkeydown="helpKey(event,'set.reminder')">?</span></div>
       <div class="set-row" style="margin-top:4px;">
         <div>
           <b data-i18n="set.reminder_note">정한 시간에 알려주기</b>
@@ -1037,13 +1107,13 @@
     </div>
 
     <div class="card set-card danger-card" style="margin-bottom:12px;">
-      <h2 data-i18n="set.danger">⚠️ 위험 구역</h2>
+      <div class="card-head"><h2 data-i18n="set.danger">⚠️ 위험 구역</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.danger" onclick="openHelp(event,'set.danger')" onkeydown="helpKey(event,'set.danger')">?</span></div>
       <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.danger_note">계정을 지우면 되돌릴 수 없어요.</p>
       <button type="button" class="danger-btn" onclick="openWithdraw()" data-i18n="set.withdraw">회원 탈퇴</button>
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.11
+      👑 출근왕 v1.3.12
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1122,7 +1192,7 @@
         </div>
       </div>
       <details class="tier-guide">
-        <summary data-i18n="home.tier_guide">📖 등급 안내 · 이미지 선택</summary>
+        <summary><span class="sum-line"><span data-i18n="home.tier_guide">📖 등급 안내 · 이미지 선택</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.tier" onclick="openHelp(event,'home.tier')" onkeydown="helpKey(event,'home.tier')">?</span></span></summary>
         <div class="tier-grid" id="homeTierGrid"></div>
         <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
       </details>
@@ -1131,7 +1201,7 @@
     <div class="role-stack">
       <button class="role-big-btn role-admin" onclick="enterAdmin()">
         <div>
-          <h3 data-i18n="home.admin_title">관리자용</h3>
+          <h3 class="role-h3"><span data-i18n="home.admin_title">관리자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.admin" onclick="openHelp(event,'home.admin')" onkeydown="helpKey(event,'home.admin')">?</span></h3>
           <p data-i18n="home.admin_desc">캠프 관리 · QR 및 GPS 설정</p>
         </div>
         <span class="role-icon">〉</span>
@@ -1139,7 +1209,7 @@
 
       <button class="role-big-btn role-worker" onclick="openRole('worker')">
         <div>
-          <h3 data-i18n="home.worker_title">근무자용</h3>
+          <h3 class="role-h3"><span data-i18n="home.worker_title">근무자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.worker" onclick="openHelp(event,'home.worker')" onkeydown="helpKey(event,'home.worker')">?</span></h3>
           <p data-i18n="home.worker_desc">QR 촬영 · GPS 인증 · 출퇴근</p>
         </div>
         <span class="role-icon">〉</span>
@@ -1158,10 +1228,10 @@
     </div>
 
     <div class="seg-wrap admin-tabs" style="margin-bottom:12px;gap:4px;">
-      <button type="button" class="seg-btn active-admin" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.camps">📁 캠프 현황</button>
-      <button type="button" class="seg-btn" id="adminMenuDaily" onclick="switchAdminTab('daily')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.daily">📋 일일 출근현황</button>
-      <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.stats">📊 데이터 누적</button>
-      <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.pay">💰 일당 정산</button>
+      <button type="button" class="seg-btn active-admin" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.camps">📁 캠프 현황</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.camps" onclick="openHelp(event,'admin.camps')" onkeydown="helpKey(event,'admin.camps')">?</span></button>
+      <button type="button" class="seg-btn" id="adminMenuDaily" onclick="switchAdminTab('daily')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.daily">📋 일일 출근현황</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.daily" onclick="openHelp(event,'admin.daily')" onkeydown="helpKey(event,'admin.daily')">?</span></button>
+      <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.stats">📊 데이터 누적</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.stats" onclick="openHelp(event,'admin.stats')" onkeydown="helpKey(event,'admin.stats')">?</span></button>
+      <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.pay">💰 일당 정산</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.pay" onclick="openHelp(event,'admin.pay')" onkeydown="helpKey(event,'admin.pay')">?</span></button>
     </div>
 
     <div id="adminPanelCreate" class="card" style="margin-bottom:12px;display:none;">
@@ -1267,7 +1337,7 @@
       <button type="button" class="new-camp-banner" onclick="switchAdminTab('create')">
         <span class="ncb-plus">+</span>
         <span class="ncb-text">
-          <b data-i18n="camps.new_camp">새 캠프 생성</b>
+          <span class="ncb-title"><b data-i18n="camps.new_camp">새 캠프 생성</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.create" onclick="openHelp(event,'admin.create')" onkeydown="helpKey(event,'admin.create')">?</span></span>
           <small data-i18n="camps.new_camp_sub">일자별 캠프와 일일 QR을 만듭니다</small>
         </span>
       </button>
@@ -1343,7 +1413,7 @@
 
     <!-- 내 성장 캐릭터 (근무자 화면 맨 상단) -->
     <div class="card" style="margin-bottom:12px;">
-      <h2 data-i18n="home.my_char">👑 내 출근왕 캐릭터 성장</h2>
+      <div class="card-head"><h2 data-i18n="home.my_char">👑 내 출근왕 캐릭터 성장</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.tier" onclick="openHelp(event,'home.tier')" onkeydown="helpKey(event,'home.tier')">?</span></div>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
           <div class="home-hero-avatar">
@@ -1363,7 +1433,7 @@
           </div>
         </div>
         <details class="tier-guide">
-          <summary>📖 등급 안내 · 이미지 선택</summary>
+          <summary><span class="sum-line"><span data-i18n="home.tier_guide">📖 등급 안내 · 이미지 선택</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.tier" onclick="openHelp(event,'home.tier')" onkeydown="helpKey(event,'home.tier')">?</span></span></summary>
           <div class="tier-grid" id="wTierGrid"></div>
             <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
         </details>
@@ -1372,7 +1442,7 @@
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <h2 data-i18n="worker.scan_title">📷 QR 카메라 출퇴근</h2>
+      <div class="card-head"><h2 data-i18n="worker.scan_title">📷 QR 카메라 출퇴근</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.scan" onclick="openHelp(event,'worker.scan')" onkeydown="helpKey(event,'worker.scan')">?</span></div>
       <p style="font-size:13px;color:#64748b;margin-bottom:12px;">
         카메라를 켜서 현장의 <strong>일일 QR</strong>을 비추면<br>
         내 정보(<strong id="myInfoInline">-</strong>) + 📍현장 위치 확인 후 자동 처리됩니다.
@@ -1391,12 +1461,12 @@
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <h2 data-i18n="worker.prereg">📅 현장 출근 등록</h2>
+      <div class="card-head"><h2 data-i18n="worker.prereg">📅 현장 출근 등록</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.prereg" onclick="openHelp(event,'worker.prereg')" onkeydown="helpKey(event,'worker.prereg')">?</span></div>
       <div id="preRegList"></div>
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <h2 data-i18n="worker.calc">🧮 이번 달 내 급여 계산기</h2>
+      <div class="card-head"><h2 data-i18n="worker.calc">🧮 이번 달 내 급여 계산기</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.calc" onclick="openHelp(event,'worker.calc')" onkeydown="helpKey(event,'worker.calc')">?</span></div>
       <div class="calc-box">
         <div class="calc-sub" id="calcMonthLabel" data-i18n="worker.est_total">이번 달 총 예상 급여</div>
         <div class="calc-total" id="calcTotalPay">0원</div>
@@ -1406,12 +1476,12 @@
     </div>
 
     <div class="card">
-      <h2 data-i18n="worker.logs">📋 내 출퇴근 기록</h2>
+      <div class="card-head"><h2 data-i18n="worker.logs">📋 내 출퇴근 기록</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.logs" onclick="openHelp(event,'worker.logs')" onkeydown="helpKey(event,'worker.logs')">?</span></div>
       <div id="myLogList"></div>
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.11 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.12 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1455,7 +1525,7 @@
   </div>
 </div>
 
-<!-- 🎨 아바타 선택 모달 (v1.3.11) -->
+<!-- 🎨 아바타 선택 모달 (v1.3.12) -->
 <div class="modal-bg" id="avatarPickerModal" onclick="avatarModalBackdrop(event)">
   <div class="modal-card avatar-ap-card" role="dialog" aria-modal="true" aria-labelledby="avatarModalTitle">
     <div class="avatar-ap-head">
@@ -1469,6 +1539,21 @@
       <button type="button" class="avatar-ap-done" onclick="closeAvatarPicker()" data-i18n="btn.close">닫기</button>
     </div>
     <p class="avatar-ap-hint" data-i18n="avatar.hint">해금된 단계는 눌러서 바로 적용돼요. 잠긴 단계는 누적 급여가 쌓이면 열려요.</p>
+  </div>
+</div>
+
+<!-- ❓ 메뉴 도움말 팝업 (v1.3.12) -->
+<div class="modal-bg" id="helpModal" onclick="helpBackdrop(event)">
+  <div class="modal-card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+    <div class="help-head">
+      <div style="min-width:0;">
+        <div class="help-kicker" id="helpKicker">❓ 도움말</div>
+        <h2 class="help-title" id="helpTitle">도움말</h2>
+      </div>
+      <button type="button" class="help-close" onclick="closeHelp()" data-i18n-title="btn.close" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div class="help-body" id="helpBody"></div>
+    <button type="button" class="help-ok" id="helpOkBtn" onclick="closeHelp()" data-i18n="help.ok">확인</button>
   </div>
 </div>
 
@@ -1533,7 +1618,7 @@
     "home.earned": ["누적 {won} · {tier}단계", "Total {won} · Tier {tier}", "Tổng {won} · Bậc {tier}", "累计 {won} · {tier}级", "รวม {won} · ขั้น {tier}", "Total {won} · Tingkat {tier}", "សរុប {won} · ថ្នាក់ {tier}", "Jami {won} · Bosqich {tier}", "Нийт {won} · {tier} шат", "कुल {won} · चरण {tier}"],
     "home.tier_guide": ["📖 등급 안내 · 이미지 선택", "📖 Tiers · Choose image", "📖 Cấp bậc · Chọn ảnh", "📖 等级说明 · 选择形象", "📖 ขั้นระดับ · เลือกรูป", "📖 Tingkat · Pilih gambar", "📖 ថ្នាក់ · ជ្រើសរូប", "📖 Bosqich · Rasm tanlash", "📖 Шат · Зураг сонгох", "📖 स्तर · तस्बिर छनोट"],
     "home.reset_img": ["🎨 이미지 자동(현재 등급)으로 되돌리기", "🎨 Reset to current tier image", "🎨 Trả về ảnh theo cấp hiện tại", "🎨 恢复当前等级形象", "🎨 กลับไปรูปตามระดับปัจจุบัน", "🎨 Kembali ke gambar tingkat ini", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន", "🎨 Joriy daraja rasmiga qaytish", "🎨 Одоогийн шатын зурагт буцаах", "🎨 हालको स्तरको तस्बिरमा फर्क"],
-    // v1.3.11 — 아바타 선택 모달
+    // v1.3.12 — 아바타 선택 모달
     "avatar.title": ["🎨 아바타 선택", "🎨 Choose avatar", "🎨 Chọn ảnh đại diện", "🎨 选择形象", "🎨 เลือกอวตาร", "🎨 Pilih avatar", "🎨 ជ្រើសរូបតំណាង", "🎨 Avatar tanlash", "🎨 Аватар сонгох", "🎨 अवतार छान्नुहोस्"],
     "avatar.current": ["지금 적용 중인 이미지", "Image applied now", "Ảnh đang áp dụng", "当前使用的形象", "รูปที่ใช้อยู่", "Gambar yang dipakai", "រូបដែលកំពុងប្រើ", "Hozir qoʻllanayotgan rasm", "Одоо хэрэглэж буй зураг", "अहिले प्रयोग भएको तस्बिर"],
     "avatar.auto": ["자동 (현재 등급)", "Auto (current tier)", "Tự động (cấp hiện tại)", "自动(当前等级)", "อัตโนมัติ (ระดับปัจจุบัน)", "Otomatis (tingkat ini)", "ស្វ័យប្រវត្តិ (ថ្នាក់បច្ចុប្បន្ន)", "Avtomatik (joriy daraja)", "Авто (одоогийн шат)", "स्वतः (हालको स्तर)"],
@@ -1636,7 +1721,7 @@
     "prereg.empty": ["사업자가 보낸 등록 링크로 들어오면 여기에 현장이 표시됩니다.", "Open the registration link from your employer and the site appears here.", "Mở liên kết đăng ký từ người sử dụng lao động.", "打开雇主发来的登记链接后，现场会显示在这里。", "เปิดลิงก์ลงทะเบียนจากนายจ้าง", "Buka tautan pendaftaran dari pemberi kerja.", "បើកតំណចុះឈ្មោះពីនិយោជក។", "Ish beruvchidan kelgan havolani oching.", "Ажил олгогчийн холбоосыг нээнэ үү.", "रोजगारदाताको लिंक खोल्नुहोस्।"],
     "prereg.invited": ["초대받은 현장이 열렸어요! 출근 등록을 눌러주세요.", "The invited site is open. Tap Register.", "Điểm được mời đã mở. Nhấn Đăng ký.", "受邀现场已开放，请点击登记出勤。", "สถานที่ที่ได้รับเชิญเปิดแล้ว กดลงทะเบียน", "Lokasi undangan terbuka. Ketuk Daftar.", "ទីតាំងដែលបានអញ្ជើញបើកហើយ។", "Taklif qilingan joy ochildi.", "Уригдсан газар нээгдлээ.", "निमन्त्रित स्थल खुल्यो।"],
     "prereg.canceled": ["출근 등록을 취소했어요.", "Registration cancelled.", "Đã hủy đăng ký.", "已取消登记。", "ยกเลิกการลงทะเบียนแล้ว", "Pendaftaran dibatalkan.", "បានបោះបង់ការចុះឈ្មោះ។", "Roʻyxatdan chiqdingiz.", "Бүртгэлээ цуцаллаа.", "दर्ता रद्द भयो।"],
-    // v1.3.11 — 출근 확정 취소 · 중복 신청 방지
+    // v1.3.12 — 출근 확정 취소 · 중복 신청 방지
     "btn.unconfirm": ["취소", "Cancel", "Hủy", "取消", "ยกเลิก", "Batal", "បោះបង់", "Bekor qilish", "Цуцлах", "रद्द"],
     "prereg.unconfirmed": ["출근 확정을 취소했어요.", "Check-in confirmation cancelled.", "Đã hủy xác nhận điểm danh.", "已取消出勤确认。", "ยกเลิกการยืนยันเข้างานแล้ว", "Konfirmasi absen dibatalkan.", "បានបោះបង់ការបញ្ជាក់វត្តមាន។", "Kirish tasdiqlash bekor qilindi.", "Ирцийн баталгаажуулалт цуцлагдлаа.", "हाजिरी पुष्टि रद्द भयो।"],
     "prereg.already": ["이 캠프에 이미 출근 등록되어 있어요.", "You are already registered for this camp.", "Bạn đã đăng ký camp này rồi.", "您已登记该营地出勤。", "คุณลงทะเบียนแคมป์นี้แล้ว", "Anda sudah terdaftar di camp ini.", "អ្នកបានចុះឈ្មោះជំរុំនេះរួចហើយ។", "Siz bu lagerda roʻyxatdansiz.", "Та энэ баазед бүртгэлтэй байна.", "तपाईं यो क्याम्पमा दर्ता हुनुहुन्छ।"],
@@ -1706,6 +1791,28 @@
     "theme.green_dark.name": ["그린 다크", "Green Dark", "Xanh lá đậm", "绿色深色", "กรีน dark", "Hijau Gelap", "បៃតងងងឹត", "Yashil toʻq", "Хар ногоон", "हरियो गाढा"],
     "theme.green_dark.desc": ["어두운 초록색 화면", "Dark green screen", "Màn hình xanh lá đậm", "深绿色界面", "หน้าจอสีเขียวเข้ม", "Layar hijau gelap", "អេក្រង់បៃតងងងឹត", "Toʻq yashil ekran", "Бараан ногоон дэлгэц", "गाढा हरियो स्क्रिन"],
     "theme.picked": ["{v} 테마로 바꿨어요.", "Switched to {v} theme.", "Đã đổi sang giao diện {v}.", "已切换到{v}主题。", "เปลี่ยนเป็นธีม {v} แล้ว", "Beralih ke tema {v}.", "បានប្តូរទៅផ្ទាំង {v}។", "{v} mavzusiga oʻtildi.", "{v} загварт шилжлээ.", "{v} थिममा परिवर्तन भयो।"],
+    // ── v1.3.12 — 메뉴 `?` 도움말 팝업 ──
+    "help.kicker": ["❓ 도움말", "❓ Help", "❓ Trợ giúp", "❓ 帮助", "❓ ช่วยเหลือ", "❓ Bantuan", "❓ ជំនួយ", "❓ Yordam", "❓ Тусламж", "❓ सहयोग"],
+    "help.ok": ["확인", "OK", "Đã hiểu", "知道了", "รับทราบ", "Mengerti", "យល់ព្រម", "Tushundim", "Ойлголоо", "बुझें"],
+    "help.home.admin": ["1) 사업자(관리자) 메뉴로 들어가요.\n2) 현장(캠프)을 만들고 일일 QR·GPS 반경을 정해요.\n3) 근무자 출근 현황과 일당 정산을 관리해요.\n※ 사업자 인증이 없으면 가입 신청 창이 먼저 열려요.", "1) Opens the business (admin) menu.\n2) Create a camp and set its daily QR and GPS radius.\n3) Manage check-ins and daily pay settlement.\n※ Without business verification, the sign-up window opens first.", "1) Mở menu doanh nghiệp (quản trị).\n2) Tạo công trường, đặt QR ngày và bán kính GPS.\n3) Quản lý điểm danh và tính lương ngày.\n※ Chưa xác minh doanh nghiệp thì cửa sổ đăng ký mở trước.", "1) 进入企业(管理者)菜单。\n2) 创建现场并设置每日QR与GPS范围。\n3) 管理出勤情况和日薪结算。\n※ 未完成企业认证时先打开注册窗口。", "1) เข้าสู่เมนูผู้ประกอบการ (ผู้ดูแล)\n2) สร้างแคมป์และตั้ง QR รายวันกับรัศมี GPS\n3) ดูแลการเข้างานและการคำนวณค่าจ้างรายวัน\n※ ยังไม่ยืนยันผู้ประกอบการ หน้าสมัครจะเปิดก่อน", "1) Masuk menu pengusaha (admin).\n2) Buat lokasi kerja dan atur QR harian serta radius GPS.\n3) Kelola absensi dan perhitungan upah harian.\n※ Tanpa verifikasi usaha, jendela pendaftaran terbuka lebih dulu.", "1) ចូលម៉ឺនុយអាជីវករ (អ្នកគ្រប់គ្រង)។\n2) បង្កើតទីតាំង និងកំណត់ QR ប្រចាំថ្ងៃ និងរង្វង់ GPS។\n3) គ្រប់គ្រងវត្តមាន និងការគណនាប្រាក់ឈ្នួល។\n※ បើមិនទាន់ផ្ទៀងផ្ទាត់អាជីវកម្ម ផ្ទាំងចុះឈ្មោះនឹងបើកមុន។", "1) Tadbirkor (admin) menyusiga kiradi.\n2) Joy yaratib, kunlik QR va GPS radiusini belgilang.\n3) Davomat va kunlik ish haqini boshqaring.\n※ Biznes tasdiqlanmagan boʻlsa, avval roʻyxatdan oʻtish oynasi ochiladi.", "1) Бизнес (админ) цэс рүү орно.\n2) Бааз үүсгэж, өдрийн QR болон GPS радиусыг тохируулна.\n3) Ирц, өдрийн хөлсийн тооцоог удирдана.\n※ Бизнес баталгаажуулалт байхгүй бол эхлээд бүртгэлийн цонх нээгдэнэ.", "1) व्यवसायी (एडमिन) मेनु खोल्छ।\n2) स्थल बनाएर दैनिक QR र GPS दायरा तोक्नुहोस्।\n3) हाजिरी र दैनिक ज्याला हिसाब व्यवस्थापन गर्नुहोस्।\n※ व्यवसाय प्रमाणित नभए पहिले दर्ता विन्डो खुल्छ।"],
+    "help.home.worker": ["1) 근무자 메뉴로 들어가요.\n2) 현장 QR을 찍어 출근·퇴근을 기록해요.\n3) 이번 달 예상 급여와 내 출퇴근 기록을 봐요.", "1) Opens the worker menu.\n2) Scan the site QR to record check-in and check-out.\n3) See this month's expected pay and your records.", "1) Mở menu người lao động.\n2) Quét QR công trường để ghi vào/ra ca.\n3) Xem lương dự kiến tháng này và lịch sử chấm công.", "1) 进入工人菜单。\n2) 扫描现场QR记录上下班。\n3) 查看本月预计工资和出勤记录。", "1) เข้าสู่เมนูพนักงาน\n2) สแกน QR สถานที่เพื่อบันทึกเข้า-ออกงาน\n3) ดูค่าจ้างคาดการณ์เดือนนี้และประวัติการเข้างาน", "1) Masuk menu pekerja.\n2) Pindai QR lokasi untuk mencatat masuk dan pulang.\n3) Lihat perkiraan upah bulan ini dan riwayat absensi.", "1) ចូលម៉ឺនុយកម្មករ។\n2) ស្កេន QR ទីតាំង ដើម្បីកត់ត្រាចូល និងចេញ។\n3) មើលប្រាក់ឈ្នួលប៉ាន់ស្មានខែនេះ និងប្រវត្តិវត្តមាន។", "1) Ishchi menyusiga kiradi.\n2) Joy QR kodini skanerlab, kirish-chiqishni qayd eting.\n3) Bu oyning taxminiy ish haqi va davomat tarixini koʻring.", "1) Ажилтны цэс рүү орно.\n2) Газрын QR-ыг уншуулж ирц, гаралтыг бүртгэнэ.\n3) Энэ сарын хөлс болон ирцийн түүхээ харна.", "1) कामदार मेनु खोल्छ।\n2) स्थलको QR स्क्यान गरी आउने-जाने अभिलेख गर्नुहोस्।\n3) यो महिनाको अनुमानित ज्याला र हाजिरी विवरण हेर्नुहोस्।"],
+    "help.home.tier": ["1) 누적 급여가 쌓이면 캐릭터 레벨이 올라가요.\n2) 10레벨마다 모습이 바뀌고 계급장이 붙어요.\n3) 캐릭터 그림을 누르면 열린 단계 이미지로 바꿀 수 있어요.", "1) Your character levels up as total pay grows.\n2) Its look changes and a rank badge appears every 10 levels.\n3) Tap the character picture to switch to any unlocked tier image.", "1) Nhân vật lên cấp khi lương tích lũy tăng.\n2) Cứ 10 cấp đổi diện mạo và thêm cấp hiệu.\n3) Nhấn vào ảnh nhân vật để đổi sang ảnh cấp đã mở.", "1) 累计工资增加，角色等级随之提升。\n2) 每10级更换形象并加上阶级徽章。\n3) 点击角色图片可换成已解锁的等级形象。", "1) ตัวละครเลเวลเพิ่มเมื่อค่าจ้างสะสมมากขึ้น\n2) ทุก 10 เลเวล รูปจะเปลี่ยนและได้ตราชั้น\n3) แตะรูปตัวละครเพื่อเปลี่ยนเป็นรูปขั้นที่ปลดล็อก", "1) Karakter naik level seiring total upah bertambah.\n2) Tampilan berubah dan lencana pangkat muncul tiap 10 level.\n3) Ketuk gambar karakter untuk memakai gambar tingkat yang terbuka.", "1) តួអង្គឡើងកម្រិត ពេលប្រាក់ឈ្នួលសរុបកើន។\n2) រាល់ 10 កម្រិត រូបភាពប្តូរ និងបានសញ្ញាឋានៈ។\n3) ចុចរូបតួអង្គ ដើម្បីប្តូរទៅរូបកម្រិតដែលបានបើក។", "1) Jami ish haqi oshgani sari qahramon darajasi koʻtariladi.\n2) Har 10 darajada qiyofasi oʻzgarib, daraja belgisi qoʻshiladi.\n3) Qahramon rasmini bosib, ochilgan daraja rasmini tanlang.", "1) Нийт хөлс нэмэгдэхэд баатрын түвшин өснө.\n2) 10 түвшин тутамд дүр төрх өөрчлөгдөж, цолны тэмдэг нэмэгдэнэ.\n3) Баатрын зургийг дарж нээлттэй шатын зургийг сонгоно.", "1) कुल ज्याला बढ्दै जाँदा पात्रको स्तर बढ्छ।\n2) हरेक १० स्तरमा रूप फेरिन्छ र दर्जा चिन्ह थपिन्छ।\n3) पात्रको तस्बिर थिचेर खुलेको स्तरको तस्बिर रोज्नुहोस्।"],
+    "help.admin.camps": ["1) 캠프별로 오늘 출근·대기 인원을 확인해요.\n2) 명단에서 '확정'을 누르면 출근으로 잡히고, '취소'로 되돌려요.\n3) QR·GPS·PIN·마감·초대 링크로 캠프를 관리해요.", "1) See today's checked-in and waiting people for each camp.\n2) Tap 'Confirm' in the list to mark a check-in, 'Cancel' to undo it.\n3) Manage each camp with QR, GPS, PIN, closing, and invite link.", "1) Xem số người đã vào và đang chờ của từng công trường.\n2) Nhấn 'Xác nhận' để tính là đi làm, 'Hủy' để trả lại.\n3) Quản lý bằng QR, GPS, PIN, chốt ngày và link mời.", "1) 查看各现场今天已出勤和等待的人数。\n2) 点名单中的“确认”即记为出勤，点“取消”可还原。\n3) 用QR、GPS、PIN、截止和邀请链接管理现场。", "1) ดูจำนวนคนเข้างานและรอของแต่ละแคมป์\n2) กด 'ยืนยัน' ในรายชื่อเพื่อนับเป็นการเข้างาน กด 'ยกเลิก' เพื่อคืนสถานะ\n3) จัดการด้วย QR, GPS, PIN, ปิดวัน และลิงก์เชิญ", "1) Lihat jumlah yang sudah masuk dan menunggu per lokasi.\n2) Ketuk 'Konfirmasi' di daftar untuk menghitung masuk, 'Batal' untuk membatalkan.\n3) Kelola dengan QR, GPS, PIN, tutup hari, dan tautan undangan.", "1) មើលចំនួនអ្នកចូលហើយ និងកំពុងរង់ចាំ តាមទីតាំង។\n2) ចុច 'បញ្ជាក់' ក្នុងបញ្ជី ដើម្បីរាប់ជាចូល ចុច 'បោះបង់' ដើម្បីត្រឡប់។\n3) គ្រប់គ្រងដោយ QR, GPS, PIN, បិទថ្ងៃ និងតំណអញ្ជើញ។", "1) Har bir joy uchun bugun kelgan va kutayotganlar sonini koʻring.\n2) Roʻyxatda 'Tasdiqlash' bosilsa keldi hisoblanadi, 'Bekor' bilan qaytariladi.\n3) QR, GPS, PIN, kunni yopish va taklif havolasi bilan boshqaring.", "1) Бааз тус бүрийн өнөөдрийн ирсэн, хүлээж буй тоог харна.\n2) Жагсаалтад 'Батлах' дарвал ирсэн гэж тооцогдоно, 'Цуцлах'-аар буцаана.\n3) QR, GPS, PIN, өдөр хаах, урилгын холбоосоор удирдана.", "1) हरेक स्थलको आज आएका र पर्खिरहेको संख्या हेर्नुहोस्।\n2) सूचीमा 'पुष्टि' थिचे हाजिर गनिन्छ, 'रद्द' ले फर्काउँछ।\n3) QR, GPS, PIN, दिन बन्द र निमन्त्रणा लिंकले व्यवस्थापन गर्नुहोस्।"],
+    "help.admin.daily": ["1) 날짜와 현장을 골라 그날 출근 명단을 봐요.\n2) 위쪽 요약에서 출근·퇴근·대기 인원을 한눈에 봐요.\n3) 성함·나이·국적·특수직 순서로 정리돼요.", "1) Pick a date and camp to see that day's attendance.\n2) The summary on top shows checked-in, checked-out, and waiting counts.\n3) The list shows name, age, country, and job type.", "1) Chọn ngày và công trường để xem điểm danh ngày đó.\n2) Phần tóm tắt phía trên hiện số đã vào, đã ra và đang chờ.\n3) Danh sách gồm tên, tuổi, quốc tịch và vị trí.", "1) 选择日期和现场，查看当天出勤名单。\n2) 上方摘要显示已出勤、已下班和等待人数。\n3) 按姓名、年龄、国籍、工种整理。", "1) เลือกวันที่และแคมป์เพื่อดูการเข้างานวันนั้น\n2) สรุปด้านบนแสดงจำนวนเข้างาน ออกงาน และรอ\n3) จัดเรียงตามชื่อ อายุ สัญชาติ และตำแหน่ง", "1) Pilih tanggal dan lokasi untuk melihat absensi hari itu.\n2) Ringkasan di atas menampilkan jumlah masuk, pulang, dan menunggu.\n3) Daftar memuat nama, usia, negara, dan jenis pekerjaan.", "1) ជ្រើសកាលបរិច្ឆេទ និងទីតាំង ដើម្បីមើលវត្តមានថ្ងៃនោះ។\n2) សេចក្តីសង្ខេបខាងលើបង្ហាញចំនួនចូល ចេញ និងរង់ចាំ។\n3) បញ្ជីបង្ហាញឈ្មោះ អាយុ សញ្ជាតិ និងមុខតំណែង។", "1) Sana va joyni tanlab, oʻsha kunning davomatini koʻring.\n2) Yuqoridagi jamlanmada kelgan, chiqqan va kutayotganlar soni chiqadi.\n3) Roʻyxatda ism, yosh, davlat va lavozim koʻrsatiladi.", "1) Огноо, баазаа сонгож тухайн өдрийн ирцийг харна.\n2) Дээд хэсгийн хураангуйд ирсэн, гарсан, хүлээж буй тоо харагдана.\n3) Жагсаалтад нэр, нас, улс, ажлын төрөл байна.", "1) मिति र स्थल छानेर त्यो दिनको हाजिरी हेर्नुहोस्।\n2) माथिको सारांशले आएको, गएको र पर्खिरहेको संख्या देखाउँछ।\n3) सूचीमा नाम, उमेर, देश र पद देखिन्छ।"],
+    "help.admin.stats": ["1) 달력에서 날짜를 누르면 그날 인원이 펼쳐져요.\n2) 현장별 누적과 일자별 출퇴근 기록을 봐요.\n3) '월 정산서'로 한 달 기록을 내보내요.", "1) Tap a date on the calendar to see that day's people.\n2) Check totals by camp and the daily check-in history.\n3) Export the month with 'Monthly report'.", "1) Nhấn một ngày trên lịch để xem người của ngày đó.\n2) Xem tổng theo công trường và lịch sử chấm công từng ngày.\n3) Xuất cả tháng bằng 'Báo cáo tháng'.", "1) 点击日历上的日期即可展开当天人员。\n2) 查看各现场累计和每日出勤记录。\n3) 用“月度结算书”导出整月记录。", "1) แตะวันที่ในปฏิทินเพื่อดูคนของวันนั้น\n2) ดูยอดสะสมตามแคมป์และประวัติเข้างานรายวัน\n3) ส่งออกทั้งเดือนด้วย 'ใบสรุปรายเดือน'", "1) Ketuk tanggal di kalender untuk melihat orang hari itu.\n2) Lihat total per lokasi dan riwayat absensi harian.\n3) Ekspor sebulan lewat 'Laporan bulanan'.", "1) ចុចកាលបរិច្ឆេទលើប្រតិទិន ដើម្បីមើលមនុស្សថ្ងៃនោះ។\n2) មើលសរុបតាមទីតាំង និងប្រវត្តិវត្តមានប្រចាំថ្ងៃ។\n3) នាំចេញពេញខែដោយ 'របាយការណ៍ខែ'។", "1) Kalendarda sanani bosib, oʻsha kundagi odamlarni koʻring.\n2) Joy boʻyicha jamlanma va kunlik davomat tarixini koʻring.\n3) Butun oyni 'Oylik hisobot' bilan chiqaring.", "1) Календарь дээр өдрийг дарж тухайн өдрийн хүмүүсийг харна.\n2) Баазаар хуримтлагдсан ба өдрийн ирцийн түүхийг харна.\n3) 'Сарын тайлан'-аар бүтэн сарыг гаргана.", "1) पात्रोमा मिति थिचेर त्यो दिनका मानिस हेर्नुहोस्।\n2) स्थलगत जम्मा र दैनिक हाजिरी विवरण हेर्नुहोस्।\n3) 'मासिक प्रतिवेदन' बाट महिनाभरको विवरण निकाल्नुहोस्।"],
+    "help.admin.pay": ["1) 사업장을 고르면 이번 달 사람별 일당이 정리돼요.\n2) 일한 날수와 지급액을 확인해요.\n3) '월 정산서'로 엑셀·공유용 정산서를 만들어요.", "1) Pick a site to see this month's pay per person.\n2) Check days worked and the amount to pay.\n3) 'Monthly report' makes an Excel/shareable settlement.", "1) Chọn công trường để xem lương tháng này theo từng người.\n2) Kiểm tra số ngày làm và số tiền phải trả.\n3) 'Báo cáo tháng' tạo bảng quyết toán Excel/chia sẻ.", "1) 选择现场即可按人整理本月日薪。\n2) 确认工作天数和应付金额。\n3) 用“月度结算书”生成Excel/分享用结算表。", "1) เลือกสถานที่เพื่อดูค่าจ้างเดือนนี้รายคน\n2) ตรวจจำนวนวันทำงานและยอดที่ต้องจ่าย\n3) 'ใบสรุปรายเดือน' สร้างไฟล์ Excel/แชร์ได้", "1) Pilih lokasi untuk melihat upah bulan ini per orang.\n2) Periksa jumlah hari kerja dan nominal yang dibayar.\n3) 'Laporan bulanan' membuat rekap Excel/siap bagikan.", "1) ជ្រើសទីតាំង ដើម្បីមើលប្រាក់ឈ្នួលខែនេះតាមមនុស្ស។\n2) ពិនិត្យចំនួនថ្ងៃធ្វើការ និងទឹកប្រាក់ត្រូវបើក។\n3) 'របាយការណ៍ខែ' បង្កើត Excel/ឯកសារចែករំលែក។", "1) Joyni tanlab, bu oydagi kishi boshiga ish haqini koʻring.\n2) Ishlangan kunlar va toʻlanadigan summani tekshiring.\n3) 'Oylik hisobot' Excel/ulashiladigan hisob yaratadi.", "1) Бааз сонгож энэ сарын хүн тус бүрийн хөлсийг харна.\n2) Ажилласан өдөр, олгох мөнгийг шалгана.\n3) 'Сарын тайлан' Excel/хуваалцах тооцоо үүсгэнэ.", "1) स्थल छानेर यो महिनाको व्यक्तिगत ज्याला हेर्नुहोस्।\n2) काम गरेको दिन र तिर्नुपर्ने रकम जाँच्नुहोस्।\n3) 'मासिक प्रतिवेदन' ले Excel/साझा हुने हिसाब बनाउँछ।"],
+    "help.admin.create": ["1) 날짜와 캠프 이름을 적어요.\n2) 보직별 일당과 특수보직 PIN을 정해요.\n3) GPS 기준점과 감지 반경(50~300m)을 정해 만들어요.\n※ 만들면 그날 QR이 바로 생겨요.", "1) Enter the date and camp name.\n2) Set the daily pay per job and a special-job PIN.\n3) Choose the GPS point and radius (50-300m), then create.\n※ The daily QR is generated right away.", "1) Nhập ngày và tên công trường.\n2) Đặt lương ngày theo vị trí và PIN cho vị trí đặc biệt.\n3) Chọn điểm GPS và bán kính (50-300m) rồi tạo.\n※ QR của ngày được tạo ngay.", "1) 填写日期和现场名称。\n2) 设定各工种日薪和特殊工种PIN。\n3) 设定GPS基准点和范围(50~300m)后创建。\n※ 创建后当天QR立即生成。", "1) กรอกวันที่และชื่อแคมป์\n2) ตั้งค่าจ้างรายวันตามตำแหน่งและ PIN ตำแหน่งพิเศษ\n3) เลือกจุด GPS และรัศมี (50-300 ม.) แล้วสร้าง\n※ สร้างแล้ว QR ของวันนั้นจะเกิดทันที", "1) Isi tanggal dan nama lokasi.\n2) Atur upah harian per posisi dan PIN posisi khusus.\n3) Tentukan titik GPS dan radius (50-300m), lalu buat.\n※ QR hari itu langsung dibuat.", "1) បញ្ចូលកាលបរិច្ឆេទ និងឈ្មោះទីតាំង។\n2) កំណត់ប្រាក់ឈ្នួលតាមមុខតំណែង និង PIN មុខតំណែងពិសេស។\n3) ជ្រើសចំណុច GPS និងរង្វង់ (50-300ម) រួចបង្កើត។\n※ បង្កើតរួច QR ថ្ងៃនោះកើតឡើងភ្លាម។", "1) Sana va joy nomini kiriting.\n2) Lavozim boʻyicha kunlik haq va maxsus lavozim PINini belgilang.\n3) GPS nuqtasi va radiusni (50-300m) tanlab yarating.\n※ Yaralishi bilan oʻsha kun QR kodi paydo boʻladi.", "1) Огноо, баазын нэрийг бичнэ.\n2) Ажлын төрлийн өдрийн хөлс, тусгай төрлийн PIN-ийг тогтооно.\n3) GPS цэг, радиусыг (50-300м) сонгоод үүсгэнэ.\n※ Үүсмэгц тухайн өдрийн QR үүснэ.", "1) मिति र स्थलको नाम लेख्नुहोस्।\n2) पदअनुसार दैनिक ज्याला र विशेष पदको PIN तोक्नुहोस्।\n3) GPS बिन्दु र दायरा (५०-३००मि) छानेर बनाउनुहोस्।\n※ बनेपछि त्यो दिनको QR तुरुन्त बन्छ।"],
+    "help.worker.scan": ["1) 현장에 붙은 일일 QR을 카메라로 비춰요.\n2) GPS로 반경 안에 있는지 확인해요.\n3) [출근]·[퇴근] 중 찍을 동작을 고르고 카메라를 켜요.", "1) Point the camera at the daily QR posted on site.\n2) GPS checks that you are inside the radius.\n3) Choose [Check in] or [Check out], then turn the camera on.", "1) Hướng camera vào QR ngày dán tại công trường.\n2) GPS kiểm tra bạn có trong bán kính không.\n3) Chọn [Vào ca] hoặc [Ra ca] rồi bật camera.", "1) 用摄像头对准现场贴的当日QR。\n2) GPS确认是否在范围内。\n3) 先选[上班]或[下班]，再打开摄像头。", "1) ส่องกล้องไปที่ QR รายวันที่ติดอยู่ที่สถานที่\n2) GPS ตรวจว่าอยู่ในรัศมีหรือไม่\n3) เลือก [เข้างาน] หรือ [ออกงาน] แล้วเปิดกล้อง", "1) Arahkan kamera ke QR harian yang tertempel di lokasi.\n2) GPS memeriksa apakah Anda di dalam radius.\n3) Pilih [Masuk] atau [Pulang], lalu nyalakan kamera.", "1) បង្ហាញកាមេរ៉ាទៅ QR ប្រចាំថ្ងៃដែលបិទនៅទីតាំង។\n2) GPS ពិនិត្យថាអ្នកនៅក្នុងរង្វង់។\n3) ជ្រើស [ចូល] ឬ [ចេញ] រួចបើកកាមេរ៉ា។", "1) Kamerani joyga yopishtirilgan kunlik QR ga qarating.\n2) GPS radius ichidaligingizni tekshiradi.\n3) [Kirish] yoki [Chiqish] ni tanlab, kamerani yoqing.", "1) Газрын өдрийн QR руу камерыг чиглүүлнэ.\n2) GPS радиуст дотор байгаа эсэхийг шалгана.\n3) [Ирэх] эсвэл [Гарах]-ыг сонгоод камерыг асаана.", "1) स्थलमा टाँसिएको दैनिक QR मा क्यामेरा देखाउनुहोस्।\n2) GPS ले दायराभित्र छ कि जाँच्छ।\n3) [आएको] वा [गएको] छानेर क्यामेरा खोल्नुहोस्।"],
+    "help.worker.prereg": ["1) 초대 링크로 받은 현장이 여기에 떠요.\n2) '출근 등록'을 누르면 그날 대기 명단에 올라가요.\n3) 한 번 더 누르면 등록이 취소돼요.", "1) Sites you received by invite link appear here.\n2) Tap 'Register' to join that day's waiting list.\n3) Tap again to cancel the registration.", "1) Công trường nhận qua link mời sẽ hiện ở đây.\n2) Nhấn 'Đăng ký' để vào danh sách chờ ngày đó.\n3) Nhấn lần nữa để hủy đăng ký.", "1) 通过邀请链接收到的现场会显示在这里。\n2) 点“出勤登记”即加入当天等待名单。\n3) 再点一次即取消登记。", "1) แคมป์ที่ได้รับทางลิงก์เชิญจะแสดงที่นี่\n2) กด 'ลงทะเบียนเข้างาน' เพื่อเข้าทะเบียนรอของวันนั้น\n3) กดอีกครั้งเพื่อยกเลิกการลงทะเบียน", "1) Lokasi dari tautan undangan muncul di sini.\n2) Ketuk 'Daftar masuk' untuk masuk daftar tunggu hari itu.\n3) Ketuk sekali lagi untuk membatalkan.", "1) ទីតាំងដែលទទួលបានតាមតំណអញ្ជើញ នឹងបង្ហាញនៅទីនេះ។\n2) ចុច 'ចុះឈ្មោះចូល' ដើម្បីចូលបញ្ជីរង់ចាំថ្ងៃនោះ។\n3) ចុចម្តងទៀត ដើម្បីបោះបង់ការចុះឈ្មោះ។", "1) Taklif havolasi bilan kelgan joylar shu yerda chiqadi.\n2) 'Roʻyxatdan oʻtish' bosilsa, oʻsha kun kutish roʻyxatiga qoʻshiladi.\n3) Yana bosilsa, roʻyxatdan chiqadi.", "1) Урилгын холбоосоор ирсэн баазууд энд харагдана.\n2) 'Бүртгүүлэх' дарвал тухайн өдрийн хүлээлгийн жагсаалтад орно.\n3) Дахин дарвал бүртгэл цуцлагдана.", "1) निमन्त्रणा लिंकबाट आएको स्थल यहाँ देखिन्छ।\n2) 'दर्ता गर्नुहोस्' थिचे त्यो दिनको पर्खाइ सूचीमा पर्छ।\n3) फेरि थिचे दर्ता रद्द हुन्छ।"],
+    "help.worker.calc": ["1) 이번 달 총 예상 급여를 보여줘요.\n2) 3.3% 공제 후 실수령 예상액도 함께 봐요.\n3) 현장별로 일한 날수와 금액을 나눠 보여줘요.", "1) Shows this month's total expected pay.\n2) Also shows the expected take-home after the 3.3% deduction.\n3) Breaks it down by site with days and amounts.", "1) Hiển thị tổng lương dự kiến tháng này.\n2) Kèm số thực nhận sau khi trừ 3,3%.\n3) Chia theo công trường: số ngày và số tiền.", "1) 显示本月预计总工资。\n2) 同时显示扣除3.3%后的预计实收。\n3) 按现场分别列出工作天数和金额。", "1) แสดงค่าจ้างคาดการณ์รวมเดือนนี้\n2) แสดงยอดรับจริงหลังหัก 3.3% ด้วย\n3) แยกตามสถานที่ พร้อมจำนวนวันและยอดเงิน", "1) Menampilkan total perkiraan upah bulan ini.\n2) Juga perkiraan terima bersih setelah potongan 3,3%.\n3) Dirinci per lokasi: jumlah hari dan nominal.", "1) បង្ហាញប្រាក់ឈ្នួលប៉ាន់ស្មានសរុបខែនេះ។\n2) បង្ហាញប្រាក់ទទួលបាន ក្រោយកាត់ 3.3% ផងដែរ។\n3) បំបែកតាមទីតាំង ជាមួយចំនួនថ្ងៃ និងទឹកប្រាក់។", "1) Bu oyning jami taxminiy ish haqini koʻrsatadi.\n2) 3,3% ushlangandan keyingi taxminiy qoʻlga tegishini ham.\n3) Joy boʻyicha kunlar va summalarga ajratadi.", "1) Энэ сарын нийт хөлсийн тооцоог харуулна.\n2) 3.3% суутгасны дараах гарт орох дүнг ч харуулна.\n3) Баазаар өдрийн тоо, мөнгөн дүнгээр задална.", "1) यो महिनाको कुल अनुमानित ज्याला देखाउँछ।\n2) ३.३% कटौतीपछिको हातमा आउने अनुमान पनि।\n3) स्थलअनुसार दिन र रकम छुट्याएर देखाउँछ।"],
+    "help.worker.logs": ["1) 내가 찍은 출근·퇴근 기록이 날짜순으로 쌓여요.\n2) 날짜·시각·현장과 출근/퇴근 표시를 확인해요.\n3) 이번 달 기록은 위 급여 계산기에 바로 반영돼요.", "1) Your check-in and check-out records stack up by date.\n2) Each row shows date, time, site, and in/out.\n3) This month's records feed the pay calculator above.", "1) Lịch sử vào/ra ca của bạn xếp theo ngày.\n2) Mỗi dòng có ngày, giờ, công trường và vào/ra.\n3) Bản ghi tháng này tính ngay vào máy tính lương ở trên.", "1) 你拍的上下班记录按日期累积。\n2) 每行显示日期、时间、现场和上班/下班。\n3) 本月记录会立即计入上方工资计算器。", "1) ประวัติเข้า-ออกงานของคุณเรียงตามวันที่\n2) แต่ละแถวมีวันที่ เวลา สถานที่ และเข้า/ออก\n3) เดือนนี้ถูกคำนวณในเครื่องคิดเลขค่าจ้างด้านบนทันที", "1) Riwayat masuk-pulang Anda tersusun per tanggal.\n2) Tiap baris memuat tanggal, jam, lokasi, dan masuk/pulang.\n3) Data bulan ini langsung masuk ke kalkulator upah di atas.", "1) កំណត់ត្រាចូល-ចេញរបស់អ្នក តម្រៀបតាមកាលបរិច្ឆេទ។\n2) ជួរនីមួយៗមានកាលបរិច្ឆេទ ម៉ោង ទីតាំង និងចូល/ចេញ។\n3) ខែនេះត្រូវគណនាក្នុងម៉ាស៊ីនគិតលុយខាងលើភ្លាម។", "1) Kirish-chiqish yozuvlaringiz sana boʻyicha yigʻiladi.\n2) Har qatorda sana, vaqt, joy va kirish/chiqish koʻrinadi.\n3) Bu oy yozuvlari yuqoridagi kalkulyatorga darhol qoʻshiladi.", "1) Таны ирц, гаралтын бүртгэл огноогоор хуримтлагдана.\n2) Мөр бүрт огноо, цаг, бааз, ирсэн/гарсан харагдана.\n3) Энэ сарын бүртгэл дээрх хөлсийн тооцоололд шууд орно.", "1) तपाईंका आउने-जाने अभिलेख मितिअनुसार जम्मा हुन्छ।\n2) हरेक पङ्क्तिमा मिति, समय, स्थल र आएको/गएको देखिन्छ।\n3) यो महिनाको अभिलेख माथिको ज्याला क्याल्कुलेटरमा तुरुन्त जोडिन्छ।"],
+    "help.set.lang": ["1) 앱 전체 메뉴가 고른 언어로 바뀌어요.\n2) 한국어·영어·베트남어 등 10개 언어를 지원해요.\n3) 언제든 다시 바꿀 수 있어요.", "1) All menus switch to the language you pick.\n2) 10 languages are supported, including Korean, English, and Vietnamese.\n3) You can change it any time.", "1) Toàn bộ menu đổi sang ngôn ngữ bạn chọn.\n2) Hỗ trợ 10 ngôn ngữ, gồm tiếng Hàn, Anh, Việt.\n3) Có thể đổi lại bất cứ lúc nào.", "1) 整个应用菜单切换为所选语言。\n2) 支持韩语、英语、越南语等10种语言。\n3) 随时可以再次更改。", "1) เมนูทั้งหมดเปลี่ยนเป็นภาษาที่เลือก\n2) รองรับ 10 ภาษา เช่น เกาหลี อังกฤษ เวียดนาม\n3) เปลี่ยนใหม่ได้ทุกเมื่อ", "1) Seluruh menu berganti ke bahasa pilihan Anda.\n2) Mendukung 10 bahasa, termasuk Korea, Inggris, Vietnam.\n3) Bisa diubah kapan saja.", "1) ម៉ឺនុយទាំងអស់ប្តូរទៅភាសាដែលអ្នកជ្រើស។\n2) គាំទ្រ 10 ភាសា ដូចជា កូរ៉េ អង់គ្លេស វៀតណាម។\n3) អាចប្តូរវិញបានគ្រប់ពេល។", "1) Barcha menyular tanlagan tilingizga oʻtadi.\n2) Koreys, ingliz, vyetnam kabi 10 til qoʻllanadi.\n3) Istalgan vaqtda oʻzgartirsangiz boʻladi.", "1) Бүх цэс сонгосон хэл рүү шилжинэ.\n2) Солонгос, англи, вьетнам зэрэг 10 хэл дэмжинэ.\n3) Хүссэн үедээ дахин сольж болно.", "1) सबै मेनु छानिएको भाषामा बदलिन्छ।\n2) कोरियन, अंग्रेजी, भियतनामी लगायत १० भाषा समर्थित।\n3) जुनसुकै बेला फेरि बदल्न सकिन्छ।"],
+    "help.set.theme": ["1) 화면 색(테마)을 고를 수 있어요.\n2) 블루·그린의 밝은/어두운 4가지를 지원해요.\n3) 고르면 바로 적용되고 기억돼요.", "1) Choose the screen colour (theme).\n2) Four options: blue/green, light/dark.\n3) It applies right away and is remembered.", "1) Chọn màu màn hình (giao diện).\n2) Có 4 lựa chọn: xanh dương/xanh lá, sáng/tối.\n3) Áp dụng ngay và được ghi nhớ.", "1) 可以选择画面颜色(主题)。\n2) 支持蓝/绿的明亮/深色共4种。\n3) 选好立即生效并记住。", "1) เลือกสีหน้าจอ (ธีม)\n2) มี 4 แบบ: ฟ้า/เขียว อย่างละสว่าง-มืด\n3) เลือกแล้วใช้ทันทีและจำไว้", "1) Pilih warna layar (tema).\n2) Empat pilihan: biru/hijau, terang/gelap.\n3) Langsung berlaku dan diingat.", "1) ជ្រើសពណ៌អេក្រង់ (ផ្ទាំង)។\n2) មាន 4 ជម្រើស៖ ខៀវ/បៃតង ភ្លឺ/ងងឹត។\n3) អនុវត្តភ្លាម និងចងចាំ។", "1) Ekran rangini (mavzusini) tanlang.\n2) Toʻrt variant: koʻk/yashil, yorugʻ/qorongʻi.\n3) Darhol qoʻllanadi va eslab qolinadi.", "1) Дэлгэцийн өнгө (загвар) сонгоно.\n2) Хөх/ногоон, гэрэлт/бараан гэсэн 4 хувилбар.\n3) Сонгосон даруй хэрэгжиж, хадгалагдана.", "1) स्क्रिनको रङ (थिम) छान्नुहोस्।\n2) निलो/हरियो, उज्यालो/गाढा गरी ४ विकल्प।\n3) छानेपछि तुरुन्त लागू हुन्छ र सम्झिन्छ।"],
+    "help.set.nat": ["1) 내 국적을 골라요.\n2) 출근 현황과 정산서에 이 나라가 표시돼요.\n3) '저장'을 눌러야 반영돼요.", "1) Pick your country.\n2) It appears in attendance lists and reports.\n3) Press 'Save' to apply.", "1) Chọn quốc gia của bạn.\n2) Quốc gia này hiện trong bảng điểm danh và báo cáo.\n3) Nhấn 'Lưu' để áp dụng.", "1) 选择你的国籍。\n2) 出勤情况和结算书会显示这个国家。\n3) 需按“保存”才生效。", "1) เลือกประเทศของคุณ\n2) ประเทศนี้จะแสดงในรายชื่อเข้างานและใบสรุป\n3) ต้องกด 'บันทึก' จึงมีผล", "1) Pilih negara Anda.\n2) Negara ini tampil di absensi dan laporan.\n3) Tekan 'Simpan' agar berlaku.", "1) ជ្រើសសញ្ជាតិរបស់អ្នក។\n2) ប្រទេសនេះបង្ហាញក្នុងវត្តមាន និងរបាយការណ៍។\n3) ត្រូវចុច 'រក្សាទុក' ទើបអនុវត្ត។", "1) Davlatingizni tanlang.\n2) Bu davlat davomat va hisobotlarda koʻrinadi.\n3) Qoʻllanishi uchun 'Saqlash' ni bosing.", "1) Улсаа сонгоно.\n2) Энэ улс ирц, тайланд харагдана.\n3) 'Хадгалах' дарж баталгаажуулна.", "1) आफ्नो देश छान्नुहोस्।\n2) यो देश हाजिरी र प्रतिवेदनमा देखिन्छ।\n3) लागू गर्न 'सुरक्षित' थिच्नुहोस्।"],
+    "help.set.simple": ["1) 글자를 크게, 화면은 간단하게 바꿔요.\n2) 어려운 안내와 등급 안내를 숨겨요.\n3) 처음 쓰는 분께 편해요.", "1) Makes text bigger and the screen simpler.\n2) Hides detailed guides and the tier guide.\n3) Helpful for first-time users.", "1) Chữ to hơn, màn hình đơn giản hơn.\n2) Ẩn các hướng dẫn rườm rà và bảng cấp bậc.\n3) Tiện cho người mới dùng.", "1) 字号变大，界面更简单。\n2) 隐藏复杂说明和等级说明。\n3) 适合第一次使用的人。", "1) ตัวอักษรใหญ่ขึ้น หน้าจอเรียบง่ายขึ้น\n2) ซ่อนคำอธิบายที่ซับซ้อนและขั้นระดับ\n3) เหมาะกับผู้ใช้ครั้งแรก", "1) Teks lebih besar, layar lebih sederhana.\n2) Menyembunyikan panduan rumit dan panduan tingkat.\n3) Cocok untuk pengguna baru.", "1) អក្សរធំជាង អេក្រង់សាមញ្ញជាង។\n2) លាក់ការណែនាំស្មុគស្មាញ និងថ្នាក់។\n3) ស្រួលសម្រាប់អ្នកប្រើដំបូង។", "1) Matn kattaroq, ekran sodda boʻladi.\n2) Murakkab qoʻllanma va daraja boʻlimini yashiradi.\n3) Yangi foydalanuvchilar uchun qulay.", "1) Үсэг томорч, дэлгэц энгийн болно.\n2) Нарийн заавар, шатын мэдээллийг нууна.\n3) Анх хэрэглэгчдэд тохиромжтой.", "1) अक्षर ठूलो र स्क्रिन सरल हुन्छ।\n2) जटिल निर्देशन र स्तर विवरण लुकाउँछ।\n3) पहिलो पटक प्रयोग गर्नेलाई सजिलो।"],
+    "help.set.haptic": ["1) QR을 찍었을 때 진동·소리로 알려줘요.\n2) 성공·실패를 손에 쥔 폰으로 바로 확인해요.", "1) Vibrates and beeps when a QR is scanned.\n2) You feel success or failure right in your hand.", "1) Rung và kêu khi quét QR.\n2) Biết ngay thành công hay lỗi trong tay.", "1) 扫描QR时用震动和声音提示。\n2) 成功或失败可立刻在手机上感知。", "1) สั่นและมีเสียงเมื่อสแกน QR\n2) รู้ทันทีว่าสำเร็จหรือผิดพลาดจากมือถือ", "1) Bergetar dan berbunyi saat QR dipindai.\n2) Langsung terasa di tangan berhasil atau gagal.", "1) ញ័រ និងបន្លឺសំឡេង ពេលស្កេន QR។\n2) ដឹងភ្លាមជោគជ័យ ឬបរាជ័យក្នុងដៃ។", "1) QR skanerlanganda titraydi va ovoz beradi.\n2) Muvaffaqiyat yoki xatoni qoʻldagi telefonda darhol bilasiz.", "1) QR уншуулахад чичрэж, дуугарна.\n2) Амжилт эсвэл алдааг гар дээрх утсаар шууд мэднэ.", "1) QR स्क्यान गर्दा कम्पन र आवाज हुन्छ।\n2) सफल वा असफल तुरुन्तै हातको फोनले थाहा हुन्छ।"],
+    "help.set.reminder": ["1) 정한 시간에 출근 알림을 보내요.\n2) 켜 두면 잊지 않고 챙길 수 있어요.\n3) 끄면 알림이 오지 않아요.", "1) Sends a check-in reminder at the time you set.\n2) Keep it on so you don't forget.\n3) Turn it off and no reminder comes.", "1) Gửi nhắc vào ca theo giờ bạn đặt.\n2) Bật để không quên.\n3) Tắt thì sẽ không nhắc.", "1) 在设定时间发送上班提醒。\n2) 开着就不会忘记。\n3) 关掉就不会提醒。", "1) ส่งเตือนเข้างานตามเวลาที่ตั้ง\n2) เปิดไว้จะไม่ลืม\n3) ปิดแล้วจะไม่มีการเตือน", "1) Mengirim pengingat masuk pada jam yang diatur.\n2) Biarkan aktif agar tidak lupa.\n3) Jika dimatikan, tidak ada pengingat.", "1) ផ្ញើការរំលឹកចូលតាមម៉ោងកំណត់។\n2) បើកទុក នឹងមិនបំភ្លេច។\n3) បិទ នោះនឹងគ្មានការរំលឹក។", "1) Belgilangan vaqtda kirish eslatmasini yuboradi.\n2) Yoniq tursa, esdan chiqmaydi.\n3) Oʻchirsangiz, eslatma kelmaydi.", "1) Тогтоосон цагт ирцийн сануулга илгээнэ.\n2) Асаалттай байвал мартагдахгүй.\n3) Унтраавал сануулга ирэхгүй.", "1) तोकेको समयमा हाजिरी सम्झाउनी पठाउँछ।\n2) खुला राखे बिर्सिँदैन।\n3) बन्द गरे सम्झाउनी आउँदैन।"],
+    "help.set.danger": ["1) 회원 탈퇴는 계정과 기록을 지워요.\n2) 한 번 지우면 되돌릴 수 없어요.\n3) 탈퇴 전에 월 정산서를 먼저 내려받아 두세요.", "1) Withdrawal deletes your account and records.\n2) Once deleted, it cannot be undone.\n3) Download your monthly report before you leave.", "1) Xóa tài khoản sẽ xóa tài khoản và dữ liệu.\n2) Đã xóa thì không thể hoàn tác.\n3) Hãy tải báo cáo tháng trước khi rời đi.", "1) 注销会删除账号和记录。\n2) 一旦删除无法恢复。\n3) 注销前请先下载月度结算书。", "1) การลบบัญชีจะลบบัญชีและข้อมูล\n2) ลบแล้วกู้คืนไม่ได้\n3) ดาวน์โหลดใบสรุปรายเดือนก่อนออก", "1) Menghapus akun menghapus akun dan data.\n2) Sekali dihapus tidak bisa dikembalikan.\n3) Unduh laporan bulanan sebelum keluar.", "1) លុបគណនី នឹងលុបគណនី និងទិន្នន័យ។\n2) លុបហើយ មិនអាចត្រឡប់វិញ។\n3) ទាញយករបាយការណ៍ខែ មុនពេលចាកចេញ។", "1) Hisobni oʻchirish hisob va yozuvlarni oʻchiradi.\n2) Bir marta oʻchirilsa, qaytarib boʻlmaydi.\n3) Ketishdan oldin oylik hisobotni yuklab oling.", "1) Бүртгэл устгах нь бүртгэл, бичлэгийг устгана.\n2) Нэг удаа устгавал буцаах боломжгүй.\n3) Явахаасаа өмнө сарын тайлангаа татаж авна уу.", "1) खाता हटाउँदा खाता र अभिलेख मेटिन्छ।\n2) एकचोटि मेटिए फर्काउन सकिँदैन।\n3) जानुअघि मासिक प्रतिवेदन डाउनलोड गर्नुहोस्।"],
   };
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -1751,6 +1858,7 @@
     if (footTop) footTop.textContent = `👑 ${t("db.ok")} · Supabase · Seoul`;
     applyHeroTitle();
     if (isAvatarPickerOpen()) renderAvatarPicker();
+    if (isHelpOpen()) renderHelp();
   }
   function setLang(code) {
     if (!LANG_LIST.some(l => l.code === code)) code = "ko";
@@ -2272,7 +2380,7 @@
   function saveWorkspaces(list) { localStorage.setItem("king_workspaces", JSON.stringify(list)); }
   function getLogs() { try { return JSON.parse(localStorage.getItem("king_logs") || "[]"); } catch { return []; } }
   function saveLogs(list) { localStorage.setItem("king_logs", JSON.stringify(list)); }
-  // v1.3.11 — 같은 캠프·날짜·사람(전화번호 기준)의 중복 등록은 1건으로 합친다. 확정 상태를 우선 남긴다.
+  // v1.3.12 — 같은 캠프·날짜·사람(전화번호 기준)의 중복 등록은 1건으로 합친다. 확정 상태를 우선 남긴다.
   function regPersonKey(r) {
     return dg(r.userPhone || r.phone) || ("nm:" + String(r.userName || r.name || "").trim());
   }
@@ -2320,8 +2428,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.11 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.11 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.12 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.12 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2492,7 +2600,7 @@
       return rows && rows[0] ? rows[0] : null;
     } catch (e) { console.warn(e); return null; }
   }
-  // v1.3.11 — 같은 캠프·같은 사람(전화번호)의 기존 행을 찾아 id를 재사용한다 (중복 INSERT 방지)
+  // v1.3.12 — 같은 캠프·같은 사람(전화번호)의 기존 행을 찾아 id를 재사용한다 (중복 INSERT 방지)
   async function dbAttendanceRowByPhone(wsId, phone) {
     const ph = dg(phone);
     if (!dbOn() || !wsId || !ph) return null;
@@ -2540,7 +2648,7 @@
       : (attWorkerKeyOf(rec) === myKey);
 
     // 구버전(v1.1.x)에 이 기기에만 있던 기록은 DB로 1회 올려 다른 기기에서도 보이게 한다
-    // v1.3.11 — 같은 캠프·사람(전화번호)의 행이 이미 DB에 있으면 id가 달라도 새 행을 만들지 않는다
+    // v1.3.12 — 같은 캠프·사람(전화번호)의 행이 이미 DB에 있으면 id가 달라도 새 행을 만들지 않는다
     const dbPersonKeys = new Set((rows || [])
       .map(r => `${r.ws_id}|${dg(r.worker_phone)}`)
       .filter(k => !k.endsWith("|")));
@@ -3771,7 +3879,7 @@
     }
     const dateStr = dailyDateValue();
     const rows = dailyRows(dateStr, dailyCampFilter);
-    // v1.3.11 — 출근 확정된 등록은 '출근'으로, 확정 전만 '대기'로 센다
+    // v1.3.12 — 출근 확정된 등록은 '출근'으로, 확정 전만 '대기'로 센다
     const inN = rows.filter(r => r.status === "in" || r.status === "done" || r.status === "confirmed").length;
     const doneN = rows.filter(r => r.status === "done").length;
     const waitN = rows.filter(r => r.status === "wait").length;
@@ -3868,7 +3976,7 @@
     const waiting = getPreRegs().filter(r => r.wsId === w.id)
       .filter(r => !seen.has(dg(r.userPhone) || ("nm:" + (r.userName || r.name || ""))));
     const done = people.filter(p => p.outAt).length;
-    // v1.3.11 — 출근 확정된 사람은 '출근'으로, 확정 전 등록만 '대기'로 센다
+    // v1.3.12 — 출근 확정된 사람은 '출근'으로, 확정 전 등록만 '대기'로 센다
     const confirmedCount = waiting.filter(r => r.confirmed).length;
     const rows = people.map(p => `
       <div class="camp-person">
@@ -4095,7 +4203,7 @@
     }
     stopCamera();
 
-    // v1.3.11 — 같은 캠프·날짜에 같은 사람이 이미 같은 처리를 했으면 중복 저장하지 않는다
+    // v1.3.12 — 같은 캠프·날짜에 같은 사람이 이미 같은 처리를 했으면 중복 저장하지 않는다
     const meNow = getUser();
     const myPhoneNow = meNow ? dg(meNow.phone) : "";
     if (myPhoneNow) {
@@ -4796,7 +4904,7 @@
     }
   }
 
-  // 아바타 선택 모달 (v1.3.11) — 캐릭터 이미지를 누르면 화면 중앙에 바로 열린다
+  // 아바타 선택 모달 (v1.3.12) — 캐릭터 이미지를 누르면 화면 중앙에 바로 열린다
   let avatarPickerPrefix = "home";
   function isAvatarPickerOpen() {
     const m = document.getElementById("avatarPickerModal");
@@ -4838,8 +4946,95 @@
     }
   }
   document.addEventListener("keydown", e => {
-    if (e && e.key === "Escape" && isAvatarPickerOpen()) closeAvatarPicker();
+    if (!e) return;
+    if (e.key !== "Escape") return;
+    if (isHelpOpen()) { closeHelp(); return; }
+    if (isAvatarPickerOpen()) closeAvatarPicker();
   });
+
+  // ─────────────────────────────────────────────────────────────
+  //  ❓ 메뉴 도움말 팝업 (v1.3.12)
+  //  메뉴 이름 옆 동그랜 `?` 를 누르면 그 메뉴 사용법을 브리핑한다.
+  //  `?` 는 상위 버튼(역할·탭)이나 <summary> 안에 있으므로
+  //  반드시 stopPropagation + preventDefault 로 상위 동작을 막고 팝업만 연다.
+  // ─────────────────────────────────────────────────────────────
+  const HELP_DEFS = {
+    "home.admin": "home.admin_title",
+    "home.worker": "home.worker_title",
+    "home.tier": "home.tier_guide",
+    "admin.camps": "tab.camps",
+    "admin.daily": "tab.daily",
+    "admin.stats": "tab.stats",
+    "admin.pay": "tab.pay",
+    "admin.create": "camps.new_camp",
+    "worker.scan": "worker.scan_title",
+    "worker.prereg": "worker.prereg",
+    "worker.calc": "worker.calc",
+    "worker.logs": "worker.logs",
+    "set.lang": "set.lang",
+    "set.theme": "set.theme",
+    "set.nat": "set.nat",
+    "set.simple": "set.simple",
+    "set.haptic": "set.haptic",
+    "set.reminder": "set.reminder",
+    "set.danger": "set.danger"
+  };
+  let helpKeyNow = "home.admin";
+  function isHelpOpen() {
+    const m = document.getElementById("helpModal");
+    return !!(m && m.classList.contains("open"));
+  }
+  function openHelp(e, key) {
+    if (e) {
+      if (e.stopPropagation) e.stopPropagation();
+      if (e.preventDefault) e.preventDefault();
+    }
+    helpKeyNow = Object.prototype.hasOwnProperty.call(HELP_DEFS, key) ? key : "home.admin";
+    renderHelp();
+    const m = document.getElementById("helpModal");
+    if (m) {
+      m.classList.add("open");
+      const card = m.querySelector(".help-card");
+      if (card) { try { card.focus({ preventScroll: true }); } catch (err) {} }
+    }
+  }
+  function closeHelp() {
+    const m = document.getElementById("helpModal");
+    if (m) m.classList.remove("open");
+  }
+  function helpBackdrop(e) {
+    if (e && e.target && e.target.id === "helpModal") closeHelp();
+  }
+  // 키보드(Enter·Space)로도 `?` 버튼을 누를 수 있게
+  function helpKey(e, key) {
+    if (!e) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      if (e.stopPropagation) e.stopPropagation();
+      if (e.preventDefault) e.preventDefault();
+      openHelp(null, key);
+    }
+  }
+  function renderHelp() {
+    const titleEl = document.getElementById("helpTitle");
+    const kicker = document.getElementById("helpKicker");
+    const body = document.getElementById("helpBody");
+    const titleKey = HELP_DEFS[helpKeyNow];
+    if (titleEl) titleEl.textContent = titleKey ? t(titleKey) : "";
+    if (kicker) kicker.textContent = t("help.kicker");
+    if (!body) return;
+    const lines = String(t("help." + helpKeyNow) || "").split("\n");
+    body.innerHTML = lines.map(line => {
+      const s = String(line || "").trim();
+      if (!s) return "";
+      if (s.indexOf("※") === 0) {
+        return `<div class="help-line hl-note"><span class="hl-no">※</span><span>${esc(s.replace(/^※\s*/, ""))}</span></div>`;
+      }
+      const m = s.match(/^(\d+)\)\s*([\s\S]*)$/);
+      if (m) return `<div class="help-line"><span class="hl-no">${m[1]}</span><span>${esc(m[2])}</span></div>`;
+      return `<div class="help-line"><span>${esc(s)}</span></div>`;
+    }).join("");
+    body.scrollTop = 0;
+  }
 
   // 모달 내용 — 현재 적용 이미지·등급 + 1~15단계 그리드 (인간계 / 신계)
   function renderAvatarPicker() {
