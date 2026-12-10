@@ -183,7 +183,7 @@
   .seg-btn.active-worker { background: #fff; color: #059669; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
   .seg-btn.active-admin { background: #fff; color: #1d4ed8; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
   /* 관리자 4탭: 📁 캠프 현황 · ➕ 생성 · 📊 데이터 누적 · 💰 일당 정산 */
-  .admin-tabs { grid-template-columns: 1.12fr auto 1fr 1fr; }
+  .admin-tabs { grid-template-columns: 1fr 1.25fr 1fr 1fr; }
 
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #475569; }
@@ -280,6 +280,30 @@
   .camp-daily-row { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; }
   .camp-daily-row .cdr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .camp-daily-row .cdr-nums { color: var(--accent); font-weight: 900; white-space: nowrap; }
+
+  /* 📋 일일 출근현황 리스트 (No · 성함 · 나이 · 국적 · 특수직 · 상태) */
+  .daily-list { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .daily-list-head { display: flex; gap: 8px; background: var(--chip-bg); color: var(--muted); font-size: 10.5px; font-weight: 800; padding: 7px 9px; }
+  .daily-list-head span:nth-child(1) { width: 18px; flex: 0 0 auto; }
+  .daily-list-head span:nth-child(2) { flex: 1 1 auto; }
+  .daily-list-head span:nth-child(3) { flex: 0 0 auto; }
+  .daily-row { display: flex; gap: 8px; align-items: flex-start; padding: 9px; border-top: 1px solid var(--line); }
+  .daily-row:first-of-type { border-top: none; }
+  .dr-no { width: 18px; flex: 0 0 auto; color: var(--muted); font-weight: 900; font-size: 12px; padding-top: 1px; }
+  .dr-main { flex: 1 1 auto; min-width: 0; }
+  .dr-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .dr-top b { font-size: 13.5px; font-weight: 900; color: var(--text); }
+  .dr-meta { font-size: 10.5px; font-weight: 800; color: var(--accent); }
+  .dr-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; line-height: 1.4; word-break: keep-all; }
+  .dr-badge { flex: 0 0 auto; }
+
+  /* ➕ 새 캠프 생성 큰 배너 */
+  .new-camp-banner { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 4px; padding: 16px 14px; border-radius: 16px; border: 2px dashed var(--accent); background: var(--accent-soft); color: var(--text); font-family: inherit; cursor: pointer; text-align: left; }
+  .new-camp-banner:active { transform: scale(0.99); }
+  .new-camp-banner .ncb-plus { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .new-camp-banner .ncb-text { min-width: 0; }
+  .new-camp-banner .ncb-text b { display: block; font-size: 14.5px; font-weight: 900; color: var(--text); }
+  .new-camp-banner .ncb-text small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
   .modal-bg {
     display: none;
@@ -1027,12 +1051,13 @@
 
     <div class="seg-wrap admin-tabs" style="margin-bottom:12px;gap:4px;">
       <button type="button" class="seg-btn active-admin" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.camps">📁 캠프 현황</button>
-      <button type="button" class="seg-btn" id="adminMenuCreate" onclick="switchAdminTab('create')" title="캠프 생성" aria-label="캠프 생성" data-i18n-title="tab.create" style="font-size:15px;padding:9px 7px;line-height:1;">➕</button>
+      <button type="button" class="seg-btn" id="adminMenuDaily" onclick="switchAdminTab('daily')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.daily">📋 일일 출근현황</button>
       <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.stats">📊 데이터 누적</button>
       <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:11px;padding:9px 2px;" data-i18n="tab.pay">💰 일당 정산</button>
     </div>
 
     <div id="adminPanelCreate" class="card" style="margin-bottom:12px;display:none;">
+      <button type="button" class="btn btn-outline" style="margin-bottom:10px;padding:10px;" onclick="switchAdminTab('list')" data-i18n="btn.back_camps">← 캠프 현황으로</button>
       <h2 data-i18n="create.title">📅 일자별 캠프 생성</h2>
       <div class="field">
         <label for="wsDate" data-i18n="create.date">날짜</label>
@@ -1131,9 +1156,34 @@
         <h2 style="margin:0;" data-i18n="camps.title">📁 캠프 현황</h2>
         <button type="button" id="campRefreshBtn" onclick="refreshCampList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
       </div>
-      <div id="campDailySummary" style="margin-bottom:10px;"></div>
       <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5;"><span data-i18n="camps.per_camp">현장별 실시간 출근 인원</span><span id="campListStamp"></span></div>
       <div id="wsList"></div>
+      <button type="button" class="new-camp-banner" onclick="switchAdminTab('create')">
+        <span class="ncb-plus">+</span>
+        <span class="ncb-text">
+          <b data-i18n="camps.new_camp">새 캠프 생성</b>
+          <small data-i18n="camps.new_camp_sub">일자별 캠프와 일일 QR을 만듭니다</small>
+        </span>
+      </button>
+    </div>
+
+    <div id="adminPanelDaily" class="card" style="margin-bottom:12px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;" data-i18n="daily.title">📋 일일 출근현황</h2>
+        <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <label for="dailyDate" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.date">날짜</label>
+          <input id="dailyDate" type="date" onchange="onDailyDateChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;">
+        </div>
+        <div>
+          <label for="dailyCampFilter" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.camp">현장</label>
+          <select id="dailyCampFilter" onchange="onDailyCampChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
+        </div>
+      </div>
+      <div id="campDailySummary" style="margin-bottom:10px;"></div>
+      <div id="dailyListBox"></div>
     </div>
 
     <div id="adminPanelStats" class="card" style="margin-bottom:12px;display:none;">
@@ -1359,6 +1409,25 @@
     "home.admin_desc": ["일자별 캠프 · 일일 QR + GPS 반경 설정", "Daily camps · QR codes + GPS radius", "Camp theo ngày · QR + bán kính GPS", "每日营地 · 二维码 + GPS范围", "แคมป์รายวัน · QR + รัศมี GPS", "Camp harian · QR + radius GPS", "ជំរុំប្រចាំថ្ងៃ · QR + កាំ GPS", "Kunlik lager · QR + GPS radius", "Өдрийн бааз · QR + GPS радиус", "दैनिक क्याम्प · QR + GPS दायरा"],
     "home.worker_title": ["📷 근무자용", "📷 For workers", "📷 Dành cho lao động", "📷 工人用", "📷 สำหรับพนักงาน", "📷 Untuk pekerja", "📷 សម្រាប់កម្មករ", "📷 Ishchilar uchun", "📷 Ажилчдад", "📷 कामदारका लागि"],
     "home.worker_desc": ["카메라로 QR 찍고 GPS 확인 후 자동 출퇴근", "Scan the QR with camera, GPS check, auto check-in", "Quét QR bằng camera, kiểm tra GPS, tự động chấm công", "扫描二维码并确认GPS后自动打卡", "สแกน QR ด้วยกล้อง ตรวจ GPS แล้วลงเวลา อัตโนมัติ", "Pindai QR dengan kamera, cek GPS, absen otomatis", "ស្កេន QR ដោយកាមេរ៉ា ពិនិត្យ GPS ចុះឈ្មោះស្វ័យប្រវត្តិ", "Kamera bilan QR skanerlang, GPS tekshiriladi, avtomatik qayd", "Камераар QR уншиж, GPS шалгаад автоматаар бүртгэнэ", "क्यामेराले QR स्क्यान गरी GPS जाँचेर स्वतः हाजिरी"],
+    "tab.daily": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
+    "daily.title": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
+    "daily.date": ["날짜", "Date", "Ngày", "日期", "วันที่", "Tanggal", "កាលបរិច្ឆេទ", "Sana", "Огноо", "मिति"],
+    "daily.camp": ["현장", "Camp", "Công trường", "现场", "สถานที่", "Lokasi", "ទីតាំង", "Joy", "Газар", "स्थल"],
+    "daily.all": ["전체 현장", "All camps", "Tất cả camp", "全部现场", "ทุกแคมป์", "Semua camp", "ជំរុំទាំងអស់", "Barcha lagerlar", "Бүх бааз", "सबै क्याम्प"],
+    "daily.empty": ["이 날짜에 출근한 인원이 없습니다.", "No attendance on this date.", "Không có ai chấm công ngày này.", "该日期没有出勤记录。", "ไม่มีผู้เข้างานในวันนี้", "Tidak ada absensi pada tanggal ini.", "គ្មានវត្តមានក្នុងថ្ងៃនេះ", "Bu kunda davomat yoʻq.", "Энэ өдөр ирц байхгүй.", "यो मितिमा हाजिरी छैन"],
+    "col.no": ["No", "No", "STT", "序号", "ลำดับ", "No", "លេខ", "№", "Д/д", "क्र."],
+    "col.name": ["성함", "Name", "Họ tên", "姓名", "ชื่อ", "Nama", "ឈ្មោះ", "Ism", "Нэр", "नाम"],
+    "col.age": ["나이", "Age", "Tuổi", "年龄", "อายุ", "Usia", "អាយុ", "Yosh", "Нас", "उमेर"],
+    "col.nat": ["국적", "Country", "Quốc tịch", "国籍", "สัญชาติ", "Kewarganegaraan", "សញ្ជាតិ", "Fuqarolik", "Иргэншил", "राष्ट्रियता"],
+    "col.job": ["특수직", "Job", "Vị trí", "工种", "ตำแหน่ง", "Posisi", "មុខតំណែង", "Lavozim", "Ажлын төрөл", "पद"],
+    "col.camp": ["현장", "Camp", "Công trường", "现场", "สถานที่", "Lokasi", "ទីតាំង", "Joy", "Газар", "स्थल"],
+    "col.time": ["출근~퇴근", "In~Out", "Vào~Ra", "上班~下班", "เข้า~ออก", "Masuk~Pulang", "ចូល~ចេញ", "Kirish~Chiqish", "Ирсэн~Явсан", "आएको~गएको"],
+    "col.status": ["상태", "Status", "Trạng thái", "状态", "สถานะ", "Status", "ស្ថានភាព", "Holat", "Төлөв", "स्थिति"],
+    "col.pay": ["일당", "Pay", "Lương", "日薪", "ค่าแรง", "Upah", "ប្រាក់ឈ្នួល", "Ish haqi", "Хөлс", "ज्याला"],
+    "daily.count": ["총 {n}명", "{n} people", "{n} người", "共 {n}人", "{n} คน", "{n} orang", "{n} នាក់", "{n} kishi", "{n} хүн", "{n} जना"],
+    "camps.new_camp": ["새 캠프 생성", "Create a new camp", "Tạo camp mới", "创建新营地", "สร้างแคมป์ใหม่", "Buat camp baru", "បង្កើតជំរុំថ្មី", "Yangi lager", "Шинэ бааз", "नयाँ क्याम्प"],
+    "camps.new_camp_sub": ["일자별 캠프와 일일 QR을 만듭니다", "Make a daily camp and its QR code", "Tạo camp theo ngày và mã QR", "创建每日营地和日报二维码", "สร้างแคมป์รายวันและ QR", "Buat camp harian dan QR", "បង្កើតជំរុំ និង QR", "Kunlik lager va QR yaratadi", "Өдрийн бааз, QR үүсгэнэ", "दैनिक क्याम्प र QR बनाउँछ"],
+    "btn.back_camps": ["← 캠프 현황으로", "← Back to camps", "← Về danh sách camp", "← 返回营地现况", "← กลับหน้าแคมป์", "← Kembali ke camp", "← ត្រឡប់ទៅជំរុំ", "← Lagerlarga qaytish", "← Бааз руу буцах", "← क्याम्पमा फर्क"],
     "home.profile_now": ["현재: {v}", "Now: {v}", "Hiện tại: {v}", "当前：{v}", "ปัจจุบัน: {v}", "Saat ini: {v}", "បច្ចុប្បន្ន៖ {v}", "Hozir: {v}", "Одоо: {v}", "हाल: {v}"],
     // ── 관리자 탭 ──
     "tab.camps": ["📁 캠프 현황", "📁 Camps", "📁 Danh sách camp", "📁 营地现况", "📁 แคมป์", "📁 Camp", "📁 ជំរុំ", "📁 Lagerlar", "📁 Баазууд", "📁 क्याम्प"],
@@ -2267,7 +2336,7 @@
       const admin = document.getElementById("screenAdmin");
       const worker = document.getElementById("screenWorker");
       const home = document.getElementById("screenHome");
-      if (admin && admin.style.display === "block") { renderWorkspaces(); renderAdminStats(); renderAdminPaySummary(); }
+      if (admin && admin.style.display === "block") { renderWorkspaces(); if ((document.getElementById("adminPanelDaily") || {}).style.display === "block") renderDailyAttendance(); renderAdminStats(); renderAdminPaySummary(); }
       if (worker && worker.style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
       if (home && home.style.display === "block") renderHomeCharacter();
     } catch (e) { console.warn(e); }
@@ -2778,8 +2847,9 @@
 
   function switchAdminTab(tab) {
     const map = {
-      create: ["adminPanelCreate", "adminMenuCreate"],
+      create: ["adminPanelCreate", null],
       list: ["adminPanelList", "adminMenuList"],
+      daily: ["adminPanelDaily", "adminMenuDaily"],
       stats: ["adminPanelStats", "adminMenuStats"],
       pay: ["adminPanelPay", "adminMenuPay"]
     };
@@ -2791,6 +2861,7 @@
       if (b) b.className = "seg-btn" + (k === tab ? " active-admin" : "");
     });
     if (tab === "list") renderWorkspaces();
+    if (tab === "daily") renderDailyAttendance();
     if (tab === "stats") renderAdminStats();
     if (tab === "pay") renderAdminPaySummary();
   }
@@ -3288,40 +3359,146 @@
     return { in: inKeys.size, done, wait, active: inKeys.size - done };
   }
 
-  // 📋 일일 출근현황 — 오늘 전체 + 현장별 (관리자 첫 화면 최상단)
-  function renderCampDailySummary() {
-    const box = document.getElementById("campDailySummary");
-    if (!box) return;
-    const today = todayStr();
-    const todays = getWorkspaces().filter(w => w.date === today);
-    let inN = 0, doneN = 0, waitN = 0;
-    const rows = todays.map(w => {
-      const c = campCounts(w);
-      inN += c.in; doneN += c.done; waitN += c.wait;
-      return { w, c };
+  // 📋 일일 출근현황 — 날짜·현장별 출근 리스트 (No · 성함 · 나이 · 국적 · 특수직 …)
+  let dailyDate = todayStr();
+  let dailyCampFilter = "ALL";
+  function dailyDateValue() {
+    const el = document.getElementById("dailyDate");
+    return (el && el.value) || dailyDate || todayStr();
+  }
+  function onDailyDateChange() { dailyDate = dailyDateValue(); renderDailyAttendance(); }
+  function onDailyCampChange() {
+    dailyCampFilter = (document.getElementById("dailyCampFilter") || {}).value || "ALL";
+    renderDailyAttendance();
+  }
+
+  // 선택한 날짜·현장의 출근 인원 행 (출근 기록 + 사전등록 대기)
+  function dailyRows(dateStr, campName) {
+    const wsList = getWorkspaces().filter(w => w.date === dateStr && (campName === "ALL" || w.name === campName));
+    const logs = getLogs().filter(l => l.date === dateStr && (campName === "ALL" || l.wsName === campName));
+    const rows = [];
+    const seen = new Set();
+    const keyOf = l => dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""));
+    const push = (o) => rows.push(o);
+
+    wsList.forEach(w => {
+      const wLogs = logs.filter(l => (l.wsId && l.wsId === w.id) || (!l.wsId && l.wsName === w.name));
+      const outMap = {};
+      wLogs.filter(l => l.mode === "퇴근").forEach(l => {
+        const k = keyOf(l);
+        if (!outMap[k] || String(l.time || "") > String(outMap[k])) outMap[k] = l.time || "";
+      });
+      wLogs.filter(l => l.mode === "출근").forEach(l => {
+        const k = keyOf(l);
+        if (seen.has(w.id + "|" + k)) return;
+        seen.add(w.id + "|" + k);
+        push({ camp: w.name, name: l.userName || l.name || "-", age: ageBandOf(l),
+               nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
+               inAt: l.time || "", outAt: outMap[k] || "", pay: Number(l.pay || l.dailyPay || 0),
+               status: outMap[k] ? "done" : "in", sortKey: l.time || "" });
+      });
+      getPreRegs().filter(r => r.wsId === w.id).forEach(r => {
+        const k = keyOf(r);
+        if (seen.has(w.id + "|" + k)) return;
+        seen.add(w.id + "|" + k);
+        push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOf(r),
+               nat: natLabelForRecord(r) || "-", job: r.workerType || "일반직", pin: false,
+               inAt: "", outAt: "", pay: 0, status: "wait", sortKey: "99:99" });
+      });
     });
+    // 캠프 목록에 없는 기록도 빠뜨리지 않는다 (지난 기록·이름이 바뀐 캠프)
+    const wsIds = new Set(wsList.map(w => w.id));
+    logs.filter(l => l.mode === "출근" && !wsIds.has(l.wsId)).forEach(l => {
+      const k = keyOf(l);
+      if (seen.has((l.wsId || l.wsName) + "|" + k)) return;
+      seen.add((l.wsId || l.wsName) + "|" + k);
+      push({ camp: l.wsName || "-", name: l.userName || l.name || "-", age: ageBandOf(l),
+             nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
+             inAt: l.time || "", outAt: "", pay: Number(l.pay || l.dailyPay || 0), status: "in", sortKey: l.time || "" });
+    });
+    rows.sort((a, b) => String(a.camp).localeCompare(String(b.camp)) || String(a.sortKey).localeCompare(String(b.sortKey)));
+    return rows;
+  }
+
+  function renderDailyAttendance() {
+    const box = document.getElementById("dailyListBox");
+    const sumBox = document.getElementById("campDailySummary");
+    if (!box) return;
+    const dateEl = document.getElementById("dailyDate");
+    if (dateEl && !dateEl.value) dateEl.value = dailyDateValue();
+    // 현장 필터 옵션
+    const sel = document.getElementById("dailyCampFilter");
+    if (sel) {
+      const names = [...new Set([...getWorkspaces().map(w => w.name), ...getLogs().map(l => l.wsName)].filter(Boolean))];
+      const prev = dailyCampFilter;
+      sel.innerHTML = `<option value="ALL">${t("daily.all")}</option>` + names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (prev !== "ALL" && names.includes(prev)) sel.value = prev; else { sel.value = "ALL"; dailyCampFilter = "ALL"; }
+    }
+    const dateStr = dailyDateValue();
+    const rows = dailyRows(dateStr, dailyCampFilter);
+    const inN = rows.filter(r => r.status !== "wait").length;
+    const doneN = rows.filter(r => r.status === "done").length;
+    const waitN = rows.filter(r => r.status === "wait").length;
     const activeN = inN - doneN;
-    const wd = (() => { try { return new Date(today + "T00:00:00").toLocaleDateString(localeOfLang(), { weekday: "short" }); } catch (e) { return ""; } })();
+    const wd = (() => { try { return new Date(dateStr + "T00:00:00").toLocaleDateString(localeOfLang(), { weekday: "short" }); } catch (e) { return ""; } })();
+
+    if (sumBox) {
+      sumBox.innerHTML = `
+        <div class="camp-daily">
+          <div class="camp-daily-top">
+            <strong>${t("camps.daily")}</strong>
+            <span>${escapeHtml(dateStr)}${wd ? " (" + escapeHtml(wd) + ")" : ""} · ${t("daily.count", { n: rows.length })}</span>
+          </div>
+          <div class="camp-daily-nums">
+            <div class="cdn in"><b>${activeN}</b><span>${t("camps.in_now")}</span></div>
+            <div class="cdn done"><b>${doneN}</b><span>${t("camps.done")}</span></div>
+            <div class="cdn wait"><b>${waitN}</b><span>${t("camps.waiting")}</span></div>
+            <div class="cdn all"><b>${inN}</b><span>${t("camps.in_today")}</span></div>
+          </div>
+        </div>`;
+    }
+
+    if (!rows.length) {
+      box.innerHTML = `<div class="empty" style="padding:14px;text-align:center;">${t("daily.empty")}</div>`;
+      return;
+    }
+    const badge = r => r.status === "done" ? `<span class="cp-badge cp-done">${t("status.done")}</span>`
+      : r.status === "in" ? `<span class="cp-badge cp-in">${t("status.in")}</span>`
+      : `<span class="cp-badge cp-wait">${t("status.wait")}</span>`;
     box.innerHTML = `
-      <div class="camp-daily">
-        <div class="camp-daily-top">
-          <strong>${t("camps.daily")}</strong>
-          <span>${escapeHtml(today)}${wd ? " (" + escapeHtml(wd) + ")" : ""}</span>
+      <div class="daily-list">
+        <div class="daily-list-head">
+          <span>${t("col.no")}</span><span>${t("col.name")} · ${t("col.age")} · ${t("col.nat")} · ${t("col.job")}</span><span>${t("col.status")}</span>
         </div>
-        <div class="camp-daily-nums">
-          <div class="cdn in"><b>${activeN}</b><span>${t("camps.in_now")}</span></div>
-          <div class="cdn done"><b>${doneN}</b><span>${t("camps.done")}</span></div>
-          <div class="cdn wait"><b>${waitN}</b><span>${t("camps.waiting")}</span></div>
-          <div class="cdn all"><b>${inN}</b><span>${t("camps.in_today")}</span></div>
-        </div>
-        ${rows.length
-          ? `<div class="camp-daily-camps">${rows.map(r => `
-              <div class="camp-daily-row">
-                <span class="cdr-name">${escapeHtml(r.w.name)}</span>
-                <span class="cdr-nums">${t("camps.row", { a: r.c.in, b: r.c.done, c: r.c.wait })}</span>
-              </div>`).join("")}</div>`
-          : `<div class="camp-daily-camps"><div class="camp-live-empty" style="background:var(--card);border-radius:9px;padding:7px 9px;">${t("camps.no_camp", { d: escapeHtml(today) })}</div></div>`}
+        ${rows.map((r, i) => `
+        <div class="daily-row">
+          <div class="dr-no">${i + 1}</div>
+          <div class="dr-main">
+            <div class="dr-top">
+              <b>${escapeHtml(r.name)}</b>
+              <span class="dr-meta">${escapeHtml(r.age || "-")} · ${escapeHtml(r.nat)} · ${escapeHtml(tJob(r.job))}${r.pin ? " 🔒" : ""}</span>
+            </div>
+            <div class="dr-sub">${escapeHtml(r.camp)} · ${escapeHtml(r.inAt || "-")}${r.outAt ? " ~ " + escapeHtml(r.outAt) : ""}${r.pay ? " · " + r.pay.toLocaleString() + (getLang() === "ko" ? "원" : " KRW") : ""}</div>
+          </div>
+          <div class="dr-badge">${badge(r)}</div>
+        </div>`).join("")}
       </div>`;
+  }
+
+  async function refreshDailyList() {
+    const btn = document.getElementById("dailyRefreshBtn");
+    if (btn) { btn.disabled = true; btn.textContent = t("btn.refresh"); }
+    let ok = true;
+    try {
+      if (dbOn()) await syncAll("daily-refresh");
+      renderDailyAttendance();
+    } catch (e) {
+      ok = false; console.warn(e);
+      showToast(String(e.message || e), "err");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = t("btn.refresh"); }
+    }
+    if (ok) showToast(dbOn() ? t("camps.refreshed") : t("camps.refreshed_local"));
   }
 
   // 📁 캠프 현황 · 현장별 하루 실시간 출근 인원 (출근 중 / 퇴근 완료 / 대기)
@@ -3407,7 +3584,6 @@
     const list = getWorkspaces();
     const el = document.getElementById("wsList");
     stampCampList();
-    renderCampDailySummary();
     if (!list.length) {
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">생성된 워크스페이스가 없습니다.</p>';
       return;
