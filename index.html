@@ -15,6 +15,7 @@
 <script src="qrcode-gen.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="window.__xlsxFail=true"></script>
 <script src="jsQR.min.js"></script>
+<script src="html2canvas.min.js?v=139"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -151,6 +152,32 @@
     cursor: pointer;
     white-space: nowrap;
   }
+  /* v1.3.9 — 모든 화면 공통 저장 버튼 (헤더 오른쪽 고정 자리) */
+  .hero-btns .save-btn {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: transparent;
+    font-weight: 900;
+    box-shadow: 0 4px 10px var(--accent-shadow);
+  }
+  .hero-btns .save-btn:active { transform: scale(0.97); }
+  .hero-btns .save-btn[disabled] { opacity: 0.6; }
+  .hero h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 430px) {
+    /* 폰 360px 폭: 헤더는 [저장][설정]만 남기고 로그아웃은 설정 화면 안에서 (중복 제거) */
+    .hero-btns #logoutBtn { display: none !important; }
+    .hero { padding: 14px 14px; }
+    .hero-btns .logout-btn { padding: 6px 9px; font-size: 11.5px; }
+  }
+  /* 테마 카드 설명 (v1.3.9 다국어) */
+  .theme-desc { display: block; font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  /* 아바타(케릭터) 이미지를 눌러도 등급 안내가 열린다 */
+  .home-hero-img { cursor: pointer; }
+  .tier-guide.flash { animation: tierFlash 1.1s ease; border-radius: 10px; }
+  @keyframes tierFlash {
+    0% { background: rgba(251,191,36,0.35); }
+    100% { background: transparent; }
+  }
 
   .card {
     background: #fff;
@@ -183,7 +210,11 @@
   .seg-btn.active-worker { background: #fff; color: #059669; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
   .seg-btn.active-admin { background: #fff; color: #1d4ed8; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
   /* 관리자 4탭: 📁 캠프 현황 · ➕ 생성 · 📊 데이터 누적 · 💰 일당 정산 */
-  .admin-tabs { grid-template-columns: 1fr 1.25fr 1fr 1fr; }
+  .admin-tabs { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-tabs .seg-btn { flex: 1 0 auto; font-size: 10.5px !important; padding: 9px 6px !important; white-space: nowrap; }
+  .role-hint { font-size: 11.5px; color: var(--muted); text-align: center; margin: 8px 2px 0; line-height: 1.5; font-weight: 600; }
+  .ws-date { font-size: 11.5px; }
 
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #475569; }
@@ -790,7 +821,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.8</div>
+    <div class="intro-ver">v1.3.9</div>
   </div>
 </div>
 
@@ -798,14 +829,9 @@
 <div id="appShell" class="app-shell" style="display:none;">
   <div class="hero">
     <div class="hero-top">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-        <img src="icon.png" alt="출근왕" style="width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,0.28);flex-shrink:0;">
-        <div style="min-width:0;">
-          <h1>출근왕</h1>
-          <p id="userBanner">휴대폰 인증으로 간편 시작</p>
-        </div>
-      </div>
+      <h1 id="heroTitle">출근왕</h1>
       <div class="hero-btns">
+        <button class="logout-btn save-btn" id="saveInfoBtn" onclick="saveCurrentInfo()" data-i18n="btn.save_info">💾 저장</button>
         <button class="logout-btn" id="settingsBtn" onclick="openSettings()" data-i18n="btn.settings">⚙ 설정</button>
         <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()" data-i18n="btn.logout">로그아웃</button>
       </div>
@@ -814,7 +840,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.8 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.9 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -944,7 +970,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.8
+      👑 출근왕 v1.3.9
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1006,11 +1032,12 @@
     <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
-        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=135" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('home')" role="button" tabindex="0" title="아바타 선택" alt="내 출근왕 캐릭터">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
             <span id="homeCharRank" style="display:inline-flex;align-items:center;"></span>
+            <span class="skin-tag" id="homeCharSkinTag" style="display:none;"></span>
           </div>
           <div class="home-hero-title" id="homeCharTitle"></div>
           <div class="lv-bar-bg"><div class="lv-bar-fill" id="homeCharFill" style="width:0%;"></div></div>
@@ -1021,7 +1048,6 @@
       <details class="tier-guide">
         <summary data-i18n="home.tier_guide">📖 등급 안내 · 이미지 선택</summary>
         <div class="tier-grid" id="homeTierGrid"></div>
-        <div class="tier-guide-note" data-i18n="home.tier_note">해금된 등급 이미지를 누르면 캐릭터가 바뀝니다.</div>
         <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
       </details>
     </div>
@@ -1029,16 +1055,16 @@
     <div class="role-stack">
       <button class="role-big-btn role-admin" onclick="enterAdmin()">
         <div>
-          <h3><span data-i18n="home.admin_title">🏢 관리자용</span> <span id="adminLockTag" style="font-size:12px;opacity:0.75;">(사업자 전용)</span></h3>
-          <p data-i18n="home.admin_desc">일자별 캠프 · 일일 QR + GPS 반경 설정</p>
+          <h3 data-i18n="home.admin_title">관리자용</h3>
+          <p data-i18n="home.admin_desc">캠프 관리 · QR 및 GPS 설정</p>
         </div>
         <span class="role-icon">〉</span>
       </button>
 
       <button class="role-big-btn role-worker" onclick="openRole('worker')">
         <div>
-          <h3 data-i18n="home.worker_title">📷 근무자용</h3>
-          <p data-i18n="home.worker_desc">카메라로 QR 찍고 GPS 확인 후 자동 출퇴근</p>
+          <h3 data-i18n="home.worker_title">근무자용</h3>
+          <p data-i18n="home.worker_desc">QR 촬영 · GPS 인증 · 출퇴근</p>
         </div>
         <span class="role-icon">〉</span>
       </button>
@@ -1057,8 +1083,6 @@
     </div>
 
     <div id="adminPanelCreate" class="card" style="margin-bottom:12px;display:none;">
-      <button type="button" class="btn btn-outline" style="margin-bottom:10px;padding:10px;" onclick="switchAdminTab('list')" data-i18n="btn.back_camps">← 캠프 현황으로</button>
-      <h2 data-i18n="create.title">📅 일자별 캠프 생성</h2>
       <div class="field">
         <label for="wsDate" data-i18n="create.date">날짜</label>
         <input id="wsDate" type="date">
@@ -1153,8 +1177,7 @@
     </div>
 
     <div id="adminPanelList" class="card" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="camps.title">📁 캠프 현황</h2>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;">
         <button type="button" id="campRefreshBtn" onclick="refreshCampList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
       </div>
       <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5;"><span data-i18n="camps.per_camp">현장별 실시간 출근 인원</span><span id="campListStamp"></span></div>
@@ -1169,8 +1192,7 @@
     </div>
 
     <div id="adminPanelDaily" class="card" style="margin-bottom:12px;display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;" data-i18n="daily.title">📋 일일 출근현황</h2>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:10px;">
         <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -1188,8 +1210,7 @@
     </div>
 
     <div id="adminPanelStats" class="card" style="margin-bottom:12px;display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;" data-i18n="stats.title">📊 베이스캠프 데이터 누적</h2>
+      <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:10px;">
         <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
       </div>
       <div id="adminStatsSummary" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;"></div>
@@ -1218,8 +1239,7 @@
     </div>
 
     <div id="adminPanelPay" class="card" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;" data-i18n="pay.title">💰 사업장별 정산 계산기</h2>
+      <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:10px;">
         <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
       </div>
       <div class="field" style="margin-bottom:10px;">
@@ -1241,11 +1261,12 @@
       <h2 data-i18n="home.my_char">👑 내 출근왕 캐릭터 성장</h2>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
-          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=135" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('w')" role="button" tabindex="0" title="아바타 선택" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
               <span id="wCharRank" style="display:inline-flex;align-items:center;"></span>
+              <span class="skin-tag" id="wCharSkinTag" style="display:none;"></span>
             </div>
             <div class="home-hero-title" id="wCharTitle"></div>
             <div class="lv-bar-bg"><div class="lv-bar-fill" id="wCharFill" style="width:0%;"></div></div>
@@ -1256,8 +1277,7 @@
         <details class="tier-guide">
           <summary>📖 등급 안내 · 이미지 선택</summary>
           <div class="tier-grid" id="wTierGrid"></div>
-          <div class="tier-guide-note" data-i18n="home.tier_note">해금된 등급 이미지를 누르면 캐릭터가 바뀝니다.</div>
-          <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
+            <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
         </details>
         <button id="cert99Btn" class="btn-sm" style="display:none;margin-top:10px;background:#fbbf24;color:#0f172a;width:100%;" onclick="openCert99()">🏆 Lv.99 출근왕 인증서 보기</button>
       </div>
@@ -1283,7 +1303,7 @@
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <h2 data-i18n="worker.prereg">📅 초대받은 현장 출근대기 등록</h2>
+      <h2 data-i18n="worker.prereg">📅 현장 출근 등록</h2>
       <div id="preRegList"></div>
     </div>
 
@@ -1303,7 +1323,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.8 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.9 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1313,7 +1333,7 @@
     <h2 style="font-size:22px;color:#fbbf24;margin:6px 0;">🏆 전설의 Lv.99 출근왕</h2>
     <div id="certAvatar" style="margin:12px auto;width:110px;height:110px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.1);border-radius:24px;border:2px solid #fbbf24;"></div>
     <p id="certInfo" style="font-size:14px;line-height:1.6;margin-bottom:14px;color:#e2e8f0;"></p>
-    <button class="btn-intro-primary" style="margin-bottom:8px;" onclick="copyCertText()">자랑 문구 복사하기</button>
+    <button class="btn-intro-primary" style="margin-bottom:8px;" id="shareScreenBtn" onclick="shareThisScreen()" data-i18n="share.screen">📤 이 화면 공유하기</button>
     <button class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.3);" onclick="document.getElementById('certModal').classList.remove('open')">닫기</button>
   </div>
 </div>
@@ -1404,12 +1424,11 @@
     "home.max": ["🏆 MAX 달성! {tier}", "🏆 MAX reached! {tier}", "🏆 Đạt MAX! {tier}", "🏆 已达MAX！{tier}", "🏆 ถึง MAX! {tier}", "🏆 MAX tercapai! {tier}", "🏆 ដល់ MAX! {tier}", "🏆 MAX ga erishdi! {tier}", "🏆 MAX хүрлээ! {tier}", "🏆 MAX पुग्यो! {tier}"],
     "home.earned": ["누적 {won} · {tier}단계", "Total {won} · Tier {tier}", "Tổng {won} · Bậc {tier}", "累计 {won} · {tier}级", "รวม {won} · ขั้น {tier}", "Total {won} · Tingkat {tier}", "សរុប {won} · ថ្នាក់ {tier}", "Jami {won} · Bosqich {tier}", "Нийт {won} · {tier} шат", "कुल {won} · चरण {tier}"],
     "home.tier_guide": ["📖 등급 안내 · 이미지 선택", "📖 Tiers · Choose image", "📖 Cấp bậc · Chọn ảnh", "📖 等级说明 · 选择形象", "📖 ขั้นระดับ · เลือกรูป", "📖 Tingkat · Pilih gambar", "📖 ថ្នាក់ · ជ្រើសរូប", "📖 Bosqich · Rasm tanlash", "📖 Шат · Зураг сонгох", "📖 स्तर · तस्बिर छनोट"],
-    "home.tier_note": ["해금된 등급(내 등급 이하) 이미지를 누르면 캐릭터가 바뀝니다. 등급·레벨은 그대로, 이미지만 바뀌어요.", "Tap an unlocked tier to change the look. Tier and level stay the same.", "Nhấn cấp đã mở để đổi hình. Cấp và cấp độ giữ nguyên.", "点击已解锁等级可换形象，等级不变。", "แตะขั้นที่ปลดล็อกเพื่อเปลี่ยนรูป ระดับคงเดิม", "Ketuk tingkat terbuka untuk ganti gambar. Tingkat tetap sama.", "ចុចថ្នាក់ដែលបានបើក ដើម្បីប្តូររូប ថ្នាក់នៅដូចដើម", "Ochilgan bosqichni bosing, daraja oʻzgarmaydi.", "Нээлттэй шатыг дарж зураг солино, түвшин хэвээр.", "खुलेको स्तर थिच्नुहोस्, स्तर उही रहन्छ"],
     "home.reset_img": ["🎨 이미지 자동(현재 등급)으로 되돌리기", "🎨 Reset to current tier image", "🎨 Trả về ảnh theo cấp hiện tại", "🎨 恢复当前等级形象", "🎨 กลับไปรูปตามระดับปัจจุบัน", "🎨 Kembali ke gambar tingkat ini", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន", "🎨 Joriy daraja rasmiga qaytish", "🎨 Одоогийн шатын зурагт буцаах", "🎨 हालको स्तरको तस्बिरमा फर्क"],
-    "home.admin_title": ["🏢 관리자용", "🏢 For business", "🏢 Dành cho doanh nghiệp", "🏢 管理者用", "🏢 สำหรับผู้ประกอบการ", "🏢 Untuk pengusaha", "🏢 សម្រាប់អាជីវករ", "🏢 Tadbirkor uchun", "🏢 Бизнес эрхлэгчид", "🏢 व्यवसायीका लागि"],
-    "home.admin_desc": ["일자별 캠프 · 일일 QR + GPS 반경 설정", "Daily camps · QR codes + GPS radius", "Camp theo ngày · QR + bán kính GPS", "每日营地 · 二维码 + GPS范围", "แคมป์รายวัน · QR + รัศมี GPS", "Camp harian · QR + radius GPS", "ជំរុំប្រចាំថ្ងៃ · QR + កាំ GPS", "Kunlik lager · QR + GPS radius", "Өдрийн бааз · QR + GPS радиус", "दैनिक क्याम्प · QR + GPS दायरा"],
-    "home.worker_title": ["📷 근무자용", "📷 For workers", "📷 Dành cho lao động", "📷 工人用", "📷 สำหรับพนักงาน", "📷 Untuk pekerja", "📷 សម្រាប់កម្មករ", "📷 Ishchilar uchun", "📷 Ажилчдад", "📷 कामदारका लागि"],
-    "home.worker_desc": ["카메라로 QR 찍고 GPS 확인 후 자동 출퇴근", "Scan the QR with camera, GPS check, auto check-in", "Quét QR bằng camera, kiểm tra GPS, tự động chấm công", "扫描二维码并确认GPS后自动打卡", "สแกน QR ด้วยกล้อง ตรวจ GPS แล้วลงเวลา อัตโนมัติ", "Pindai QR dengan kamera, cek GPS, absen otomatis", "ស្កេន QR ដោយកាមេរ៉ា ពិនិត្យ GPS ចុះឈ្មោះស្វ័យប្រវត្តិ", "Kamera bilan QR skanerlang, GPS tekshiriladi, avtomatik qayd", "Камераар QR уншиж, GPS шалгаад автоматаар бүртгэнэ", "क्यामेराले QR स्क्यान गरी GPS जाँचेर स्वतः हाजिरी"],
+    "home.admin_title": ["관리자용", "For business", "Dành cho doanh nghiệp", "管理者用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
+    "home.admin_desc": ["캠프 관리 · QR 및 GPS 설정", "Camps · QR & GPS settings", "Quản lý camp · Cài đặt QR & GPS", "营地管理 · QR与GPS设置", "จัดการแคมป์ · ตั้งค่า QR และ GPS", "Kelola camp · Pengaturan QR & GPS", "គ្រប់គ្រងជំរុំ · ការកំណត់ QR និង GPS", "Lager · QR va GPS sozlamalari", "Бааз · QR болон GPS тохиргоо", "क्याम्प · QR र GPS सेटिङ"],
+    "home.worker_title": ["근무자용", "For workers", "Dành cho lao động", "工人用", "สำหรับพนักงาน", "Untuk pekerja", "សម្រាប់កម្មករ", "Ishchilar uchun", "Ажилчдад", "कामदारका लागि"],
+    "home.worker_desc": ["QR 촬영 · GPS 인증 · 출퇴근", "Scan QR · GPS verify · Check in/out", "Chụp QR · Xác minh GPS · Chấm công", "拍摄QR · GPS认证 · 上下班", "ถ่าย QR · ยืนยัน GPS · เข้า-ออกงาน", "Foto QR · Verifikasi GPS · Absen", "ថត QR · ផ្ទៀងផ្ទាត់ GPS · ចុះវត្តមាន", "QR · GPS tasdiq · Davomat", "QR · GPS баталгаажуулалт · Ирц", "QR · GPS प्रमाणीकरण · उपस्थिति"],
     "tab.daily": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.title": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.date": ["날짜", "Date", "Ngày", "日期", "วันที่", "Tanggal", "កាលបរិច្ឆេទ", "Sana", "Огноо", "मिति"],
@@ -1450,7 +1469,7 @@
     "camps.per_camp": ["현장별 실시간 출근 인원", "Live attendance by camp", "Chấm công theo từng camp", "各营地实时出勤人员", "พนักงานเข้างานแยกตามแคมป์", "Absensi per camp", "វត្តមានតាមជំរុំ", "Lager boʻyicha davomat", "Бааз тус бүрийн ирц", "क्याम्प अनुसार हाजिरी"],
     "camps.refreshed": ["🔄 최신 출근 현황으로 갱신했어요.", "🔄 Refreshed with the latest attendance.", "🔄 Đã cập nhật chấm công mới nhất.", "🔄 已更新最新出勤情况。", "🔄 อัปเดตข้อมูลล่าสุดแล้ว", "🔄 Diperbarui dengan data terbaru.", "🔄 បានធ្វើបច្ចុប្បន្នភាព", "🔄 Eng soʻnggi holat yangilandi.", "🔄 Хамгийн сүүлийн ирцээр шинэчлэв.", "🔄 पछिल्लो हाजिरी अद्यावधिक भयो"],
     "camps.refreshed_local": ["이 기기 기록 기준으로 갱신했어요.", "Refreshed from this device's records.", "Đã làm mới theo dữ liệu máy này.", "已按本机记录刷新。", "รีเฟรชจากข้อมูลเครื่องนี้", "Diperbarui dari data perangkat ini.", "ធ្វើបច្ចុប្បន្នភាពពីឧបករណ៍នេះ", "Bu qurilma yozuvlari yangilandi.", "Энэ төхөөрөмжийн бүртгэлээр шинэчлэв.", "यो यन्त्रको अभिलेखबाट अद्यावधिक"],
-    "camps.reg_wait": ["👥 출근대기 {n}명: {names}", "👥 Waiting {n}: {names}", "👥 Chờ {n}: {names}", "👥 待上班 {n}人: {names}", "👥 รอ {n} คน: {names}", "👥 Menunggu {n}: {names}", "👥 រង់ចាំ {n}៖ {names}", "👥 Kutmoqda {n}: {names}", "👥 Хүлээж {n}: {names}", "👥 पर्खाइ {n}: {names}"],
+    "camps.reg_wait": ["👥 출근 등록 {n}명: {names}", "👥 Registered {n}: {names}", "👥 Đã đăng ký {n}: {names}", "👥 已登记 {n}人: {names}", "👥 ลงทะเบียน {n} คน: {names}", "👥 Terdaftar {n}: {names}", "👥 បានចុះឈ្មោះ {n}៖ {names}", "👥 Roʻyxatda {n}: {names}", "👥 Бүртгэлтэй {n}: {names}", "👥 दर्ता {n}: {names}"],
     "camps.none": ["없음", "none", "không có", "无", "ไม่มี", "tidak ada", "គ្មាន", "yoʻq", "байхгүй", "छैन"],
     "camps.row": ["출근 {a} · 퇴근 {b} · 대기 {c}", "In {a} · Out {b} · Wait {c}", "Vào {a} · Ra {b} · Chờ {c}", "出勤 {a} · 下班 {b} · 等待 {c}", "เข้า {a} · ออก {b} · รอ {c}", "Masuk {a} · Pulang {b} · Tunggu {c}", "ចូល {a} · ចេញ {b} · រង់ចាំ {c}", "Kirdi {a} · Chiqdi {b} · Kutmoqda {c}", "Ирсэн {a} · Явсан {b} · Хүлээж {c}", "आएको {a} · गएको {b} · पर्खाइ {c}"],
     "stats.title": ["📊 베이스캠프 데이터 누적", "📊 Accumulated records", "📊 Dữ liệu tích lũy", "📊 累计数据", "📊 ข้อมูลสะสม", "📊 Data terakumulasi", "📊 ទិន្នន័យប្រមូល", "📊 Jamlangan maʼlumot", "📊 Хуримтлагдсан өгөгдөл", "📊 संचित तथ्याङ्क"],
@@ -1488,7 +1507,18 @@
     "worker.scan_title": ["📷 QR 카메라 출퇴근", "📷 QR check-in", "📷 Chấm công bằng QR", "📷 扫码打卡", "📷 ลงเวลาด้วย QR", "📷 Absen dengan QR", "📷 ចុះឈ្មោះដោយ QR", "📷 QR orqali qayd", "📷 QR-аар бүртгэл", "📷 QR हाजिरी"],
     "worker.scan_in": ["📷 카메라 켜고 [출근] 찍기", "📷 Camera on · Check in", "📷 Bật camera · Vào ca", "📷 开相机 · 上班", "📷 เปิดกล้อง · เข้างาน", "📷 Nyalakan kamera · Masuk", "📷 បើកកាមេរ៉ា · ចូល", "📷 Kamera · Kirish", "📷 Камер · Ирэх", "📷 क्यामेरा · आउने"],
     "worker.scan_out": ["📷 카메라 켜고 [퇴근] 찍기", "📷 Camera on · Check out", "📷 Bật camera · Tan ca", "📷 开相机 · 下班", "📷 เปิดกล้อง · เลิกงาน", "📷 Nyalakan kamera · Pulang", "📷 បើកកាមេរ៉ា · ចេញ", "📷 Kamera · Chiqish", "📷 Камер · Явах", "📷 क्यामेरा · जाने"],
-    "worker.prereg": ["📅 초대받은 현장 출근대기 등록", "📅 Register for an invited site", "📅 Đăng ký điểm được mời", "📅 受邀现场待上班登记", "📅 ลงทะเบียนสถานที่ที่ได้รับเชิญ", "📅 Daftar lokasi undangan", "📅 ចុះឈ្មោះទីតាំងដែលបានអញ្ជើញ", "📅 Taklif qilingan joyga yozilish", "📅 Уригдсан газарт бүртгүүлэх", "📅 निमन्त्रित स्थलमा दर्ता"],
+    "worker.prereg": ["📅 현장 출근 등록", "📅 Site check-in registration", "📅 Đăng ký điểm làm", "📅 现场出勤登记", "📅 ลงทะเบียนเข้างาน", "📅 Daftar masuk lokasi", "📅 ចុះឈ្មោះចូលធ្វើការ", "📅 Joyda roʻyxatdan oʻtish", "📅 Газарт ирц бүртгэх", "📅 स्थल उपस्थिति दर्ता"],
+    "btn.prereg_on": ["출근 등록", "Register", "Đăng ký", "登记出勤", "ลงทะเบียน", "Daftar", "ចុះឈ្មោះ", "Roʻyxatdan oʻtish", "Бүртгүүлэх", "दर्ता गर्नुहोस्"],
+    "btn.prereg_off": ["등록 취소", "Cancel", "Hủy đăng ký", "取消登记", "ยกเลิก", "Batal", "បោះបង់", "Bekor qilish", "Цуцлах", "रद्द गर्नुहोस्"],
+    "btn.confirm": ["확정", "Confirm", "Xác nhận", "确认", "ยืนยัน", "Konfirmasi", "បញ្ជាក់", "Tasdiqlash", "Баталгаажуулах", "पुष्टि"],
+    "status.confirmed": ["출근 확정", "Check-in confirmed", "Đã xác nhận", "出勤已确认", "ยืนยันแล้ว", "Terkonfirmasi", "បានបញ្ជាក់", "Tasdiqlangan", "Баталгаажсан", "पुष्टि भयो"],
+    "prereg.registered": ["출근 등록함", "Registered", "Đã đăng ký", "已登记出勤", "ลงทะเบียนแล้ว", "Terdaftar", "បានចុះឈ្មោះ", "Roʻyxatda", "Бүртгэлтэй", "दर्ता भयो"],
+    "prereg.done": ["출근 등록 완료!", "Registered!", "Đã đăng ký!", "登记完成！", "ลงทะเบียนแล้ว!", "Terdaftar!", "បានចុះឈ្មោះ!", "Roʻyxatdan oʻtdingiz!", "Бүртгэгдлээ!", "दर्ता भयो!"],
+    "prereg.link_copied": ["등록 링크를 복사했어요! 카톡에 붙여넣기 하세요.", "Registration link copied. Paste it in KakaoTalk.", "Đã sao chép liên kết đăng ký.", "已复制登记链接。", "คัดลอกลิงก์ลงทะเบียนแล้ว", "Tautan pendaftaran disalin.", "បានចម្លងតំណចុះឈ្មោះ។", "Roʻyxatdan oʻtish havolasi nusxalandi.", "Бүртгэлийн холбоос хуулагдлаа.", "दर्ता लिंक कपी भयो।"],
+    "prereg.link": ["등록 링크", "Registration link", "Liên kết đăng ký", "登记链接", "ลิงก์ลงทะเบียน", "Tautan pendaftaran", "តំណចុះឈ្មោះ", "Roʻyxat havolasi", "Бүртгэлийн холбоос", "दर्ता लिंक"],
+    "prereg.empty": ["사업자가 보낸 등록 링크로 들어오면 여기에 현장이 표시됩니다.", "Open the registration link from your employer and the site appears here.", "Mở liên kết đăng ký từ người sử dụng lao động.", "打开雇主发来的登记链接后，现场会显示在这里。", "เปิดลิงก์ลงทะเบียนจากนายจ้าง", "Buka tautan pendaftaran dari pemberi kerja.", "បើកតំណចុះឈ្មោះពីនិយោជក។", "Ish beruvchidan kelgan havolani oching.", "Ажил олгогчийн холбоосыг нээнэ үү.", "रोजगारदाताको लिंक खोल्नुहोस्।"],
+    "prereg.invited": ["초대받은 현장이 열렸어요! 출근 등록을 눌러주세요.", "The invited site is open. Tap Register.", "Điểm được mời đã mở. Nhấn Đăng ký.", "受邀现场已开放，请点击登记出勤。", "สถานที่ที่ได้รับเชิญเปิดแล้ว กดลงทะเบียน", "Lokasi undangan terbuka. Ketuk Daftar.", "ទីតាំងដែលបានអញ្ជើញបើកហើយ។", "Taklif qilingan joy ochildi.", "Уригдсан газар нээгдлээ.", "निमन्त्रित स्थल खुल्यो।"],
+    "prereg.canceled": ["출근 등록을 취소했어요.", "Registration cancelled.", "Đã hủy đăng ký.", "已取消登记。", "ยกเลิกการลงทะเบียนแล้ว", "Pendaftaran dibatalkan.", "បានបោះបង់ការចុះឈ្មោះ។", "Roʻyxatdan chiqdingiz.", "Бүртгэлээ цуцаллаа.", "दर्ता रद्द भयो।"],
     "worker.calc": ["🧮 이번 달 내 급여 계산기", "🧮 My pay this month", "🧮 Lương tháng này", "🧮 本月工资计算", "🧮 ค่าแรงเดือนนี้", "🧮 Gaji bulan ini", "🧮 ប្រាក់ខែនេះ", "🧮 Bu oylik ish haqi", "🧮 Энэ сарын цалин", "🧮 यो महिनाको ज्याला"],
     "worker.logs": ["📋 내 출퇴근 기록", "📋 My records", "📋 Lịch sử chấm công", "📋 我的打卡记录", "📋 ประวัติลงเวลา", "📋 Riwayat absen", "📋 ប្រវត្តិចុះឈ្មោះ", "📋 Mening yozuvlarim", "📋 Миний бүртгэл", "📋 मेरो अभिलेख"],
     "worker.est_total": ["이번 달 총 예상 급여", "Estimated pay this month", "Lương dự kiến tháng này", "本月预计工资", "ค่าแรงประมาณเดือนนี้", "Perkiraan gaji bulan ini", "ប្រាក់ខែប៉ាន់ស្មាន", "Bu oy taxminiy ish haqi", "Энэ сарын тооцоолсон цалин", "यो महिनाको अनुमानित ज्याला"],
@@ -1523,6 +1553,36 @@
     "tier.locked": ["🔒 {v}부터", "🔒 from {v}", "🔒 từ {v}", "🔒 {v}起", "🔒 ตั้งแต่ {v}", "🔒 dari {v}", "🔒 ពី {v}", "🔒 {v} dan", "🔒 {v}-с", "🔒 {v} देखि"],
     "tier.tap_apply": ["눌러서 적용", "Tap to apply", "Nhấn để áp dụng", "点击应用", "แตะเพื่อใช้", "Ketuk untuk pakai", "ចុចដើម្បីប្រើ", "Bosib qoʻllash", "Дарж хэрэглэх", "थिचेर लगाउनुहोस्"],
     "tier.applied": ["✅ 적용 중", "✅ Applied", "✅ Đang dùng", "✅ 使用中", "✅ ใช้งานอยู่", "✅ Dipakai", "✅ កំពុងប្រើ", "✅ Qoʻllanmoqda", "✅ Хэрэглэж байна", "✅ प्रयोगमा"],
+    "tier.realm_human": ["👤 인간계 · 200만 원 단위", "👤 Human realm · per 2M KRW", "👤 Cõi người · mỗi 2 triệu KRW", "👤 人间界 · 每200万韩元", "👤 มนุษย์ · ต่อ 2 ล้านวอน", "👤 Alam manusia · per 2 juta KRW", "👤 ឋានមនុស្ស · ២លានវ៉ុន", "👤 Inson olami · 2 mln von", "👤 Хүний ертөнц · 2 сая вон", "👤 मानव लोक · २० लाख वोन"],
+    "tier.realm_divine": ["✨ 신계 · 1,000만 원 단위 (누적 2,000만 원부터)", "✨ Divine realm · per 10M KRW (from 20M)", "✨ Cõi thần · mỗi 10 triệu KRW (từ 20 triệu)", "✨ 神界 · 每1,000万韩元(累计2,000万起)", "✨ เทวภูมิ · ต่อ 10 ล้านวอน (ตั้งแต่ 20 ล้าน)", "✨ Alam dewa · per 10 juta KRW (dari 20 juta)", "✨ ឋានទេវតា · ១០លានវ៉ុន (ពី ២០លាន)", "✨ Ilohiy olam · 10 mln von (20 mln dan)", "✨ Тэнгэрийн ертөнц · 10 сая вон (20 саяас)", "✨ देवलोक · १ करोड वोन (२ करोडदेखि)"],
+
+    // ── v1.3.9 · 모든 화면 저장 버튼 · 화면 공유 · 화면 이름 · 테마 설명 ──
+    "btn.save_info": ["💾 저장", "💾 Save", "💾 Lưu", "💾 保存", "💾 บันทึก", "💾 Simpan", "💾 រក្សាទុក", "💾 Saqlash", "💾 Хадгалах", "💾 सुरक्षित"],
+    "save.done": ["현재 정보가 저장되었습니다.", "Your current information has been saved.", "Thông tin hiện tại đã được lưu.", "当前信息已保存。", "บันทึกข้อมูลปัจจุบันแล้ว", "Informasi saat ini telah disimpan.", "ព័ត៌មានបច្ចុប្បន្នត្រូវបានរក្សាទុក។", "Joriy maʼlumotlar saqlandi.", "Одоогийн мэдээлэл хадгалагдлаа.", "हालको जानकारी सुरक्षित भयो।"],
+    "save.fail": ["저장하지 못했습니다. 잠시 후 다시 시도해 주세요.", "Could not save. Please try again in a moment.", "Không lưu được. Vui lòng thử lại sau.", "未能保存，请稍后重试。", "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง", "Gagal menyimpan. Coba lagi sebentar.", "រក្សាទុកមិនបានទេ។ សូមព្យាយាមម្តងទៀត។", "Saqlab boʻlmadi. Birozdan soʻng qayta urinib koʻring.", "Хадгалж чадсангүй. Хэсэг хугацааны дараа дахин оролдоно уу.", "सुरक्षित गर्न सकिएन। केही बेरपछि फेरि प्रयास गर्नुहोस्।"],
+    "share.screen": ["📤 이 화면 공유하기", "📤 Share this screen", "📤 Chia sẻ màn hình này", "📤 分享此屏幕", "📤 แชร์หน้าจอนี้", "📤 Bagikan layar ini", "📤 ចែករំលែកអេក្រង់នេះ", "📤 Bu ekranni ulashish", "📤 Энэ дэлгэцийг хуваалцах", "📤 यो स्क्रिन साझा गर्नुहोस्"],
+    "share.done": ["📤 화면을 공유했어요.", "📤 Screen shared.", "📤 Đã chia sẻ màn hình.", "📤 已分享屏幕。", "📤 แชร์หน้าจอแล้ว", "📤 Layar telah dibagikan.", "📤 បានចែករំលែកអេក្រង់។", "📤 Ekran ulashildi.", "📤 Дэлгэц хуваалцлаа.", "📤 स्क्रिन साझा भयो।"],
+    "share.saved": ["📤 화면을 이미지로 저장했어요.", "📤 Saved the screen as an image.", "📤 Đã lưu màn hình thành ảnh.", "📤 已将屏幕保存为图片。", "📤 บันทึกหน้าจอเป็นรูปภาพแล้ว", "📤 Layar disimpan sebagai gambar.", "📤 បានរក្សាទុកអេក្រង់ជារូបភាព។", "📤 Ekran rasm sifatida saqlandi.", "📤 Дэлгэцийг зураг болгон хадгаллаа.", "📤 स्क्रिनलाई तस्बिरमा सुरक्षित गरियो।"],
+    "share.fail": ["화면 공유에 실패했어요. 잠시 후 다시 시도해 주세요.", "Sharing the screen failed. Please try again.", "Chia sẻ màn hình thất bại. Vui lòng thử lại.", "分享屏幕失败，请重试。", "แชร์หน้าจอไม่สำเร็จ กรุณาลองอีกครั้ง", "Gagal membagikan layar. Coba lagi.", "ការចែករំលែកអេក្រង់បរាជ័យ។ សូមព្យាយាមម្តងទៀត។", "Ekranni ulashish amalga oshmadi. Qayta urinib koʻring.", "Дэлгэц хуваалцаж чадсангүй. Дахин оролдоно уу.", "स्क्रिन साझा गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"],
+    "home.pick_avatar": ["🎨 아바타 선택", "🎨 Choose avatar", "🎨 Chọn ảnh đại diện", "🎨 选择形象", "🎨 เลือกรูปตัวละคร", "🎨 Pilih avatar", "🎨 ជ្រើសរូបតំណាង", "🎨 Avatar tanlash", "🎨 Аватар сонгох", "🎨 अवतार छान्नुहोस्"],
+    "home.avatar_now": ["지금 이미지: {v}", "Current image: {v}", "Ảnh hiện tại: {v}", "当前形象：{v}", "รูปปัจจุบัน: {v}", "Gambar saat ini: {v}", "រូបបច្ចុប្បន្ន៖ {v}", "Hozirgi rasm: {v}", "Одоогийн зураг: {v}", "हालको तस्बिर: {v}"],
+    "title.home": ["홈 화면", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
+    "title.camps": ["캠프 현황", "Camps", "Danh sách camp", "营地现状", "แคมป์", "Daftar camp", "ជំរុំ", "Lagerlar", "Баазууд", "क्याम्पहरू"],
+    "title.daily": ["일일 출근현황", "Daily attendance", "Chấm công hôm nay", "每日出勤", "การเข้างานรายวัน", "Kehadiran harian", "វត្តមានប្រចាំថ្ងៃ", "Kunlik davomat", "Өдрийн ирц", "दैनिक उपस्थिति"],
+    "title.stats": ["데이터 누적", "Data totals", "Tổng hợp dữ liệu", "数据累计", "ข้อมูลสะสม", "Total data", "ទិន្នន័យសរុប", "Maʼlumotlar", "Өгөгдлийн нийлбэр", "तथ्याङ्क जम्मा"],
+    "title.pay": ["일당 정산", "Pay settlement", "Quyết toán ngày công", "工资结算", "สรุปค่าจ้าง", "Settlement upah", "ទូទាត់ប្រាក់ឈ្នួល", "Ish haqi hisobi", "Хөлс тооцоо", "ज्याला हिसाब"],
+    "title.create": ["새 캠프 생성", "Create a camp", "Tạo camp mới", "创建新营地", "สร้างแคมป์ใหม่", "Buat camp baru", "បង្កើតជំរុំថ្មី", "Yangi lager", "Шинэ бааз", "नयाँ क्याम्प"],
+    "title.settings": ["옵션", "Options", "Tùy chọn", "选项", "ตัวเลือก", "Opsi", "ជម្រើស", "Variantlar", "Сонголт", "विकल्प"],
+    "title.worker": ["홈 화면", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
+    "theme.blue_light.name": ["블루 라이트", "Blue Light", "Xanh sáng", "蓝色浅色", "บลูไลต์", "Biru Terang", "ខៀវភ្លឺ", "Moviy yorqin", "Цэнхэр гэрэлт", "निलो उज्यालो"],
+    "theme.blue_light.desc": ["밝은 파란색 화면", "Bright blue screen", "Màn hình xanh sáng", "明亮的蓝色界面", "หน้าจอสีฟ้าสว่าง", "Layar biru terang", "អេក្រង់ខៀវភ្លឺ", "Yorqin moviy ekran", "Гэрэлт цэнхэр дэлгэц", "उज्यालो निलो स्क्रिन"],
+    "theme.green_light.name": ["그린 라이트", "Green Light", "Xanh lá sáng", "绿色浅色", "กรีนไลต์", "Hijau Terang", "បៃតងភ្លឺ", "Yashil yorqin", "Ногоон гэрэлт", "हरियो उज्यालो"],
+    "theme.green_light.desc": ["밝은 초록색 화면", "Bright green screen", "Màn hình xanh lá sáng", "明亮的绿色界面", "หน้าจอสีเขียวสว่าง", "Layar hijau terang", "អេក្រង់បៃតងភ្លឺ", "Yorqin yashil ekran", "Гэрэлт ногоон дэлгэц", "उज्यालो हरियो स्क्रिन"],
+    "theme.blue_dark.name": ["블루 다크", "Blue Dark", "Xanh đậm", "蓝色深色", "บลู dark", "Biru Gelap", "ខៀវងងឹត", "Moviy toʻq", "Хар цэнхэр", "निलो गाढा"],
+    "theme.blue_dark.desc": ["어두운 파란색 화면", "Dark blue screen", "Màn hình xanh đậm", "深蓝色界面", "หน้าจอสีฟ้าเข้ม", "Layar biru gelap", "អេក្រង់ខៀវងងឹត", "Toʻq moviy ekran", "Бараан цэнхэр дэлгэц", "गाढा निलो स्क्रिन"],
+    "theme.green_dark.name": ["그린 다크", "Green Dark", "Xanh lá đậm", "绿色深色", "กรีน dark", "Hijau Gelap", "បៃតងងងឹត", "Yashil toʻq", "Хар ногоон", "हरियो गाढा"],
+    "theme.green_dark.desc": ["어두운 초록색 화면", "Dark green screen", "Màn hình xanh lá đậm", "深绿色界面", "หน้าจอสีเขียวเข้ม", "Layar hijau gelap", "អេក្រង់បៃតងងងឹត", "Toʻq yashil ekran", "Бараан ногоон дэлгэц", "गाढा हरियो स्क्रिन"],
+    "theme.picked": ["{v} 테마로 바꿨어요.", "Switched to {v} theme.", "Đã đổi sang giao diện {v}.", "已切换到{v}主题。", "เปลี่ยนเป็นธีม {v} แล้ว", "Beralih ke tema {v}.", "បានប្តូរទៅផ្ទាំង {v}។", "{v} mavzusiga oʻtildi.", "{v} загварт шилжлээ.", "{v} थिममा परिवर्तन भयो।"],
   };
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -1566,6 +1626,7 @@
     if (_dbOk !== null) setDbHealth(_dbOk, _dbMsg);
     const footTop = document.getElementById("appFootTop");
     if (footTop) footTop.textContent = `👑 ${t("db.ok")} · Supabase · Seoul`;
+    applyHeroTitle();
   }
   function setLang(code) {
     if (!LANG_LIST.some(l => l.code === code)) code = "ko";
@@ -1577,6 +1638,7 @@
       try { if ((document.getElementById("screenHome") || {}).style.display === "block") renderHomeCharacter(); } catch (e) {}
     } else {
       paintNatForm();
+      try { paintThemeGrid(getSettings().theme); } catch (e) { console.warn(e); }
     }
     const lbl = (LANG_LIST.find(l => l.code === code) || {}).label || code;
     showToast(`${lbl}`);
@@ -1597,11 +1659,13 @@
 
   // ===== 설정 (테마 · 간단 모드 · 진동/소리 · 출근 리마인더) v1.3.7 =====
   const THEME_LIST = [
-    { id: "blue-light", name: "블루 라이트", sw: ["#f1f4f9", "#5b7fae", "#3b5580"] },
-    { id: "green-light", name: "그린 라이트", sw: ["#f1f6f2", "#4f8a68", "#2f5741"] },
-    { id: "blue-dark", name: "블루 다크", sw: ["#0f1522", "#7aa2dc", "#22385a"] },
-    { id: "green-dark", name: "그린 다크", sw: ["#0e1613", "#78c49a", "#1d3b2b"] }
+    { id: "blue-light", themeKey: "blue_light", sw: ["#f1f4f9", "#5b7fae", "#3b5580"] },
+    { id: "green-light", themeKey: "green_light", sw: ["#f1f6f2", "#4f8a68", "#2f5741"] },
+    { id: "blue-dark", themeKey: "blue_dark", sw: ["#0f1522", "#7aa2dc", "#22385a"] },
+    { id: "green-dark", themeKey: "green_dark", sw: ["#0e1613", "#78c49a", "#1d3b2b"] }
   ];
+  function themeName(item) { return t("theme." + ((item || {}).themeKey || "blue_light") + ".name"); }
+  function themeDesc(item) { return t("theme." + ((item || {}).themeKey || "blue_light") + ".desc"); }
   const SETTINGS_KEY = "king_settings";
   const DEFAULT_SETTINGS = { theme: "blue-light", simple: false, haptic: true, reminder: false, reminderTime: "07:00" };
 
@@ -1643,16 +1707,17 @@
   function paintThemeGrid(current) {
     const box = document.getElementById("themeGrid");
     if (!box) return;
-    box.innerHTML = THEME_LIST.map(t => `
-      <button type="button" class="theme-chip${t.id === current ? " on" : ""}" onclick="pickTheme('${t.id}')" aria-pressed="${t.id === current ? "true" : "false"}">
-        <span class="theme-swatch">${t.sw.map(c => `<i style="background:${c};"></i>`).join("")}</span>
-        <span class="theme-name">${t.name}${t.id === current ? '<span class="theme-check">✓</span>' : ""}</span>
+    box.innerHTML = THEME_LIST.map(tm => `
+      <button type="button" class="theme-chip${tm.id === current ? " on" : ""}" onclick="pickTheme('${tm.id}')" aria-pressed="${tm.id === current ? "true" : "false"}">
+        <span class="theme-swatch">${tm.sw.map(c => `<i style="background:${c};"></i>`).join("")}</span>
+        <span class="theme-name">${themeName(tm)}${tm.id === current ? '<span class="theme-check">✓</span>' : ""}</span>
+        <span class="theme-desc">${themeDesc(tm)}</span>
       </button>`).join("");
   }
   function pickTheme(id) {
-    const t = THEME_LIST.find(x => x.id === id);
+    const tm = THEME_LIST.find(x => x.id === id);
     saveSettings({ theme: id });
-    showToast(`${t ? t.name : "테마"}(으)로 바꿨어요.`);
+    showToast(t("theme.picked", { v: tm ? themeName(tm) : "" }));
   }
   function toggleSetting(key) {
     const s = getSettings();
@@ -1677,6 +1742,7 @@
     hideAllScreens();
     const scr = document.getElementById("screenSettings");
     if (scr) scr.style.display = "block";
+    applyHeroTitle("title.settings");
     const foot = document.querySelector(".app-foot");
     if (foot) foot.style.display = "none";
     applySettings();
@@ -1895,7 +1961,7 @@
     const results = [];
     const targets = [
       { label: "출퇴근 기록", q: "king_attendance?worker_key=eq." + encodeURIComponent(key) },
-      { label: "사전등록 기록", q: "king_attendance?worker_phone=eq." + encodeURIComponent(dg(u.phone) || "") },
+      { label: "출근 등록 기록", q: "king_attendance?worker_phone=eq." + encodeURIComponent(dg(u.phone) || "") },
       { label: "내가 만든 현장", q: "king_workspaces?owner_key=eq." + encodeURIComponent(key) },
       { label: "계정 정보", q: "king_users?user_key=eq." + encodeURIComponent(key) }
     ];
@@ -2112,8 +2178,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.8 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.8 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.9 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.9 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2187,7 +2253,7 @@
   }
 
   async function dbSaveUser(u) {
-    if (!dbOn() || !u) return;
+    if (!dbOn() || !u) return true;
     try {
       await dbReq("king_users?on_conflict=user_key", {
         method: "POST",
@@ -2195,7 +2261,8 @@
         body: [userToRow(u)]
       });
       setDbHealth(true, "계정 저장됨");
-    } catch (e) { console.warn(e); setDbHealth(false, "계정 저장 실패"); }
+      return true;
+    } catch (e) { console.warn(e); setDbHealth(false, "계정 저장 실패"); return false; }
   }
   async function dbLoadUser(key) {
     if (!dbOn() || !key) return null;
@@ -2258,7 +2325,7 @@
     } catch (e) { console.warn(e); }
   }
 
-  // ── 출근대기 · 출퇴근 ──
+  // ── 출근 등록 · 출퇴근 ──
   async function dbSaveAttendance(row) {
     if (!dbOn() || !row) return null;
     try {
@@ -2296,7 +2363,7 @@
     if (natCache) { base.nationality = natCache.code || "KR"; base.nationalityName = natCache.name || ""; }
     if (r.check_in_time) logs.push(Object.assign({}, base, { time: r.check_in_time, mode: "출근", distText: r.dist_text || "" }, alias));
     if (r.check_out_time) logs.push(Object.assign({}, base, { time: r.check_out_time, mode: "퇴근", distText: "" }, alias));
-    if (r.status === "waiting") regs.push(Object.assign({}, base, alias));
+    if (r.status === "waiting" || r.status === "confirmed") regs.push(Object.assign({}, base, alias, { confirmed: r.status === "confirmed" }));
     return { logs, regs };
   }
 
@@ -2809,15 +2876,21 @@
     });
   }
 
+  // v1.3.9 — 상단 헤더는 화면 이름만 (아이콘·로고 없음). 저장 버튼은 오른쪽 공통 자리.
+  let heroTitleKey = "title.home";
+  function applyHeroTitle(key) {
+    if (key) heroTitleKey = key;
+    const el = document.getElementById("heroTitle");
+    if (el) el.textContent = t(heroTitleKey);
+  }
+
   function updateUserBanner() {
     const user = getUser();
     const el = document.getElementById("userBanner");
-    if (!el) return;
-    if (!user) { el.textContent = t("app.tagline"); return; }
-    const roleLabel = user.role === "admin" ? "🏢 " + t("common.member") : "👷 " + t("common.worker");
-    el.textContent = `${user.name} (${user.phone} · ${roleLabel})`;
+    if (el) el.textContent = user ? `${user.name} (${user.phone})` : t("app.tagline");
+    // 역할 표시는 헤더가 아니라 메인 화면 안쪽 보조 표시로만 (v1.3.9)
     const lock = document.getElementById("adminLockTag");
-    if (lock) lock.textContent = user.role === "admin" ? "(입장 가능)" : "(사업자 가입신청)";
+    if (lock && user) lock.textContent = user.role === "admin" ? "(입장 가능)" : "(사업자 가입신청)";
   }
 
   function initScreen() {
@@ -2838,13 +2911,15 @@
       document.getElementById("logoutBtn").style.display = "none";
       const sLogout0 = document.getElementById("settingsLogout");
       if (sLogout0) sLogout0.style.display = "none";
-      document.getElementById("userBanner").textContent = t("app.tagline");
+      { const ub = document.getElementById("userBanner"); if (ub) ub.textContent = t("app.tagline"); }
+      applyHeroTitle("title.home");
     } else {
       document.getElementById("screenHome").style.display = "block";
       document.getElementById("logoutBtn").style.display = "block";
       const sLogout = document.getElementById("settingsLogout");
       if (sLogout) sLogout.style.display = "inline-block";
       updateUserBanner();
+      applyHeroTitle("title.home");
       renderHomeCharacter();
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("boot"); }, 80);
     }
@@ -2853,6 +2928,7 @@
   function goHome() {
     hideAllScreens();
     document.getElementById("screenHome").style.display = "block";
+    applyHeroTitle("title.home");
     renderHomeCharacter();
   }
 
@@ -2912,6 +2988,7 @@
     } else {
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
+      applyHeroTitle("title.worker");
       document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
       renderPreRegsWorker();
       renderMyLogs();
@@ -2933,11 +3010,11 @@
       if (p) p.style.display = (k === tab) ? "block" : "none";
       if (b) b.className = "seg-btn" + (k === tab ? " active-admin" : "");
     });
-    if (tab === "create") hydratePayInputsFromAccount();
-    if (tab === "list") renderWorkspaces();
-    if (tab === "daily") renderDailyAttendance();
-    if (tab === "stats") renderAdminStats();
-    if (tab === "pay") renderAdminPaySummary();
+    if (tab === "create") { applyHeroTitle("title.create"); hydratePayInputsFromAccount(); }
+    if (tab === "list") { applyHeroTitle("title.camps"); renderWorkspaces(); }
+    if (tab === "daily") { applyHeroTitle("title.daily"); renderDailyAttendance(); }
+    if (tab === "stats") { applyHeroTitle("title.stats"); renderAdminStats(); }
+    if (tab === "pay") { applyHeroTitle("title.pay"); renderAdminPaySummary(); }
   }
 
   function escapeHtml(s) {
@@ -3030,7 +3107,7 @@
           <span style="font-size:11px;color:#64748b;">(${escapeHtml(p.workerType || "일반직")})${natLabelForRecord(p) ? " · " + escapeHtml(natLabelForRecord(p)) : ""} · ${escapeHtml(p.wsName || "")}</span>
           <div style="font-size:11px;color:#64748b;">사전 등록 완료</div>
         </div>
-        <span class="tag" style="background:#fef3c7;color:#92400e;">출근대기</span>
+        <span class="tag" style="background:#fef3c7;color:#92400e;">출근 등록</span>
       </div>`;
     });
 
@@ -3448,7 +3525,7 @@
     renderDailyAttendance();
   }
 
-  // 선택한 날짜·현장의 출근 인원 행 (출근 기록 + 사전등록 대기)
+  // 선택한 날짜·현장의 출근 인원 행 (출근 기록 + 출근 등록)
   function dailyRows(dateStr, campName) {
     const wsList = getWorkspaces().filter(w => w.date === dateStr && (campName === "ALL" || w.name === campName));
     const logs = getLogs().filter(l => l.date === dateStr && (campName === "ALL" || l.wsName === campName));
@@ -3479,7 +3556,7 @@
         seen.add(w.id + "|" + k);
         push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOf(r),
                nat: natLabelForRecord(r) || "-", job: r.workerType || "일반직", pin: false,
-               inAt: "", outAt: "", pay: 0, status: "wait", sortKey: "99:99" });
+               inAt: "", outAt: "", pay: 0, status: r.confirmed ? "confirmed" : "wait", sortKey: "99:99" });
       });
     });
     // 캠프 목록에 없는 기록도 빠뜨리지 않는다 (지난 기록·이름이 바뀐 캠프)
@@ -3512,9 +3589,9 @@
     }
     const dateStr = dailyDateValue();
     const rows = dailyRows(dateStr, dailyCampFilter);
-    const inN = rows.filter(r => r.status !== "wait").length;
+    const inN = rows.filter(r => r.status === "in" || r.status === "done").length;
     const doneN = rows.filter(r => r.status === "done").length;
-    const waitN = rows.filter(r => r.status === "wait").length;
+    const waitN = rows.filter(r => r.status === "wait" || r.status === "confirmed").length;
     const activeN = inN - doneN;
     const wd = (() => { try { return new Date(dateStr + "T00:00:00").toLocaleDateString(localeOfLang(), { weekday: "short" }); } catch (e) { return ""; } })();
 
@@ -3540,6 +3617,7 @@
     }
     const badge = r => r.status === "done" ? `<span class="cp-badge cp-done">${t("status.done")}</span>`
       : r.status === "in" ? `<span class="cp-badge cp-in">${t("status.in")}</span>`
+      : r.status === "confirmed" ? `<span class="cp-badge cp-in">${t("status.confirmed")}</span>`
       : `<span class="cp-badge cp-wait">${t("status.wait")}</span>`;
     box.innerHTML = `
       <div class="daily-list">
@@ -3618,9 +3696,11 @@
       <div class="camp-person">
         <div class="camp-person-main">
           <span class="camp-person-name">${escapeHtml(r.userName || r.name || "-")}</span><span class="camp-person-meta">${escapeHtml(tJob(r.workerType || "일반직"))}${natLabelForRecord(r) ? " · " + escapeHtml(natLabelForRecord(r)) : ""}</span>
-          <span class="camp-person-time">${t("status.pre_reg")}</span>
+          <span class="camp-person-time">${t("prereg.registered")}</span>
         </div>
-        <span class="cp-badge cp-wait">${t("status.wait")}</span>
+        ${r.confirmed
+          ? `<span class="cp-badge cp-in">${t("status.confirmed")}</span>`
+          : `<button type="button" class="btn-sm" style="background:#0f766e;color:#fff;white-space:nowrap;" onclick="confirmPreReg('${r.wsId}','${escapeHtml(dg(r.userPhone))}')">${t("btn.confirm")}</button><span class="cp-badge cp-wait">${t("status.wait")}</span>`}
       </div>`).join("");
     return `
       <div class="camp-live">
@@ -3673,7 +3753,7 @@
       <div class="ws-item">
         <div>
           <div class="ws-name">${esc(w.name)}</div>
-          <div class="ws-date">${w.date} · ${t("camps.meta", { a: p["일반직"] / 10000, b: p["특수보직1"] / 10000, c: p["특수보직2"] / 10000 })} · ${w.spPinHash ? t("camps.pin_set") : t("camps.pin_none")}</div>
+          <div class="ws-date">${w.date}</div>
           <div class="ws-date" style="margin-top:2px;">${closingBadge(w)}</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">${t("camps.reg_wait", { n: regs.length, names: regNames })}</div>
           ${campRosterHtml(w)}
@@ -3931,7 +4011,7 @@
     const exists = list.some(r => r.wsId === wsId && dg(r.phone) === dg(user.phone));
     if (exists) {
       list = list.filter(r => !(r.wsId === wsId && dg(r.phone) === dg(user.phone)));
-      showToast(`[${ws.name}] 출근대기 등록을 취소했어요.`);
+      showToast(`[${ws.name}] ${t("prereg.canceled")}`);
       const ex = await dbLoadAttendance(rowId);
       if (ex && !ex.check_in_time && !ex.check_out_time) {
         try { await dbReq("king_attendance?id=eq." + encodeURIComponent(rowId), { method: "DELETE", headers: { "Prefer": "return=minimal" } }); } catch (e) { console.warn(e); }
@@ -3949,7 +4029,8 @@
       workerType: "일반직",
       userName: user.name,
       userPhone: user.phone,
-      wsDate: ws.date
+      wsDate: ws.date,
+      confirmed: false
     });
     savePreRegs(list);
     renderPreRegsWorker();
@@ -3965,7 +4046,7 @@
         dist_text: (ex2 && ex2.dist_text) || null
       });
     }
-    showToast(`✅ [${ws.date} ${ws.name}] 출근대기 등록 완료!`);
+    showToast(`✅ [${ws.date} ${ws.name}] ${t("prereg.done")}`);
   }
 
   function copyInviteLink(wsId) {
@@ -3975,9 +4056,9 @@
     const payStr = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
     const url = `${location.origin}${location.pathname}?invite=${encodeURIComponent(ws.id)}&d=${encodeURIComponent(ws.date)}&n=${encodeURIComponent(ws.name)}&p=${encodeURIComponent(payStr)}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => showToast(`[${ws.name}] 사전등록 링크를 복사했어요! 카톡에 붙여넣기 하세요.`));
+      navigator.clipboard.writeText(url).then(() => showToast(`[${ws.name}] ${t("prereg.link_copied")}`));
     } else {
-      showToast(`사전등록 링크: ${url}`);
+      showToast(`${t("prereg.link")}: ${url}`);
     }
   }
 
@@ -4002,17 +4083,37 @@
     sessionStorage.setItem("king_pending_invite", invName);
   }
 
+  // 사업자가 등록 인원을 "출근 확정" — 확정되지 않은 사람에게 탈락·취소 같은 부정 안내는 보내지 않는다
+  async function confirmPreReg(wsId, phone) {
+    const list = getPreRegs();
+    const rec = list.find(r => r.wsId === wsId && dg(r.userPhone) === dg(phone));
+    if (!rec) return;
+    rec.confirmed = true;
+    try { savePreRegs(list); } catch (e) { console.warn(e); }
+    const rowId = `${wsId}_${userKeyOf({ phone: rec.phone })}`;
+    try {
+      await dbSaveAttendance({
+        id: rowId, ws_id: wsId, ws_name: rec.wsName || "", worker_key: userKeyOf({ phone: rec.phone }),
+        worker_name: rec.name || "", worker_phone: dg(rec.phone) || null, job_type: rec.workerType || "일반직",
+        work_date: rec.date || null, status: "confirmed", daily_pay: 0
+      });
+    } catch (e) { console.warn(e); }
+    try { renderWorkspaces(); renderDailyAttendance(); renderPreRegsWorker(); } catch (e) { console.warn(e); }
+    showToast(`${rec.userName || rec.name || ""} ${t("status.confirmed")}`);
+  }
+
   function renderPreRegsWorker() {
     const user = getUser();
     const list = getWorkspaces();
     const regs = getPreRegs();
     const el = document.getElementById("preRegList");
     if (!list.length) {
-      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">사업자가 보낸 사전등록 링크로 들어오면 여기에 현장이 표시됩니다.</p>';
+      el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">' + t("prereg.empty") + '</p>';
       return;
     }
     el.innerHTML = list.map(w => {
-      const joined = regs.some(r => r.wsId === w.id && dg(r.phone) === dg(user.phone));
+      const myReg = regs.find(r => r.wsId === w.id && dg(r.phone) === dg(user.phone));
+      const joined = !!myReg;
       const p = w.pays || defaultPayRates();
       const myPay = p[user.workerType || "일반직"] || PAY_DEFAULTS["일반직"];
       return `
@@ -4020,8 +4121,9 @@
           <div>
             <strong>[${w.date}] ${esc(w.name)}</strong>
             <div style="font-size:11px;color:#64748b;">내 직종(${esc(user.workerType || "일반직")}) 일당 ${myPay.toLocaleString()}원</div>
+            <div style="margin-top:4px;">${joined ? `<span class="cp-badge ${myReg && myReg.confirmed ? "cp-in" : "cp-wait"}">${myReg && myReg.confirmed ? t("status.confirmed") : t("status.wait")}</span>` : ""}</div>
           </div>
-          <button class="btn-sm" style="background:${joined ? "#e2e8f0" : "#2563eb"};color:${joined ? "#475569" : "#fff"};" onclick="togglePreReg('${w.id}')">${joined ? "대기 취소" : "출근대기 등록"}</button>
+          <button class="btn-sm" style="background:${joined ? "#e2e8f0" : "#2563eb"};color:${joined ? "#475569" : "#fff"};" onclick="togglePreReg('${w.id}')">${joined ? t("btn.prereg_off") : t("btn.prereg_on")}</button>
         </div>`;
     }).join("");
   }
@@ -4102,7 +4204,7 @@
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_15.jpg, chars/f_1.jpg~f_15.jpg)
   // CHAR_ASSET_VER: 캐릭터 이미지를 새로 갈아끼울 때 올리면 브라우저·앱 캐시가 즉시 갱신된다
-  const CHAR_ASSET_VER = "133";
+  const CHAR_ASSET_VER = "139";
   function charImgSrcTier(gender, tier) {
     const t = (tier && typeof tier === "object") ? tier : tierByNo(tier);
     return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg?v=${CHAR_ASSET_VER}`;
@@ -4124,8 +4226,8 @@
   }
 
   // 누적 급여 → 레벨·등급·게이지 계산 (인간계 200만 원 단위 / 신계 1,000만 원 단위)
-  function getCharState(allUserLogs) {
-    const u = getUser();
+  function getCharState(allUserLogs, userOverride) {
+    const u = userOverride || getUser();
     let totalEarned = 0;
     if (isMasterUser(u)) {
       totalEarned = 100000000;  // 마스터 바이패스: 대표님 계정 누적 1억 원 고정 → 신계 15단계 '출근왕' · 전 등급 해금
@@ -4199,11 +4301,11 @@
   }
 
   // 홈·근무자 두 카드를 같은 상태로 다시 그리기 (스킨 변경 직후)
-  function refreshCharCards() {
-    const user = getUser();
+  function refreshCharCards(userOverride) {
+    const user = userOverride || getUser();
     if (!user) return;
     const gender = user.gender || "M";
-    const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(user.phone)));
+    const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(user.phone)), user);
     paintCharCard("home", s, gender);
     paintCharCard("w", s, gender);
     window._lastCharHtml = buildCharImg(gender, s.lv, 110, s.shownTier);
@@ -4227,6 +4329,17 @@
     if (lvEl) lvEl.textContent = s.maxed ? "Lv.MAX" : `Lv.${s.lv}`;
     const rankEl = document.getElementById(prefix + "CharRank");
     if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
+    // 지금 적용 중인 아바타(스킨) 표시 — 선택이 반영됐음을 바로 알 수 있게
+    const skinTag = document.getElementById(prefix + "CharSkinTag");
+    if (skinTag) {
+      const sk = Number(s.skinTier) || 0;
+      if (sk >= 1 && sk <= s.tier.tier) {
+        skinTag.textContent = t("home.avatar_now", { v: tierName(tierByNo(sk), gender) });
+        skinTag.style.display = "inline-block";
+      } else {
+        skinTag.style.display = "none";
+      }
+    }
     const titleEl = document.getElementById(prefix + "CharTitle");
     if (titleEl) {
       const u = getUser();
@@ -4263,7 +4376,7 @@
       let head = "";
       if (tier.realm !== lastRealm) {
         lastRealm = tier.realm;
-        head = `<div class="tier-realm">${tier.realm === "신계" ? "✨ 신계 · 1,000만 원 단위 (누적 2,000만 원부터)" : "👤 인간계 · 200만 원 단위"}</div>`;
+        head = `<div class="tier-realm">${tier.realm === "신계" ? t("tier.realm_divine") : t("tier.realm_human")}</div>`;
       }
       return head + `
       <button type="button" class="${cls}" onclick="pickSkin(${tier.tier})">
@@ -4280,34 +4393,174 @@
 
 
   // 등급 안내에서 이미지 선택 — "이미지 권한만 풀리는 것" (등급·레벨·타이틀은 그대로)
+  // v1.3.9: 화면 반영을 저장보다 먼저 한다. 저장(localStorage·DB)이 실패해도
+  //   이미지는 즉시 바뀌고, 실패는 삼키지 않고 토스트로 알린다.
   function pickSkin(tierNo) {
     const user = getUser();
-    if (!user) return;
-    const t = tierByNo(tierNo);
+    if (!user) { showToast(t("save.fail"), "err"); return; }
+    const tier = tierByNo(tierNo);
     const s = getCharState(getLogs().filter(l => dg(l.phone) === dg(user.phone)));
-    if (t.tier > s.tier.tier) {
-      showToast(`🔒 ${t.name} 이미지는 누적 ${fmtWon(t.min)} 달성 시 해금됩니다. (지금 ${fmtWon(s.totalEarned)})`, "err");
+    if (tier.tier > s.tier.tier) {
+      showToast(`🔒 ${tier.name} 이미지는 누적 ${fmtWon(tier.min)} 달성 시 해금됩니다. (지금 ${fmtWon(s.totalEarned)})`, "err");
       return;
     }
-    if (t.tier === s.tier.tier) delete user.skinTier;
-    else user.skinTier = t.tier;
-    localStorage.setItem("king_user", JSON.stringify(user));
-    if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
+    const revert = tier.tier === s.tier.tier;
+    if (revert) delete user.skinTier;
+    else user.skinTier = tier.tier;
+    // 1) 고른 값을 저장 (기기 → 카카오 캐시), 저장이 실패해도 2)는 건너뛰지 않는다
+    let localOk = true;
+    try { localStorage.setItem("king_user", JSON.stringify(user)); } catch (e) { localOk = false; console.warn(e); }
+    if (user.kakaoId) { try { saveKakaoProfile(user.kakaoId, user); } catch (e) { console.warn(e); } }
+    // 2) 화면 반영 — 저장소를 다시 읽지 않고 방금 고른 user 로 바로 그린다 (한 박자 늦게 바뀌는 문제 방지)
+    refreshCharCards(user);
+    // 3) 공용 DB
     dbSaveUser(user);
-    refreshCharCards();
-    showToast(t.tier === s.tier.tier
+    showToast(revert
       ? "🎨 이미지를 현재 등급(자동)으로 되돌렸어요."
-      : `🎨 ${t.name} 이미지로 바꿨어요. 등급·레벨은 그대로입니다.`);
+      : `🎨 ${tier.name} 이미지로 바꿨어요. 등급·레벨은 그대로입니다.`);
+    if (!localOk) showToast(t("save.fail"), "err");
+  }
+
+  // 계정 정보 저장 공통 경로 — 기기 저장·카카오 캐시·DB를 한 번에, 실패는 숨기지 않는다
+  function persistUser(user, opts) {
+    opts = opts || {};
+    let localOk = true;
+    try { localStorage.setItem("king_user", JSON.stringify(user)); } catch (e) { localOk = false; console.warn(e); }
+    if (user && user.kakaoId) {
+      try { saveKakaoProfile(user.kakaoId, user); } catch (e) { console.warn(e); }
+    }
+    if (!localOk) showToast(t("save.fail"), "err");
+    if (opts.silent !== true) dbSaveUser(user);
+    return localOk;
+  }
+
+  // ── 모든 화면 공통 저장 버튼 (v1.3.9) ───────────────────────────
+  //  · 지금 보고 있는 화면에서 편집 가능한 값을 그 계정에 저장한다
+  //    (설정: 국적·테마·언어·스위치 / 캠프 생성: 보직별 일당 / 그 외: 계정 상태 그대로)
+  //  · 저장 결과를 반드시 토스트로 알린다. 실패를 삼키지 않는다.
+  function visibleScreenKey() {
+    const on = id => { const el = document.getElementById(id); return el && el.style.display === "block"; };
+    if (on("screenSettings")) return "settings";
+    if (on("screenAdmin")) {
+      const panel = ["adminPanelCreate", "adminPanelList", "adminPanelDaily", "adminPanelStats", "adminPanelPay"]
+        .find(id => { const el = document.getElementById(id); return el && el.style.display === "block"; });
+      return panel === "adminPanelCreate" ? "create" : "admin";
+    }
+    if (on("screenWorker")) return "worker";
+    if (on("screenHome")) return "home";
+    if (on("screenAuth")) return "auth";
+    return "other";
+  }
+
+  function collectScreenValues(user) {
+    const screen = visibleScreenKey();
+    if (screen === "settings" && user) {
+      const sel = document.getElementById("setNat");
+      if (sel) {
+        const code = sel.value || "KR";
+        const other = document.getElementById("setNatOther");
+        user.nationality = code;
+        user.nationalityName = code === "ETC" ? String((other && other.value) || "").trim() : "";
+      }
+    }
+    if (screen === "create" && user) {
+      const r = payRatesOfUser(user);
+      ["wsPayNormal", "wsPaySp1", "wsPaySp2"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        const v = el ? payNum(el.value) : null;
+        if (v !== null) r[["일반직", "특수보직1", "특수보직2"][i]] = v;
+      });
+      user.defaultPayRates = r;
+      setPayRatesCache(r);
+    }
+    return screen;
+  }
+
+  async function saveCurrentInfo() {
+    const btn = document.getElementById("saveInfoBtn");
+    const user = getUser();
+    if (!user) { applyHeroTitle(); showToast(t("save.fail"), "err"); return; }
+    if (btn) btn.disabled = true;
+    try {
+      collectScreenValues(user);
+      localStorage.setItem("king_user", JSON.stringify(user));
+      if (user.kakaoId) { try { saveKakaoProfile(user.kakaoId, user); } catch (e) { console.warn(e); } }
+      const ok = await dbSaveUser(user);
+      if (ok === false) { showToast(t("save.fail"), "err"); return; }
+      showToast(t("save.done"));
+    } catch (e) {
+      console.warn(e);
+      showToast(t("save.fail"), "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // ── 이 화면 공유하기 (v1.3.9) : 보고 있는 화면을 PNG로 -> 공유 시트 / 다운로드 ──
+  function canvasToBlobAsync(canvas) {
+    return new Promise(res => { try { canvas.toBlob(b => res(b), "image/png"); } catch (e) { res(null); } });
+  }
+  async function shareThisScreen() {
+    const btn = document.getElementById("shareScreenBtn");
+    if (btn) btn.disabled = true;
+    try {
+      if (typeof html2canvas !== "function") throw new Error("html2canvas 없음");
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      const h = window.innerHeight;
+      const canvas = await html2canvas(document.body, {
+        x: 0, y: window.scrollY, width: w, height: h,
+        scrollX: 0, scrollY: -window.scrollY,
+        windowWidth: document.documentElement.clientWidth,
+        windowHeight: document.documentElement.clientHeight,
+        backgroundColor: "#ffffff",
+        scale: Math.min(2, Math.max(1, window.devicePixelRatio || 1)),
+        logging: false, useCORS: true
+      });
+      const blob = await canvasToBlobAsync(canvas);
+      if (!blob) throw new Error("PNG 변환 실패");
+      const fileName = `chulgeunwang-${todayStr()}.png`;
+      let file = null;
+      try { file = new File([blob], fileName, { type: "image/png" }); } catch (e) { file = null; }
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        showToast(t("share.done"));
+        return;
+      }
+      // 공유 시트 미지원 → 이미지 파일로 저장
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      showToast(t("share.saved"));
+    } catch (e) {
+      if (e && e.name === "AbortError") return;   // 사용자가 공유를 취소한 경우
+      console.warn(e);
+      showToast(t("share.fail"), "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // 아바타(등급 안내) 열기 — 케릭터 이미지를 눌러도 열린다
+  function openAvatarPicker(prefix) {
+    const card = document.getElementById(prefix === "w" ? "wTierGrid" : "homeTierGrid");
+    const box = card ? card.closest("details") : null;
+    if (!box) return;
+    box.open = true;
+    box.classList.remove("flash");
+    void box.offsetWidth;
+    box.classList.add("flash");
+    try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
   }
 
   function resetSkin() {
     const user = getUser();
     if (!user) return;
     delete user.skinTier;
-    localStorage.setItem("king_user", JSON.stringify(user));
-    if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
-    dbSaveUser(user);
-    refreshCharCards();
+    try { localStorage.setItem("king_user", JSON.stringify(user)); } catch (e) { console.warn(e); }
+    refreshCharCards(user);
+    persistUser(user);
     showToast("🎨 이미지를 현재 등급 자동으로 되돌렸어요.");
   }
 
@@ -4382,14 +4635,6 @@
     document.getElementById("certAvatar").innerHTML = window._lastCharHtml || "";
     document.getElementById("certInfo").innerHTML = `<strong>${esc(u.name)}</strong>님은 누적 <strong>${(window._lastEarned || 0).toLocaleString()}원</strong>을 달성하여<br><strong>Lv.99 왕족</strong>에 등극했습니다!`;
     document.getElementById("certModal").classList.add("open");
-  }
-
-  function copyCertText() {
-    const u = getUser();
-    const txt = `👑 [출근왕 Lv.99 공식 인증] ${u.name}님 누적 ${(window._lastEarned || 0).toLocaleString()}원 달성! 왕족 등극!`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => showToast("99렙 인증 자랑 문구를 복사했어요!"));
-    } else { showToast(txt); }
   }
 
   function renderMyLogs() {
@@ -4638,7 +4883,7 @@
   if (pendingInv && getUser()) {
     sessionStorage.removeItem("king_pending_invite");
     openRole("worker");
-    showToast(`[${pendingInv}] 사전등록 현장이 열렸어요! 출근대기 등록을 눌러주세요.`);
+    showToast(`[${pendingInv}] ${t("prereg.invited")}`);
   }
 </script>
 </body>
