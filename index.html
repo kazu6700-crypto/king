@@ -281,8 +281,14 @@
     margin-bottom: 10px;
     background: #f8fafc;
   }
-  .ws-name { font-size: 15px; font-weight: 800; }
+  .ws-name { font-size: 15px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
   .ws-date { font-size: 12px; color: #64748b; font-family: monospace; }
+  /* v1.3.13 — 베이스캠프명 옆 간단 주소(시 + 읍/면/리) */
+  .ws-addr { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; margin-top: 3px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .ws-addr-prev { font-size: 10.5px; color: var(--accent); font-weight: 800; margin-top: 5px; line-height: 1.5; word-break: keep-all; }
+  .dr-camp { font-size: 10.5px; color: var(--accent); font-weight: 800; margin-top: 2px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .prereg-addr { font-size: 10.5px; color: var(--accent); font-weight: 800; margin-top: 2px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .daily-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; margin-bottom: 10px; }
   .ws-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
   /* 📁 캠프 현황 · 데일리 실시간 출근 인원 (v1.3.7) */
@@ -960,7 +966,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.12</div>
+    <div class="intro-ver">v1.3.13</div>
   </div>
 </div>
 
@@ -979,7 +985,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.12 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.13 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1113,7 +1119,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.12
+      👑 출근왕 v1.3.13
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1310,6 +1316,7 @@
               <input id="wsGpsLng" type="number" step="0.00001" placeholder="경도 127.12345" oninput="onManualCoord()" style="width:auto;flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:13px;">
             </div>
             <div id="wsGpsPicked" style="font-size:11px;color:#2563eb;font-weight:700;margin-top:6px;line-height:1.5;">지금 이 폰 위치를 사용해요</div>
+            <div id="wsAddrPreview" class="ws-addr-prev" style="display:none;"></div>
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#334155;margin:12px 0 6px;">
@@ -1344,7 +1351,8 @@
     </div>
 
     <div id="adminPanelDaily" class="card" style="margin-bottom:12px;display:none;">
-      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:10px;">
+      <div class="daily-tools">
+        <button type="button" id="dailyExportBtn" onclick="exportDailyExcel()" style="background:#0f766e;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;white-space:nowrap;" data-i18n="daily.export">📊 엑셀 내보내기</button>
         <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -1481,7 +1489,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.12 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.13 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1637,6 +1645,18 @@
     "daily.camp": ["현장", "Camp", "Công trường", "现场", "สถานที่", "Lokasi", "ទីតាំង", "Joy", "Газар", "स्थल"],
     "daily.all": ["전체 현장", "All camps", "Tất cả camp", "全部现场", "ทุกแคมป์", "Semua camp", "ជំរុំទាំងអស់", "Barcha lagerlar", "Бүх бааз", "सबै क्याम्प"],
     "daily.empty": ["이 날짜에 출근한 인원이 없습니다.", "No attendance on this date.", "Không có ai chấm công ngày này.", "该日期没有出勤记录。", "ไม่มีผู้เข้างานในวันนี้", "Tidak ada absensi pada tanggal ini.", "គ្មានវត្តមានក្នុងថ្ងៃនេះ", "Bu kunda davomat yoʻq.", "Энэ өдөр ирц байхгүй.", "यो मितिमा हाजिरी छैन"],
+    // v1.3.13 — 베이스캠프명 · 간단 주소 · 일일 출근현황 엑셀
+    "basecamp.label": ["베이스캠프명", "Base camp", "Tên base camp", "营地名称", "ชื่อแคมป์", "Nama base camp", "ឈ្មោះជំរុំ", "Baza nomi", "Баазын нэр", "क्याम्प नाम"],
+    "col.addr": ["주소", "Address", "Địa chỉ", "地址", "ที่อยู่", "Alamat", "អាសយដ្ឋាន", "Manzil", "Хаяг", "ठेगाना"],
+    "col.in": ["출근시각", "Check-in", "Giờ vào", "上班时间", "เวลาเข้า", "Jam masuk", "ម៉ោងចូល", "Kirish vaqti", "Ирсэн цаг", "आएको समय"],
+    "col.out": ["퇴근시각", "Check-out", "Giờ ra", "下班时间", "เวลาออก", "Jam pulang", "ម៉ោងចេញ", "Chiqish vaqti", "Явсан цаг", "गएको समय"],
+    "daily.export": ["📊 엑셀 내보내기", "📊 Export Excel", "📊 Xuất Excel", "📊 导出Excel", "📊 ส่งออก Excel", "📊 Ekspor Excel", "📊 នាំចេញ Excel", "📊 Excelga chiqarish", "📊 Excel болгох", "📊 एक्सेल निकास"],
+    "daily.sheet": ["일일 출근현황", "Daily attendance", "Chấm công ngày", "每日出勤", "การเข้างานรายวัน", "Absensi harian", "វត្តមានប្រចាំថ្ងៃ", "Kunlik davomat", "Өдрийн ирц", "दैनिक उपस्थिति"],
+    "daily.summary": ["요약", "Summary", "Tóm tắt", "摘要", "สรุป", "Ringkasan", "សង្ខេប", "Xulosa", "Хураангуй", "सारांश"],
+    "daily.total_pay": ["일당 합계", "Total pay", "Tổng lương", "日薪合计", "รวมค่าแรง", "Total upah", "សរុបប្រាក់ឈ្នួល", "Jami haq", "Нийт хөлс", "कुल ज्याला"],
+    "daily.export_empty": ["내보낼 출근 인원이 없어요.", "No attendance to export.", "Không có ai để xuất.", "没有可导出的出勤人员。", "ไม่มีข้อมูลให้ส่งออก", "Tidak ada absensi untuk diekspor.", "គ្មានវត្តមានសម្រាប់នាំចេញទេ។", "Chiqarish uchun davomat yoʻq.", "Гаргах ирц байхгүй.", "निकास गर्न हाजिरी छैन।"],
+    "daily.export_saved": ["출근현황 파일을 저장했어요. 카톡·메일로 보내 보세요.", "Saved the attendance file. Send it by KakaoTalk or mail.", "Đã lưu tệp chấm công. Gửi qua KakaoTalk hoặc email.", "已保存出勤文件，可用KakaoTalk或邮件发送。", "บันทึกไฟล์การเข้างานแล้ว ส่งทาง KakaoTalk หรืออีเมล", "Berkas absensi disimpan. Kirim lewat KakaoTalk atau email.", "រក្សាទុកឯកសារវត្តមានរួចហើយ ផ្ញើតាម KakaoTalk ឬអ៊ីមែល។", "Davomat fayli saqlandi. KakaoTalk yoki pochta orqali yuboring.", "Ирцийн файлыг хадгаллаа. KakaoTalk эсвэл мэйлээр илгээнэ үү.", "हाजिरी फाइल सुरक्षित भयो। KakaoTalk वा इमेलबाट पठाउनुहोस्।"],
+    "daily.export_csv": ["엑셀 모듈을 불러오지 못해 CSV로 만들었어요.", "Excel module did not load, so a CSV was made.", "Không tải được Excel, đã tạo CSV.", "Excel 模块未加载，已生成 CSV。", "โหลด Excel ไม่ได้ จึงสร้างเป็น CSV", "Modul Excel gagal dimuat, dibuat CSV.", "ផ្ទុក Excel មិនបាន បានបង្កើតជា CSV។", "Excel moduli yuklanmadi, CSV qilindi.", "Excel модуль ачаалагдсангүй, CSV болголоо.", "एक्सेल मोड्युल लोड भएन, CSV बनाइयो।"],
     "col.no": ["No", "No", "STT", "序号", "ลำดับ", "No", "លេខ", "№", "Д/д", "क्र."],
     "col.name": ["성함", "Name", "Họ tên", "姓名", "ชื่อ", "Nama", "ឈ្មោះ", "Ism", "Нэр", "नाम"],
     "col.age": ["나이", "Age", "Tuổi", "年龄", "อายุ", "Usia", "អាយុ", "Yosh", "Нас", "उमेर"],
@@ -2428,8 +2448,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.12 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.12 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.13 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.13 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2532,7 +2552,7 @@
       lat: w.gps ? w.gps.lat : null,
       lng: w.gps ? w.gps.lng : null,
       gps_radius: w.gpsRadius || 150,
-      pay_rates: Object.assign({}, w.pays || {}, w.spPinHash ? { spPinHash: w.spPinHash } : {}, (w.closing && w.closing.at) ? { closing: w.closing } : {}, (w.closeHistory && w.closeHistory.length) ? { closeHistory: w.closeHistory } : {})
+      pay_rates: Object.assign({}, w.pays || {}, w.spPinHash ? { spPinHash: w.spPinHash } : {}, w.shortAddress ? { shortAddress: w.shortAddress } : {}, (w.closing && w.closing.at) ? { closing: w.closing } : {}, (w.closeHistory && w.closeHistory.length) ? { closeHistory: w.closeHistory } : {})
     };
   }
   function rowToWs(r) {
@@ -2540,9 +2560,11 @@
     const pinHash = rates.spPinHash || "";
     const closing = rates.closing || null;
     const closeHistory = rates.closeHistory || [];
+    const shortAddress = rates.shortAddress || "";
     delete rates.spPinHash;
     delete rates.closing;
     delete rates.closeHistory;
+    delete rates.shortAddress;
     return {
       id: r.id,
       date: r.work_date || "",
@@ -2553,6 +2575,7 @@
       spPinHash: pinHash,
       closing: closing,
       closeHistory: closeHistory,
+      shortAddress: shortAddress,
       ownerKey: r.owner_key || ""
     };
   }
@@ -3406,8 +3429,8 @@
         <strong style="font-size:13px;color:#0f172a;">📅 ${escapeHtml(ds)} 인원 현황</strong>
         <span style="font-size:12px;font-weight:700;color:#2563eb;">출근 ${inLogs.length + confirmedPre}명 · 대기 ${waitingPre.length - confirmedPre}명</span>
       </div>
-      ${wsList.length ? `<div style="font-size:11px;color:#64748b;margin-bottom:8px;">운영 캠프: ${wsList.map(w => escapeHtml(w.name)).join(", ")}</div>` : ""}
-      ${wsList.length ? `<div style="font-size:11px;margin-bottom:8px;">${wsList.map(w => `${escapeHtml(w.name)} ${wsClosingOf(w) ? "🔒 마감" : "미마감"}`).join(" · ")}</div>` : ""}
+      ${wsList.length ? `<div style="font-size:11px;color:#64748b;margin-bottom:8px;">운영 캠프: ${wsList.map(w => escapeHtml(campNameLabel(w.name))).join(", ")}</div>` : ""}
+      ${wsList.length ? `<div style="font-size:11px;margin-bottom:8px;">${wsList.map(w => `${escapeHtml(campNameLabel(w.name))} ${wsClosingOf(w) ? "🔒 마감" : "미마감"}`).join(" · ")}</div>` : ""}
       ${rowsHtml || `<div class="empty" style="padding:10px;">이 날짜에 등록·출근한 인원이 없습니다.</div>`}
     </div>`;
   }
@@ -3468,9 +3491,10 @@
           const cPay = cIn.reduce((s, l) => s + (Number(l.pay) || 0), 0);
           return `<div class="ws-item">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:14px;color:#0f172a;">${escapeHtml(name)}</strong>
-              <span style="font-size:12px;font-weight:700;color:#2563eb;">${cPay.toLocaleString()}원</span>
+              <strong style="font-size:14px;color:#0f172a;line-height:1.35;word-break:keep-all;">${escapeHtml(campNameLabel(name))}</strong>
+              <span style="font-size:12px;font-weight:700;color:#2563eb;white-space:nowrap;">${cPay.toLocaleString()}원</span>
             </div>
+            ${addrLineHtml(shortAddrByCampName(name), "ws-addr")}
             <div style="font-size:12px;color:#475569;margin-top:4px;">운영 ${cWs.length}일 · 대기 ${cPre.length}명 · 출근 ${cIn.length}건 · 퇴근 ${cOut.length}건</div>
           </div>`;
         }).join("");
@@ -3518,6 +3542,146 @@
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
+  // ═════════════════════════════════════════════════════════════
+  //  v1.3.13 — 베이스캠프 간단 주소(시/군 + 읍/면/리) 역지오코딩
+  //  · OpenStreetMap Nominatim (공개·CORS) · 실패는 조용한 폴백(빈 문자열)
+  //  · 결과는 기기 캐시(6시간) + 캠프 데이터(shortAddress)에 남긴다
+  // ═════════════════════════════════════════════════════════════
+  const ADDR_CACHE_KEY = "king_addr_cache_v1";
+  const ADDR_TTL_MS = 6 * 60 * 60 * 1000;
+  function addrKeyOf(lat, lng) { return Number(lat).toFixed(4) + "," + Number(lng).toFixed(4); }
+  function addrCacheAll() { try { return JSON.parse(localStorage.getItem(ADDR_CACHE_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function addrCacheGet(lat, lng) {
+    if (!isFinite(Number(lat)) || !isFinite(Number(lng))) return null;
+    const v = addrCacheAll()[addrKeyOf(lat, lng)];
+    if (v === undefined || v === null) return null;
+    if (typeof v === "string") return v;
+    if (Date.now() - Number(v.t || 0) > ADDR_TTL_MS) return null;
+    return String(v.v || "");
+  }
+  function addrCacheSet(lat, lng, val) {
+    if (!isFinite(Number(lat)) || !isFinite(Number(lng))) return;
+    const c = addrCacheAll();
+    c[addrKeyOf(lat, lng)] = { v: String(val || ""), t: Date.now() };
+    const keys = Object.keys(c);
+    if (keys.length > 200) keys.slice(0, keys.length - 200).forEach(k => { delete c[k]; });
+    try { localStorage.setItem(ADDR_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+  // Nominatim address → '이천시 백사면 모전리' (도 이름·번지·우편번호는 뺀다)
+  function shortAddressFromParts(addr) {
+    if (!addr || typeof addr !== "object") return "";
+    const pick = (...keys) => {
+      for (let i = 0; i < keys.length; i++) {
+        const v = addr[keys[i]];
+        if (v && String(v).trim()) return String(v).trim();
+      }
+      return "";
+    };
+    const city = pick("city", "municipality", "county", "state_district", "province");
+    const town = pick("town", "city_district", "borough", "suburb");
+    const vill = pick("village", "suburb", "quarter", "neighbourhood", "hamlet");
+    const parts = [];
+    const add = v => { if (v && parts.indexOf(v) < 0) parts.push(v); };
+    add(city); add(town); add(vill);
+    // 도/광역시 이름만 남으면 주소로 쓰지 않는다
+    if (parts.length === 1 && /(특별시|광역시|특별자치시|도)$/.test(parts[0])) return "";
+    return parts.slice(0, 3).join(" ").slice(0, 40);
+  }
+  let addrFetchChain = Promise.resolve();
+  async function reverseShortAddress(lat, lng) {
+    const la = Number(lat), ln = Number(lng);
+    if (!isFinite(la) || !isFinite(ln)) return "";
+    const hit = addrCacheGet(la, ln);
+    if (hit !== null) return hit;
+    const run = addrFetchChain.then(async () => {
+      const again = addrCacheGet(la, ln);
+      if (again !== null) return again;
+      try {
+        const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=ko&lat=" + la + "&lon=" + ln;
+        const res = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const j = await res.json();
+        const val = shortAddressFromParts(j && j.address);
+        addrCacheSet(la, ln, val);
+        return val;
+      } catch (e) {
+        addrCacheSet(la, ln, "");   // 실패는 6시간 동안 다시 묻지 않는다
+        return "";
+      }
+    });
+    addrFetchChain = run.catch(() => "").then(() => new Promise(r => setTimeout(r, 1100)));
+    return run;
+  }
+  function shortAddrOfCamp(w) {
+    if (!w) return "";
+    if (w.shortAddress) return String(w.shortAddress);
+    if (w.gps && w.gps.lat !== undefined && w.gps.lng !== undefined) {
+      const c = addrCacheGet(w.gps.lat, w.gps.lng);
+      if (c) return c;
+    }
+    return "";
+  }
+  function shortAddrByCampName(name, date) {
+    if (!name) return "";
+    const list = getWorkspaces();
+    const w = list.find(x => x.name === name && (!date || x.date === date)) || list.find(x => x.name === name);
+    return shortAddrOfCamp(w);
+  }
+  function campNameLabel(name) { return `${t("basecamp.label")} : ${name || ""}`; }
+  function addrLineHtml(addr, cls) {
+    if (!addr) return "";
+    return `<div class="${cls || "ws-addr"}">📍 ${escapeHtml(addr)}</div>`;
+  }
+  async function fillCampShortAddress(id) {
+    const w = getWorkspaces().find(x => x.id === id);
+    if (!w || !w.gps) return "";
+    const val = await reverseShortAddress(w.gps.lat, w.gps.lng);
+    if (!val) return "";
+    const list = getWorkspaces();
+    const own = list.find(x => x.id === id);
+    if (!own) return "";
+    if (own.shortAddress === val) return val;
+    own.shortAddress = val;
+    saveWorkspaces(list);
+    try { renderWorkspaces(); } catch (e) { console.warn(e); }
+    try { if ((document.getElementById("adminPanelDaily") || {}).style.display === "block") renderDailyAttendance(); } catch (e) {}
+    try { await dbSaveWorkspace(own, own.ownerKey || userKeyOf(getUser())); } catch (e) { console.warn(e); }
+    return val;
+  }
+  // 이미 있는 캠프 중 좌표는 있고 주소가 비어 있는 것을 백그라운드에서 한 번씩 채운다
+  let addrBackfillBusy = false;
+  async function backfillCampAddresses() {
+    if (addrBackfillBusy) return;
+    const todo = getWorkspaces().filter(w => !w.shortAddress && w.gps && w.gps.lat !== undefined && w.gps.lng !== undefined);
+    if (!todo.length) return;
+    addrBackfillBusy = true;
+    try {
+      for (const w of todo) { await fillCampShortAddress(w.id); }
+    } catch (e) { console.warn(e); }
+    finally { addrBackfillBusy = false; }
+  }
+  // 새 캠프 만들 때: 고른 좌표의 간단 주소 미리보기
+  let addrPreviewTimer = null;
+  function refreshAddrPreview() {
+    const box = document.getElementById("wsAddrPreview");
+    if (!box) return;
+    const lat = parseFloat((document.getElementById("wsGpsLat") || {}).value);
+    const lng = parseFloat((document.getElementById("wsGpsLng") || {}).value);
+    if (!isFinite(lat) || !isFinite(lng)) { box.style.display = "none"; box.textContent = ""; return; }
+    const known = addrCacheGet(lat, lng);
+    if (known) { box.textContent = "📍 " + known; box.style.display = "block"; return; }
+    box.style.display = "none"; box.textContent = "";
+    clearTimeout(addrPreviewTimer);
+    addrPreviewTimer = setTimeout(async () => {
+      const v = await reverseShortAddress(lat, lng);
+      if (!v) return;
+      const box2 = document.getElementById("wsAddrPreview");
+      if (!box2) return;
+      box2.textContent = "📍 " + v;
+      box2.style.display = "block";
+    }, 500);
+  }
+
   function toggleGpsRadiusBox() {
     const on = document.getElementById("wsUseGps").checked;
     document.getElementById("gpsRadiusBox").style.display = on ? "block" : "none";
@@ -3539,6 +3703,7 @@
       lngEl.value = v ? Number(v.lng).toFixed(5) : "";
     }
     updatePickedLabel(labelText || (v ? `${v.label || "지정 좌표"} · ${Number(v.lat).toFixed(5)}, ${Number(v.lng).toFixed(5)}` : "지금 이 폰 위치를 사용해요"));
+    try { refreshAddrPreview(); } catch (e) {}
   }
 
   function updatePickedLabel(text) {
@@ -3586,6 +3751,7 @@
     }
     gpsPicked = { lat, lng, label: "직접 입력 좌표", src: "manual" };
     updatePickedLabel(`✏️ 직접 입력 좌표 · ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+    try { refreshAddrPreview(); } catch (e) {}
   }
 
   function openGpsMap() {
@@ -3714,7 +3880,7 @@
     const id = "WS-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
     const pinRaw = String((document.getElementById("wsSpPin") || {}).value || "").replace(/[^0-9]/g, "");
     if (pinRaw && (pinRaw.length < 4 || pinRaw.length > 6)) { showToast("특수보직 PIN은 4~6자리 숫자로 정해 주세요.", "err"); return; }
-    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 }, spPinHash: pinRaw ? await pinHashOf(id, pinRaw) : "", ownerKey: userKeyOf(getUser()) };
+    const ws = { id, date, name, gps, gpsRadius, pays: { "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 }, spPinHash: pinRaw ? await pinHashOf(id, pinRaw) : "", shortAddress: gps ? (addrCacheGet(gps.lat, gps.lng) || "") : "", ownerKey: userKeyOf(getUser()) };
     list.unshift(ws);
     saveWorkspaces(list);
     await dbSaveWorkspace(ws, userKeyOf(getUser()));
@@ -3727,6 +3893,7 @@
     renderAdminPaySummary();
     switchAdminTab("list");
     showQr(id);
+    if (gps && !ws.shortAddress) { try { fillCampShortAddress(id); } catch (e) { console.warn(e); } }
     showToast(gps ? "워크스페이스 + GPS + 일일 QR 생성 완료!" : "워크스페이스 + 일일 QR 생성 완료!");
   }
 
@@ -3762,7 +3929,7 @@
       const svg = box.querySelector("svg");
       if (svg) { svg.style.width = "220px"; svg.style.height = "220px"; svg.style.display = "block"; }
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
-    document.getElementById("qrTitle").textContent = `[${ws.date}] ${ws.name}`;
+    document.getElementById("qrTitle").textContent = `[${ws.date}] ${campNameLabel(ws.name)}`;
     document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 ${rM}m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만` + (ws.spPinHash ? " · 🔒 특수 PIN" : " · 특수 PIN 없음");
     document.getElementById("qrModal").classList.add("open");
   }
@@ -3781,10 +3948,12 @@
     const target = list.find(w => w.id === id);
     if (!target) return;
     target.gps = g;
+    target.shortAddress = "";
     saveWorkspaces(list);
     await dbSaveWorkspace(target, userKeyOf(getUser()));
     renderWorkspaces();
     showQr(id);
+    try { fillCampShortAddress(id); } catch (e) { console.warn(e); }
     showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 근무자에게 보여주세요.");
   }
 
@@ -3838,7 +4007,7 @@
         push({ camp: w.name, name: l.userName || l.name || "-", age: ageBandOf(l),
                nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
                inAt: l.time || "", outAt: outMap[k] || "", pay: Number(l.pay || l.dailyPay || 0),
-               status: outMap[k] ? "done" : "in", sortKey: l.time || "" });
+               addr: shortAddrOfCamp(w), status: outMap[k] ? "done" : "in", sortKey: l.time || "" });
       });
       getPreRegs().filter(r => r.wsId === w.id).forEach(r => {
         const k = keyOf(r);
@@ -3846,7 +4015,7 @@
         seen.add(w.id + "|" + k);
         push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOf(r),
                nat: natLabelForRecord(r) || "-", job: r.workerType || "일반직", pin: false,
-               inAt: "", outAt: "", pay: 0, status: r.confirmed ? "confirmed" : "wait", sortKey: "99:99" });
+               inAt: "", outAt: "", pay: 0, addr: shortAddrOfCamp(w), status: r.confirmed ? "confirmed" : "wait", sortKey: "99:99" });
       });
     });
     // 캠프 목록에 없는 기록도 빠뜨리지 않는다 (지난 기록·이름이 바뀐 캠프)
@@ -3857,7 +4026,8 @@
       seen.add((l.wsId || l.wsName) + "|" + k);
       push({ camp: l.wsName || "-", name: l.userName || l.name || "-", age: ageBandOf(l),
              nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
-             inAt: l.time || "", outAt: "", pay: Number(l.pay || l.dailyPay || 0), status: "in", sortKey: l.time || "" });
+             inAt: l.time || "", outAt: "", pay: Number(l.pay || l.dailyPay || 0),
+             addr: shortAddrByCampName(l.wsName, dateStr), status: "in", sortKey: l.time || "" });
     });
     rows.sort((a, b) => String(a.camp).localeCompare(String(b.camp)) || String(a.sortKey).localeCompare(String(b.sortKey)));
     return rows;
@@ -3923,7 +4093,8 @@
               <b>${escapeHtml(r.name)}</b>
               <span class="dr-meta">${escapeHtml(r.age || "-")} · ${escapeHtml(r.nat)} · ${escapeHtml(tJob(r.job))}${r.pin ? " 🔒" : ""}</span>
             </div>
-            <div class="dr-sub">${escapeHtml(r.camp)} · ${escapeHtml(r.inAt || "-")}${r.outAt ? " ~ " + escapeHtml(r.outAt) : ""}${r.pay ? " · " + r.pay.toLocaleString() + (getLang() === "ko" ? "원" : " KRW") : ""}</div>
+            <div class="dr-camp">${escapeHtml(campNameLabel(r.camp))}${r.addr ? " · 📍 " + escapeHtml(r.addr) : ""}</div>
+            <div class="dr-sub">${escapeHtml(r.inAt || "-")}${r.outAt ? " ~ " + escapeHtml(r.outAt) : ""}${r.pay ? " · " + r.pay.toLocaleString() + (getLang() === "ko" ? "원" : " KRW") : ""}</div>
           </div>
           <div class="dr-badge">${badge(r)}</div>
         </div>`).join("")}
@@ -4048,7 +4219,8 @@
       return `
       <div class="ws-item">
         <div>
-          <div class="ws-name">${esc(w.name)}</div>
+          <div class="ws-name">${esc(campNameLabel(w.name))}</div>
+          ${addrLineHtml(shortAddrOfCamp(w), "ws-addr")}
           <div class="ws-date">${w.date}</div>
           <div class="ws-date" style="margin-top:2px;">${closingBadge(w)}</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px;font-weight:700;">${t("camps.reg_wait", { n: regs.length, names: regNames })}</div>
@@ -4067,6 +4239,8 @@
         </div>
       </div>`;
     }).join("");
+    // v1.3.13 — 좌표는 있는데 주소가 빈 캠프는 백그라운드에서 한 번씩 채운다
+    try { backfillCampAddresses(); } catch (e) { console.warn(e); }
   }
 
   function renderAdminPaySummary() {
@@ -4480,7 +4654,8 @@
       return `
         <div class="calc-site-row">
           <div>
-            <strong>[${w.date}] ${esc(w.name)}</strong>
+            <strong>[${w.date}] ${esc(campNameLabel(w.name))}</strong>
+            ${addrLineHtml(shortAddrOfCamp(w), "prereg-addr")}
             <div style="font-size:11px;color:#64748b;">내 직종(${esc(user.workerType || "일반직")}) 일당 ${myPay.toLocaleString()}원</div>
             <div style="margin-top:4px;">${joined ? `<span class="cp-badge ${myReg && myReg.confirmed ? "cp-in" : "cp-wait"}">${myReg && myReg.confirmed ? t("status.confirmed") : t("status.wait")}</span>` : ""}</div>
           </div>
@@ -5388,6 +5563,98 @@
     }
     downloadBlob(blob, fname);
     showToast(kind === "share" ? "공유가 안 되는 기기라 파일로 저장했어요. 메일·카톡에 첨부해 보내세요." : "파일을 저장했어요.");
+  }
+
+  // ===== v1.3.13 — 일일 출근현황 엑셀(.xlsx) 내보내기 · 공유 =====
+  function dailyStatusText(r) {
+    if (!r) return "";
+    if (r.status === "done") return t("status.done");
+    if (r.status === "in") return t("status.in");
+    if (r.status === "confirmed") return t("status.confirmed");
+    return t("status.wait");
+  }
+  function dailyExportHead() {
+    return [t("col.no"), t("basecamp.label"), t("col.addr"), t("col.name"), t("col.age"), t("col.nat"), t("col.job"), t("col.status"), t("col.in"), t("col.out"), t("col.pay")];
+  }
+  function buildDailyReport() {
+    const dateStr = dailyDateValue();
+    const filter = dailyCampFilter || "ALL";
+    const rows = dailyRows(dateStr, filter);
+    const camps = [...new Set(rows.map(r => r.camp))];
+    const summary = {
+      dateStr, campText: filter === "ALL" ? camps.join(", ") : filter,
+      total: rows.length,
+      working: rows.filter(r => r.status === "in").length,
+      done: rows.filter(r => r.status === "done").length,
+      confirmed: rows.filter(r => r.status === "confirmed").length,
+      wait: rows.filter(r => r.status === "wait").length,
+      pay: rows.reduce((s, r) => s + (Number(r.pay) || 0), 0)
+    };
+    summary.inToday = summary.working + summary.done + summary.confirmed;
+    return { rows, summary };
+  }
+  function dailyAoa(rep) {
+    const out = [dailyExportHead()];
+    rep.rows.forEach((r, i) => out.push([i + 1, r.camp || "", r.addr || "", r.name || "", r.age || "", r.nat || "", tJob(r.job), dailyStatusText(r), r.inAt || "", r.outAt || "", Number(r.pay) || 0]));
+    return out;
+  }
+  function dailySummaryAoa(rep) {
+    const s = rep.summary;
+    return [
+      [`👑 ${t("daily.sheet")}`, s.dateStr, t("daily.count", { n: s.total })],
+      [t("basecamp.label"), s.campText || "-"],
+      [t("camps.in_today"), s.inToday],
+      [t("camps.in_now"), s.working],
+      [t("camps.done"), s.done],
+      [t("camps.waiting"), s.wait],
+      [t("daily.total_pay"), s.pay]
+    ];
+  }
+  async function makeDailyXlsxBlob(rep) {
+    if (!window.XLSX) return null;
+    const wb = XLSX.utils.book_new();
+    const ws1 = XLSX.utils.aoa_to_sheet(dailySummaryAoa(rep));
+    ws1["!cols"] = [{ wch: 18 }, { wch: 26 }];
+    XLSX.utils.book_append_sheet(wb, ws1, String(t("daily.summary")).slice(0, 28) || "요약");
+    const ws2 = XLSX.utils.aoa_to_sheet(dailyAoa(rep));
+    ws2["!cols"] = [{ wch: 5 }, { wch: 20 }, { wch: 22 }, { wch: 12 }, { wch: 7 }, { wch: 12 }, { wch: 11 }, { wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 11 }];
+    XLSX.utils.book_append_sheet(wb, ws2, String(t("daily.sheet")).slice(0, 28) || "출근현황");
+    const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    return new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  function makeDailyCsvBlob(rep) {
+    const esc2 = v => `"${String(v === undefined || v === null ? "" : v).replace(/"/g, '""')}"`;
+    const lines = [];
+    lines.push([`👑 ${t("daily.sheet")}`, rep.summary.dateStr, rep.summary.campText || "-"].map(esc2).join(","));
+    dailyAoa(rep).forEach(r => lines.push(r.map(esc2).join(",")));
+    return new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  }
+  async function exportDailyExcel() {
+    const btn = document.getElementById("dailyExportBtn");
+    const rep = buildDailyReport();
+    if (!rep.rows.length) { showToast(t("daily.export_empty"), "err"); return; }
+    if (btn) btn.disabled = true;
+    let blob = null, ext = "xlsx";
+    try {
+      blob = await makeDailyXlsxBlob(rep);
+      if (!blob) { blob = makeDailyCsvBlob(rep); ext = "csv"; showToast(t("daily.export_csv"), "err"); }
+    } catch (e) {
+      console.warn(e);
+      blob = makeDailyCsvBlob(rep); ext = "csv";
+      showToast(t("daily.export_csv"), "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+    const fname = `출근왕_일일출근현황_${rep.summary.dateStr}.${ext}`;
+    const file = new File([blob], fname, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: `${t("daily.sheet")} ${rep.summary.dateStr}`, text: `${t("daily.sheet")} ${rep.summary.dateStr} (${rep.summary.total})` });
+        return;
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    downloadBlob(blob, fname);
+    showToast(t("daily.export_saved"));
   }
 
   function mailSummary() {

@@ -1,4 +1,4 @@
-"""v1.3.12 — 메뉴 이름 옆 동그란 `?` 도움말 버튼 + 도움말 팝업 검증.
+"""v1.3.13 — 메뉴 이름 옆 동그란 `?` 도움말 버튼 + 도움말 팝업 검증.
 
 - 각 메뉴 `?` 존재·원형 스타일·클릭 시 화면 이동 없이 모달만 열림
 - 도움말 제목·본문·닫기 10개 언어
@@ -128,7 +128,7 @@ async def main():
 
             # ══ A. 홈 — 역할 버튼 `?` : 팝업만 열리고 화면 이동 없음 ══════
             print("[A] 홈 화면 역할 버튼")
-            check("버전 v1.3.12 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.12")
+            check("버전 v1.3.13 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.13")
             check("시작: 홈 화면", (await pg.evaluate("() => document.getElementById('screenHome').style.display")) == "block")
             q_all = await pg.evaluate("() => document.querySelectorAll('.help-q').length")
             check("홈에서 ? 버튼 3개 이상", q_all >= 3, q_all)
