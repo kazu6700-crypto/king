@@ -3509,7 +3509,7 @@
     logs.filter(l => l.mode === "퇴근").forEach(l => outKeys.add(dg(l.userPhone) || ("nm:" + (l.userName || l.name || ""))));
     let done = 0;
     inKeys.forEach(k => { if (outKeys.has(k)) done += 1; });
-    const wait = getPreRegs().filter(r => r.wsId === w.id &&
+    const wait = getPreRegs().filter(r => r.wsId === w.id && !r.confirmed &&
       !inKeys.has(dg(r.userPhone) || ("nm:" + (r.userName || r.name || "")))).length;
     return { in: inKeys.size, done, wait, active: inKeys.size - done };
   }
