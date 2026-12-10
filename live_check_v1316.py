@@ -116,7 +116,7 @@ async def main():
         await pg.fill("#ppNew", "2468")
         await pg.fill("#ppConfirm", "2468")
         await pg.click("#ppSaveBtn")
-        await pg.wait_for_timeout(1200)
+        await pg.wait_for_timeout(3600)   # 토스트가 사라진 뒤 헤더(🔓 표시)까지 보이게
         u0 = await pg.evaluate(STATE)
         print("LIVE_UNLOCKED", json.dumps({k: u0[k] for k in ("lockText", "calcTotal", "calcNet")}, ensure_ascii=False))
         assert u0["lockText"] == "🔓 표시" and u0["calcTotal"] == "330,000원", u0
