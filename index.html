@@ -790,7 +790,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.7</div>
+    <div class="intro-ver">v1.3.8</div>
   </div>
 </div>
 
@@ -814,7 +814,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.7 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.8 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -944,7 +944,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.7
+      👑 출근왕 v1.3.8
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1072,17 +1072,18 @@
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
           <div>
             <span style="font-size:11px;color:#64748b;" data-i18n="job.normal">일반직</span>
-            <input id="wsPayNormal" type="number" value="150000" step="10000">
+            <input id="wsPayNormal" type="number" value="110000" step="10000">
           </div>
           <div>
             <span style="font-size:11px;color:#64748b;" data-i18n="job.sp1">특수보직1</span>
-            <input id="wsPaySp1" type="number" value="180000" step="10000">
+            <input id="wsPaySp1" type="number" value="120000" step="10000">
           </div>
           <div>
             <span style="font-size:11px;color:#64748b;" data-i18n="job.sp2">특수보직2</span>
-            <input id="wsPaySp2" type="number" value="220000" step="10000">
+            <input id="wsPaySp2" type="number" value="130000" step="10000">
           </div>
         </div>
+        <p style="font-size:10.5px;color:var(--muted);margin:6px 0 0;line-height:1.5;">여기서 고친 일당은 이 계정에 저장돼요. 다음 캠프를 만들 때 그 값이 그대로 채워져요.</p>
       </div>
       <div class="field">
         <label for="wsSpPin">🔒 특수보직 비밀번호(PIN) · 선택</label>
@@ -1302,7 +1303,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.7 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.8 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -2004,6 +2005,73 @@
     } catch (e) {}
   }
 
+  // ═══════════════════════════════════════════════════════════
+  //  💰 보직별 일당 기본값 · 계정별 기억 (v1.3.8)
+  //  · 처음 쓰는 계정은 일반직 11만 / 특수보직1 12만 / 특수보직2 13만 원으로 시작
+  //  · 캠프를 만들 때 고친 일당은 그 계정에 저장해 두고(profile jsonb + 기기 캐시)
+  //    다음에 캠프 생성 화면을 열면 그 값이 그대로 채워진다 (기존 캠프의 일당은 건드리지 않음)
+  // ═══════════════════════════════════════════════════════════
+  const PAY_DEFAULTS = { "일반직": 110000, "특수보직1": 120000, "특수보직2": 130000 };
+  const PAY_CACHE_KEY = "king_pay_rates_cache";
+  function defaultPayRates() { return { "일반직": PAY_DEFAULTS["일반직"], "특수보직1": PAY_DEFAULTS["특수보직1"], "특수보직2": PAY_DEFAULTS["특수보직2"] }; }
+  function getPayRatesCache() { try { return JSON.parse(localStorage.getItem(PAY_CACHE_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function setPayRatesCache(rates) {
+    const u = getUser(); const k = userKeyOf(u);
+    if (!k || !rates) return;
+    try { const c = getPayRatesCache(); c[k] = rates; localStorage.setItem(PAY_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+  function payRatesOfUser(u) {
+    const user = u || getUser();
+    const out = defaultPayRates();
+    const k = userKeyOf(user);
+    const cache = k ? getPayRatesCache()[k] : null;
+    const saved = (user && user.defaultPayRates && typeof user.defaultPayRates === "object") ? user.defaultPayRates : cache;
+    if (saved && typeof saved === "object") {
+      Object.keys(out).forEach(key => { const v = Number(saved[key] || 0); if (v > 0) out[key] = v; });
+    }
+    return out;
+  }
+  function fillPayInputs(rates) {
+    const r = rates || payRatesOfUser();
+    ["wsPayNormal", "wsPaySp1", "wsPaySp2"].forEach((id, i) => {
+      const el = document.getElementById(id);
+      const key = ["일반직", "특수보직1", "특수보직2"][i];
+      if (el) el.value = String(r[key]);
+    });
+  }
+  function savePayRatesToAccount(rates) {
+    const user = getUser();
+    if (!user) return;
+    const r = payRatesOfUser(user);
+    Object.keys(r).forEach(key => { const v = Number((rates || {})[key] || 0); if (v > 0) r[key] = v; });
+    user.defaultPayRates = r;
+    localStorage.setItem("king_user", JSON.stringify(user));
+    setPayRatesCache(r);
+    dbSaveUser(user);   // king_users.profile jsonb 에 그대로 저장 (스키마 변경 없음)
+  }
+  // 캠프 생성 화면을 열 때: 기기 캐시로 즉시 채우고, DB에 저장된 이 계정의 일당이 있으면 그 값으로 맞춘다
+  async function hydratePayInputsFromAccount() {
+    fillPayInputs();
+    const user = getUser();
+    if (!user || !dbOn()) return;
+    try {
+      const remote = await dbLoadUser(userKeyOf(user));
+      const saved = remote && remote.defaultPayRates;
+      if (!saved || typeof saved !== "object") return;
+      const before = payRatesOfUser(user);
+      // 사용자가 입력칸을 이미 고쳤으면 덮어쓰지 않는다
+      const untouched = ["wsPayNormal", "wsPaySp1", "wsPaySp2"].every((id, i) => {
+        const el = document.getElementById(id);
+        return el && Number(el.value || 0) === before[["일반직", "특수보직1", "특수보직2"][i]];
+      });
+      const merged = payRatesOfUser(remote);
+      if (untouched) fillPayInputs(merged);
+      user.defaultPayRates = merged;
+      localStorage.setItem("king_user", JSON.stringify(user));
+      setPayRatesCache(merged);
+    } catch (e) { console.warn(e); }
+  }
+
   function getUser() { try { return JSON.parse(localStorage.getItem("king_user") || "null"); } catch { return null; } }
   function getWorkspaces() { try { return JSON.parse(localStorage.getItem("king_workspaces") || "[]"); } catch { return []; } }
   function saveWorkspaces(list) { localStorage.setItem("king_workspaces", JSON.stringify(list)); }
@@ -2039,8 +2107,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.7 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.7 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.8 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.8 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2159,7 +2227,7 @@
       name: r.name || "",
       gps: (r.lat !== null && r.lat !== undefined && r.lng !== null && r.lng !== undefined) ? { lat: Number(r.lat), lng: Number(r.lng) } : null,
       gpsRadius: r.gps_radius || 150,
-      pays: Object.keys(rates).length ? rates : { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 },
+      pays: Object.keys(rates).length ? rates : defaultPayRates(),
       spPinHash: pinHash,
       closing: closing,
       closeHistory: closeHistory,
@@ -2707,7 +2775,7 @@
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "nationality", "nationalityName"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "defaultPayRates"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -2860,6 +2928,7 @@
       if (p) p.style.display = (k === tab) ? "block" : "none";
       if (b) b.className = "seg-btn" + (k === tab ? " active-admin" : "");
     });
+    if (tab === "create") hydratePayInputsFromAccount();
     if (tab === "list") renderWorkspaces();
     if (tab === "daily") renderDailyAttendance();
     if (tab === "stats") renderAdminStats();
@@ -3277,6 +3346,8 @@
     list.unshift(ws);
     saveWorkspaces(list);
     await dbSaveWorkspace(ws, userKeyOf(getUser()));
+    // 이 계정의 마지막 일당으로 기억 → 다음 캠프 생성 때 자동 입력 (DB profile jsonb + 기기 캐시)
+    savePayRatesToAccount({ "일반직": payNormal, "특수보직1": paySp1, "특수보직2": paySp2 });
     document.getElementById("wsName").value = "";
     const pinEl = document.getElementById("wsSpPin");
     if (pinEl) pinEl.value = "";
@@ -3305,7 +3376,7 @@
     if (!ws) return;
     const rM = ws.gpsRadius || 150;
     const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng},${rM}` : "";
-    const p = ws.pays || { "일반직": ws.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
+    const p = ws.pays || Object.assign(defaultPayRates(), { "일반직": ws.dailyPay || PAY_DEFAULTS["일반직"] });
     const payPart = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
     const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}|${ws.spPinHash || ""}`;
     const box = document.getElementById("qrBox");
@@ -3590,7 +3661,7 @@
     }
     const preRegs = getPreRegs();
     el.innerHTML = list.map(w => {
-      const p = w.pays || { "일반직": w.dailyPay || 150000, "특수보직1": 180000, "특수보직2": 220000 };
+      const p = w.pays || Object.assign(defaultPayRates(), { "일반직": w.dailyPay || PAY_DEFAULTS["일반직"] });
       const regs = preRegs.filter(r => r.wsId === w.id);
       const regNames = regs.length ? regs.map(r => `${esc(r.name)}(${esc(tJob(r.workerType))})`).join(", ") : t("camps.none");
       return `
@@ -3724,14 +3795,14 @@
         const [lat, lng, rad] = parts[4].split(",").map(Number);
         if (!isNaN(lat) && !isNaN(lng)) gps = { lat, lng, radius: (!isNaN(rad) && rad >= 50 && rad <= 300) ? rad : 150 };
       }
-      const payNums = (parts[5] || "150000,180000,220000").split(",").map(Number);
+      const payNums = (parts[5] || "110000,120000,130000").split(",").map(Number);
       parsed = {
         wsId: parts[1],
         date: parts[2],
         name: decodeURIComponent(parts[3] || "현장"),
         gps,
         spPinHash: parts[6] || "",
-        pays: { "일반직": payNums[0] || 150000, "특수보직1": payNums[1] || payNums[0] || 180000, "특수보직2": payNums[2] || payNums[0] || 220000 }
+        pays: { "일반직": payNums[0] || PAY_DEFAULTS["일반직"], "특수보직1": payNums[1] || payNums[0] || PAY_DEFAULTS["특수보직1"], "특수보직2": payNums[2] || payNums[0] || PAY_DEFAULTS["특수보직2"] }
       };
     } else {
       try {
@@ -3779,7 +3850,7 @@
     if (!jobRes) { showToast("출퇴근 등록을 취소했어요.", "err"); return; }
     const wt = jobRes.wt;
     const pinVerified = jobRes.pinVerified;
-    const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || 150000);
+    const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || PAY_DEFAULTS["일반직"]);
     const logs = getLogs();
     logs.unshift({
       date: parsed.date,
@@ -3885,7 +3956,7 @@
         id: rowId, ws_id: ws.id, ws_name: ws.name, worker_key: myKey,
         worker_name: user.name || "", worker_phone: dg(user.phone) || null,
         job_type: "일반직", work_date: ws.date || null,
-        status: "waiting", daily_pay: Number(pays["일반직"] || 150000),
+        status: "waiting", daily_pay: Number(pays["일반직"] || PAY_DEFAULTS["일반직"]),
         dist_text: (ex2 && ex2.dist_text) || null
       });
     }
@@ -3895,7 +3966,7 @@
   function copyInviteLink(wsId) {
     const ws = getWorkspaces().find(w => w.id === wsId);
     if (!ws) return;
-    const p = ws.pays || { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 };
+    const p = ws.pays || defaultPayRates();
     const payStr = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
     const url = `${location.origin}${location.pathname}?invite=${encodeURIComponent(ws.id)}&d=${encodeURIComponent(ws.date)}&n=${encodeURIComponent(ws.name)}&p=${encodeURIComponent(payStr)}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3911,7 +3982,7 @@
     if (!invId) return;
     const invDate = params.get("d") || todayStr();
     const invName = params.get("n") || "초대 현장";
-    const pNums = (params.get("p") || "150000,180000,220000").split(",").map(Number);
+    const pNums = (params.get("p") || "110000,120000,130000").split(",").map(Number);
     const list = getWorkspaces();
     if (!list.some(w => w.id === invId)) {
       list.unshift({
@@ -3919,7 +3990,7 @@
         date: invDate,
         name: invName,
         gps: null,
-        pays: { "일반직": pNums[0] || 150000, "특수보직1": pNums[1] || 180000, "특수보직2": pNums[2] || 220000 }
+        pays: { "일반직": pNums[0] || PAY_DEFAULTS["일반직"], "특수보직1": pNums[1] || PAY_DEFAULTS["특수보직1"], "특수보직2": pNums[2] || PAY_DEFAULTS["특수보직2"] }
       });
       saveWorkspaces(list);
     }
@@ -3937,8 +4008,8 @@
     }
     el.innerHTML = list.map(w => {
       const joined = regs.some(r => r.wsId === w.id && dg(r.phone) === dg(user.phone));
-      const p = w.pays || { "일반직": 150000, "특수보직1": 180000, "특수보직2": 220000 };
-      const myPay = p[user.workerType || "일반직"] || 150000;
+      const p = w.pays || defaultPayRates();
+      const myPay = p[user.workerType || "일반직"] || PAY_DEFAULTS["일반직"];
       return `
         <div class="calc-site-row">
           <div>
