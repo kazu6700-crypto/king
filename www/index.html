@@ -1165,7 +1165,7 @@
       <div class="set-note" id="reminderNote">알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.</div>
     </div>
 
-    <div class="card set-card" style="margin-bottom:12px;">
+    <div class="card set-card" id="delPassCard" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.delpass">🔐 삭제 비밀번호</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.delpass" onclick="openHelp(event,'set.delpass')" onkeydown="helpKey(event,'set.delpass')">?</span></div>
       <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.delpass_note">베이스캠프를 지울 때 한 번 더 확인하는 비밀번호예요.</p>
       <div class="set-row">
@@ -4104,6 +4104,9 @@
   function paintDelPassRow() {
     const state = document.getElementById("delPassState");
     const btn = document.getElementById("delPassBtn");
+    const card = document.getElementById("delPassCard");
+    // 캠프를 지우는 사업자에게만 보여 준다 (근무자 화면에는 숨김)
+    if (card) card.style.display = ((getUser() || {}).role === "admin") ? "" : "none";
     const on = hasDelPass();
     if (state) { state.textContent = on ? t("set.delpass_on") : t("set.delpass_off"); state.className = "dp-state" + (on ? " on" : ""); }
     if (btn) btn.textContent = on ? t("btn.dp_change") : t("btn.dp_set");
