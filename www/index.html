@@ -1035,7 +1035,44 @@
   .ap-btn.revoke { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
   .ap-btn:disabled { opacity: 0.6; cursor: default; }
   .ap-guard { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #a47c11; white-space: nowrap; }
-  #adminMasterRow { margin: 0 0 8px; text-align: right; }
+  #adminMasterRow { margin: 0 0 8px; display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+
+  /* ══ v1.3.18 — master(대표님) 전용 📊 운영 현황 ══ */
+  .ops-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border-color: #a5b4fc; color: #1e1b4b; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
+  }
+  .ops-banner .mb-tt small { color: #4338ca; }
+  .ops-banner .role-icon { color: #6366f1; }
+  html[data-theme$="-dark"] .ops-banner { background: linear-gradient(135deg, #1e1b3a 0%, #272150 100%); border-color: #4338ca; color: #e0e7ff; }
+  html[data-theme$="-dark"] .ops-banner .mb-tt small { color: #a5b4fc; }
+  #opsStatsModal { z-index: 1165; }
+  #opsStatsModal .modal-card { text-align: left; max-width: 366px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+  .ops-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 10px; }
+  .ops-card { border: 1px solid var(--line); background: var(--bg-soft); border-radius: 12px; padding: 8px 9px; min-width: 0; }
+  .ops-card .k { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.35; word-break: keep-all; }
+  .ops-card .v { font-size: 16px; font-weight: 900; color: var(--text); line-height: 1.2; margin-top: 1px; }
+  .ops-card .s { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin-top: 3px; min-height: 14px; }
+  .ops-chip { border-radius: 999px; padding: 1px 6px; font-size: 9.5px; font-weight: 900; line-height: 1.5; white-space: nowrap; }
+  .ops-chip.free { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .ops-chip.paid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .ops-chip.cnt { background: #eef2f7; color: #475569; border: 1px solid #dbe3ec; }
+  html[data-theme$="-dark"] .ops-chip.free { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(125, 211, 252, 0.5); }
+  html[data-theme$="-dark"] .ops-chip.paid { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(252, 211, 77, 0.5); }
+  html[data-theme$="-dark"] .ops-chip.cnt { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border-color: rgba(203, 213, 225, 0.4); }
+  .ops-sorts { display: flex; gap: 4px; margin: 0 0 8px; }
+  .ops-sort { flex: 1 1 0; min-width: 0; padding: 7px 4px; border-radius: 9px; border: 1.5px solid var(--soft-line); background: var(--bg-soft); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .ops-sort.on { color: var(--accent); border-color: var(--accent); background: var(--card); }
+  .ops-list { display: flex; flex-direction: column; gap: 7px; max-height: 29vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 1px; }
+  .ops-row { border: 1px solid var(--line); background: var(--bg-soft); border-radius: 13px; padding: 9px 10px; }
+  .ops-name { font-size: 13px; font-weight: 900; color: var(--text); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .ops-loc { font-size: 10.5px; font-weight: 800; color: #0369a1; line-height: 1.5; margin-top: 1px; word-break: keep-all; overflow-wrap: anywhere; }
+  .ops-loc.none { color: var(--muted); }
+  .ops-owner { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.5; margin-top: 2px; word-break: break-all; }
+  .ops-stats { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+  .ops-n { font-size: 10.5px; font-weight: 900; color: var(--text); white-space: nowrap; }
+  .ops-meta { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 3px; line-height: 1.5; }
+  .ops-empty { font-size: 11.5px; color: var(--muted); font-weight: 700; text-align: center; padding: 16px 6px; line-height: 1.6; word-break: keep-all; }
 
 </style>
 <script>
@@ -1070,7 +1107,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.17</div>
+    <div class="intro-ver">v1.3.18</div>
   </div>
 </div>
 
@@ -1090,7 +1127,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.17 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.18 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1236,6 +1273,16 @@
       </div>
     </div>
 
+    <!-- v1.3.18 — master 전용: 📊 운영 현황 (설정에서도 열린다) -->
+    <div class="card set-card" id="masterOpsSetCard" style="display:none;margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="ops.title">📊 운영 현황</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="ops" onclick="openHelp(event,'ops')" onkeydown="helpKey(event,'ops')">?</span></div>
+      <p class="set-desc" style="margin-bottom:10px;" data-i18n="ops.set_note">전체 회원수와 캠프별 인원·무료/유료 구분을 모아 봐요.</p>
+      <div class="set-row">
+        <div class="dp-state" id="masterOpsSetState">-</div>
+        <button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="openOps()" data-i18n="ops.open_btn">📊 운영 현황 열기</button>
+      </div>
+    </div>
+
     <!-- v1.3.17 — master 전용: 사업자 승인 관리 진입 (설정에서도 열린다) -->
     <div class="card set-card" id="masterSetCard" style="display:none;margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="master.set_card">👑 사업자 승인 관리</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="master.set" onclick="openHelp(event,'master.set')" onkeydown="helpKey(event,'master.set')">?</span></div>
@@ -1253,7 +1300,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.17
+      👑 출근왕 v1.3.18
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1349,7 +1396,16 @@
       <span class="role-icon">〉</span>
     </button>
 
-    <div class="role-stack">
+    <!-- 📊 운영 현황 (v1.3.18) — master(대표님) 계정에만 보인다 -->
+    <button type="button" class="master-banner ops-banner" id="masterOpsBanner" style="display:none;" onclick="openOps()">
+      <span class="mb-ico">📊</span>
+      <span class="mb-tt">
+        <b data-i18n="ops.title">📊 운영 현황</b>
+        <small data-i18n="ops.banner_desc">전체 회원·캠프·무료/유료 현황을 한눈에 봐요.</small>
+      </span>
+      <span class="role-icon">〉</span>
+    </button>
+
       <button class="role-big-btn role-admin" onclick="enterAdmin()">
         <div>
           <h3 class="role-h3"><span data-i18n="home.admin_title">관리자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.admin" onclick="openHelp(event,'home.admin')" onkeydown="helpKey(event,'home.admin')">?</span></h3>
@@ -1380,6 +1436,7 @@
 
     <!-- v1.3.17 — master 전용: 관리자 화면에서도 승인 관리 바로 열기 -->
     <div id="adminMasterRow" style="display:none;">
+      <button type="button" class="btn" style="width:auto;padding:8px 12px;font-size:12px;" onclick="openOps()">📊 <span data-i18n="ops.admin_btn">운영 현황</span></button>
       <button type="button" class="btn" style="width:auto;padding:8px 12px;font-size:12px;" onclick="openApprove()">👑 <span data-i18n="admin.master_btn">승인 관리</span></button>
     </div>
 
@@ -1639,7 +1696,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.17 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.18 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1817,6 +1874,33 @@
     <div class="dws-actions" style="margin-top:10px;">
       <button type="button" class="dws-cancel" onclick="closeApprove()" data-i18n="btn.close">닫기</button>
       <button type="button" class="dws-set" id="apReloadBtn" onclick="loadApproveUsers()" data-i18n="btn.refresh">🔄 새로고침</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📊 운영 현황 (v1.3.18) — master(대표님) 계정에만 열린다 -->
+<div class="modal-bg" id="opsStatsModal" onclick="opsBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="opsTitle">
+    <div class="dws-head">
+      <h2 class="dws-title" id="opsTitle" data-i18n="ops.title">📊 운영 현황</h2>
+      <button type="button" class="dws-close" onclick="closeOps()" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <p class="dws-hint" id="opsDesc" style="margin:0 0 8px;"></p>
+    <input class="dws-input" id="opsSearch" type="text" autocomplete="off" placeholder="캠프명·위치·사업자 검색" style="font-size:13px;font-weight:700;letter-spacing:0;" oninput="renderOpsList()">
+    <div class="ops-summary">
+      <div class="ops-card"><div class="k" data-i18n="ops.members">전체 회원수</div><div class="v" id="opsSumMembers">0</div><div class="s" id="opsSumMembersSub"></div></div>
+      <div class="ops-card"><div class="k" data-i18n="ops.camps">전체 캠프 수량</div><div class="v" id="opsSumCamps">0</div><div class="s" id="opsSumCampsSub"></div></div>
+      <div class="ops-card"><div class="k" data-i18n="ops.today">오늘 출근</div><div class="v" id="opsSumToday">0</div><div class="s" id="opsSumTodaySub"></div></div>
+      <div class="ops-card"><div class="k" data-i18n="ops.cumulative">누적 출근</div><div class="v" id="opsSumCumulative">0</div><div class="s" id="opsSumCumulativeSub"></div></div>
+    </div>
+    <div class="ops-sorts">
+      <button type="button" class="ops-sort on" id="opsSortRecent" onclick="setOpsSort('recent')" data-i18n="ops.sort_recent">최근순</button>
+      <button type="button" class="ops-sort" id="opsSortMembers" onclick="setOpsSort('members')" data-i18n="ops.sort_members">인원순</button>
+    </div>
+    <div class="ops-list" id="opsList"></div>
+    <div class="dws-actions" style="margin-top:10px;">
+      <button type="button" class="dws-cancel" onclick="closeOps()" data-i18n="btn.close">닫기</button>
+      <button type="button" class="dws-set" id="opsReloadBtn" onclick="loadOpsStats()" data-i18n="btn.refresh">🔄 새로고침</button>
     </div>
   </div>
 </div>
@@ -2210,6 +2294,38 @@
     "pending.body_none": ["아직 사업자 가입신청이 없어요. 사업자 가입신청을 먼저 해 주세요.", "No business request yet. Please apply for business sign-up first.", "Chưa có đơn đăng ký doanh nghiệp. Hãy đăng ký doanh nghiệp trước.", "还没有企业注册申请，请先申请企业注册。", "ยังไม่มีคำขอสมัครผู้ประกอบการ กรุณาสมัครก่อน", "Belum ada permintaan usaha. Daftar usaha terlebih dahulu.", "មិនទាន់មានការស្នើអាជីវកម្មទេ។ សូមស្នើចុះឈ្មោះអាជីវកម្មជាមុន។", "Hali tadbirkor soʻrovi yoʻq. Avval tadbirkor roʻyxatidan oʻting.", "Бизнесийн хүсэлт байхгүй. Эхлээд бизнесээр бүртгүүлнэ үү.", "अझै व्यवसाय दर्ता माग छैन। पहिले व्यवसाय दर्ता गर्नुहोस्।"],
     "pending.apply": ["사업자 가입신청", "Business sign-up", "Đăng ký doanh nghiệp", "企业注册申请", "สมัครผู้ประกอบการ", "Daftar usaha", "ចុះឈ្មោះអាជីវកម្ម", "Tadbirkor roʻyxati", "Бизнес бүртгэл", "व्यवसाय दर्ता"],
     "help.master.set": ["1) 사업자 가입신청한 계정을 한곳에 모아 봐요.\n2) 승인을 누르면 그 계정에서 관리자용 기능이 열려요.\n3) 승인 해제를 누르면 바로 다시 잠겨요.", "1) Every account that applied as a business is gathered here.\n2) Approving opens admin features for that account.\n3) Revoking locks it again right away.", "1) Mọi tài khoản đã đăng ký doanh nghiệp được gom ở đây.\n2) Nhấn Duyệt để mở chức năng quản lý cho tài khoản đó.\n3) Nhấn Thu hồi để khóa lại ngay.", "1) 所有申请企业权限的账号都集中在这里。\n2) 点击批准，该账号即可使用管理功能。\n3) 点击取消批准会立即再次锁定。", "1) รวมบัญชีที่สมัครผู้ประกอบการไว้ที่นี่\n2) กดอนุมัติเพื่อเปิดฟังก์ชันผู้ดูแลให้บัญชีนั้น\n3) กดถอนสิทธิ์เพื่อล็อกกลับทันที", "1) Semua akun yang mendaftar usaha dikumpulkan di sini.\n2) Tekan Setujui untuk membuka fitur admin akun itu.\n3) Tekan Cabut untuk mengunci lagi seketika.", "1) គណនីទាំងអស់ដែលបានស្នើអាជីវកម្ម មូលនៅទីនេះ។\n2) ចុចអនុម័ត ដើម្បីបើកមុខងារអ្នកគ្រប់គ្រងឱ្យគណនីនោះ។\n3) ចុចដកសិទ្ធិ ដើម្បីចាក់សោវិញភ្លាម។", "1) Tadbirkor soʻragan barcha hisoblar shu yerda.\n2) Tasdiqlashni bossangiz, oʻsha hisobda admin funksiyalari ochiladi.\n3) Bekor qilishni bossangiz, darhol qulflanadi.", "1) Бизнес хүссэн бүх бүртгэл энд цуглана.\n2) Зөвшөөрөхийг дарвал тухайн бүртгэлд админ функц нээгдэнэ.\n3) Цуцлахыг дарвал шууд дахин түгжигдэнэ.", "1) व्यवसाय अधिकार मागेका सबै खाता यहाँ जम्मा हुन्छन्।\n2) स्वीकृत थिच्दा त्यो खातामा एड्मिन सुविधा खुल्छ।\n3) रद्द थिच्दा तुरुन्तै फेरि लक हुन्छ।"],
+    // ══ v1.3.18 — master 전용 📊 운영 현황 ══
+    "ops.title": ["📊 운영 현황", "📊 Operations", "📊 Tình hình vận hành", "📊 运营现状", "📊 สถานะการดำเนินงาน", "📊 Ringkasan operasi", "📊 ស្ថានភាពប្រតិបត្តិការ", "📊 Faoliyat holati", "📊 Үйл ажиллагаа", "📊 सञ्चालन स्थिति"],
+    "ops.banner_desc": ["전체 회원·캠프·무료/유료 현황을 한눈에 봐요.", "See all members, camps and free/paid counts at a glance.", "Xem toàn bộ thành viên, điểm làm và số người miễn phí/trả phí.", "一览全体会员、营地及免费/付费情况。", "ดูสมาชิกทั้งหมด แคมป์ และจำนวนฟรี/เสียเงินในที่เดียว", "Lihat semua anggota, kamp, dan jumlah gratis/berbayar.", "មើលសមាជិក ជំរុំ និងចំនួនឥតគិតថ្លៃ/បង់ថ្លៃទាំងអស់។", "Barcha aʼzolar, joylar va bepul/toʻlovli sonini bir qarashda koʻring.", "Бүх гишүүн, бааз, үнэгүй/төлбөртэй тоог нэг дор харна.", "सबै सदस्य, स्थल र निःशुल्क/सशुल्क संख्या एकै ठाउँमा हेर्नुहोस्।"],
+    "ops.set_note": ["전체 회원수와 캠프별 인원·무료/유료 구분을 모아 봐요.", "Total members and each camp's headcount with free/paid split.", "Tổng số thành viên và số người từng điểm làm, tách miễn phí/trả phí.", "汇总全体会员数及每个营地的人数与免费/付费区分。", "รวมจำนวนสมาชิกทั้งหมด และจำนวนคนแยกฟรี/เสียเงินของแต่ละแคมป์", "Total anggota dan jumlah orang tiap kamp dengan pembagian gratis/berbayar.", "សរុបចំនួនសមាជិក និងចំនួនមនុស្សក្នុងជំរុំ បែងចែកឥតគិតថ្លៃ/បង់ថ្លៃ។", "Jami aʼzolar va har bir joydagi odamlar, bepul/toʻlovli boʻyicha.", "Нийт гишүүн, бааз тус бүрийн хүн, үнэгүй/төлбөртэй хуваалт.", "कुल सदस्य र प्रत्येक स्थलको जनसंख्या, निःशुल्क/सशुल्क विभाजन।"],
+    "ops.open_btn": ["📊 운영 현황 열기", "📊 Open operations", "📊 Mở tình hình vận hành", "📊 打开运营现状", "📊 เปิดสถานะการดำเนินงาน", "📊 Buka ringkasan operasi", "📊 បើកស្ថានភាពប្រតិបត្តិការ", "📊 Faoliyat holatini ochish", "📊 Үйл ажиллагаа нээх", "📊 सञ्चालन स्थिति खोल्नुहोस्"],
+    "ops.admin_btn": ["운영 현황", "Operations", "Vận hành", "运营现状", "การดำเนินงาน", "Operasi", "ប្រតិបត្តិការ", "Faoliyat", "Үйл ажиллагаа", "सञ्चालन"],
+    "ops.desc": ["공용 DB의 전체 회원·캠프·출근 기록을 모아 보여 줘요. 읽기 전용이라 아무것도 바뀌지 않아요.", "Shows all members, camps and check-ins from the shared DB. It is read-only and changes nothing.", "Tổng hợp toàn bộ thành viên, điểm làm và chấm công từ DB chung. Chỉ đọc, không thay đổi gì.", "汇总共用数据库中的全体会员、营地与出勤记录。只读，不会更改任何内容。", "รวมสมาชิก แคมป์ และการเข้างานทั้งหมดจากฐานข้อมูลกลาง อ่านอย่างเดียวไม่มีการเปลี่ยนแปลง", "Menampilkan semua anggota, kamp, dan absensi dari DB bersama. Hanya baca, tidak mengubah apa pun.", "បង្ហាញសមាជិក ជំរុំ និងការចុះវត្តមានទាំងអស់ពី DB រួម។ អានតែប៉ុណ្ណោះ មិនផ្លាស់ប្តូរអ្វីទេ។", "Umumiy DBdan barcha aʼzolar, joylar va davomatni koʻrsatadi. Faqat oʻqish, hech narsa oʻzgarmaydi.", "Хамтын DB-ийн бүх гишүүн, бааз, ирцийг харуулна. Зөвхөн уншина, өөрчлөхгүй.", "साझा DB का सबै सदस्य, स्थल र हाजिरी देखाउँछ। पढ्ने मात्र, केही बदल्दैन।"],
+    "ops.search": ["캠프명·위치·사업자 검색", "Search camp, place or owner", "Tìm điểm làm, vị trí, chủ", "搜索营地·位置·企业主", "ค้นหาแคมป์ ตำแหน่ง ผู้ประกอบการ", "Cari kamp, lokasi, pemilik", "ស្វែងរកជំរុំ ទីតាំង ម្ចាស់", "Joy, joylashuv, tadbirkor qidirish", "Бааз, байршил, эзэн хайх", "स्थल, स्थान, व्यवसायी खोज्नुहोस्"],
+    "ops.members": ["전체 회원수", "Total members", "Tổng thành viên", "全体会员数", "สมาชิกทั้งหมด", "Total anggota", "ចំនួនសមាជិកសរុប", "Jami aʼzolar", "Нийт гишүүн", "कुल सदस्य"],
+    "ops.camps": ["전체 캠프 수량", "Total camps", "Tổng số điểm làm", "营地总数", "จำนวนแคมป์ทั้งหมด", "Total kamp", "ចំនួនជំរុំសរុប", "Jami joylar", "Нийт бааз", "कुल स्थल"],
+    "ops.today": ["오늘 출근", "Checked in today", "Chấm công hôm nay", "今日出勤", "เข้างานวันนี้", "Masuk hari ini", "ចុះវត្តមានថ្ងៃនេះ", "Bugun kelganlar", "Өнөөдрийн ирц", "आज हाजिर"],
+    "ops.cumulative": ["누적 출근", "Total check-ins", "Tổng chấm công", "累计出勤", "เข้างานสะสม", "Total absensi", "ចុះវត្តមានសរុប", "Jami davomat", "Нийт ирц", "कुल हाजिर"],
+    "ops.free": ["무료", "Free", "Miễn phí", "免费", "ฟรี", "Gratis", "ឥតគិតថ្លៃ", "Bepul", "Үнэгүй", "निःशुल्क"],
+    "ops.paid": ["유료", "Paid", "Trả phí", "付费", "เสียเงิน", "Berbayar", "បង់ថ្លៃ", "Toʻlovli", "Төлбөртэй", "सशुल्क"],
+    "ops.active": ["활성", "Active", "Đang chạy", "进行中", "ใช้งานอยู่", "Aktif", "សកម្ម", "Faol", "Идэвхтэй", "सक्रिय"],
+    "ops.people_value": ["{n}명", "{n} people", "{n} người", "{n}人", "{n} คน", "{n} orang", "{n} នាក់", "{n} kishi", "{n} хүн", "{n} जना"],
+    "ops.camps_value": ["{n}개", "{n} camps", "{n} điểm", "{n}个", "{n} แห่ง", "{n} kamp", "{n} ជំរុំ", "{n} joy", "{n} бааз", "{n} स्थल"],
+    "ops.people_n": ["인원 {n}명", "{n} workers", "{n} người", "{n}人", "พนักงาน {n} คน", "{n} pekerja", "កម្មករ {n} នាក់", "{n} ishchi", "{n} ажилтан", "कामदार {n} जना"],
+    "ops.today_n": ["오늘 {n}명", "{n} today", "Hôm nay {n}", "今日 {n}", "วันนี้ {n}", "Hari ini {n}", "ថ្ងៃនេះ {n}", "Bugun {n}", "Өнөөдөр {n}", "आज {n}"],
+    "ops.owner": ["사업자", "Owner", "Chủ", "企业主", "เจ้าของ", "Pemilik", "ម្ចាស់", "Tadbirkor", "Эзэн", "व्यवसायी"],
+    "ops.no_owner": ["사업자 정보 없음", "No owner info", "Chưa có thông tin chủ", "无企业主信息", "ไม่มีข้อมูลเจ้าของ", "Info pemilik belum ada", "គ្មានព័ត៌មានម្ចាស់", "Tadbirkor maʼlumoti yoʻq", "Эзний мэдээлэл байхгүй", "व्यवसायी जानकारी छैन"],
+    "ops.no_loc": ["위치 미등록", "No location", "Chưa có vị trí", "未登记位置", "ยังไม่มีตำแหน่ง", "Lokasi belum ada", "គ្មានទីតាំង", "Joylashuv yoʻq", "Байршил байхгүй", "स्थान छैन"],
+    "ops.empty": ["표시할 캠프가 없어요.", "No camps to show.", "Không có điểm làm nào.", "没有可显示的营地。", "ไม่มีแคมป์ที่แสดง", "Tidak ada kamp untuk ditampilkan.", "គ្មានជំរុំត្រូវបង្ហាញ។", "Koʻrsatadigan joy yoʻq.", "Харуулах бааз байхгүй.", "देखाउने स्थल छैन।"],
+    "ops.loading": ["운영 현황을 불러오는 중...", "Loading operations...", "Đang tải tình hình vận hành...", "正在加载运营现状...", "กำลังโหลดสถานะการดำเนินงาน...", "Memuat ringkasan operasi...", "កំពុងផ្ទុកស្ថានភាពប្រតិបត្តិការ...", "Faoliyat holati yuklanmoqda...", "Үйл ажиллагааны мэдээлэл ачаалж байна...", "सञ्चालन स्थिति लोड हुँदै..."],
+    "ops.fail": ["운영 현황을 불러오지 못했어요. 다시 시도해 주세요.", "Could not load operations. Please try again.", "Không tải được tình hình vận hành. Vui lòng thử lại.", "无法加载运营现状，请重试。", "โหลดสถานะการดำเนินงานไม่สำเร็จ กรุณาลองใหม่", "Gagal memuat ringkasan operasi. Coba lagi.", "ផ្ទុកស្ថានភាពប្រតិបត្តិការមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Faoliyat holatini yuklab boʻlmadi. Qayta urinib koʻring.", "Үйл ажиллагааны мэдээлэл ачаалж чадсангүй. Дахин оролдоно уу.", "सञ्चालन स्थिति लोड भएन। फेरि प्रयास गर्नुहोस्।"],
+    "ops.master_only": ["대표님(마스터) 계정에서만 열 수 있어요.", "Only the master account can open this.", "Chỉ tài khoản master mới mở được.", "只有主账号可以打开。", "เปิดได้เฉพาะบัญชีมาสเตอร์", "Hanya akun master yang bisa membuka.", "បើកបានតែគណនីម៉ាស្ទ័រ។", "Faqat master hisobi ocha oladi.", "Зөвхөн мастер бүртгэл нээнэ.", "मास्टर खाताले मात्र खोल्न सक्छ।"],
+    "ops.sort_recent": ["최근순", "Recent", "Gần đây", "最近", "ล่าสุด", "Terbaru", "ថ្មីៗ", "Oxirgi", "Сүүлийн", "हालैको"],
+    "ops.sort_members": ["인원순", "By members", "Theo số người", "按人数", "ตามจำนวนคน", "Menurut jumlah", "តាមចំនួន", "Odam soni boʻyicha", "Гишүүнээр", "सदस्यअनुसार"],
+    "ops.latest": ["최근 운영 {d}", "Latest {d}", "Mới nhất {d}", "最近 {d}", "ล่าสุด {d}", "Terbaru {d}", "ថ្មីបំផុត {d}", "Oxirgi {d}", "Сүүлд {d}", "पछिल्लो {d}"],
+    "ops.rows_n": ["캠프 {n}회", "{n} camp days", "{n} ngày", "{n} 场", "{n} วัน", "{n} hari", "{n} ថ្ងៃ", "{n} kun", "{n} өдөр", "{n} दिन"],
+    "ops.set_state": ["회원 {n}명 · 캠프 {c}개", "{n} members · {c} camps", "{n} thành viên · {c} điểm", "{n}名会员 · {c}个营地", "สมาชิก {n} · แคมป์ {c}", "{n} anggota · {c} kamp", "សមាជិក {n} · ជំរុំ {c}", "{n} aʼzo · {c} joy", "{n} гишүүн · {c} бааз", "{n} सदस्य · {c} स्थल"],
+    "help.ops": ["1) 전체 회원수를 무료·유료로 나눠 보여 줘요.\n2) 캠프별 위치·인원·무료/유료 인원을 한 줄씩 보여 줘요.\n3) 활성은 오늘 이후 날짜의 캠프예요.\n4) 읽기 전용이라 DB를 바꾸지 않아요.", "1) Total members split into free and paid.\n2) Each camp's location, headcount and free/paid split.\n3) Active means a camp dated today or later.\n4) Read-only; it never changes the DB.", "1) Tổng thành viên chia miễn phí và trả phí.\n2) Mỗi điểm làm hiển thị vị trí, số người và số miễn phí/trả phí.\n3) Đang chạy là điểm làm có ngày hôm nay trở đi.\n4) Chỉ đọc, không thay đổi DB.", "1) 全体会员按免费、付费分开显示。\n2) 每个营地显示位置、人数及免费/付费人数。\n3) 进行中是指今天及以后日期的营地。\n4) 只读，不会更改数据库。", "1) แสดงสมาชิกทั้งหมดแยกฟรี/เสียเงิน\n2) แต่ละแคมป์แสดงตำแหน่ง จำนวนคน และจำนวนฟรี/เสียเงิน\n3) ใช้งานอยู่หมายถึงแคมป์ที่มีวันที่วันนี้หรือหลังจากนี้\n4) อ่านอย่างเดียว ไม่เปลี่ยนฐานข้อมูล", "1) Total anggota dipisah gratis dan berbayar.\n2) Tiap kamp menampilkan lokasi, jumlah orang, dan gratis/berbayar.\n3) Aktif berarti kamp bertanggal hari ini atau setelahnya.\n4) Hanya baca; tidak mengubah DB.", "1) ចំនួនសមាជិកសរុប បែងចែកឥតគិតថ្លៃ និងបង់ថ្លៃ។\n2) ជំរុំនីមួយៗបង្ហាញទីតាំង ចំនួនមនុស្ស និងចំនួនឥតគិតថ្លៃ/បង់ថ្លៃ។\n3) សកម្ម មានន័យថាជំរុំដែលមានកាលបរិច្ឆេទថ្ងៃនេះ ឬក្រោយ។\n4) អានតែប៉ុណ្ណោះ មិនផ្លាស់ប្តូរ DB ទេ។", "1) Jami aʼzolar bepul va toʻlovli boʻlib koʻrsatiladi.\n2) Har bir joyda joylashuv, odam soni va bepul/toʻlovli soni.\n3) Faol — bugun yoki keyingi sanadagi joy.\n4) Faqat oʻqish; DBni oʻzgartirmaydi.", "1) Нийт гишүүдийг үнэгүй, төлбөртэй гэж харуулна.\n2) Бааз бүрийн байршил, хүн, үнэгүй/төлбөртэй тоо.\n3) Идэвхтэй гэдэг нь өнөөдөр буюу дараагийн огноотой бааз.\n4) Зөвхөн уншина; DB-г өөрчлөхгүй.", "1) कुल सदस्यलाई निःशुल्क र सशुल्क गरी देखाउँछ।\n2) प्रत्येक स्थलको स्थान, जनसंख्या र निःशुल्क/सशुल्क संख्या।\n3) सक्रिय भन्नाले आज वा पछिको मितिको स्थल।\n4) पढ्ने मात्र; DB बदल्दैन।"],
   };
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -2845,8 +2961,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.17 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.17 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.18 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.18 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -3969,12 +4085,17 @@
     const master = isMasterUser(getUser());
     const banner = document.getElementById("masterBanner");
     if (banner) banner.style.display = master ? "flex" : "none";
+    const opsBanner = document.getElementById("masterOpsBanner");
+    if (opsBanner) opsBanner.style.display = master ? "flex" : "none";
+    const opsCard = document.getElementById("masterOpsSetCard");
+    if (opsCard) opsCard.style.display = master ? "block" : "none";
     const setCard = document.getElementById("masterSetCard");
     if (setCard) setCard.style.display = master ? "block" : "none";
     const row = document.getElementById("adminMasterRow");
     if (row) row.style.display = master ? "block" : "none";
     if (master) {
       if (AP_STATE.loaded) paintApproveCounts();
+      if (OPS_STATE.data) paintOpsSummary();
       refreshMasterBadge();
     }
   }
@@ -3982,6 +4103,233 @@
     if (AP_STATE.asked || !dbOn() || !isMasterUser(getUser())) return;
     AP_STATE.asked = true;
     await loadApproveUsers({ silent: true });
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  //  📊 운영 현황 (v1.3.18) — master(대표님) 계정에만 보인다
+  //  · 읽기 전용: king_users · king_workspaces · king_attendance 를 GET 만 한다
+  //  · 캠프 = 사업자(owner_key) + 캠프명 단위로 묶고, 값이 있는 최근 행의 주소를 쓴다
+  //  · 무료/유료 = king_users.profile.plan('paid'/'pro') 또는 isPaid === true
+  // ═══════════════════════════════════════════════════════════════
+  const OPS_STATE = { data: null, loading: false, sort: "recent" };
+  function opsPlanOf(r) {
+    if (!r) return "free";
+    const p = apProfileOf(r);
+    const plan = String((p && p.plan) || r.plan || "").toLowerCase();
+    const paid = (p && p.isPaid === true) || r.isPaid === true || plan === "paid" || plan === "pro";
+    return paid ? "paid" : "free";
+  }
+  function opsUserIndexOf(rows) {
+    const byKey = {}, byPhone = {};
+    (rows || []).forEach(r => {
+      if (!r) return;
+      const k = String(r.user_key || "");
+      if (k) byKey[k] = r;
+      const ph = dg(r.phone || apProfileOf(r).phone || "");
+      if (ph) byPhone[ph] = r;
+    });
+    return { byKey: byKey, byPhone: byPhone };
+  }
+  function opsFindUser(idx, key, phone) {
+    if (!idx) return null;
+    const k = String(key || "");
+    if (k && idx.byKey[k]) return idx.byKey[k];
+    const ph = dg(phone || (k.indexOf("kakao:") === 0 ? "" : k));
+    if (ph && idx.byPhone[ph]) return idx.byPhone[ph];
+    return null;
+  }
+  function opsAddrOf(w) {
+    const rates = (w && w.pay_rates && typeof w.pay_rates === "object") ? w.pay_rates : {};
+    return String(rates.shortAddress || "").trim();
+  }
+  function opsCompute(payload) {
+    const users = (payload && payload.users) || [];
+    const wsRows = (payload && payload.ws) || [];
+    const attRows = (payload && payload.att) || [];
+    const idx = opsUserIndexOf(users);
+    const today = todayStr();
+    const camps = new Map();
+    const wsCamp = {};
+    wsRows.forEach(w => {
+      if (!w || !w.id) return;
+      const owner = String(w.owner_key || "");
+      const name = String(w.name || "").trim() || "-";
+      const key = owner + "|" + name;
+      let c = camps.get(key);
+      if (!c) {
+        c = { key: key, ownerKey: owner, name: name, ids: {}, days: {}, dayCount: 0, latest: "",
+              address: "", gps: null, workers: {}, total: 0, today: 0, freeCount: 0, paidCount: 0 };
+        camps.set(key, c);
+      }
+      c.ids[w.id] = true;
+      const d = String(w.work_date || "");
+      if (d) {
+        if (!c.days[d]) { c.days[d] = true; c.dayCount++; }
+        if (d > c.latest) c.latest = d;
+      }
+      if (!c.address) { const a = opsAddrOf(w); if (a) c.address = a; }
+      if (!c.gps && w.lat !== null && w.lat !== undefined && w.lng !== null && w.lng !== undefined) {
+        const la = Number(w.lat), ln = Number(w.lng);
+        if (!isNaN(la) && !isNaN(ln)) c.gps = { lat: la, lng: ln };
+      }
+      wsCamp[w.id] = c;
+    });
+    const allToday = {}, allCumulative = {};
+    attRows.forEach(r => {
+      if (!r) return;
+      const c = wsCamp[r.ws_id];
+      if (!c) return;
+      const wk = String(r.worker_key || dg(r.worker_phone) || r.worker_name || "");
+      if (!wk) return;
+      const u = opsFindUser(idx, wk, r.worker_phone);
+      const plan = opsPlanOf(u);
+      if (!c.workers[wk]) {
+        c.workers[wk] = { plan: plan, checked: false, todayDone: false };
+        c.total++;
+        if (plan === "paid") c.paidCount++; else c.freeCount++;
+      }
+      if (r.check_in_time) {
+        c.workers[wk].checked = true;
+        allCumulative[wk] = true;
+        const d = String(r.work_date || "");
+        if (d === today) {
+          allToday[wk] = true;
+          if (!c.workers[wk].todayDone) { c.workers[wk].todayDone = true; c.today++; }
+        }
+      }
+    });
+    const list = [];
+    camps.forEach(c => {
+      const own = opsFindUser(idx, c.ownerKey, "");
+      const p = own ? apProfileOf(own) : {};
+      const name = own ? (own.name || p.name || "") : "";
+      const biz = own ? (own.biz_name || p.biz_name || p.bizName || "") : "";
+      const no = own ? (own.biz_no || p.biz_no || p.bizNo || "") : "";
+      const phone = own ? (own.phone || p.phone || "") : "";
+      list.push(Object.assign({}, c, {
+        ownerName: name, ownerBiz: biz, ownerNo: no, ownerPhone: phone,
+        loc: c.address || (c.gps ? `${c.gps.lat.toFixed(4)}, ${c.gps.lng.toFixed(4)}` : "")
+      }));
+    });
+    const seen = {};
+    let free = 0, paid = 0;
+    users.forEach(r => {
+      const k = String((r && r.user_key) || "");
+      if (!k || seen[k]) return;
+      seen[k] = true;
+      if (opsPlanOf(r) === "paid") paid++; else free++;
+    });
+    const active = list.filter(c => c.latest && c.latest >= today).length;
+    return {
+      members: { total: free + paid, free: free, paid: paid },
+      camps: { total: list.length, active: active, list: list },
+      today: Object.keys(allToday).length,
+      cumulative: Object.keys(allCumulative).length
+    };
+  }
+  async function fetchOpsStats() {
+    const users = await dbReq("king_users?select=user_key,name,phone,role,biz_no,biz_name,is_master,profile");
+    const ws = await dbReq("king_workspaces?select=id,owner_key,name,work_date,lat,lng,gps_radius,pay_rates,created_at&order=work_date.desc");
+    const att = await dbReq("king_attendance?select=ws_id,worker_key,worker_phone,worker_name,work_date,status,check_in_time");
+    return { users: users || [], ws: ws || [], att: att || [] };
+  }
+  function opsSetText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+  function paintOpsSummary() {
+    const d = OPS_STATE.data;
+    if (!d) return;
+    opsSetText("opsSumMembers", t("ops.people_value", { n: d.members.total }));
+    const ms = document.getElementById("opsSumMembersSub");
+    if (ms) ms.innerHTML = `<span class="ops-chip free">${escapeHtml(t("ops.free"))} ${d.members.free}</span><span class="ops-chip paid">${escapeHtml(t("ops.paid"))} ${d.members.paid}</span>`;
+    opsSetText("opsSumCamps", t("ops.camps_value", { n: d.camps.total }));
+    const cs = document.getElementById("opsSumCampsSub");
+    if (cs) cs.innerHTML = `<span class="ops-chip cnt">${escapeHtml(t("ops.active"))} ${d.camps.active}</span>`;
+    opsSetText("opsSumToday", t("ops.people_value", { n: d.today }));
+    opsSetText("opsSumCumulative", t("ops.people_value", { n: d.cumulative }));
+    const st = document.getElementById("masterOpsSetState");
+    if (st) st.textContent = t("ops.set_state", { n: d.members.total, c: d.camps.total });
+  }
+  function setOpsSort(sort) {
+    OPS_STATE.sort = sort === "members" ? "members" : "recent";
+    const a = document.getElementById("opsSortRecent"), b = document.getElementById("opsSortMembers");
+    if (a) a.className = "ops-sort" + (OPS_STATE.sort === "recent" ? " on" : "");
+    if (b) b.className = "ops-sort" + (OPS_STATE.sort === "members" ? " on" : "");
+    renderOpsList();
+  }
+  function opsOwnerLine(c) {
+    const bits = [c.ownerName, c.ownerBiz, c.ownerNo].filter((x, i, arr) => x && arr.indexOf(x) === i);
+    return bits.length ? bits.map(escapeHtml).join(" · ") : escapeHtml(t("ops.no_owner"));
+  }
+  function renderOpsList() {
+    const box = document.getElementById("opsList");
+    if (!box) return;
+    const d = OPS_STATE.data;
+    if (!d) { box.innerHTML = `<div class="ops-empty">${escapeHtml(t("ops.loading"))}</div>`; return; }
+    const raw = String((document.getElementById("opsSearch") || {}).value || "").trim().toLowerCase();
+    let list = (d.camps.list || []).slice();
+    if (raw) {
+      list = list.filter(c => [c.name, c.loc, c.address, c.ownerName, c.ownerBiz, c.ownerNo, c.ownerPhone]
+        .join(" ").toLowerCase().indexOf(raw) >= 0);
+    }
+    if (OPS_STATE.sort === "members") {
+      list.sort((a, b) => (b.total - a.total) || String(b.latest).localeCompare(String(a.latest)) || a.name.localeCompare(b.name));
+    } else {
+      list.sort((a, b) => String(b.latest).localeCompare(String(a.latest)) || (b.total - a.total) || a.name.localeCompare(b.name));
+    }
+    if (!list.length) { box.innerHTML = `<div class="ops-empty">${escapeHtml(t("ops.empty"))}</div>`; return; }
+    box.innerHTML = list.map(c => {
+      const locCls = c.loc ? "ops-loc" : "ops-loc none";
+      const locTxt = c.loc || t("ops.no_loc");
+      return `<div class="ops-row" data-key="${escapeHtml(c.key)}">
+        <div class="ops-name">${escapeHtml(c.name)}</div>
+        <div class="${locCls}">📍 ${escapeHtml(locTxt)}</div>
+        <div class="ops-owner">👤 ${escapeHtml(t("ops.owner"))} · ${opsOwnerLine(c)}</div>
+        <div class="ops-stats">
+          <span class="ops-n">${escapeHtml(t("ops.people_n", { n: c.total }))}</span>
+          <span class="ops-chip free">${escapeHtml(t("ops.free"))} ${c.freeCount}</span>
+          <span class="ops-chip paid">${escapeHtml(t("ops.paid"))} ${c.paidCount}</span>
+          <span class="ops-chip cnt">${escapeHtml(t("ops.today_n", { n: c.today }))}</span>
+        </div>
+        <div class="ops-meta">${escapeHtml(t("ops.latest", { d: c.latest || "-" }))} · ${escapeHtml(t("ops.rows_n", { n: c.dayCount }))}</div>
+      </div>`;
+    }).join("");
+  }
+  async function loadOpsStats() {
+    if (!isMasterUser(getUser())) return;
+    if (OPS_STATE.loading) return;
+    OPS_STATE.loading = true;
+    const btn = document.getElementById("opsReloadBtn");
+    if (btn) btn.disabled = true;
+    const list = document.getElementById("opsList");
+    if (list && !OPS_STATE.data) list.innerHTML = `<div class="ops-empty">${escapeHtml(t("ops.loading"))}</div>`;
+    try {
+      const payload = await fetchOpsStats();
+      OPS_STATE.data = opsCompute(payload);
+      paintOpsSummary();
+      renderOpsList();
+    } catch (e) {
+      console.warn("ops load", e);
+      if (list) list.innerHTML = `<div class="ops-empty">${escapeHtml(t("ops.fail"))}</div>`;
+    } finally {
+      OPS_STATE.loading = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+  function openOps() {
+    if (!isMasterUser(getUser())) { showToast(t("ops.master_only"), "err"); return; }
+    const s = document.getElementById("opsSearch");
+    if (s) { s.value = ""; s.setAttribute("placeholder", t("ops.search")); }
+    apSetText("opsDesc", t("ops.desc"));
+    setOpsSort(OPS_STATE.sort);
+    const m = document.getElementById("opsStatsModal");
+    if (m) m.classList.add("open");
+    loadOpsStats();
+  }
+  function closeOps() {
+    const m = document.getElementById("opsStatsModal");
+    if (m) m.classList.remove("open");
+  }
+  function opsBackdrop(e) {
+    if (e && e.target && e.target.id === "opsStatsModal") closeOps();
   }
 
   function openRole(role) {
@@ -6229,6 +6577,8 @@
   document.addEventListener("keydown", e => {
     if (!e) return;
     if (e.key !== "Escape") return;
+    const opsM = document.getElementById("opsStatsModal");
+    if (opsM && opsM.classList.contains("open")) { closeOps(); return; }
     if (isApproveOpen()) { closeApprove(); return; }
     const pendM = document.getElementById("pendingModal");
     if (pendM && pendM.classList.contains("open")) { closePending(); return; }
@@ -6267,7 +6617,8 @@
     "set.danger": "set.danger",
     "set.delpass": "set.delpass",
     "set.paypass": "set.paypass",
-    "master.set": "master.set_card"
+    "master.set": "master.set_card",
+    "ops": "ops.title"
   };
   let helpKeyNow = "home.admin";
   function isHelpOpen() {

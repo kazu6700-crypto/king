@@ -11,6 +11,14 @@
 import asyncio, json, os, re, subprocess, sys
 from playwright.async_api import async_playwright
 
+# 이 샌드박스는 시스템 라이브러리가 없어 기본 headless shell 이 뜨지 않는다.
+GLIBS = "/workspace/tmp/glibs/usr/lib/x86_64-linux-gnu"
+if os.path.isdir(GLIBS):
+    os.environ["LD_LIBRARY_PATH"] = GLIBS + ((":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else "")
+CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
+def _launch_kw():
+    return {"executable_path": CHROME} if os.path.exists(CHROME) else {}
+
 OUT = "/workspace/downloads/chulgeunwang-v1315"
 os.makedirs(OUT, exist_ok=True)
 ROOT = "/workspace/work/attendance/king-repo"
@@ -134,7 +142,7 @@ PASS_HASH_HOLDER = {}
 
 
 async def boot(p, db, lang="ko", height=900, user=None):
-    b = await p.chromium.launch()
+    b = await p.chromium.launch(**_launch_kw())
     ctx = await b.new_context(viewport={"width": 360, "height": height}, locale="ko-KR", device_scale_factor=2)
     await ctx.route("**://sojlcsdrmgqxykokocoj.supabase.co/**", db.handle)
     async def empty_js(route):

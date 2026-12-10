@@ -1,4 +1,4 @@
-"""v1.3.17 — 인트로 화면 2안(명쾌·직관) 문구·레이아웃 검증.
+"""v1.3.18 — 인트로 화면 2안(명쾌·직관) 문구·레이아웃 검증.
 
 - 상단 알약 뱃지 `일용직 출퇴근 · 정산 통합 관리` (반투명·네이비 배경에 어울리는 스타일)
 - 메인 카피 `출근은 가볍게,` / `정산은 정확하게` (두 줄, 360px에서 자연스럽게)
@@ -9,6 +9,14 @@
 """
 import asyncio, json, os, subprocess, sys
 from playwright.async_api import async_playwright
+
+# 이 샌드박스는 시스템 라이브러리가 없어 기본 headless shell 이 뜨지 않는다.
+GLIBS = "/workspace/tmp/glibs/usr/lib/x86_64-linux-gnu"
+if os.path.isdir(GLIBS):
+    os.environ["LD_LIBRARY_PATH"] = GLIBS + ((":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else "")
+CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
+def _launch_kw():
+    return {"executable_path": CHROME} if os.path.exists(CHROME) else {}
 
 OUT = "/workspace/downloads/chulgeunwang-v1314"
 os.makedirs(OUT, exist_ok=True)
@@ -65,7 +73,7 @@ class FakeDB:
 
 
 async def boot(p, db, lang="ko", user=None, width=360, height=800, intro_seen=False):
-    b = await p.chromium.launch()
+    b = await p.chromium.launch(**_launch_kw())
     ctx = await b.new_context(viewport={"width": width, "height": height}, locale="ko-KR", device_scale_factor=2)
     await ctx.route("**://sojlcsdrmgqxykokocoj.supabase.co/**", db.handle)
     pg = await ctx.new_page()
@@ -137,7 +145,7 @@ async def main():
             print("   INTRO", json.dumps({k: d[k] for k in ("ver", "badge", "head", "logo", "sub", "primary", "ghost",
                                                             "footerQ", "footerA", "contDisp")}, ensure_ascii=False))
             check("인트로 화면 표시", d["visible"] == "flex", d["visible"])
-            check("버전 v1.3.17", d["ver"] == "v1.3.17", d["ver"])
+            check("버전 v1.3.18", d["ver"] == "v1.3.18", d["ver"])
             check("뱃지 문구 = 일용직 출퇴근 · 정산 통합 관리", d["badge"] == EXPECT_KO["badge"], d["badge"])
             check("메인 카피 1줄 = 출근은 가볍게,", d["head"] == [EXPECT_KO["head_a"], EXPECT_KO["head_b"]], d["head"])
             check("로고 = 👑 + 출근왕", (d["logoEmoji"] or "").strip() == "👑" and d["logo"] == "출근왕", (d["logoEmoji"], d["logo"]))

@@ -1,4 +1,4 @@
-"""v1.3.17 — 금액 숨기기(기본 잠금 · 비밀번호 해제) + 근무자 화면 전 금액 마스킹 검증.
+"""v1.3.18 — 금액 숨기기(기본 잠금 · 비밀번호 해제) + 근무자 화면 전 금액 마스킹 검증.
 
 - 앱을 열면 **항상 기본 잠금**: 홈 캐릭터 카드(누적·다음 레벨)·근무자 급여 계산기·사업장별 누적·
   출근 등록 일당·인증서 누적·직종 선택 일당이 모두 `***원`(다른 언어 `*** KRW`)
@@ -13,6 +13,14 @@
 """
 import asyncio, json, os, re, subprocess, sys
 from playwright.async_api import async_playwright
+
+# 이 샌드박스는 시스템 라이브러리가 없어 기본 headless shell 이 뜨지 않는다.
+GLIBS = "/workspace/tmp/glibs/usr/lib/x86_64-linux-gnu"
+if os.path.isdir(GLIBS):
+    os.environ["LD_LIBRARY_PATH"] = GLIBS + ((":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else "")
+CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
+def _launch_kw():
+    return {"executable_path": CHROME} if os.path.exists(CHROME) else {}
 
 OUT = "/workspace/downloads/chulgeunwang-v1316"
 os.makedirs(OUT, exist_ok=True)
@@ -123,7 +131,7 @@ class FakeDB:
 
 
 async def boot(p, db, lang="ko", user=None, width=360, height=800):
-    b = await p.chromium.launch()
+    b = await p.chromium.launch(**_launch_kw())
     ctx = await b.new_context(viewport={"width": width, "height": height}, locale="ko-KR", device_scale_factor=2)
     await ctx.route("**://sojlcsdrmgqxykokocoj.supabase.co/**", db.handle)
 
@@ -403,7 +411,7 @@ async def main():
             check("설정 후 버튼 = 변경하기", g0["btn"] == "변경하기", g0["btn"])
             check("설정 항목 ? 도움말 존재", g0["help"] is True, g0["help"])
             check("설정 화면에서는 상단 금액 버튼 숨김", g0["lockBtn"] == "none", g0["lockBtn"])
-            check("설정 하단 버전 v1.3.17", "v1.3.17" in (g0["foot"] or ""), g0["foot"])
+            check("설정 하단 버전 v1.3.18", "v1.3.18" in (g0["foot"] or ""), g0["foot"])
             await pg.screenshot(path=f"{OUT}/11-settings-paypass.png", full_page=True)
 
             await pg.click("#payPassBtn")

@@ -9,6 +9,14 @@ import asyncio, json, os, subprocess, sys
 from urllib.parse import urlparse, parse_qs
 from playwright.async_api import async_playwright
 
+# 이 샌드박스는 시스템 라이브러리가 없어 기본 headless shell 이 뜨지 않는다.
+GLIBS = "/workspace/tmp/glibs/usr/lib/x86_64-linux-gnu"
+if os.path.isdir(GLIBS):
+    os.environ["LD_LIBRARY_PATH"] = GLIBS + ((":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else "")
+CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
+def _launch_kw():
+    return {"executable_path": CHROME} if os.path.exists(CHROME) else {}
+
 OUT = "/workspace/downloads/chulgeunwang-v1312"
 os.makedirs(OUT, exist_ok=True)
 ROOT = "/workspace/work/attendance/king-repo"
@@ -65,7 +73,7 @@ class FakeDB:
 
 
 async def boot(p, db, user, ws):
-    b = await p.chromium.launch()
+    b = await p.chromium.launch(**_launch_kw())
     ctx = await b.new_context(viewport={"width": 360, "height": 900}, locale="ko-KR", device_scale_factor=2)
     await ctx.route("**://sojlcsdrmgqxykokocoj.supabase.co/**", db.handle)
     pg = await ctx.new_page()
@@ -128,7 +136,7 @@ async def main():
 
             # ══ A. 홈 — 역할 버튼 `?` : 팝업만 열리고 화면 이동 없음 ══════
             print("[A] 홈 화면 역할 버튼")
-            check("버전 v1.3.17 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.17")
+            check("버전 v1.3.18 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.18")
             check("시작: 홈 화면", (await pg.evaluate("() => document.getElementById('screenHome').style.display")) == "block")
             q_all = await pg.evaluate("() => document.querySelectorAll('.help-q').length")
             check("홈에서 ? 버튼 3개 이상", q_all >= 3, q_all)
