@@ -523,7 +523,7 @@
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()">💬 카카오톡으로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()">휴대폰 번호로 직접 입력하기</button>
     <div class="intro-footer">이미 회원이신가요? <a onclick="loginWithKakao()">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.2</div>
+    <div class="intro-ver">v1.3.3</div>
   </div>
 </div>
 
@@ -544,7 +544,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.2 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.3 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -633,22 +633,20 @@
     <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
-        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
+        <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=133" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
             <span id="homeCharRank" style="display:inline-flex;align-items:center;"></span>
-            <span class="home-hero-lv" style="background:rgba(255,255,255,0.16);color:#fff;" id="homeCharGender">남캐</span>
-            <span class="skin-tag" id="homeCharSkin" style="display:none;"></span>
           </div>
-          <div class="home-hero-title" id="homeCharTitle">시민</div>
+          <div class="home-hero-title" id="homeCharTitle"></div>
           <div class="lv-bar-bg"><div class="lv-bar-fill" id="homeCharFill" style="width:0%;"></div></div>
-          <div class="home-hero-sub" id="homeCharEarned">누적 0원 · 인간계 1단계</div>
+          <div class="home-hero-sub" id="homeCharEarned">누적 0원 · 1단계</div>
           <div class="home-hero-next" id="homeCharNext">다음 레벨까지 -</div>
         </div>
       </div>
       <details class="tier-guide">
-        <summary>📖 15단계 등급 안내 · 이미지 선택</summary>
+        <summary>📖 등급 안내 · 이미지 선택</summary>
         <div class="tier-grid" id="homeTierGrid"></div>
         <div class="tier-guide-note">해금된 등급(내 등급 이하) 이미지를 누르면 캐릭터가 바뀝니다.<br>등급·레벨·타이틀은 그대로, 이미지만 바뀌어요.</div>
         <button type="button" class="tier-reset" onclick="resetSkin()">🎨 이미지 자동(현재 등급)으로 되돌리기</button>
@@ -832,21 +830,20 @@
       <h2>👑 내 출근왕 캐릭터 성장</h2>
       <div class="home-hero" style="padding:14px;">
         <div class="home-hero-top">
-          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=131" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
+          <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=133" data-gender="M" onerror="onCharImgError(this)" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="home-hero-lv" id="wCharLv">Lv.1</span>
               <span id="wCharRank" style="display:inline-flex;align-items:center;"></span>
-              <span class="skin-tag" id="wCharSkin" style="display:none;"></span>
             </div>
-            <div class="home-hero-title" id="wCharTitle">시민</div>
+            <div class="home-hero-title" id="wCharTitle"></div>
             <div class="lv-bar-bg"><div class="lv-bar-fill" id="wCharFill" style="width:0%;"></div></div>
-            <div class="home-hero-sub" id="wCharEarned">누적 0원 · 인간계 1단계</div>
+            <div class="home-hero-sub" id="wCharEarned">누적 0원 · 1단계</div>
             <div class="home-hero-next" id="wCharNext">다음 레벨까지 -</div>
           </div>
         </div>
         <details class="tier-guide">
-          <summary>📖 15단계 등급 안내 · 이미지 선택</summary>
+          <summary>📖 등급 안내 · 이미지 선택</summary>
           <div class="tier-grid" id="wTierGrid"></div>
           <div class="tier-guide-note">해금된 등급(내 등급 이하) 이미지를 누르면 캐릭터가 바뀝니다.<br>등급·레벨·타이틀은 그대로, 이미지만 바뀌어요.</div>
           <button type="button" class="tier-reset" onclick="resetSkin()">🎨 이미지 자동(현재 등급)으로 되돌리기</button>
@@ -895,7 +892,7 @@
     </div>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.2 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
+  <div style="text-align:center;font-size:11px;color:#94a3b8;padding:2px 0 0;line-height:1.8;">👑 출근왕 v1.3.3 · 공용 DB(Supabase · Seoul) 연동됨<br><button type="button" onclick="wipeLocalCache()" style="background:none;border:1px solid #cbd5e1;border-radius:8px;color:#64748b;font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -994,8 +991,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.2 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
-      : `v1.3.2 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
+      ? `v1.3.3 · ☁️ 공용 DB 연결됨 <span style="color:#94a3b8;font-weight:600;">${esc(msg || "동기화 완료")}</span>`
+      : `v1.3.3 · ⚠️ 공용 DB ${esc(msg || "연결 실패")} <span style="color:#94a3b8;font-weight:600;">(탭하여 재시도)</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -2541,7 +2538,7 @@
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_15.jpg, chars/f_1.jpg~f_15.jpg)
   // CHAR_ASSET_VER: 캐릭터 이미지를 새로 갈아끼울 때 올리면 브라우저·앱 캐시가 즉시 갱신된다
-  const CHAR_ASSET_VER = "131";
+  const CHAR_ASSET_VER = "133";
   function charImgSrcTier(gender, tier) {
     const t = (tier && typeof tier === "object") ? tier : tierByNo(tier);
     return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg?v=${CHAR_ASSET_VER}`;
@@ -2660,30 +2657,26 @@
       img.dataset.fb = "";
       img.onerror = function () { onCharImgError(this); };
       img.src = charImgSrcTier(gender, shown);
-      img.alt = `Lv.${s.lv} ${tierName(s.tier, gender)} · ${shown.name} 이미지`;
+      img.alt = `Lv.${s.lv} ${tierName(s.tier, gender)} 캐릭터`;
     }
     const lvEl = document.getElementById(prefix + "CharLv");
     if (lvEl) lvEl.textContent = s.maxed ? "Lv.MAX" : `Lv.${s.lv}`;
     const rankEl = document.getElementById(prefix + "CharRank");
     if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
-    const gEl = document.getElementById(prefix + "CharGender");
-    if (gEl) gEl.textContent = gender === "F" ? "여캐" : "남캐";
-    const skinEl = document.getElementById(prefix + "CharSkin");
-    if (skinEl) {
-      const usingSkin = shown.tier !== s.tier.tier;
-      skinEl.style.display = usingSkin ? "inline-block" : "none";
-      skinEl.textContent = usingSkin ? `🎨 ${shown.name} 이미지` : "";
-    }
     const titleEl = document.getElementById(prefix + "CharTitle");
-    if (titleEl) titleEl.textContent = tierName(s.tier, gender);
+    if (titleEl) {
+      const u = getUser();
+      const nm = (u && String(u.name || "").trim()) || "";
+      titleEl.textContent = nm ? `${nm} 님` : tierName(s.tier, gender);
+    }
     const fill = document.getElementById(prefix + "CharFill");
     if (fill) fill.style.width = `${s.pct}%`;
     const earnedEl = document.getElementById(prefix + "CharEarned");
-    if (earnedEl) earnedEl.textContent = `누적 ${s.totalEarned.toLocaleString()}원 · ${s.tier.realm} ${s.tier.tier}단계`;
+    if (earnedEl) earnedEl.textContent = `누적 ${s.totalEarned.toLocaleString()}원 · ${s.tier.tier}단계`;
     const nextEl = document.getElementById(prefix + "CharNext");
     if (nextEl) nextEl.textContent = s.maxed
       ? `🏆 MAX 달성! ${tierName(s.tier, gender)}`
-      : `다음 Lv.${s.lv + 1}까지 ${s.rem.toLocaleString()}원`;
+      : `다음 레벨까지 ${s.rem.toLocaleString()}원`;
     renderTierGuide(prefix + "TierGrid", s, gender);
   }
 
