@@ -20,7 +20,10 @@ if os.path.isdir(GLIBS):
     os.environ["LD_LIBRARY_PATH"] = GLIBS + ((":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else "")
 CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
 def _launch_kw():
-    return {"executable_path": CHROME} if os.path.exists(CHROME) else {}
+    kw = {"args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]}
+    if os.path.exists(CHROME):
+        kw["executable_path"] = CHROME
+    return kw
 
 OUT = "/workspace/downloads/chulgeunwang-v1316"
 os.makedirs(OUT, exist_ok=True)
@@ -411,7 +414,7 @@ async def main():
             check("설정 후 버튼 = 변경하기", g0["btn"] == "변경하기", g0["btn"])
             check("설정 항목 ? 도움말 존재", g0["help"] is True, g0["help"])
             check("설정 화면에서는 상단 금액 버튼 숨김", g0["lockBtn"] == "none", g0["lockBtn"])
-            check("설정 하단 버전 v1.3.19", "v1.3.19" in (g0["foot"] or ""), g0["foot"])
+            check("설정 하단 버전 v1.3.20", "v1.3.20" in (g0["foot"] or ""), g0["foot"])
             await pg.screenshot(path=f"{OUT}/11-settings-paypass.png", full_page=True)
 
             await pg.click("#payPassBtn")

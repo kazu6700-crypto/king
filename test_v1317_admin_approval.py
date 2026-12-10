@@ -31,10 +31,12 @@ CHROME_CANDIDATES = [
 
 
 def browser_launch_args():
+    kw = {"args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]}
     for c in CHROME_CANDIDATES:
         if os.path.exists(c):
-            return {"executable_path": c}
-    return {}
+            kw["executable_path"] = c
+            return kw
+    return kw
 
 MASTER = {"name": "유용호", "phone": "01067001331", "role": "admin", "kakaoId": "5228290276",
           "bizNo": "010-670-01331", "bizName": "유용호", "bizVerified": True, "nationality": "KR"}

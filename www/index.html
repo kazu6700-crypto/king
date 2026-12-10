@@ -682,6 +682,74 @@
     margin-bottom: 8px;
     font-size: 13px;
   }
+  /* v1.3.20 — 급여 계산기 카드 안 잠금: 모달 없이 카드 안에서 그대로 열고 닫는다 */
+  .pay-lock-panel {
+    background: var(--calc-bg, linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%));
+    color: #fff;
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    min-height: 132px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #workerPayCard .calc-box { min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .pay-lock-view { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .pay-lock-ico { font-size: 13px; margin-right: 2px; }
+  .pay-lock-amt { font-size: 24px; font-weight: 900; color: #fbbf24; letter-spacing: 2px; margin: 3px 0 8px; }
+  .pay-view-btn {
+    width: 100%;
+    max-width: 240px;
+    background: #fbbf24;
+    color: #0f172a;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .pay-view-btn:active { transform: scale(0.97); }
+  .pay-pad { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .pay-pad-label { font-size: 12px; font-weight: 800; color: #e2e8f0; text-align: center; line-height: 1.4; }
+  .pay-pad-row { display: flex; gap: 8px; align-items: center; }
+  .pay-pad-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(255,255,255,0.42);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-align: center;
+  }
+  .pay-pad-input::placeholder { color: rgba(255,255,255,0.45); letter-spacing: 3px; font-size: 14px; }
+  .pay-pad-input:focus { outline: none; border-color: #fbbf24; }
+  .pay-pad-input.shake { animation: payShake 0.32s; }
+  .pay-pad-ok {
+    flex: 0 0 auto;
+    background: #fbbf24;
+    color: #0f172a;
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .pay-pad-ok:active { transform: scale(0.97); }
+  .pay-pad-err { font-size: 11.5px; font-weight: 700; color: #fecaca; text-align: center; line-height: 1.35; min-height: 31px; }
+  @keyframes payShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(4px)} 75%{transform:translateX(-3px)} }
   .gps-pill {
     display: inline-block;
     font-size: 11px;
@@ -1116,7 +1184,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.19</div>
+    <div class="intro-ver">v1.3.20</div>
   </div>
 </div>
 
@@ -1136,7 +1204,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.19 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.20 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1309,7 +1377,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.19
+      👑 출근왕 v1.3.20
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1689,14 +1757,32 @@
       <div id="preRegList"></div>
     </div>
 
-    <div class="card" style="margin-bottom:12px;">
+    <div class="card" id="workerPayCard" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="worker.calc">🧮 이번 달 내 급여 계산기</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.calc" onclick="openHelp(event,'worker.calc')" onkeydown="helpKey(event,'worker.calc')">?</span></div>
-      <div class="calc-box">
-        <div class="calc-sub" id="calcMonthLabel" data-i18n="worker.est_total">이번 달 총 예상 급여</div>
-        <div class="calc-total" id="calcTotalPay">0원</div>
-        <div class="calc-sub" id="calcNetPay">3.3% 공제 후 예상 실수령: 0원</div>
+      <!-- v1.3.20 — 잠금 상태: 금액 대신 자물쇠 · 같은 자리에서 4~8자리를 받는다(모달 없음) -->
+      <div class="pay-lock-panel" id="payLockPanel">
+        <div class="pay-lock-view" id="payLockView">
+          <div class="calc-sub"><span class="pay-lock-ico">🔒</span> <span id="payLockSub">이번 달 총 예상 급여</span></div>
+          <div class="pay-lock-amt" id="payLockAmt" data-i18n="pay.masked">●●●,●●● 원</div>
+          <button type="button" class="pay-view-btn" id="payViewBtn" onclick="openPayPad()" data-i18n="pay.view">🔒 급여 보기</button>
+        </div>
+        <div class="pay-pad" id="payPad" style="display:none;">
+          <div class="pay-pad-label" id="payPadLabel">비밀번호 4~8자리</div>
+          <div class="pay-pad-row">
+            <input class="pay-pad-input" id="payPadInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="●●●●" oninput="onPayPadInput()" onkeydown="payPadKey(event)" aria-label="비밀번호">
+            <button type="button" class="pay-pad-ok" id="payPadOk" onclick="submitPayPad()">열기</button>
+          </div>
+          <div class="pay-pad-err" id="payPadErr"></div>
+        </div>
       </div>
-      <div id="workerSiteCalc"></div>
+      <div id="payCalcBody" style="display:none;">
+        <div class="calc-box">
+          <div class="calc-sub" id="calcMonthLabel" data-i18n="worker.est_total">이번 달 총 예상 급여</div>
+          <div class="calc-total" id="calcTotalPay">0원</div>
+          <div class="calc-sub" id="calcNetPay">3.3% 공제 후 예상 실수령: 0원</div>
+        </div>
+        <div id="workerSiteCalc"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -1705,7 +1791,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.19 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.20 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -2200,7 +2286,7 @@
     "help.admin.create": ["1) 날짜와 캠프 이름을 적어요.\n2) 보직별 일당과 특수보직 PIN을 정해요.\n3) GPS 기준점과 감지 반경(50~300m)을 정해 만들어요.\n※ 만들면 그날 QR이 바로 생겨요.", "1) Enter the date and camp name.\n2) Set the daily pay per job and a special-job PIN.\n3) Choose the GPS point and radius (50-300m), then create.\n※ The daily QR is generated right away.", "1) Nhập ngày và tên công trường.\n2) Đặt lương ngày theo vị trí và PIN cho vị trí đặc biệt.\n3) Chọn điểm GPS và bán kính (50-300m) rồi tạo.\n※ QR của ngày được tạo ngay.", "1) 填写日期和现场名称。\n2) 设定各工种日薪和特殊工种PIN。\n3) 设定GPS基准点和范围(50~300m)后创建。\n※ 创建后当天QR立即生成。", "1) กรอกวันที่และชื่อแคมป์\n2) ตั้งค่าจ้างรายวันตามตำแหน่งและ PIN ตำแหน่งพิเศษ\n3) เลือกจุด GPS และรัศมี (50-300 ม.) แล้วสร้าง\n※ สร้างแล้ว QR ของวันนั้นจะเกิดทันที", "1) Isi tanggal dan nama lokasi.\n2) Atur upah harian per posisi dan PIN posisi khusus.\n3) Tentukan titik GPS dan radius (50-300m), lalu buat.\n※ QR hari itu langsung dibuat.", "1) បញ្ចូលកាលបរិច្ឆេទ និងឈ្មោះទីតាំង។\n2) កំណត់ប្រាក់ឈ្នួលតាមមុខតំណែង និង PIN មុខតំណែងពិសេស។\n3) ជ្រើសចំណុច GPS និងរង្វង់ (50-300ម) រួចបង្កើត។\n※ បង្កើតរួច QR ថ្ងៃនោះកើតឡើងភ្លាម។", "1) Sana va joy nomini kiriting.\n2) Lavozim boʻyicha kunlik haq va maxsus lavozim PINini belgilang.\n3) GPS nuqtasi va radiusni (50-300m) tanlab yarating.\n※ Yaralishi bilan oʻsha kun QR kodi paydo boʻladi.", "1) Огноо, баазын нэрийг бичнэ.\n2) Ажлын төрлийн өдрийн хөлс, тусгай төрлийн PIN-ийг тогтооно.\n3) GPS цэг, радиусыг (50-300м) сонгоод үүсгэнэ.\n※ Үүсмэгц тухайн өдрийн QR үүснэ.", "1) मिति र स्थलको नाम लेख्नुहोस्।\n2) पदअनुसार दैनिक ज्याला र विशेष पदको PIN तोक्नुहोस्।\n3) GPS बिन्दु र दायरा (५०-३००मि) छानेर बनाउनुहोस्।\n※ बनेपछि त्यो दिनको QR तुरुन्त बन्छ।"],
     "help.worker.scan": ["1) 현장에 붙은 일일 QR을 카메라로 비춰요.\n2) GPS로 반경 안에 있는지 확인해요.\n3) [출근]·[퇴근] 중 찍을 동작을 고르고 카메라를 켜요.", "1) Point the camera at the daily QR posted on site.\n2) GPS checks that you are inside the radius.\n3) Choose [Check in] or [Check out], then turn the camera on.", "1) Hướng camera vào QR ngày dán tại công trường.\n2) GPS kiểm tra bạn có trong bán kính không.\n3) Chọn [Vào ca] hoặc [Ra ca] rồi bật camera.", "1) 用摄像头对准现场贴的当日QR。\n2) GPS确认是否在范围内。\n3) 先选[上班]或[下班]，再打开摄像头。", "1) ส่องกล้องไปที่ QR รายวันที่ติดอยู่ที่สถานที่\n2) GPS ตรวจว่าอยู่ในรัศมีหรือไม่\n3) เลือก [เข้างาน] หรือ [ออกงาน] แล้วเปิดกล้อง", "1) Arahkan kamera ke QR harian yang tertempel di lokasi.\n2) GPS memeriksa apakah Anda di dalam radius.\n3) Pilih [Masuk] atau [Pulang], lalu nyalakan kamera.", "1) បង្ហាញកាមេរ៉ាទៅ QR ប្រចាំថ្ងៃដែលបិទនៅទីតាំង។\n2) GPS ពិនិត្យថាអ្នកនៅក្នុងរង្វង់។\n3) ជ្រើស [ចូល] ឬ [ចេញ] រួចបើកកាមេរ៉ា។", "1) Kamerani joyga yopishtirilgan kunlik QR ga qarating.\n2) GPS radius ichidaligingizni tekshiradi.\n3) [Kirish] yoki [Chiqish] ni tanlab, kamerani yoqing.", "1) Газрын өдрийн QR руу камерыг чиглүүлнэ.\n2) GPS радиуст дотор байгаа эсэхийг шалгана.\n3) [Ирэх] эсвэл [Гарах]-ыг сонгоод камерыг асаана.", "1) स्थलमा टाँसिएको दैनिक QR मा क्यामेरा देखाउनुहोस्।\n2) GPS ले दायराभित्र छ कि जाँच्छ।\n3) [आएको] वा [गएको] छानेर क्यामेरा खोल्नुहोस्।"],
     "help.worker.prereg": ["1) 초대 링크로 받은 현장이 여기에 떠요.\n2) '출근 등록'을 누르면 그날 대기 명단에 올라가요.\n3) 한 번 더 누르면 등록이 취소돼요.", "1) Sites you received by invite link appear here.\n2) Tap 'Register' to join that day's waiting list.\n3) Tap again to cancel the registration.", "1) Công trường nhận qua link mời sẽ hiện ở đây.\n2) Nhấn 'Đăng ký' để vào danh sách chờ ngày đó.\n3) Nhấn lần nữa để hủy đăng ký.", "1) 通过邀请链接收到的现场会显示在这里。\n2) 点“出勤登记”即加入当天等待名单。\n3) 再点一次即取消登记。", "1) แคมป์ที่ได้รับทางลิงก์เชิญจะแสดงที่นี่\n2) กด 'ลงทะเบียนเข้างาน' เพื่อเข้าทะเบียนรอของวันนั้น\n3) กดอีกครั้งเพื่อยกเลิกการลงทะเบียน", "1) Lokasi dari tautan undangan muncul di sini.\n2) Ketuk 'Daftar masuk' untuk masuk daftar tunggu hari itu.\n3) Ketuk sekali lagi untuk membatalkan.", "1) ទីតាំងដែលទទួលបានតាមតំណអញ្ជើញ នឹងបង្ហាញនៅទីនេះ។\n2) ចុច 'ចុះឈ្មោះចូល' ដើម្បីចូលបញ្ជីរង់ចាំថ្ងៃនោះ។\n3) ចុចម្តងទៀត ដើម្បីបោះបង់ការចុះឈ្មោះ។", "1) Taklif havolasi bilan kelgan joylar shu yerda chiqadi.\n2) 'Roʻyxatdan oʻtish' bosilsa, oʻsha kun kutish roʻyxatiga qoʻshiladi.\n3) Yana bosilsa, roʻyxatdan chiqadi.", "1) Урилгын холбоосоор ирсэн баазууд энд харагдана.\n2) 'Бүртгүүлэх' дарвал тухайн өдрийн хүлээлгийн жагсаалтад орно.\n3) Дахин дарвал бүртгэл цуцлагдана.", "1) निमन्त्रणा लिंकबाट आएको स्थल यहाँ देखिन्छ।\n2) 'दर्ता गर्नुहोस्' थिचे त्यो दिनको पर्खाइ सूचीमा पर्छ।\n3) फेरि थिचे दर्ता रद्द हुन्छ।"],
-    "help.worker.calc": ["1) 이번 달 총 예상 급여를 보여줘요.\n2) 3.3% 공제 후 실수령 예상액도 함께 봐요.\n3) 현장별로 일한 날수와 금액을 나눠 보여줘요.", "1) Shows this month's total expected pay.\n2) Also shows the expected take-home after the 3.3% deduction.\n3) Breaks it down by site with days and amounts.", "1) Hiển thị tổng lương dự kiến tháng này.\n2) Kèm số thực nhận sau khi trừ 3,3%.\n3) Chia theo công trường: số ngày và số tiền.", "1) 显示本月预计总工资。\n2) 同时显示扣除3.3%后的预计实收。\n3) 按现场分别列出工作天数和金额。", "1) แสดงค่าจ้างคาดการณ์รวมเดือนนี้\n2) แสดงยอดรับจริงหลังหัก 3.3% ด้วย\n3) แยกตามสถานที่ พร้อมจำนวนวันและยอดเงิน", "1) Menampilkan total perkiraan upah bulan ini.\n2) Juga perkiraan terima bersih setelah potongan 3,3%.\n3) Dirinci per lokasi: jumlah hari dan nominal.", "1) បង្ហាញប្រាក់ឈ្នួលប៉ាន់ស្មានសរុបខែនេះ។\n2) បង្ហាញប្រាក់ទទួលបាន ក្រោយកាត់ 3.3% ផងដែរ។\n3) បំបែកតាមទីតាំង ជាមួយចំនួនថ្ងៃ និងទឹកប្រាក់។", "1) Bu oyning jami taxminiy ish haqini koʻrsatadi.\n2) 3,3% ushlangandan keyingi taxminiy qoʻlga tegishini ham.\n3) Joy boʻyicha kunlar va summalarga ajratadi.", "1) Энэ сарын нийт хөлсийн тооцоог харуулна.\n2) 3.3% суутгасны дараах гарт орох дүнг ч харуулна.\n3) Баазаар өдрийн тоо, мөнгөн дүнгээр задална.", "1) यो महिनाको कुल अनुमानित ज्याला देखाउँछ।\n2) ३.३% कटौतीपछिको हातमा आउने अनुमान पनि।\n3) स्थलअनुसार दिन र रकम छुट्याएर देखाउँछ।"],
+    "help.worker.calc": ["1) 이번 달 총 예상 급여를 보여줘요.\n2) 3.3% 공제 후 실수령 예상액도 함께 봐요.\n3) 현장별로 일한 날수와 금액을 나눠 보여줘요.\n4) 🔒 급여 보기를 누르고 비밀번호를 넣으면 이 자리에서 금액이 열려요.", "1) Shows this month's total expected pay.\n2) Also shows the expected take-home after the 3.3% deduction.\n3) Breaks it down by site with days and amounts.\n4) Tap 🔒 View pay and enter your password to open the amounts right here.", "1) Hiển thị tổng lương dự kiến tháng này.\n2) Kèm số thực nhận sau khi trừ 3,3%.\n3) Chia theo công trường: số ngày và số tiền.\n4) Nhấn 🔒 Xem lương và nhập mật khẩu để mở số tiền ngay tại đây.", "1) 显示本月预计总工资。\n2) 同时显示扣除3.3%后的预计实收。\n3) 按现场分别列出工作天数和金额。\n4) 点按 🔒 查看工资 并输入密码，金额就在这里展开。", "1) แสดงค่าจ้างคาดการณ์รวมเดือนนี้\n2) แสดงยอดรับจริงหลังหัก 3.3% ด้วย\n3) แยกตามสถานที่ พร้อมจำนวนวันและยอดเงิน\n4) แตะ 🔒 ดูค่าจ้าง แล้วกรอกรหัสเพื่อเปิดยอดเงินตรงนี้", "1) Menampilkan total perkiraan upah bulan ini.\n2) Juga perkiraan terima bersih setelah potongan 3,3%.\n3) Dirinci per lokasi: jumlah hari dan nominal.\n4) Ketuk 🔒 Lihat upah dan masukkan kata sandi untuk membuka nominal di sini.", "1) បង្ហាញប្រាក់ឈ្នួលប៉ាន់ស្មានសរុបខែនេះ។\n2) បង្ហាញប្រាក់ទទួលបាន ក្រោយកាត់ 3.3% ផងដែរ។\n3) បំបែកតាមទីតាំង ជាមួយចំនួនថ្ងៃ និងទឹកប្រាក់។\n4) ចុច 🔒 មើលប្រាក់ឈ្នួល ហើយបញ្ចូលពាក្យសម្ងាត់ ដើម្បីបើកទឹកប្រាក់នៅទីនេះ។", "1) Bu oyning jami taxminiy ish haqini koʻrsatadi.\n2) 3,3% ushlangandan keyingi taxminiy qoʻlga tegishini ham.\n3) Joy boʻyicha kunlar va summalarga ajratadi.\n4) 🔒 Ish haqini koʻrish ni bosib, parolni kiriting — summalar shu yerda ochiladi.", "1) Энэ сарын нийт хөлсийн тооцоог харуулна.\n2) 3.3% суутгасны дараах гарт орох дүнг ч харуулна.\n3) Баазаар өдрийн тоо, мөнгөн дүнгээр задална.\n4) 🔒 Хөлс харах дарж, нууц үгээ оруулбал дүн яг энд нээгдэнэ.", "1) यो महिनाको कुल अनुमानित ज्याला देखाउँछ।\n2) ३.३% कटौतीपछिको हातमा आउने अनुमान पनि।\n3) स्थलअनुसार दिन र रकम छुट्याएर देखाउँछ।\n4) 🔒 ज्याला हेर्नुहोस् थिचेर पासवर्ड हाल्नुहोस्, रकम यहीँ खुल्छ।"],
     "help.worker.logs": ["1) 내가 찍은 출근·퇴근 기록이 날짜순으로 쌓여요.\n2) 날짜·시각·현장과 출근/퇴근 표시를 확인해요.\n3) 이번 달 기록은 위 급여 계산기에 바로 반영돼요.", "1) Your check-in and check-out records stack up by date.\n2) Each row shows date, time, site, and in/out.\n3) This month's records feed the pay calculator above.", "1) Lịch sử vào/ra ca của bạn xếp theo ngày.\n2) Mỗi dòng có ngày, giờ, công trường và vào/ra.\n3) Bản ghi tháng này tính ngay vào máy tính lương ở trên.", "1) 你拍的上下班记录按日期累积。\n2) 每行显示日期、时间、现场和上班/下班。\n3) 本月记录会立即计入上方工资计算器。", "1) ประวัติเข้า-ออกงานของคุณเรียงตามวันที่\n2) แต่ละแถวมีวันที่ เวลา สถานที่ และเข้า/ออก\n3) เดือนนี้ถูกคำนวณในเครื่องคิดเลขค่าจ้างด้านบนทันที", "1) Riwayat masuk-pulang Anda tersusun per tanggal.\n2) Tiap baris memuat tanggal, jam, lokasi, dan masuk/pulang.\n3) Data bulan ini langsung masuk ke kalkulator upah di atas.", "1) កំណត់ត្រាចូល-ចេញរបស់អ្នក តម្រៀបតាមកាលបរិច្ឆេទ។\n2) ជួរនីមួយៗមានកាលបរិច្ឆេទ ម៉ោង ទីតាំង និងចូល/ចេញ។\n3) ខែនេះត្រូវគណនាក្នុងម៉ាស៊ីនគិតលុយខាងលើភ្លាម។", "1) Kirish-chiqish yozuvlaringiz sana boʻyicha yigʻiladi.\n2) Har qatorda sana, vaqt, joy va kirish/chiqish koʻrinadi.\n3) Bu oy yozuvlari yuqoridagi kalkulyatorga darhol qoʻshiladi.", "1) Таны ирц, гаралтын бүртгэл огноогоор хуримтлагдана.\n2) Мөр бүрт огноо, цаг, бааз, ирсэн/гарсан харагдана.\n3) Энэ сарын бүртгэл дээрх хөлсийн тооцоололд шууд орно.", "1) तपाईंका आउने-जाने अभिलेख मितिअनुसार जम्मा हुन्छ।\n2) हरेक पङ्क्तिमा मिति, समय, स्थल र आएको/गएको देखिन्छ।\n3) यो महिनाको अभिलेख माथिको ज्याला क्याल्कुलेटरमा तुरुन्त जोडिन्छ।"],
     "help.set.lang": ["1) 앱 전체 메뉴가 고른 언어로 바뀌어요.\n2) 한국어·영어·베트남어 등 10개 언어를 지원해요.\n3) 언제든 다시 바꿀 수 있어요.", "1) All menus switch to the language you pick.\n2) 10 languages are supported, including Korean, English, and Vietnamese.\n3) You can change it any time.", "1) Toàn bộ menu đổi sang ngôn ngữ bạn chọn.\n2) Hỗ trợ 10 ngôn ngữ, gồm tiếng Hàn, Anh, Việt.\n3) Có thể đổi lại bất cứ lúc nào.", "1) 整个应用菜单切换为所选语言。\n2) 支持韩语、英语、越南语等10种语言。\n3) 随时可以再次更改。", "1) เมนูทั้งหมดเปลี่ยนเป็นภาษาที่เลือก\n2) รองรับ 10 ภาษา เช่น เกาหลี อังกฤษ เวียดนาม\n3) เปลี่ยนใหม่ได้ทุกเมื่อ", "1) Seluruh menu berganti ke bahasa pilihan Anda.\n2) Mendukung 10 bahasa, termasuk Korea, Inggris, Vietnam.\n3) Bisa diubah kapan saja.", "1) ម៉ឺនុយទាំងអស់ប្តូរទៅភាសាដែលអ្នកជ្រើស។\n2) គាំទ្រ 10 ភាសា ដូចជា កូរ៉េ អង់គ្លេស វៀតណាម។\n3) អាចប្តូរវិញបានគ្រប់ពេល។", "1) Barcha menyular tanlagan tilingizga oʻtadi.\n2) Koreys, ingliz, vyetnam kabi 10 til qoʻllanadi.\n3) Istalgan vaqtda oʻzgartirsangiz boʻladi.", "1) Бүх цэс сонгосон хэл рүү шилжинэ.\n2) Солонгос, англи, вьетнам зэрэг 10 хэл дэмжинэ.\n3) Хүссэн үедээ дахин сольж болно.", "1) सबै मेनु छानिएको भाषामा बदलिन्छ।\n2) कोरियन, अंग्रेजी, भियतनामी लगायत १० भाषा समर्थित।\n3) जुनसुकै बेला फेरि बदल्न सकिन्छ।"],
     "help.set.theme": ["1) 화면 색(테마)을 고를 수 있어요.\n2) 블루·그린의 밝은/어두운 4가지를 지원해요.\n3) 고르면 바로 적용되고 기억돼요.", "1) Choose the screen colour (theme).\n2) Four options: blue/green, light/dark.\n3) It applies right away and is remembered.", "1) Chọn màu màn hình (giao diện).\n2) Có 4 lựa chọn: xanh dương/xanh lá, sáng/tối.\n3) Áp dụng ngay và được ghi nhớ.", "1) 可以选择画面颜色(主题)。\n2) 支持蓝/绿的明亮/深色共4种。\n3) 选好立即生效并记住。", "1) เลือกสีหน้าจอ (ธีม)\n2) มี 4 แบบ: ฟ้า/เขียว อย่างละสว่าง-มืด\n3) เลือกแล้วใช้ทันทีและจำไว้", "1) Pilih warna layar (tema).\n2) Empat pilihan: biru/hijau, terang/gelap.\n3) Langsung berlaku dan diingat.", "1) ជ្រើសពណ៌អេក្រង់ (ផ្ទាំង)។\n2) មាន 4 ជម្រើស៖ ខៀវ/បៃតង ភ្លឺ/ងងឹត។\n3) អនុវត្តភ្លាម និងចងចាំ។", "1) Ekran rangini (mavzusini) tanlang.\n2) Toʻrt variant: koʻk/yashil, yorugʻ/qorongʻi.\n3) Darhol qoʻllanadi va eslab qolinadi.", "1) Дэлгэцийн өнгө (загвар) сонгоно.\n2) Хөх/ногоон, гэрэлт/бараан гэсэн 4 хувилбар.\n3) Сонгосон даруй хэрэгжиж, хадгалагдана.", "1) स्क्रिनको रङ (थिम) छान्नुहोस्।\n2) निलो/हरियो, उज्यालो/गाढा गरी ४ विकल्प।\n3) छानेपछि तुरुन्त लागू हुन्छ र सम्झिन्छ।"],
@@ -2246,6 +2332,13 @@
     "pay.unlock_title": ["금액 숨김 · 눌러서 금액 보기", "Amounts hidden · tap to show", "Đang ẩn tiền · nhấn để xem", "金额已隐藏 · 点按查看", "ซ่อนยอดเงิน · แตะเพื่อดู", "Nominal disembunyikan · ketuk untuk lihat", "បានលាក់ទឹកប្រាក់ · ចុចដើម្បីមើល", "Summalar yashirilgan · koʻrish uchun bosing", "Дүн нуугдсан · харах бол дарна", "रकम लुकेको · हेर्न थिच्नुहोस्"],
     "pay.relock_title": ["금액 보임 · 눌러서 다시 숨기기", "Amounts shown · tap to hide again", "Đang hiện tiền · nhấn để ẩn lại", "金额显示中 · 点按重新隐藏", "แสดงยอดเงิน · แตะเพื่อซ่อนอีกครั้ง", "Nominal tampil · ketuk untuk sembunyikan lagi", "បង្ហាញទឹកប្រាក់ · ចុចដើម្បីលាក់វិញ", "Summalar koʻrinadi · yana yashirish uchun bosing", "Дүн харагдаж байна · дахин нуух бол дарна", "रकम देखिएको · फेरि लुकाउन थिच्नुहोस्"],
     "pay.locked_toast": ["금액을 다시 가렸어요.", "Amounts are hidden again.", "Đã ẩn lại số tiền.", "已重新隐藏金额。", "ซ่อนยอดเงินอีกครั้งแล้ว", "Nominal disembunyikan lagi.", "បានលាក់ទឹកប្រាក់វិញ។", "Summalar yana yashirildi.", "Дүн дахин нуугдлаа.", "रकम फेरि लुकाइयो।"],
+    // ══ v1.3.20 — 급여 계산기 카드 안 잠금(모달 없이 같은 자리에서) ══
+    "pay.view": ["🔒 급여 보기", "🔒 View pay", "🔒 Xem lương", "🔒 查看工资", "🔒 ดูค่าจ้าง", "🔒 Lihat upah", "🔒 មើលប្រាក់ឈ្នួល", "🔒 Ish haqini koʻrish", "🔒 Хөлс харах", "🔒 ज्याला हेर्नुहोस्"],
+    "pay.masked": ["●●●,●●● 원", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW", "●●●,●●● KRW"],
+    "paypad.enter": ["비밀번호 4~8자리", "Password · 4–8 digits", "Mật khẩu · 4–8 số", "密码 · 4~8位", "รหัสผ่าน · 4–8 หลัก", "Kata sandi · 4–8 digit", "ពាក្យសម្ងាត់ · 4–8 ខ្ទង់", "Parol · 4–8 raqam", "Нууц үг · 4–8 орон", "पासवर्ड · ४–८ अंक"],
+    "paypad.setup1": ["처음 한 번, 비밀번호 4~8자리를 정해 주세요", "Set a password once (4–8 digits)", "Đặt mật khẩu một lần (4–8 số)", "请先设置密码（4~8位）", "ตั้งรหัสผ่านครั้งแรก (4–8 หลัก)", "Atur kata sandi sekali (4–8 digit)", "កំណត់ពាក្យសម្ងាត់ម្តង (4–8 ខ្ទង់)", "Bir marta parol oʻrnating (4–8 raqam)", "Нэг удаа нууц үг тогтооно (4–8 орон)", "एकपटक पासवर्ड सेट गर्नुहोस् (४–८ अंक)"],
+    "paypad.setup2": ["한 번 더 입력해 주세요", "Type it once more", "Nhập lại một lần nữa", "请再输入一次", "กรอกอีกครั้ง", "Ketik sekali lagi", "បញ្ចូលម្តងទៀត", "Yana bir marta kiriting", "Дахин нэг удаа оруулна уу", "फेरि एकपटक हाल्नुहोस्"],
+    "paypad.next": ["다음", "Next", "Tiếp", "下一步", "ถัดไป", "Lanjut", "បន្ទាប់", "Keyingi", "Дараах", "अर्को"],
     "pp.unlock_title": ["금액 보기", "Show amounts", "Xem số tiền", "查看金额", "ดูยอดเงิน", "Lihat nominal", "មើលទឹកប្រាក់", "Summalarni koʻrish", "Дүн харах", "रकम हेर्नुहोस्"],
     "pp.unlock_desc": ["비밀번호를 입력하면 이번 화면에서 금액이 보여요. 앱을 다시 열거나 새로고침하면 다시 잠깁니다.", "Enter your password to show amounts on this screen. They hide again when the app reopens or reloads.", "Nhập mật khẩu để xem số tiền trên màn hình này. Khi mở lại hoặc tải lại ứng dụng, số tiền sẽ ẩn lại.", "输入密码即可在本屏幕查看金额。重新打开或刷新应用后会再次隐藏。", "กรอกรหัสเพื่อดูยอดเงินในหน้านี้ เมื่อเปิดแอปใหม่หรือรีเฟรชจะซ่อนอีกครั้ง", "Masukkan kata sandi untuk melihat nominal di layar ini. Saat aplikasi dibuka lagi atau dimuat ulang, nominal disembunyikan lagi.", "បញ្ចូលពាក្យសម្ងាត់ ដើម្បីមើលទឹកប្រាក់នៅអេក្រង់នេះ។ ពេលបើកកម្មវិធីឡើងវិញ ឬផ្ទុកឡើងវិញ នឹងលាក់វិញ។", "Bu ekranda summalarni koʻrish uchun parolni kiriting. Ilova qayta ochilsa yoki yangilansa, yana yashiriladi.", "Энэ дэлгэц дээр дүн харахын тулд нууц үгээ оруулна уу. Апп дахин нээгдэх эсвэл сэргээхэд дахин нуугдана.", "यो स्क्रिनमा रकम हेर्न पासवर्ड हाल्नुहोस्। एप फेरि खोल्दा वा रिफ्रेस गर्दा फेरि लुक्छ।"],
     "pp.setup_title": ["금액 숨기기 비밀번호 설정", "Set a hide password", "Đặt mật khẩu ẩn tiền", "设置隐藏金额密码", "ตั้งรหัสซ่อนยอดเงิน", "Atur kata sandi sembunyi", "កំណត់ពាក្យសម្ងាត់លាក់", "Yashirish parolini oʻrnatish", "Нуух нууц үг тогтоох", "लुकाउने पासवर्ड सेट गर्नुहोस्"],
@@ -2388,6 +2481,7 @@
     if (isDelPassOpen()) renderDelPassModal();
     if (isPayPassOpen()) renderPayPassModal();
     try { updatePayLockBtn(); } catch (e) {}
+    try { paintPayCard(); } catch (e) {}
     try { updateMasterUI(); } catch (e) {}
     if (isApproveOpen()) { apSetText("apDesc", t("ap.desc")); const s = document.getElementById("apSearch"); if (s) s.setAttribute("placeholder", t("ap.search")); paintApproveTabs(); renderApproveList(); }
     const pendM = document.getElementById("pendingModal");
@@ -2971,8 +3065,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.19 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.19 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.20 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.20 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -5150,11 +5244,13 @@
     try {
       if ((document.getElementById("screenWorker") || {}).style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
     } catch (e) { console.warn(e); }
+    try { paintPayCard(); } catch (e) { console.warn(e); }
     try { if (document.getElementById("certModal").classList.contains("open")) openCert99(); } catch (e) { console.warn(e); }
   }
   function togglePayHide() {
     if (!isPayHidden()) {          // 지금 보이는 중 → 비밀번호 없이 바로 다시 잠금
       PAY_UNLOCKED = false;
+      closePayPad();
       refreshPayViews();
       paintPayLockBtn();
       showToast(t("pay.locked_toast"));
@@ -5162,6 +5258,133 @@
     }
     openPayPassModal(hasPayPass() ? "unlock" : "setup");
   }
+
+  // ═══════════════════════════════════════════════════════════
+  //  🔐 급여 계산기 카드 안 잠금 (v1.3.20)
+  //  · 카드 안에서만 처리한다. 오버레이 · 닫기 버튼 없음
+  //  · 🔒 급여 보기 → 같은 자리에 비밀번호 칸이 펼쳐지고 → 맞으면 그 자리에서 금액
+  //  · 틀리면 금액은 계속 가림. 입력칸 밖을 누르면 조용히 원래 잠금 화면으로
+  //  · 비밀번호는 v1.3.16의 계정 단위 장치(payHidePassHash · SHA-256)를 그대로 쓴다
+  // ═══════════════════════════════════════════════════════════
+  let payPadMode = "unlock";      // unlock | setup1 | setup2
+  let payPadFails = 0;
+  let payPadPending = "";         // 설정 확인용 임시값 — 메모리에만
+  function isPayPadOpen() { const p = document.getElementById("payPad"); return !!(p && p.style.display !== "none"); }
+  function paintPayCard() {
+    const panel = document.getElementById("payLockPanel");
+    const body = document.getElementById("payCalcBody");
+    const view = document.getElementById("payLockView");
+    const pad = document.getElementById("payPad");
+    const unlocked = !isPayHidden();
+    const padOn = !unlocked && isPayPadOpen();
+    if (body) body.style.display = unlocked ? "block" : "none";
+    if (panel) panel.style.display = unlocked ? "none" : "flex";
+    if (view) view.style.display = padOn ? "none" : "flex";
+    if (pad) pad.style.display = padOn ? "flex" : "none";
+    const lab = document.getElementById("payPadLabel");
+    if (lab) lab.textContent = payPadMode === "unlock" ? t("paypad.enter") : (payPadMode === "setup1" ? t("paypad.setup1") : t("paypad.setup2"));
+    const ok = document.getElementById("payPadOk");
+    if (ok) ok.textContent = payPadMode === "unlock" ? t("pp.open") : (payPadMode === "setup1" ? t("paypad.next") : t("pp.save"));
+  }
+  function openPayPad() {
+    if (!isPayHidden()) return;
+    payPadFails = 0;
+    payPadPending = "";
+    payPadMode = hasPayPass() ? "unlock" : "setup1";
+    const err = document.getElementById("payPadErr"); if (err) err.textContent = "";
+    const inp = document.getElementById("payPadInput"); if (inp) { inp.value = ""; inp.type = "password"; }
+    const pad = document.getElementById("payPad"); if (pad) pad.style.display = "flex";
+    paintPayCard();
+    setTimeout(() => { const el = document.getElementById("payPadInput"); if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} } }, 60);
+  }
+  function closePayPad() {
+    if (!isPayPadOpen()) return;
+    payPadPending = "";
+    payPadMode = "unlock";
+    const pad = document.getElementById("payPad");
+    if (pad) pad.style.display = "none";
+    const inp = document.getElementById("payPadInput"); if (inp) inp.value = "";
+    const err = document.getElementById("payPadErr"); if (err) err.textContent = "";
+    paintPayCard();
+  }
+  function shakePayPad() {
+    const inp = document.getElementById("payPadInput");
+    if (inp) { inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); }
+    try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+  }
+  function onPayPadInput() {
+    const inp = document.getElementById("payPadInput");
+    if (inp) { const v = payPassDigits(inp.value); if (inp.value !== v) inp.value = v; }
+    const err = document.getElementById("payPadErr"); if (err) err.textContent = "";
+  }
+  function payPadKey(e) {
+    if (!e) return;
+    if (e.key === "Enter") { e.preventDefault(); submitPayPad(); }
+    else if (e.key === "Escape") { e.preventDefault(); closePayPad(); }
+  }
+  async function submitPayPad() {
+    const inp = document.getElementById("payPadInput");
+    const err = document.getElementById("payPadErr");
+    const digits = payPassDigits(inp ? inp.value : "");
+    if (payPadMode === "unlock") {
+      if (digits.length < PAYPASS_MIN) { if (err) err.textContent = t("pp.err_len"); shakePayPad(); return; }
+      const ok = await verifyPayPass(digits);
+      if (!ok) {
+        // 틀리면 금액은 그대로 가려 둔다 — 입력만 비우고 남은 시도를 알린다
+        payPadFails += 1;
+        const left = Math.max(0, 5 - payPadFails);
+        if (err) err.textContent = left > 0 ? t("pp.err_wrong", { n: left }) : t("pp.err_wrong_many");
+        if (inp) { inp.value = ""; try { inp.focus({ preventScroll: true }); } catch (e) {} }
+        shakePayPad();
+        return;
+      }
+      payPadFails = 0;
+      if (inp) inp.value = "";
+      if (err) err.textContent = "";
+      payPadMode = "unlock";
+      PAY_UNLOCKED = true;
+      refreshPayViews();          // renderMyLogs → paintPayCard: 패드가 접히고 같은 자리에 금액
+      paintPayLockBtn();
+      return;
+    }
+    // setup1 → setup2 → 저장 (비밀번호가 없을 때 첫 한 번만)
+    if (digits.length < PAYPASS_MIN) { if (err) err.textContent = t("pp.err_len"); shakePayPad(); return; }
+    if (payPadMode === "setup1") {
+      payPadPending = digits;
+      payPadMode = "setup2";
+      if (inp) inp.value = "";
+      if (err) err.textContent = "";
+      paintPayCard();
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+      return;
+    }
+    if (digits !== payPadPending) {
+      payPadPending = "";
+      payPadMode = "setup1";
+      if (inp) inp.value = "";
+      if (err) err.textContent = t("pp.err_match");
+      paintPayCard();
+      shakePayPad();
+      return;
+    }
+    const saved = await savePayPass(digits);
+    if (!saved) { if (err) err.textContent = t("pp.err_save"); return; }
+    payPadPending = "";
+    payPadMode = "unlock";
+    if (inp) inp.value = "";
+    if (err) err.textContent = "";
+    try { paintPayPassRow(); } catch (e) {}
+    PAY_UNLOCKED = true;
+    refreshPayViews();
+    paintPayLockBtn();
+  }
+  // 입력칸 밖(카드 다른 곳 · 화면 아무 데나)을 누르면 조용히 다시 잠금 화면으로
+  document.addEventListener("click", function (e) {
+    if (!isPayPadOpen()) return;
+    const pad = document.getElementById("payPad");
+    if (pad && pad.contains(e.target)) return;
+    closePayPad();
+  }, true);
 
   // ── 금액 숨기기 비밀번호 모달 (unlock · setup · change) ──
   let payPassMode = "unlock";
@@ -6850,10 +7073,13 @@
     }).join("");
 
     document.getElementById("calcMonthLabel").textContent = `${ym.replace("-", "년 ")}월 총 예상 급여`;
+    const lockSub = document.getElementById("payLockSub");
+    if (lockSub) lockSub.textContent = `${ym.replace("-", "년 ")}월 총 예상 급여`;
     document.getElementById("calcTotalPay").textContent = payWonK(totalPay);
     const netPay = Math.round(totalPay * 0.967);
     document.getElementById("calcNetPay").textContent = `3.3% 공제 후 예상 실수령: ${payWonK(netPay)}`;
     document.getElementById("workerSiteCalc").innerHTML = siteRows || '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0;">이번 달 출근 시 사업장별 누적 금액이 자동 계산됩니다.</p>';
+    try { paintPayCard(); } catch (e) { console.warn(e); }
 
     const el = document.getElementById("myLogList");
     if (!logs.length) {

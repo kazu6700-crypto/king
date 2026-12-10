@@ -16,7 +16,10 @@ if os.path.isdir(GLIBS):
     os.environ["LD_LIBRARY_PATH"] = GLIBS + ((":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else "")
 CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
 def _launch_kw():
-    return {"executable_path": CHROME} if os.path.exists(CHROME) else {}
+    kw = {"args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]}
+    if os.path.exists(CHROME):
+        kw["executable_path"] = CHROME
+    return kw
 
 OUT = "/workspace/downloads/chulgeunwang-v1314"
 os.makedirs(OUT, exist_ok=True)
@@ -145,7 +148,7 @@ async def main():
             print("   INTRO", json.dumps({k: d[k] for k in ("ver", "badge", "head", "logo", "sub", "primary", "ghost",
                                                             "footerQ", "footerA", "contDisp")}, ensure_ascii=False))
             check("인트로 화면 표시", d["visible"] == "flex", d["visible"])
-            check("버전 v1.3.19", d["ver"] == "v1.3.19", d["ver"])
+            check("버전 v1.3.20", d["ver"] == "v1.3.20", d["ver"])
             check("뱃지 문구 = 일용직 출퇴근 · 정산 통합 관리", d["badge"] == EXPECT_KO["badge"], d["badge"])
             check("메인 카피 1줄 = 출근은 가볍게,", d["head"] == [EXPECT_KO["head_a"], EXPECT_KO["head_b"]], d["head"])
             check("로고 = 👑 + 출근왕", (d["logoEmoji"] or "").strip() == "👑" and d["logo"] == "출근왕", (d["logoEmoji"], d["logo"]))

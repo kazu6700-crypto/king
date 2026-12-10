@@ -136,7 +136,7 @@ async def main():
 
             # ══ A. 홈 — 역할 버튼 `?` : 팝업만 열리고 화면 이동 없음 ══════
             print("[A] 홈 화면 역할 버튼")
-            check("버전 v1.3.19 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.19")
+            check("버전 v1.3.20 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.20")
             check("시작: 홈 화면", (await pg.evaluate("() => document.getElementById('screenHome').style.display")) == "block")
             q_all = await pg.evaluate("() => document.querySelectorAll('.help-q').length")
             check("홈에서 ? 버튼 3개 이상", q_all >= 3, q_all)
@@ -154,7 +154,7 @@ async def main():
             m = await mstate(pg)
             check("사업자용 ? 클릭 → 팝업 열림", m.get("open") is True and m.get("display") == "flex", m)
             check("팝업 z-index 최상위(1150)", m.get("z") == "1150", m.get("z"))
-            check("제목 = 사업자용 (v1.3.19 라벨 개편)", (m.get("title") or "").strip() == "사업자용", m.get("title"))
+            check("제목 = 사업자용 (v1.3.20 라벨 개편)", (m.get("title") or "").strip() == "사업자용", m.get("title"))
             check("상단 라벨 ❓ 도움말", "도움말" in (m.get("kicker") or ""), m.get("kicker"))
             check("본문: 기능 안내 1줄 + 2단계 + ※", len(m.get("lines") or []) == 4, m.get("lines"))
             check("번호 1·2 매김(기능 안내 줄은 번호 없음)", (m.get("nums") or [])[:3] == ["1", "2", "※"], m.get("nums"))
