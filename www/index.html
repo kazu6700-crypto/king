@@ -2020,6 +2020,11 @@
     if (!k || !rates) return;
     try { const c = getPayRatesCache(); c[k] = rates; localStorage.setItem(PAY_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
   }
+  function payNum(v) {
+    if (v === "" || v === null || v === undefined) return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(0, Math.round(n)) : null;
+  }
   function payRatesOfUser(u) {
     const user = u || getUser();
     const out = defaultPayRates();
@@ -2027,7 +2032,7 @@
     const cache = k ? getPayRatesCache()[k] : null;
     const saved = (user && user.defaultPayRates && typeof user.defaultPayRates === "object") ? user.defaultPayRates : cache;
     if (saved && typeof saved === "object") {
-      Object.keys(out).forEach(key => { const v = Number(saved[key] || 0); if (v > 0) out[key] = v; });
+      Object.keys(out).forEach(key => { const v = payNum(saved[key]); if (v !== null) out[key] = v; });
     }
     return out;
   }
@@ -2043,7 +2048,7 @@
     const user = getUser();
     if (!user) return;
     const r = payRatesOfUser(user);
-    Object.keys(r).forEach(key => { const v = Number((rates || {})[key] || 0); if (v > 0) r[key] = v; });
+    Object.keys(r).forEach(key => { const v = payNum((rates || {})[key]); if (v !== null) r[key] = v; });
     user.defaultPayRates = r;
     localStorage.setItem("king_user", JSON.stringify(user));
     setPayRatesCache(r);
