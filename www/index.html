@@ -1939,11 +1939,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
         </div>
         <div class="field">
-          <label for="authCareer" data-i18n="auth.career">근무 이력 (선택)</label>
+          <label for="authCareer" data-i18n="auth.career">근무 이력 (필수)</label>
           <input id="authCareer" type="text" maxlength="40" data-i18n-ph="auth.career_ph" placeholder="예: 물류센터 3년, 식품센터 피킹">
         </div>
         <div class="field">
-          <label data-i18n="auth.skills">주 업무 (최대 3개, 선택)</label>
+          <label data-i18n="auth.skills">주 업무 (최대 3개, 필수)</label>
           <div class="skill-grid" id="authSkillGrid"></div>
           <input id="authSkillEtc" type="text" maxlength="20" data-i18n-ph="auth.skill_etc_ph" placeholder="기타 업무 직접 입력 (예: 크레인)" style="display:none;margin-top:8px;">
           <p class="skill-note" data-i18n="auth.skills_note">주로 하는 일을 적어 주세요. 하나만 적어도 되고, 비워도 괜찮아요.</p>
@@ -3362,10 +3362,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "help.ops": ["1) 전체 회원수를 무료·유료로 나눠 보여 줘요.\n2) 캠프별 위치·인원·무료/유료 인원을 한 줄씩 보여 줘요.\n3) 활성은 오늘 이후 날짜의 캠프예요.\n4) 읽기 전용이라 DB를 바꾸지 않아요.", "1) Total members split into free and paid.\n2) Each camp's location, headcount and free/paid split.\n3) Active means a camp dated today or later.\n4) Read-only; it never changes the DB.", "1) Tổng thành viên chia miễn phí và trả phí.\n2) Mỗi điểm làm hiển thị vị trí, số người và số miễn phí/trả phí.\n3) Đang chạy là điểm làm có ngày hôm nay trở đi.\n4) Chỉ đọc, không thay đổi DB.", "1) 全体会员按免费、付费分开显示。\n2) 每个营地显示位置、人数及免费/付费人数。\n3) 进行中是指今天及以后日期的营地。\n4) 只读，不会更改数据库。", "1) แสดงสมาชิกทั้งหมดแยกฟรี/เสียเงิน\n2) แต่ละแคมป์แสดงตำแหน่ง จำนวนคน และจำนวนฟรี/เสียเงิน\n3) ใช้งานอยู่หมายถึงแคมป์ที่มีวันที่วันนี้หรือหลังจากนี้\n4) อ่านอย่างเดียว ไม่เปลี่ยนฐานข้อมูล", "1) Total anggota dipisah gratis dan berbayar.\n2) Tiap kamp menampilkan lokasi, jumlah orang, dan gratis/berbayar.\n3) Aktif berarti kamp bertanggal hari ini atau setelahnya.\n4) Hanya baca; tidak mengubah DB.", "1) ចំនួនសមាជិកសរុប បែងចែកឥតគិតថ្លៃ និងបង់ថ្លៃ។\n2) ជំរុំនីមួយៗបង្ហាញទីតាំង ចំនួនមនុស្ស និងចំនួនឥតគិតថ្លៃ/បង់ថ្លៃ។\n3) សកម្ម មានន័យថាជំរុំដែលមានកាលបរិច្ឆេទថ្ងៃនេះ ឬក្រោយ។\n4) អានតែប៉ុណ្ណោះ មិនផ្លាស់ប្តូរ DB ទេ។", "1) Jami aʼzolar bepul va toʻlovli boʻlib koʻrsatiladi.\n2) Har bir joyda joylashuv, odam soni va bepul/toʻlovli soni.\n3) Faol — bugun yoki keyingi sanadagi joy.\n4) Faqat oʻqish; DBni oʻzgartirmaydi.", "1) Нийт гишүүдийг үнэгүй, төлбөртэй гэж харуулна.\n2) Бааз бүрийн байршил, хүн, үнэгүй/төлбөртэй тоо.\n3) Идэвхтэй гэдэг нь өнөөдөр буюу дараагийн огноотой бааз.\n4) Зөвхөн уншина; DB-г өөрчлөхгүй.", "1) कुल सदस्यलाई निःशुल्क र सशुल्क गरी देखाउँछ।\n2) प्रत्येक स्थलको स्थान, जनसंख्या र निःशुल्क/सशुल्क संख्या।\n3) सक्रिय भन्नाले आज वा पछिको मितिको स्थल।\n4) पढ्ने मात्र; DB बदल्दैन।"],
 
     // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 (근무자 가입·설정) ──
-    "auth.career": ["근무 이력 (선택)", "Work history (optional)", "Kinh nghiệm làm việc (không bắt buộc)", "工作经历（选填）", "ประวัติการทำงาน (ไม่บังคับ)", "Riwayat kerja (opsional)", "ប្រវត្តិការងារ (ស្រេចចិត្ត)", "Ish tajribasi (ixtiyoriy)", "Ажлын түүх (сонголтоор)", "कामको इतिहास (वैकल्पिक)"],
+    "auth.career": ["근무 이력 (필수)", "Work history (optional)", "Kinh nghiệm làm việc (không bắt buộc)", "工作经历（选填）", "ประวัติการทำงาน (ไม่บังคับ)", "Riwayat kerja (opsional)", "ប្រវត្តិការងារ (ស្រេចចិត្ត)", "Ish tajribasi (ixtiyoriy)", "Ажлын түүх (сонголтоор)", "कामको इतिहास (वैकल्पिक)"],
     "auth.career_ph": ["예: 물류센터 3년, 식품센터 피킹", "e.g. 3 years at a logistics center", "VD: 3 năm ở trung tâm logistics", "例：物流中心3年", "เช่น ศูนย์โลจิสติกส์ 3 ปี", "Mis. 3 tahun di pusat logistik", "ឧ. មជ្ឈមណ្ឌលឡូជីស្ទីក ៣ ឆ្នាំ", "Mas. logistika markazida 3 yil", "Жишээ: логистикийн төвд 3 жил", "उदाहरण: लजिस्टिक केन्द्रमा ३ वर्ष"],
-    "auth.skills": ["주 업무 (최대 3개, 선택)", "Main tasks (up to 3, optional)", "Việc chính (tối đa 3, không bắt buộc)", "主要工作（最多3项，选填）", "งานหลัก (ไม่เกิน 3 อย่าง)", "Pekerjaan utama (maks. 3)", "ការងារចម្បង (អតិបរមា ៣)", "Asosiy ishlar (3 tagacha)", "Үндсэн ажил (3 хүртэл)", "मुख्य काम (३ सम्म)"],
-    "auth.skills_note": ["주로 하는 일을 적어 주세요. 하나만 적어도 되고, 비워도 괜찮아요.", "Write what you usually do. One is enough and you can skip it.", "Ghi việc bạn thường làm. Một việc là đủ và có thể bỏ trống.", "填写你平时做的工作。只填一项也可以，留空也行。", "เขียนงานที่คุณทำเป็นประจำ หนึ่งอย่างก็พอ หรือเว้นว่างได้", "Tulis pekerjaan yang biasa Anda lakukan. Satu saja cukup dan boleh dikosongkan.", "សរសេរការងារដែលអ្នកធ្វើជាញឹកញាប់។ មួយគឺគ្រប់គ្រាន់ ហើយអាចទុកទទេបាន។", "Odatda qiladigan ishingizni yozing. Bittasi yetarli, boʻsh qoldirsangiz ham boʻladi.", "Ихэвчлэн хийдэг ажлаа бичнэ үү. Нэг нь хангалттай, хоосон орхиж болно.", "तपाईं प्रायः गर्ने काम लेख्नुहोस्। एउटा भए पुग्छ, खाली पनि छोड्न सकिन्छ।"],
+    "auth.skills": ["주 업무 (최대 3개, 필수)", "Main tasks (up to 3, optional)", "Việc chính (tối đa 3, không bắt buộc)", "主要工作（最多3项，选填）", "งานหลัก (ไม่เกิน 3 อย่าง)", "Pekerjaan utama (maks. 3)", "ការងារចម្បង (អតិបរមា ៣)", "Asosiy ishlar (3 tagacha)", "Үндсэн ажил (3 хүртэл)", "मुख्य काम (३ सम्म)"],
+    "auth.skills_note": ["주로 하는 일을 하나 이상 골라 주세요. 최대 3개까지 됩니다.", "Write what you usually do. One is enough and you can skip it.", "Ghi việc bạn thường làm. Một việc là đủ và có thể bỏ trống.", "填写你平时做的工作。只填一项也可以，留空也行。", "เขียนงานที่คุณทำเป็นประจำ หนึ่งอย่างก็พอ หรือเว้นว่างได้", "Tulis pekerjaan yang biasa Anda lakukan. Satu saja cukup dan boleh dikosongkan.", "សរសេរការងារដែលអ្នកធ្វើជាញឹកញាប់។ មួយគឺគ្រប់គ្រាន់ ហើយអាចទុកទទេបាន។", "Odatda qiladigan ishingizni yozing. Bittasi yetarli, boʻsh qoldirsangiz ham boʻladi.", "Ихэвчлэн хийдэг ажлаа бичнэ үү. Нэг нь хангалттай, хоосон орхиж болно.", "तपाईं प्रायः गर्ने काम लेख्नुहोस्। एउटा भए पुग्छ, खाली पनि छोड्न सकिन्छ।"],
     "auth.skill_etc_ph": ["기타 업무 직접 입력 (예: 크레인)", "Other task (e.g. crane)", "Việc khác (VD: cần cẩu)", "其他工作（例：吊车）", "งานอื่น (เช่น เครน)", "Pekerjaan lain (mis. crane)", "ការងារផ្សេង (ឧ. ស្ទូច)", "Boshqa ish (mas. kran)", "Бусад ажил (жишээ: кран)", "अन्य काम (उदाहरण: क्रेन)"],
     "skill.label_n": ["주 업무 {n}", "Task {n}", "Việc {n}", "工作{n}", "งาน {n}", "Kerja {n}", "ការងារ {n}", "Ish {n}", "Ажил {n}", "काम {n}"],
     "skill.none": ["선택 안 함", "Not set", "Không chọn", "不选", "ไม่เลือก", "Tidak dipilih", "មិនជ្រើស", "Tanlanmagan", "Сонгоогүй", "नछानिएको"],
@@ -5010,12 +5010,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         const bWrap = bEl && bEl.closest(".field");
         if (bWrap) bWrap.style.display = "none";
       }
-      if (kPhone) {
-        showToast("카카오 정보로 바로 입장할게요.");
-        await verifyLogin();
-        return;
-      }
-      showToast("카카오 인증 완료! 연락처만 한 번 입력해 주세요.");
+      // v1.5.9 — 카카오는 이름·생년월일만 채워 준다. 연락처는 본인이 직접 찍고, 근무 이력·주 업무는 필수.
+      const phEl = document.getElementById("authPhone");
+      if (phEl && !phEl.value) setTimeout(() => { try { phEl.focus(); } catch (e) {} }, 350);
+      showToast("카카오 인증 완료! 연락처·근무 이력·주 업무를 채우면 가입됩니다.");
     } catch (e) {
       showToast("카카오 인증 처리 중 오류: " + (e.message || e), "err");
     }
@@ -5067,6 +5065,16 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (signupRole === "worker") {
       career = String((document.getElementById("authCareer") || {}).value || "").trim().slice(0, 40);
       skillVals = readSkillValues("auth");
+      // v1.5.9 — 근무 이력·주 업무는 가입 필수
+      if (!career) {
+        showToast("근무 이력을 한 줄 적어 주세요. (예: 물류센터 3년)", "err");
+        const c = document.getElementById("authCareer"); if (c) c.focus();
+        return;
+      }
+      if (!skillVals.skill1 && !skillVals.skill2 && !skillVals.skill3) {
+        showToast("주 업무를 하나 이상 골라 주세요.", "err");
+        return;
+      }
     }
 
     const natCode = (natSel && natSel.value) || "KR";
@@ -9698,7 +9706,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.5.8-20261211-2300";
+  var BUILD = "1.5.9-20261211-2330";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
