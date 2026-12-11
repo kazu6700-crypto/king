@@ -4,7 +4,7 @@
   "description": "출근온 - QR 일용직 출퇴근 관리 앱",
   "scripts": {
     "build": "echo ok",
-    "postinstall": "node scripts/pin-debug-signing.js"
+    "postinstall": "python3 scripts/pin_debug_signing.py"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
