@@ -1,0 +1,161 @@
+/* ══════════════════════════════════════════════════════════════
+   출근온 — 내 방 꾸미기 (v1.5.0)
+   출근 일수로 열리는 아이템으로 캐릭터의 방을 꾸미는 화면.
+   · index.html 은 건드리지 않고 room.js 가 화면을 직접 만든다.
+   · 색은 앱 테마 변수(--card·--text·--muted…)만 쓰고,
+     방 그림 자체는 고정 팔레트(따뜻한 조명색)로 그린다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 홈 우상단: 아바타 아래 '내 방' 버튼 ───────────────────── */
+.room-headcol { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+.room-pill {
+  position: relative; display: inline-flex; align-items: center; gap: 3px;
+  height: 25px; padding: 0 9px; border-radius: 999px;
+  border: 1px solid var(--wt-line, var(--line)); background: var(--wt-surface, var(--card));
+  color: var(--wt-text, var(--text)); font-family: inherit; font-size: 10.5px; font-weight: 800;
+  letter-spacing: -0.01em; cursor: pointer; white-space: nowrap;
+}
+.room-pill:active { transform: scale(0.96); }
+.room-pill .rpill-ico { font-size: 11px; line-height: 1; }
+.room-pill .rp-dot {
+  position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%;
+  background: #e0574c; box-shadow: 0 0 0 2px var(--wt-surface, var(--card));
+}
+.room-pill .rp-n {
+  position: absolute; top: -7px; right: -7px; min-width: 15px; height: 15px; padding: 0 3px;
+  border-radius: 999px; background: #e0574c; color: #fff; font-size: 9px; font-weight: 800;
+  line-height: 15px; text-align: center; box-shadow: 0 0 0 2px var(--wt-surface, var(--card));
+}
+
+/* ── 방 화면 (전체 화면) ──────────────────────────────────── */
+.room-bg {
+  background: rgba(15, 23, 42, 0.55); padding: 0; z-index: 950;
+  align-items: stretch; justify-content: center;
+}
+.room-wrap {
+  width: 100%; max-width: 460px; height: 100%; max-height: 100%;
+  background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.room-top {
+  position: sticky; top: 0; z-index: 5; flex: 0 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px 8px calc(14px + env(safe-area-inset-left, 0px));
+  background: var(--bg); border-bottom: 1px solid transparent;
+}
+.room-back {
+  width: 34px; height: 34px; flex: 0 0 auto; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font-family: inherit; font-size: 19px; font-weight: 700;
+  line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.room-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+.room-top .room-sp { flex: 1 1 auto; }
+.room-daychip {
+  flex: 0 0 auto; height: 28px; padding: 0 11px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+}
+
+/* ── 방 그림 ─────────────────────────────────────────────── */
+.room-stage { padding: 6px 14px 0; }
+.room-scene {
+  position: relative; width: 100%; aspect-ratio: 1 / 1.04; overflow: hidden;
+  border-radius: 22px; background: #FFF7EC;
+  box-shadow: 0 10px 26px rgba(30, 45, 70, 0.16), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+.room-scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 22px;
+  background:
+    radial-gradient(120% 70% at 50% 8%, rgba(255, 246, 220, 0.55), rgba(255, 246, 220, 0) 60%),
+    radial-gradient(90% 40% at 50% 100%, rgba(60, 40, 20, 0.14), rgba(60, 40, 20, 0) 70%);
+  box-shadow: inset 0 0 0 1px rgba(120, 90, 60, 0.12);
+}
+.rs-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rs-layer svg { display: block; width: 100%; height: 100%; }
+.ri { position: absolute; pointer-events: none; }
+.ri svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rs-shadow {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(80, 55, 30, 0.26), rgba(80, 55, 30, 0) 72%);
+}
+.rs-char { position: absolute; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(70, 45, 20, 0.16)); }
+.rs-char.fallback { border-radius: 16px; background: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
+.room-name {
+  position: absolute; left: 12px; bottom: 11px; z-index: 6;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 24px; padding: 0 10px; border-radius: 999px;
+  background: rgba(255, 252, 245, 0.88); color: #6B5643;
+  font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(70, 45, 20, 0.14); backdrop-filter: blur(4px);
+}
+.room-new {
+  position: absolute; left: 12px; top: 12px; z-index: 6;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 25px; padding: 0 11px; border-radius: 999px;
+  background: #FFF0C8; color: #8A6410; font-size: 10.5px; font-weight: 800;
+  box-shadow: 0 3px 10px rgba(120, 90, 20, 0.22);
+  animation: roomPop 0.5s ease-out;
+}
+@keyframes roomPop {
+  0% { transform: scale(0.86); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ri.fresh { animation: roomDrop 0.45s ease-out; }
+@keyframes roomDrop {
+  0% { transform: translateY(-6px) scale(0.94); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ── 다음 아이템까지 ─────────────────────────────────────── */
+.room-prog { margin: 12px 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 13px; }
+.room-prog .rl { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.room-prog .rl b { font-size: 13px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+.room-prog .rl .rp-day { color: var(--accent); font-weight: 800; }
+.rp-track { height: 8px; border-radius: 999px; background: var(--chip-bg); margin-top: 9px; overflow: hidden; }
+.rp-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+.room-prog .rnext { margin-top: 8px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+/* ── 카테고리 ─────────────────────────────────────────────── */
+.room-cats { display: flex; gap: 6px; padding: 14px 14px 0; }
+.room-cat {
+  flex: 1 1 0; min-width: 0; height: 36px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800;
+  letter-spacing: -0.01em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.room-cat .rc-n { font-size: 10px; font-weight: 800; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.room-cat.on { background: var(--card); color: var(--accent); border-color: transparent; box-shadow: 0 2px 8px var(--shadow); }
+
+/* ── 아이템 그리드 ───────────────────────────────────────── */
+.room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 14px 30px; }
+.room-item {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 6px 7px; border-radius: 14px; border: 1px solid var(--line); background: var(--card);
+  font-family: inherit; cursor: pointer; min-height: 96px; justify-content: flex-end;
+}
+.room-item .ri-art { width: 100%; height: 50px; display: flex; align-items: center; justify-content: center; }
+.room-item .ri-art svg { max-height: 50px; width: auto; max-width: 100%; height: 50px; }
+.room-item .ri-name {
+  font-size: 10px; font-weight: 800; color: var(--text); line-height: 1.25; text-align: center;
+  word-break: keep-all; letter-spacing: -0.01em;
+}
+.room-item .ri-state { font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
+.room-item.on { border-color: var(--accent); background: var(--accent-soft); }
+.room-item.on .ri-state { color: var(--accent); }
+.room-item.locked { background: var(--bg-soft); }
+.room-item.locked .ri-art { opacity: 0.4; filter: grayscale(1); }
+.room-item.locked .ri-name { color: var(--muted); }
+.room-item .ri-lock { position: absolute; top: 6px; left: 7px; font-size: 9px; line-height: 1; opacity: 0.75; }
+.room-item .ri-new {
+  position: absolute; top: -5px; right: -3px; height: 15px; padding: 0 5px; border-radius: 999px;
+  background: #e0574c; color: #fff; font-size: 8.5px; font-weight: 800; line-height: 15px; letter-spacing: 0.02em;
+}
+.room-empty { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--muted); padding: 18px 6px; line-height: 1.6; }
+.room-foot-note { padding: 0 16px 22px; font-size: 10.5px; line-height: 1.65; color: var(--muted); text-align: center; word-break: keep-all; }
+
+/* 다크 테마에서 그림자만 살짝 조정 */
+html[data-theme="blue-dark"] .room-scene,
+html[data-theme="green-dark"] .room-scene { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); }
+html[data-theme="blue-dark"] .room-name,
+html[data-theme="green-dark"] .room-name { background: rgba(24, 32, 42, 0.82); color: #F1E4CE; }
