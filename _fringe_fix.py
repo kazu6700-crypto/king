@@ -103,6 +103,21 @@ for y, x in np.argwhere(stray):
         rgb[y, x] = np.median(rgb[y0w:y1w, x0w:x1w][win], axis=0)
 print("stray cleaned", int(stray.sum()))
 
+# ── 3c) 주황이 지나간 자리의 회색·갈색 반점(윤곽선 아닌 중간 밝기) 정리
+region = np.zeros((H, W), bool)
+region[380 - y0:505 - y0, 385 - x0:435 - x0] = True
+speck = region & (alpha < 0.02) & (rgb[..., 2] - rgb[..., 0] < 25) & (rgb[..., 0] < 150) \
+        & (rgb.max(axis=-1) >= 45) & (rgb.max(axis=-1) < 150)
+cnt = 0
+for y, x in np.argwhere(speck):
+    y0w, y1w = max(0, y - 8), min(H, y + 9)
+    x0w, x1w = max(0, x - 8), min(W, x + 9)
+    win = hair[y0w:y1w, x0w:x1w]
+    if win.sum() >= 8:
+        rgb[y, x] = np.median(rgb[y0w:y1w, x0w:x1w][win], axis=0)
+        cnt += 1
+print("speck cleaned", cnt, "of", int(speck.sum()))
+
 out = A.copy()
 out[y0:y1, x0:x1] = np.clip(rgb, 0, 255).astype(np.uint8)
 Image.fromarray(out).save(OUT)
