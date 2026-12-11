@@ -1,15 +1,28 @@
 {
-  "name": "출근왕 - QR 일용직 출퇴근",
-  "short_name": "출근왕",
+  "name": "출근온 — 출퇴근을 빠르고 정확하게",
+  "short_name": "출근온",
+  "description": "QR·반경 출퇴근과 일당 정산을 한곳에서. 출퇴근을 빠르고 정확하게.",
   "start_url": "/king/",
+  "scope": "/king/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
       "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

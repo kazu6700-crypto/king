@@ -1,7 +1,7 @@
 {
   "name": "chulgeunwang",
   "version": "1.0.0",
-  "description": "출근왕 - QR 일용직 출퇴근 관리 앱",
+  "description": "출근온 - QR 일용직 출퇴근 관리 앱",
   "scripts": {
     "build": "echo ok"
   },
