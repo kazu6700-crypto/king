@@ -386,6 +386,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   }
   function roomUnlocked(it, days) { return days >= Number(it.day || 0); }
   // 처음 방을 열 때는 지금까지 열린 아이템으로 미리 채워 둔다 (허전하지 않게, 언제든 바꿀 수 있음)
+  //  벽·바닥은 기본으로 두고, 소품·착용만 입혀 둔다 (큰 그림은 직접 고르도록)
   function roomDefaults(days) {
     const d = (typeof days === "number") ? days : roomDays();
     const out = Object.assign({}, DEFAULT_ROOM, { props: [] });
@@ -393,7 +394,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     ITEMS.forEach(it => {
       if (!roomUnlocked(it, d)) return;
       if (it.slot === "prop") out.props.push(it.id);
-      else if (["wall", "floor", "head", "body", "chest"].indexOf(it.slot) >= 0) pick[it.slot] = it.id;
+      else if (["head", "body", "chest"].indexOf(it.slot) >= 0) pick[it.slot] = it.id;
     });
     Object.keys(pick).forEach(k => { out[k] = pick[k]; });
     return out;
@@ -479,21 +480,28 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
             }
           }
         }
-        // 머리(위쪽 34%)의 가로 범위 — 애완동물·지팡이가 옆에 있어도 머리를 기준으로 세운다
-        let hx0 = W, hx1 = -1;
-        const headY1 = y1 >= 0 ? y0 + Math.max(8, (y1 - y0) * 0.34) : 0;
-        for (let y = y0; y <= Math.min(H - 1, headY1); y++) {
-          for (let x = 0; x < W; x++) {
-            if (a[(y * W + x) * 4 + 3] > 18) { if (x < hx0) hx0 = x; if (x > hx1) hx1 = x; }
-          }
-        }
-        if (hx1 < 0) { hx0 = x0; hx1 = x1; }
+        // 머리 폭·중심 — 머리 높이(위쪽 12%) 줄에서 가운데 덩어리만 잰다
+        //  (날개·지팡이·애완동물이 옆에 있어도 머리에 맞춰 모자를 씌우기 위해)
+        const rowAt = frac => {
+          const y = Math.round(y0 + (y1 - y0) * frac);
+          if (y < 0 || y >= H) return null;
+          const cx = Math.round((x0 + x1) / 2);
+          let a1 = cx, b1 = cx;
+          const on = x => a[(y * W + x) * 4 + 3] > 18;
+          if (!on(cx)) { return null; }
+          while (a1 > 0 && on(a1 - 1)) a1--;
+          while (b1 < W - 1 && on(b1 + 1)) b1++;
+          return { cx: (a1 + b1) / 2, w: b1 - a1 + 1 };
+        };
+        let head = null;
+        [0.12, 0.16, 0.09, 0.2, 0.24].some(f => { const r = rowAt(f); if (r) { head = r; return true; } return false; });
+        if (!head) head = { cx: (x0 + x1) / 2, w: Math.max(8, x1 - x0 + 1) };
         ctx.putImageData(id, 0, 0);
         if (x1 < 0) { done(null); return; }
         const out = {
           url: cv.toDataURL("image/png"), W: W, H: H,
           bbox: { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 },
-          head: { cx: (hx0 + hx1) / 2, w: hx1 - hx0 + 1 }
+          head: { cx: head.cx, w: head.w }
         };
         cutCache[src] = out;
         done(out);
@@ -550,8 +558,11 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   function roomOpen() {
     const m = roomRoot();
     const days = roomDays();
-    const seen = (getUser() || {}).roomSeenDays;
-    roomNewIds = ITEMS.filter(it => roomUnlocked(it, days) && Number(it.day) > Number(typeof seen === "number" ? seen : -1) && Number(it.day) > 0).map(it => it.id);
+    const u0 = getUser() || {};
+    const isM = (typeof isMasterUser === "function" && isMasterUser(u0));
+    const seen = u0.roomSeenDays;
+    // 대표님(마스터)은 처음부터 전부 열려 있으니 '새 아이템' 알림을 띄우지 않는다
+    roomNewIds = isM ? [] : ITEMS.filter(it => roomUnlocked(it, days) && Number(it.day) > Number(typeof seen === "number" ? seen : -1) && Number(it.day) > 0).map(it => it.id);
     m.classList.add("open");
     roomCat = "wall";
     renderRoomAll();
@@ -796,9 +807,11 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     const pill = document.getElementById("roomPill");
     if (!pill) return;
     const days = roomDays();
-    const seen = Number((getUser() || {}).roomSeenDays);
+    const u0 = getUser() || {};
+    const seen = Number(u0.roomSeenDays);
     const seenD = isNaN(seen) ? -1 : seen;
-    const n = ITEMS.filter(it => Number(it.day) > 0 && Number(it.day) <= days && Number(it.day) > seenD).length;
+    const isM = (typeof isMasterUser === "function" && isMasterUser(u0));
+    const n = isM ? 0 : ITEMS.filter(it => Number(it.day) > 0 && Number(it.day) <= days && Number(it.day) > seenD).length;
     pill.querySelector(".room-pill-t").textContent = t("room.pill");
     const dot = pill.querySelector(".rp-dot"), num = pill.querySelector(".rp-n");
     if (dot) dot.style.display = n > 0 ? "block" : "none";
