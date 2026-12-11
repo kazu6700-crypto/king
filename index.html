@@ -528,14 +528,17 @@
     background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e3a8a 100%);
     color: #fff;
     border-radius: 22px;
-    padding: 16px;
+    padding: 14px;
     box-shadow: 0 12px 28px rgba(30, 27, 75, 0.28);
   }
-  .home-hero-top { display: flex; align-items: center; gap: 14px; }
+  .home-hero-top { display: flex; align-items: center; gap: 12px; }
+  @media (max-width: 339px) {
+    .home-hero-img { width: 124px; height: 124px; }
+  }
   .home-hero-img {
-    width: 128px;
-    height: 128px;
-    border-radius: 20px;
+    width: 152px;
+    height: 152px;
+    border-radius: 22px;
     object-fit: cover;
     display: block;
     border: 2px solid rgba(251, 191, 36, 0.7);
