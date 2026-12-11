@@ -1,8 +1,9 @@
-"""v1.4.2 — 출근온 첫 화면(인트로) 새 아트 검증.
+"""v1.4.3 — 출근온 첫 화면(인트로) 흰 배경 개편 검증.
 
-- 위: 대표님 제작 로고 아트(캐릭터+`출근온` 워드마크+태그라인) — 흰 카드 위, 투명 PNG
-- 아래: 남녀 캐릭터가 폰 화면의 QR을 보여 주며 나란히 섬
-- 기존 뱃지·카카오/휴대폰 버튼·계속하기·10개 언어·360px 한 화면 유지
+- 배경: 남색 그라데이션 → 흰색(#ffffff). 카드 없이 로고 아트를 흰 바탕에 바로 얹음
+- 아래: 남녀 캐릭터(청록 스웨터·공식 로고 마크)가 선명한 QR 폰을 들고 나란히 섬
+- 흰 배경 대비: 뱃지·카카오/휴대폰 버튼·계속하기·하단 링크·버전 표기 가독성
+- 기존 10개 언어·360px 한 화면, CHAR_TIERS(10단계 출근왕·15단계 출근신)·3탭 유지
 사용: python3 test_v142_intro_art.py
 """
 import asyncio, json, os, subprocess, sys
@@ -75,8 +76,24 @@ INTRO_JS = """() => {
   const img = (sel) => { const e = document.querySelector(sel);
     return e ? {ok: e.complete && e.naturalWidth > 0, src: e.currentSrc || e.src,
                 nw: e.naturalWidth, nh: e.naturalHeight} : null; };
+  const lumc = (c) => { const m = (c.match(/[0-9.]+/g) || []).slice(0, 3).map(Number)
+      .map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
+  const contrast = (a, b) => { const la = lumc(a), lb = lumc(b); const hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100; };
+  const css = (sel) => { const e = document.querySelector(sel); if (!e) return null; const cs = getComputedStyle(e);
+    return {color: cs.color, bg: cs.backgroundColor, border: cs.borderTopColor, shadow: cs.boxShadow}; };
   const screen = document.getElementById('screenIntro');
+  const bgc = getComputedStyle(screen).backgroundColor;
   return {
+    screenBgColor: bgc,
+    badgeCss: css('.intro-badge'), ghostCss: css('.btn-intro-ghost'),
+    footerCss: css('.intro-footer'), linkCss: css('.intro-footer a'), verCss: css('.intro-ver'),
+    cBadge: contrast(css('.intro-badge').color, bgc),
+    cGhost: contrast(css('.btn-intro-ghost').color, css('.btn-intro-ghost').bg),
+    cFooter: contrast(css('.intro-footer').color, bgc),
+    cLink: contrast(css('.intro-footer a').color, bgc),
+    cVer: contrast(css('.intro-ver').color, bgc),
     visible: getComputedStyle(screen).display,
     ver: txt('.intro-ver'),
     badge: txt('.intro-badge'), badgeBox: box('.intro-badge'),
@@ -130,11 +147,11 @@ async def main():
             print("   INTRO", json.dumps({k: d[k] for k in ("ver", "badge", "primary", "ghost", "contDisp", "order")},
                                          ensure_ascii=False))
             check("인트로 화면 표시", d["visible"] == "flex", d["visible"])
-            check("버전 표기 v1.4.2", d["ver"] == "v1.4.2", d["ver"])
+            check("버전 표기 v1.4.3", d["ver"] == "v1.4.3", d["ver"])
             check("뱃지 문구 유지", d["badge"] == EXPECT_KO["badge"], d["badge"])
             check("로고 아트 로드", d["artImg"]["ok"] and d["artImg"]["nw"] >= 384, d["artImg"])
-            check("캐릭터 아트 로드", d["pairImg"]["ok"] and d["pairImg"]["nw"] >= 640, d["pairImg"])
-            check("로고 카드는 흰 카드", d["art"]["bg"] == "rgb(255, 255, 255)" and d["art"]["radius"] != "0px",
+            check("캐릭터 아트 로드(고해상 928px)", d["pairImg"]["ok"] and d["pairImg"]["nw"] >= 900, d["pairImg"])
+            check("로고 아트는 카드 없이 흰 배경에", d["art"]["bg"] == "rgba(0, 0, 0, 0)" and d["art"]["radius"] == "0px",
                   (d["art"]["bg"], d["art"]["radius"]))
             check("배치 순서: 뱃지 → 로고 → 캐릭터 → 버튼", d["order"] == ["intro-badge", "intro-logo-card", "intro-pair", "intro-cta"],
                   d["order"])
@@ -143,7 +160,15 @@ async def main():
             check("로고·캐릭터 모두 화면 폭 안", d["art"]["r"] <= 360 and d["pair"]["r"] <= 360, (d["art"], d["pair"]))
             check("360x800 한 화면", d["screenH"] <= d["clientH"] + 2, (d["screenH"], d["clientH"]))
             check("360px 가로 넘침 없음", d["docW"] <= 362, d["docW"])
-            check("배경 그라데이션 유지", "gradient" in (d["screenBg"] or ""), d["screenBg"])
+            check("배경 흰색(그라데이션 아님)", d["screenBgColor"] == "rgb(255, 255, 255)" and d["screenBg"] == "none",
+                  (d["screenBgColor"], d["screenBg"]))
+            check("뱃지 대비 ≥ 4.5", d["cBadge"] >= 4.5, d["cBadge"])
+            check("휴대폰 버튼 대비 ≥ 4.5", d["cGhost"] >= 4.5, (d["cGhost"], d["ghostCss"]))
+            check("하단 문구 대비 ≥ 4.5", d["cFooter"] >= 4.5, d["cFooter"])
+            check("하단 링크 대비 ≥ 4.5", d["cLink"] >= 4.5, d["cLink"])
+            check("버전 표기 대비 ≥ 4.5", d["cVer"] >= 4.5, d["cVer"])
+            check("버튼 테두리 흰 배경에서 보임", d["ghostCss"]["border"] not in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"),
+                  d["ghostCss"]["border"])
             check("메인 버튼 문구·색 유지", d["primary"] == EXPECT_KO["kakao"] and d["primaryBg"] == "rgb(254, 229, 0)",
                   (d["primary"], d["primaryBg"]))
             check("메인 버튼 → loginWithKakao", "loginWithKakao" in (d["primaryOnclick"] or ""), d["primaryOnclick"])
@@ -153,6 +178,11 @@ async def main():
             check("비로그인 → 계속하기 숨김", d["contDisp"] == "none" and d["cont"] == EXPECT_KO["continue"],
                   (d["contDisp"], d["cont"]))
             check("콘솔 에러 0", len(errs) == 0, errs[:3])
+            struct = await pg.evaluate("""() => ({t10: CHAR_TIERS[9].name, t15: CHAR_TIERS[14].name, n: CHAR_TIERS.length,
+                 tabs: ['wtabHome','wtabCal','wtabStats'].map(id => !!document.getElementById(id))})""")
+            check("15단계 · 10단계 '출근왕' · 15단계 '출근신' 유지",
+                  struct["n"] == 15 and struct["t10"] == "출근왕" and struct["t15"] == "출근신", struct)
+            check("근무자 3탭(홈·달력·통계) 유지", struct["tabs"] == [True, True, True], struct["tabs"])
             await pg.screenshot(path=f"{OUT}/01-intro-ko-360x800.png")
 
             for w, h, tag in [(360, 740, "360x740"), (320, 680, "320x680")]:
