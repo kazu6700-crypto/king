@@ -1857,7 +1857,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.5.0</div>
+    <div class="intro-ver">v1.5.1</div>
   </div>
 </div>
 
@@ -2088,8 +2088,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.5.0 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.5.0
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.5.1 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.5.1
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -9561,5 +9561,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="room.js?v=2"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=1"></script>
+<script>
+/* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
+(function(){
+  var BUILD = "1.5.1-20261211-2042";
+  window.APP_BUILD = BUILD;
+  async function check(){
+    try {
+      var r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      var j = await r.json();
+      if (!j || !j.build || j.build === BUILD || sessionStorage.getItem("kingBuildReloaded") === j.build) return;
+      sessionStorage.setItem("kingBuildReloaded", j.build);
+      location.replace(location.pathname + "?b=" + encodeURIComponent(j.build) + location.hash);
+    } catch (e) {}
+  }
+  window.addEventListener("load", function(){ setTimeout(check, 1200); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") check(); });
+})();
+</script>
 </body>
 </html>
