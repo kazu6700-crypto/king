@@ -224,7 +224,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     /* ── 착용 ── */
     {
       id: "wear_apron", cat: "wear", slot: "body", day: 5, name: ["앞치마", "Apron"],
-      vb: [100, 80], wear: { headF: 1.00, top: 0.38, cx: 0 },
+      vb: [100, 80], wear: { headF: 0.86, top: 0.40, cx: 0 },
       art: () => `
         <path d="M36 13 C36 5 43 1 50 1 C57 1 64 5 64 13" fill="none" stroke="#63B8AE" stroke-width="5" stroke-linecap="round"/>
         <rect x="37" y="9" width="26" height="33" rx="6" fill="#8FD2CA"/>
@@ -235,7 +235,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     },
     {
       id: "wear_helmet", cat: "wear", slot: "head", day: 30, name: ["안전모", "Hard hat"],
-      vb: [100, 50], wear: { headF: 1.12, top: 0.045, cx: 0 },
+      vb: [100, 50], wear: { headF: 0.98, top: 0.012, cx: 0 },
       art: () => `
         <path d="M14 40 a36 36 0 0 1 72 0 z" fill="#F8C64F" stroke="#DEA22B" stroke-width="3.4" stroke-linejoin="round"/>
         <rect x="4" y="37.5" width="92" height="9" rx="4.5" fill="#FFD873" stroke="#DEA22B" stroke-width="3.4"/>
@@ -244,7 +244,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     },
     {
       id: "wear_badge", cat: "wear", slot: "chest", day: 100, name: ["사원증", "Work badge"],
-      vb: [100, 100], wear: { headF: 0.40, top: 0.44, cx: 0 },
+      vb: [100, 100], wear: { headF: 0.34, top: 0.43, cx: 0 },
       art: () => `
         <path d="M37 4 L50 30 L63 4" fill="none" stroke="#5B6B8C" stroke-width="4" stroke-linecap="round"/>
         <rect x="30" y="28" width="40" height="54" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
@@ -256,7 +256,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     },
     {
       id: "wear_crown", cat: "wear", slot: "head", day: 200, name: ["출근왕 왕관", "Crown"],
-      vb: [100, 55], wear: { headF: 0.86, top: 0.0, cx: 0 },
+      vb: [100, 55], wear: { headF: 0.80, top: -0.005, cx: 0 },
       art: () => `
         <path d="M10 50 L14 16 L31 31 L50 6 L69 31 L86 16 L90 50 Z" fill="#FFD469" stroke="#DEA22B" stroke-width="3.2" stroke-linejoin="round"/>
         <rect x="10" y="45" width="80" height="9" rx="4.5" fill="#F8C64F" stroke="#DEA22B" stroke-width="3.2"/>
