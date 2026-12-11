@@ -1541,8 +1541,8 @@
   body.home-mode .hero-btns .pay-lock-btn { background: #fff; border: 1px solid var(--line); color: var(--muted); }
   body.home-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
   body.home-mode .hero-btns .save-btn { display: none !important; }
-  /* v1.7.8 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
-  /* v1.7.8 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
+  /* v1.7.9 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
+  /* v1.7.9 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
   body.home-mode #appShell { min-height: 100vh; min-height: 100dvh; }
   body.home-mode #screenHome { flex: 1 1 auto; display: flex !important; flex-direction: column; }
   body.home-mode #screenHome .role-pick-wrap { flex: 1 1 auto; justify-content: center; }
@@ -1695,7 +1695,7 @@
 .role-pick-worker .role-char { height: calc(var(--role-h) * 1.2069); right: calc(var(--role-h) * -0.44806); top: calc(var(--role-h) * -0.10659); }
 /* v1.4.9 — 라벨 + 한 줄 설명을 한 덩어리로 묶어 카드 정중앙에 (좌우 패딩을 같게 두어 flex 중앙이 정확히 맞는다) */
 .role-pick-txt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
-.role-pick-name { display: block; font-size: 23px; font-weight: 900; letter-spacing: 0.12em; line-height: 1.2; word-break: keep-all; text-align: center; }
+.role-pick-name { display: block; font-size: 23px; font-weight: 900; letter-spacing: 0.3em; line-height: 1.2; word-break: keep-all; text-align: center; }
 .role-pick-sub { display: block; font-size: 11px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; word-break: keep-all; text-align: center; color: #7d8b9c; }
 .role-pick-admin { padding-left: 12px; }
 .role-pick-worker { padding-right: 12px; }
@@ -5077,7 +5077,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     const natCode = (natSel && natSel.value) || "KR";
-    // v1.7.8 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
+    // v1.7.9 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
     if (!natCode) { showToast("국가를 골라 주세요.", "err"); return; }
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
