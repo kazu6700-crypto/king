@@ -1541,8 +1541,8 @@
   body.home-mode .hero-btns .pay-lock-btn { background: #fff; border: 1px solid var(--line); color: var(--muted); }
   body.home-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
   body.home-mode .hero-btns .save-btn { display: none !important; }
-  /* v1.7.3 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
-  /* v1.7.3 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
+  /* v1.7.4 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
+  /* v1.7.4 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
   body.home-mode #appShell { min-height: 100vh; min-height: 100dvh; }
   body.home-mode #screenHome { flex: 1 1 auto; display: flex !important; flex-direction: column; }
   body.home-mode #screenHome .role-pick-wrap { flex: 1 1 auto; justify-content: center; }
@@ -1706,7 +1706,7 @@
 /* 다크 테마에서도 카드는 '종이' 그대로 — 캐릭터 그림이 흰 바탕 기준이라 */
 html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; box-shadow: 0 10px 22px rgba(0,0,0,.35); }
 /* v1.4.10 — 홈 머리 문구: 어떻게 시작할까요? / 내 역할을 선택해 주세요 */
-.role-pick-head { text-align: center; margin: 0; }
+.role-pick-head { text-align: center; margin: 0 0 24px; }
 .role-pick-head h2 { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; margin: 0; color: var(--text); word-break: keep-all; }
 .role-pick-head p { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; margin: 3px 0 0; color: var(--muted); word-break: keep-all; }
 
@@ -5077,7 +5077,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     const natCode = (natSel && natSel.value) || "KR";
-    // v1.7.3 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
+    // v1.7.4 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
     if (!natCode) { showToast("국가를 골라 주세요.", "err"); return; }
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
