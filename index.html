@@ -283,7 +283,7 @@
   }
   .field input:focus { border-color: #2563eb; background: #fff; }
   .row-flex { display: flex; gap: 8px; }
-  /* v1.3.21 — 주 업무 1·2·3 (근무자 가입·설정) : 360px 폰 폭에서 라벨과 셀렉트가 한 줄에 들어간다 */
+  /* v1.3.21 — 주 업무 1·2·3 (직원 가입·설정) : 360px 폰 폭에서 라벨과 셀렉트가 한 줄에 들어간다 */
   .skill-grid { display: grid; gap: 8px; margin-top: 2px; }
   .skill-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 8px; }
   .skill-row > span { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
@@ -326,7 +326,7 @@
   .btn-sm { padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; white-space: nowrap; }
 
   .role-stack { display: flex; flex-direction: column; gap: 12px; }
-  /* v1.3.19 — 사업자용/근무자용 카드 사이를 띄운다 (기존 0px → 24px) */
+  /* v1.3.19 — 사업자용/직원용 카드 사이를 띄운다 (기존 0px → 24px) */
   #screenHome .role-big-btn + .role-big-btn { margin-top: 24px; }
   .role-big-btn {
     width: 100%;
@@ -1303,7 +1303,7 @@
   .ops-empty { font-size: 11.5px; color: var(--muted); font-weight: 700; text-align: center; padding: 16px 6px; line-height: 1.6; word-break: keep-all; }
 
   /* ══════════════════════════════════════════════════════════════
-     v1.4.1 — 근무자 화면 (인터페이스 새로 설계)
+     v1.4.1 — 직원 화면 (인터페이스 새로 설계)
      홈 · 달력 · 통계 · 설정 4탭. 카드·버튼·탭·타이포를 이 블록에서만 정의한다.
      (관리자 화면·기존 화면 스타일은 건드리지 않는다)
      ══════════════════════════════════════════════════════════════ */
@@ -1322,7 +1322,7 @@
     --wt-text: var(--text); --wt-muted: var(--muted);
     --wt-accent: var(--accent); --wt-accent-soft: var(--accent-soft);
   }
-  /* 근로자 화면에서도 맨 아래 로그아웃이 보이게 (하단 탭 높이만큼 띄움) */
+  /* 직원 화면에서도 맨 아래 로그아웃이 보이게 (하단 탭 높이만큼 띄움) */
   body.wt-mode .app-foot { display: block !important; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
 
   /* ── 공통 ─────────────────────────────────────────────── */
@@ -1452,7 +1452,7 @@
   .wt-bar-fill { height: 100%; border-radius: 999px; background: var(--wt-accent); }
   .wt-bar-val { font-size: 11.5px; font-weight: 700; color: var(--wt-muted); text-align: right; font-variant-numeric: tabular-nums; }
 
-  /* 근무자 화면에서는 공통 헤더를 평평한 제목 줄로 (색 덩어리·중복 진입 제거) */
+  /* 직원 화면에서는 공통 헤더를 평평한 제목 줄로 (색 덩어리·중복 진입 제거) */
   body.wt-mode .hero {
     background: transparent; box-shadow: none; border-radius: 0;
     padding: 2px 2px 0; color: var(--wt-text); overflow: visible;
@@ -1465,7 +1465,7 @@
   body.wt-mode #footIntroBtn,
   body.wt-mode #saveInfoBtn { display: none !important; }
   body.wt-mode .app-shell { padding-bottom: 0; }
-  /* 근무자 화면의 급여 카드도 같은 카드 결로 */
+  /* 직원 화면의 급여 카드도 같은 카드 결로 */
   body.wt-mode #workerPayCard { background: var(--wt-surface); border: 1px solid var(--wt-line); border-radius: 18px; padding: 16px 18px; box-shadow: none; }
   body.wt-mode #workerPayCard .card-head { margin-bottom: 6px; }
   body.wt-mode #workerPayCard .card-head h2 { font-size: 13px; font-weight: 800; color: var(--wt-muted); }
@@ -1503,7 +1503,7 @@
   .wm-btn { height: 46px; border-radius: 13px; border: 1.5px solid var(--soft-line); background: transparent; color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
   .wm-btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-text); }
 
-  /* ══ v1.4.7 — 사업자 화면: 근로자 화면과 같은 결 (요약 카드 + 카드 패널 + 하단 3탭) ══ */
+  /* ══ v1.4.7 — 사업자 화면: 직원 화면과 같은 결 (요약 카드 + 카드 패널 + 하단 3탭) ══ */
   body.ad-mode {
     /* 사업자 화면은 테마와 무관하게 같은 밝은 결로 그린다 (카드·글자 대비 고정) */
     --bg: #f1f4f9; --bg-soft: #f7f9fc; --card: #ffffff; --text: #26324a; --muted: #6b7a90;
@@ -1516,7 +1516,7 @@
   body.ad-mode #footIntroBtn,
   body.ad-mode #saveInfoBtn { display: none !important; }
   body.ad-mode .app-shell { padding-bottom: 0; }
-  /* 사업자 화면도 근로자 화면처럼 가운데 460px · 좌우 16px 여백 (앱 셸 밖에 있는 화면이라 자체 여백) */
+  /* 사업자 화면도 직원 화면처럼 가운데 460px · 좌우 16px 여백 (앱 셸 밖에 있는 화면이라 자체 여백) */
   body.ad-mode #screenAdmin { width: 100%; max-width: 460px; margin: 0 auto; padding: 0 16px 92px; }
   /* 사업자 화면에서도 맨 아래 로그아웃이 보이게 (하단 탭 높이만큼 띄움) */
   body.ad-mode .app-foot { display: block !important; padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -1530,7 +1530,7 @@
   body.ad-mode .hero-btns .pay-lock-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); }
   body.ad-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
-  /* v1.5.5 — 홈(역할 선택)·설정 화면 헤더도 사업자·근무자처럼 평평한 흰 줄로 */
+  /* v1.5.5 — 홈(역할 선택)·설정 화면 헤더도 사업자·직원처럼 평평한 흰 줄로 */
   body.home-mode .hero {
     background: transparent; box-shadow: none; border-radius: 0;
     padding: 6px 2px 0; color: var(--text); overflow: visible;
@@ -1656,7 +1656,7 @@
 <style>
 /* ══════════════════════════════════════════════════════════════
    v1.4.7 — 홈 화면 새 단장
-   ① #screenHome : 남자 캐릭터(사업자용) · 여자 캐릭터(근무자용) · 초기화면으로 — 세 개만
+   ① #screenHome : 남자 캐릭터(사업자용) · 여자 캐릭터(직원용) · 초기화면으로 — 세 개만
    ② #wtabHome   : 캐릭터·인사·연속 출근·등급 게이지가 한 장에 모이는 활기찬 홈
    ③ 헤더 우측 끝 👑 마스터 버튼(대표님 계정에만)
    ④ 아바타 선택은 시계 옆에서 열리는 작은 팝오버
@@ -1668,7 +1668,7 @@
 /* v1.4.8 — 역할 카드는 '캐릭터가 뒤에서 손으로 잡고 있는' 구도.
    카드는 앱이 그리고(흰 종이 + 진한 테두리), 캐릭터는 손끝만 카드 위로 넘어오게 얹는다.
    캐릭터가 카드 밖으로 삐져나오므로 wrap 패딩·overflow:visible 로 자리를 비워 둔다. */
-.role-pick-wrap { display: flex; flex-direction: column; gap: 20px; padding: 22px 50px 0; --role-h: 122px; min-height: calc(100vh - 96px); min-height: calc(100dvh - 96px); justify-content: center; }
+.role-pick-wrap { display: flex; flex-direction: column; gap: 11px; padding: 6px 46px 0; --role-h: 102px; min-height: auto; justify-content: flex-start; }
 .role-pick {
   position: relative; display: flex; align-items: center; justify-content: center;
   height: var(--role-h); width: 100%; min-width: 0; padding: 0 12px;
@@ -1689,8 +1689,8 @@
 .role-pick-worker .role-char { height: calc(var(--role-h) * 1.2069); right: calc(var(--role-h) * -0.44806); top: calc(var(--role-h) * -0.10659); }
 /* v1.4.9 — 라벨 + 한 줄 설명을 한 덩어리로 묶어 카드 정중앙에 (좌우 패딩을 같게 두어 flex 중앙이 정확히 맞는다) */
 .role-pick-txt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
-.role-pick-name { display: block; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; word-break: keep-all; text-align: center; }
-.role-pick-sub { display: block; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; word-break: keep-all; text-align: center; color: #7d8b9c; }
+.role-pick-name { display: block; font-size: 23px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; word-break: keep-all; text-align: center; }
+.role-pick-sub { display: block; font-size: 11px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; word-break: keep-all; text-align: center; color: #7d8b9c; }
 .role-pick-admin { padding-left: 12px; }
 .role-pick-worker { padding-right: 12px; }
 .role-pick-admin .role-pick-sub { color: #6f8299; }
@@ -1700,11 +1700,11 @@
 /* 다크 테마에서도 카드는 '종이' 그대로 — 캐릭터 그림이 흰 바탕 기준이라 */
 html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; box-shadow: 0 10px 22px rgba(0,0,0,.35); }
 /* v1.4.10 — 홈 머리 문구: 어떻게 시작할까요? / 내 역할을 선택해 주세요 */
-.role-pick-head { text-align: center; margin: 0 0 4px; }
-.role-pick-head h2 { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; margin: 0; color: var(--text); word-break: keep-all; }
-.role-pick-head p { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; margin: 5px 0 0; color: var(--muted); word-break: keep-all; }
+.role-pick-head { text-align: center; margin: 0; }
+.role-pick-head h2 { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; margin: 0; color: var(--text); word-break: keep-all; }
+.role-pick-head p { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; margin: 3px 0 0; color: var(--muted); word-break: keep-all; }
 
-/* ── ② 근무자 홈 히어로 ───────────────────────────────────── */
+/* ── ② 직원 홈 히어로 ───────────────────────────────────── */
 #wtabHome .home2-hero {
   position: relative; overflow: hidden; border-radius: 26px;
   background: var(--hero-card-bg); color: #fff;
@@ -1823,7 +1823,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 .mm-row .mm-badge { flex: 0 0 auto; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
 .mm-done { width: 100%; height: 44px; margin-top: 4px; border-radius: 13px; border: 1.5px solid var(--soft-line); background: transparent; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
 
-/* ── ④ 아바타 팝오버 (근무자: 시계 옆에서 열린다) ─────────── */
+/* ── ④ 아바타 팝오버 (직원: 시계 옆에서 열린다) ─────────── */
 #avatarPickerModal.as-pop {
   background: rgba(15, 23, 42, .18); padding: 0;
   align-items: flex-start; justify-content: flex-start;
@@ -1864,7 +1864,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <!-- 0. 인트로 온보딩 화면 -->
 <div id="screenIntro" class="intro-screen" style="display:none;">
   <div class="intro-header">
-  <div class="intro-badge" data-i18n="intro.badge">일일 근로자 출퇴근 · 간편 관리</div>
+  <div class="intro-badge" data-i18n="intro.badge">일일 직원 출퇴근 · 간편 관리</div>
   </div>
 
   <div class="intro-hero">
@@ -1922,7 +1922,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     <div id="signupDetailWrap">
       <div class="seg-wrap" style="margin-top:12px;">
-        <button type="button" class="seg-btn active-worker" id="roleBtnWorker" onclick="pickSignupRole('worker')" data-i18n="auth.role_worker">👷 근무자 가입</button>
+        <button type="button" class="seg-btn active-worker" id="roleBtnWorker" onclick="pickSignupRole('worker')" data-i18n="auth.role_worker">👷 직원 가입</button>
         <button type="button" class="seg-btn" id="roleBtnAdmin" onclick="pickSignupRole('admin')" data-i18n="auth.role_admin">🏢 사업자 가입</button>
       </div>
 
@@ -2085,7 +2085,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="set-note" id="reminderNote">알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.</div>
     </div>
 
-    <!-- v1.3.21 — 내 이력·주 업무 (근무자 전용 · 사업자 화면에서는 숨김) -->
+    <!-- v1.3.21 — 내 이력·주 업무 (직원 전용 · 사업자 화면에서는 숨김) -->
     <div class="card set-card" id="setSkillCard" style="display:none;margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.skill">🧰 내 이력·주 업무</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.skill" onclick="openHelp(event,'set.skill')" onkeydown="helpKey(event,'set.skill')">?</span></div>
       <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.skill_note">사업자가 일을 배치할 때 참고하는 정보예요. 언제든 고칠 수 있어요.</p>
@@ -2108,7 +2108,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </div>
     </div>
 
-    <!-- v1.3.16 — 금액 숨기기 비밀번호 (근무자끼리 급여 노출 방지) -->
+    <!-- v1.3.16 — 금액 숨기기 비밀번호 (직원끼리 급여 노출 방지) -->
     <div class="card set-card" id="payPassCard" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.paypass">💰 금액 숨기기 비밀번호</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.paypass" onclick="openHelp(event,'set.paypass')" onkeydown="helpKey(event,'set.paypass')">?</span></div>
       <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.paypass_note">동료에게 내 급여가 보이지 않게 금액을 가려 두고, 비밀번호로만 열어요. 앱을 다시 열면 자동으로 잠깁니다.</p>
@@ -2205,7 +2205,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   <!-- 2. 위아래 큰 역할 선택 -->
   <div id="screenHome" style="display:none;">
-    <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
+    <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 직원용 -->
     <div class="role-pick-wrap">
       <div class="role-pick-head">
         <h2 data-i18n="home.pick_hi">어떻게 시작할까요?</h2>
@@ -2214,7 +2214,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <button type="button" class="role-pick role-pick-admin" onclick="enterAdmin()">
         <img class="role-char" src="brand/role_boss_640.png?v=151" alt="" aria-hidden="true">
         <span class="role-pick-txt">
-          <span class="role-pick-name" data-i18n="home.admin_title">사장님</span>
+          <span class="role-pick-name" data-i18n="home.admin_title">사업장</span>
           <span class="role-pick-sub" data-i18n="home.role_admin_sub">매장·직원 관리</span>
         </span>
       </button>
@@ -2229,7 +2229,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
   </div>
 
-  <!-- 3. 사업자용 화면 — v1.4.7: 근로자 화면과 같은 결(요약 + 카드 + 하단 3탭) -->
+  <!-- 3. 사업자용 화면 — v1.4.7: 직원 화면과 같은 결(요약 + 카드 + 하단 3탭) -->
   <div id="screenAdmin" style="display:none;">
     <div class="ad-bar" id="adminNavDuo">
       <button type="button" class="ad-bar-btn" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
@@ -2348,7 +2348,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="field">
         <label for="wsSpPin">🔒 특수보직 비밀번호(PIN) · 선택</label>
         <input id="wsSpPin" type="password" inputmode="numeric" maxlength="6" placeholder="4~6자리 숫자 (비우면 특수보직 잠금)">
-        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">PIN이 없으면 근무자는 특수보직 일당을 받을 수 없어요. 📁 캠프 현황에서 나중에 바꿀 수 있어요.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">PIN이 없으면 직원는 특수보직 일당을 받을 수 없어요. 📁 캠프 현황에서 나중에 바꿀 수 있어요.</p>
       </div>
       <div class="field">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -2364,7 +2364,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           </div>
 
           <div id="gpsPaneHere">
-            <p style="font-size:11px;color:#64748b;margin:0;line-height:1.6;">캠프를 만드는 이 폰의 현재 위치를 기준점으로 잡아요. 집에서 만들면 회사 근무자가 <strong>반경 밖</strong>으로 막히니 ②·③을 쓰세요.</p>
+            <p style="font-size:11px;color:#64748b;margin:0;line-height:1.6;">캠프를 만드는 이 폰의 현재 위치를 기준점으로 잡아요. 집에서 만들면 회사 직원가 <strong>반경 밖</strong>으로 막히니 ②·③을 쓰세요.</p>
           </div>
 
           <div id="gpsPaneSite" style="display:none;">
@@ -2478,7 +2478,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </button>
     </div>
   </div>
-  <!-- 4. 근무자용 화면 (v1.4.1 — 홈 · 달력 · 통계) -->
+  <!-- 4. 직원용 화면 (v1.4.1 — 홈 · 달력 · 통계) -->
   <div id="screenWorker" style="display:none;">
     <span id="myInfoInline" style="display:none;"></span>
 
@@ -2633,7 +2633,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">
     <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
     <div class="brand-mark" aria-hidden="true">made by <b>LINTRIO</b></div>
-    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
+    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:8px auto 0;padding:9px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
   </div>
 </div>
 
@@ -2653,7 +2653,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <div class="modal-bg" id="bizUpgradeModal">
   <div class="modal-card" style="text-align:left;">
     <h2 style="font-size:18px;margin-bottom:6px;text-align:center;">🏢 사업자 가입 신청</h2>
-    <p style="font-size:12px;color:#64748b;margin-bottom:14px;text-align:center;">근무자 계정은 그대로 유지되고, 사업자(관리자) 기능도 바로 열려요.</p>
+    <p style="font-size:12px;color:#64748b;margin-bottom:14px;text-align:center;">직원 계정은 그대로 유지되고, 사업자(관리자) 기능도 바로 열려요.</p>
     <label for="upgradeBizName" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">대표자 성명 (국세청 등록 기준)</label>
     <input type="text" id="upgradeBizName" placeholder="예: 유용호" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px;">
     <label for="upgradeBizNo" style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">사업자등록번호</label>
@@ -2696,7 +2696,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <h2 id="qrTitle" style="font-size:18px;margin-bottom:4px;">일일 출퇴근 QR</h2>
     <p id="qrCodeText" style="font-size:12px;color:#64748b;"></p>
     <div id="qrBox"></div>
-    <p style="font-size:12px;color:#475569;margin-bottom:12px;">근무자 앱에서 카메라로 이 QR을 찍으면 자동 출퇴근됩니다.</p>
+    <p style="font-size:12px;color:#475569;margin-bottom:12px;">직원 앱에서 카메라로 이 QR을 찍으면 자동 출퇴근됩니다.</p>
     <button class="btn btn-dark" onclick="closeQrModal()">닫기</button>
   </div>
 </div>
@@ -2950,7 +2950,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "btn.intro": ["⏮ 처음으로", "⏮ Start screen", "⏮ Về màn hình đầu", "⏮ 返回初始界面", "⏮ กลับหน้าเริ่มต้น", "⏮ Ke layar awal", "⏮ ទៅអេក្រង់ចាប់ផ្តើម", "⏮ Boshlangʻich ekran", "⏮ Эхлэх дэлгэц", "⏮ सुरु स्क्रिन"],
     "intro.continue": ["출근온 계속하기", "Continue", "Tiếp tục", "继续使用", "ดำเนินการต่อ", "Lanjutkan", "បន្ត", "Davom etish", "Үргэлжлүүлэх", "जारी राख्नुहोस्"],
     // v1.3.14 — 인트로 2안(명쾌·직관) 문구
-    "intro.badge": ["일일 근로자 출퇴근 · 간편 관리", "Daily worker attendance & payroll, made simple", "Chấm công & thanh toán lao động theo ngày", "日结工人考勤 · 结算管理", "ลงเวลา-ค่าจ้างแรงงานรายวัน", "Absen & upah pekerja harian", "វត្តមាន និងប្រាក់ឈ្នួលពលករប្រចាំថ្ងៃ", "Kunlik ishchi davomati va hisob — bir joyda", "Өдрийн ажилчны ирц, цалингийн тооцоо", "दैनिक श्रमिक हाजिरी और भुगतान"],
+    "intro.badge": ["일일 직원 출퇴근 · 간편 관리", "Daily worker attendance & payroll, made simple", "Chấm công & thanh toán lao động theo ngày", "日结工人考勤 · 结算管理", "ลงเวลา-ค่าจ้างแรงงานรายวัน", "Absen & upah pekerja harian", "វត្តមាន និងប្រាក់ឈ្នួលពលករប្រចាំថ្ងៃ", "Kunlik ishchi davomati va hisob — bir joyda", "Өдрийн ажилчны ирц, цалингийн тооцоо", "दैनिक श्रमिक हाजिरी और भुगतान"],
     "intro.head_a": ["출근은 가볍게,", "Clock in with ease,", "Chấm công nhẹ nhàng,", "上班轻松，", "ลงเวลาง่าย ๆ", "Absen terasa ringan,", "ចុះវត្តមានដោយងាយ,", "Davomat oson,", "Ирц хялбар,", "हाजिरी सजिलो,"],
     "intro.head_b": ["정산은 정확하게", "get paid accurately", "tính lương chính xác", "结算准确。", "จ่ายค่าจ้างแม่นยำ", "upah dihitung akurat", "គណនាប្រាក់ឈ្នួលច្បាស់លាស់", "hisob-kitob aniq", "цалин нарийн", "हिसाब ठ्याक्कै"],
     "intro.sub": ["현장 출퇴근 확인부터 일당 계산·정산까지 한곳에서", "Site check-in, daily pay calculation and settlement — all in one place", "Từ chấm công tại công trường đến tính và quyết toán lương ngày — tất cả một nơi", "从现场考勤到日薪计算、结算，一站完成", "ลงเวลาหน้างาน ถึงคำนวณและสรุปค่าจ้างรายวัน ในที่เดียว", "Dari absen di lokasi sampai hitung dan penyelesaian upah harian, satu tempat", "ពីចុះវត្តមាននៅកន្លែងការងារ ដល់គណនា និងទូទាត់ប្រាក់ឈ្នួលប្រចាំថ្ងៃ", "Ish joyidagi davomatdan kunlik haq hisobi va yakunigacha — bir joyda", "Газар дээрх ирцээс өдрийн цалингийн тооцоо хүртэл нэг дор", "साइटको हाजिरीदेखि दैनिक ज्याला गणना र भुक्तानीसम्म एकै ठाउँमा"],
@@ -2961,12 +2961,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // v1.3.14 — Lv.99 인증서 제목(전설의 Lv.99 → 불멸의)
     "cert.title": ["🏆 불멸의 출근온", "🏆 Immortal Attendance King", "🏆 Vua chấm công bất diệt", "🏆 不朽的出勤王", "🏆 ราชาแห่งการเข้างานอมตะ", "🏆 Raja Absen Abadi", "🏆 ស្តេចចុះវត្តមានអមតៈ", "🏆 Abadiy davomat shohi", "🏆 Үхэшгүй ирцийн хаан", "🏆 अमर हाजिरी राजा"],
     "common.member": ["사업자", "Business", "Doanh nghiệp", "企业", "ผู้ประกอบการ", "Pengusaha", "អាជីវករ", "Tadbirkor", "Бизнес", "व्यवसायी"],
-    "common.worker": ["근무자", "Worker", "Người lao động", "工人", "พนักงาน", "Pekerja", "កម្មករ", "Ishchi", "Ажилтан", "कामदार"],
+    "common.worker": ["직원", "Worker", "Người lao động", "工人", "พนักงาน", "Pekerja", "កម្មករ", "Ishchi", "Ажилтан", "कामदार"],
     // ── 로그인/가입 ──
     "auth.title": ["🟡 카카오 인증으로 시작하기", "🟡 Start with Kakao", "🟡 Bắt đầu với Kakao", "🟡 使用Kakao开始", "🟡 เริ่มด้วย Kakao", "🟡 Mulai dengan Kakao", "🟡 ចាប់ផ្តើមជាមួយ Kakao", "🟡 Kakao bilan boshlash", "🟡 Kakao-оор эхлэх", "🟡 Kakao बाट सुरु"],
     "auth.desc": ["카카오로 본인 확인 후 최초 1회만 입력하면 바로 이용할 수 있어요.", "Verify with Kakao, fill in your details once, and start right away.", "Xác minh bằng Kakao, nhập thông tin một lần là dùng được ngay.", "用Kakao验证后填写一次信息即可使用。", "ยืนยันด้วย Kakao กรอกข้อมูลครั้งเดียวก็ใช้งานได้", "Verifikasi dengan Kakao, isi sekali saja lalu langsung pakai.", "ផ្ទៀងផ្ទាត់ដោយ Kakao បំពេញម្តងហើយប្រើបាន", "Kakao bilan tasdiqlang, bir marta toʻldiring va foydalaning.", "Kakao-оор баталгаажуулж нэг л удаа бөглөнө.", "Kakao बाट प्रमाणित गरी एकपटक भर्नुहोस्"],
     "auth.kakao_btn": ["💬 카카오로 3초 시작하기", "💬 Continue with Kakao", "💬 Tiếp tục với Kakao", "💬 用Kakao继续", "💬 ดำเนินการต่อด้วย Kakao", "💬 Lanjut dengan Kakao", "💬 បន្តជាមួយ Kakao", "💬 Kakao bilan davom etish", "💬 Kakao-оор үргэлжлүүлэх", "💬 Kakao बाट जारी"],
-    "auth.role_worker": ["👷 근무자 가입", "👷 Worker sign-up", "👷 Đăng ký lao động", "👷 工人注册", "👷 สมัครพนักงาน", "👷 Daftar pekerja", "👷 ចុះឈ្មោះកម្មករ", "👷 Ishchi roʻyxati", "👷 Ажилтан бүртгэл", "👷 कामदार दर्ता"],
+    "auth.role_worker": ["👷 직원 가입", "👷 Worker sign-up", "👷 Đăng ký lao động", "👷 工人注册", "👷 สมัครพนักงาน", "👷 Daftar pekerja", "👷 ចុះឈ្មោះកម្មករ", "👷 Ishchi roʻyxati", "👷 Ажилтан бүртгэл", "👷 कामदार दर्ता"],
     "auth.role_admin": ["🏢 사업자 가입", "🏢 Business sign-up", "🏢 Đăng ký doanh nghiệp", "🏢 企业注册", "🏢 สมัครผู้ประกอบการ", "🏢 Daftar pengusaha", "🏢 ចុះឈ្មោះអាជីវករ", "🏢 Tadbirkor roʻyxati", "🏢 Бизнес бүртгэл", "🏢 व्यवसायी दर्ता"],
     "auth.bizno": ["사업자등록번호", "Business number", "Mã số doanh nghiệp", "营业执照号", "เลขทะเบียนธุรกิจ", "Nomor usaha", "លេខអាជីវកម្ម", "Biznes raqami", "Бизнес дугаар", "व्यवसाय नम्बर"],
     "auth.bizstart": ["개업일자 (8자리)", "Opening date (8 digits)", "Ngày mở (8 số)", "开业日期(8位)", "วันที่เปิด (8 หลัก)", "Tanggal buka (8 digit)", "ថ្ងៃបើក (8 ខ្ទង់)", "Ochilgan sana (8)", "Нээсэн огноо (8)", "खुलेको मिति (८ अंक)"],
@@ -2995,7 +2995,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "avatar.reverted": ["🎨 이미지를 현재 등급(자동)으로 되돌렸어요.", "🎨 Reset the image to your current tier (auto).", "🎨 Đã trả ảnh về cấp hiện tại (tự động).", "🎨 已恢复为当前等级形象(自动)。", "🎨 กลับไปรูปตามระดับปัจจุบัน (อัตโนมัติ) แล้ว", "🎨 Gambar dikembalikan ke tingkat ini (otomatis).", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន (ស្វ័យប្រវត្តិ) ហើយ។", "🎨 Rasm joriy daraja (avtomatik) ga qaytarildi.", "🎨 Зургийг одоогийн шат (авто) руу буцаалаа.", "🎨 तस्बिर हालको स्तर (स्वतः) मा फर्कियो।"],
     "avatar.locked": ["🔒 {name} 이미지는 누적 {need} 달성 시 해금됩니다. (지금 {now})", "🔒 The {name} image unlocks at {need} total. (now {now})", "🔒 Ảnh {name} mở khi tích lũy {need}. (hiện {now})", "🔒 {name}形象需累计{need}解锁。(当前{now})", "🔒 รูป {name} ปลดล็อกที่ {need} (ตอนนี้ {now})", "🔒 Gambar {name} terbuka di {need}. (kini {now})", "🔒 រូប {name} បើកនៅ {need} (ឥឡូវ {now})", "🔒 {name} rasmi {need} da ochiladi. (hozir {now})", "🔒 {name} зураг {need} үед нээгдэнэ. (одоо {now})", "🔒 {name} तस्बिर {need} मा खुल्छ। (अहिले {now})"],
     // v1.3.19 — 첫 화면 카드 워딩: 라벨이 아니라 '무엇을 하는 곳인지'를 한 줄로
-    "home.admin_title": ["사장님", "Owner", "Dành cho doanh nghiệp", "企业用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
+    "home.admin_title": ["사업장", "Owner", "Dành cho doanh nghiệp", "企业用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
     "home.admin_desc": ["점주만 눌러 주세요", "Store owners only", "Chỉ quản lý bấm vào đây", "仅管理员点击", "เฉพาะผู้จัดการกดที่นี่", "Hanya pengelola yang menekan", "មានតែអ្នកគ្រប់គ្រងទេដែលចុច", "Faqat menejer bosadi", "Зөвхөн менежер дарна", "प्रबन्धकले मात्र थिच्नुहोस्"],
     "home.worker_title": ["직원", "Staff", "Dành cho lao động", "工人用", "สำหรับพนักงาน", "Untuk pekerja", "សម្រាប់កម្មករ", "Ishchilar uchun", "Ажилчдад", "कामदारका लागि"],
     // v1.4.9 — 역할 카드 라벨 밑 한 줄 설명. 바꿀 때는 이 두 줄만 고치면 된다.
@@ -3055,7 +3055,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "camps.in_today": ["오늘 출근", "In today", "Vào hôm nay", "今日出勤", "เข้างานวันนี้", "Masuk hari ini", "ចូលថ្ងៃនេះ", "Bugun kirdi", "Өнөөдөр ирсэн", "आज आएको"],
     "camps.live": ["🕒 실시간 출근 인원", "🕒 Live attendance", "🕒 Chấm công trực tiếp", "🕒 实时出勤人员", "🕒 พนักงานเข้างานสด", "🕒 Absensi langsung", "🕒 វត្តមានផ្ទាល់", "🕒 Jonli davomat", "🕒 Шууд ирц", "🕒 प्रत्यक्ष हाजिरी"],
     "camps.sum": ["출근 {a}명 · 퇴근완료 {b}명 · 대기 {c}명", "In {a} · Out {b} · Waiting {c}", "Vào {a} · Ra {b} · Chờ {c}", "出勤 {a} · 下班 {b} · 等待 {c}", "เข้า {a} · ออก {b} · รอ {c}", "Masuk {a} · Pulang {b} · Tunggu {c}", "ចូល {a} · ចេញ {b} · រង់ចាំ {c}", "Kirdi {a} · Chiqdi {b} · Kutmoqda {c}", "Ирсэн {a} · Явсан {b} · Хүлээж {c}", "आएको {a} · गएको {b} · पर्खाइ {c}"],
-    "camps.empty": ["아직 출근한 인원이 없습니다. 근무자가 QR을 찍으면 여기에 바로 표시됩니다.", "No one has checked in yet. Scan the QR and it shows here.", "Chưa có ai chấm công. Quét QR là hiện ở đây.", "还没有人出勤，扫码后立即显示。", "ยังไม่มีคนเข้างาน สแกน QR แล้วจะแสดงที่นี่", "Belum ada yang absen. Pindai QR dan muncul di sini.", "មិនទាន់មានអ្នកចូលទេ ស្កេន QR នឹងបង្ហាញនៅទីនេះ", "Hali hech kim kirmadi. QR skanerlang va shu yerda koʻrinadi.", "Хэн ч ирээгүй байна. QR уншвал энд харагдана.", "अझै कोही आएको छैन। QR स्क्यान गर्नुहोस्, यहाँ देखिन्छ"],
+    "camps.empty": ["아직 출근한 인원이 없습니다. 직원가 QR을 찍으면 여기에 바로 표시됩니다.", "No one has checked in yet. Scan the QR and it shows here.", "Chưa có ai chấm công. Quét QR là hiện ở đây.", "还没有人出勤，扫码后立即显示。", "ยังไม่มีคนเข้างาน สแกน QR แล้วจะแสดงที่นี่", "Belum ada yang absen. Pindai QR dan muncul di sini.", "មិនទាន់មានអ្នកចូលទេ ស្កេន QR នឹងបង្ហាញនៅទីនេះ", "Hali hech kim kirmadi. QR skanerlang va shu yerda koʻrinadi.", "Хэн ч ирээгүй байна. QR уншвал энд харагдана.", "अझै कोही आएको छैन। QR स्क्यान गर्नुहोस्, यहाँ देखिन्छ"],
     "camps.no_camp": ["오늘({d}) 캠프가 아직 없습니다. ➕ 로 캠프를 만들면 여기에 바로 표시됩니다.", "No camp today ({d}). Tap ➕ to create one.", "Hôm nay ({d}) chưa có camp. Nhấn ➕ để tạo.", "今天({d})还没有营地，点➕创建。", "วันนี้ ({d}) ยังไม่มีแคมป์ กด ➕ เพื่อสร้าง", "Belum ada camp hari ini ({d}). Tekan ➕ untuk buat.", "ថ្ងៃនេះ ({d}) គ្មានជំរុំ ចុច ➕ ដើម្បីបង្កើត", "Bugun ({d}) lager yoʻq. ➕ bosib yarating.", "Өнөөдөр ({d}) бааз байхгүй. ➕ дарж үүсгэнэ.", "आज ({d}) क्याम्प छैन। ➕ थिच्नुहोस्"],
     "camps.updated": [" · 마지막 갱신 {t}", " · Updated {t}", " · Cập nhật {t}", " · 最后更新 {t}", " · อัปเดต {t}", " · Diperbarui {t}", " · ធ្វើបច្ចុប្បន្នភាព {t}", " · Yangilandi {t}", " · Шинэчлэгдсэн {t}", " · अन्तिम अद्यावधिक {t}"],
     "camps.per_camp": ["현장별 실시간 출근 인원", "Live attendance by camp", "Chấm công theo từng camp", "各营地实时出勤人员", "พนักงานเข้างานแยกตามแคมป์", "Absensi per camp", "វត្តមានតាមជំរុំ", "Lager boʻyicha davomat", "Бааз тус бүрийн ирц", "क्याम्प अनुसार हाजिरी"],
@@ -3096,7 +3096,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "job.sp2": ["특수보직2", "Special 2", "Đặc biệt 2", "特殊2", "พิเศษ 2", "Khusus 2", "ពិសេស 2", "Maxsus 2", "Тусгай 2", "विशेष २"],
     "create.gps_use": ["현장 GPS 위치 확인 사용", "Use site GPS check", "Dùng kiểm tra GPS", "使用现场GPS", "ใช้ตรวจ GPS", "Pakai cek GPS", "ប្រើការត្រួតពិនិត្យ GPS", "GPS tekshiruvidan foydalanish", "GPS шалгалт ашиглах", "GPS प्रयोग गर्नुहोस्"],
     "create.submit": ["캠프 + 일일 QR 생성", "Create camp + daily QR", "Tạo camp + QR ngày", "创建营地 + 每日二维码", "สร้างแคมป์ + QR", "Buat camp + QR harian", "បង្កើតជំរុំ + QR", "Lager + kunlik QR yaratish", "Бааз + өдрийн QR", "क्याम्प + दैनिक QR"],
-    // ── 근무자 화면 ──
+    // ── 직원 화면 ──
     "worker.scan_title": ["📷 QR 카메라 출퇴근", "📷 QR check-in", "📷 Chấm công bằng QR", "📷 扫码打卡", "📷 ลงเวลาด้วย QR", "📷 Absen dengan QR", "📷 ចុះឈ្មោះដោយ QR", "📷 QR orqali qayd", "📷 QR-аар бүртгэл", "📷 QR हाजिरी"],
     "worker.scan_in": ["📷 카메라 켜고 [출근] 찍기", "📷 Camera on · Check in", "📷 Bật camera · Vào ca", "📷 开相机 · 上班", "📷 เปิดกล้อง · เข้างาน", "📷 Nyalakan kamera · Masuk", "📷 បើកកាមេរ៉ា · ចូល", "📷 Kamera · Kirish", "📷 Камер · Ирэх", "📷 क्यामेरा · आउने"],
     "worker.scan_out": ["📷 카메라 켜고 [퇴근] 찍기", "📷 Camera on · Check out", "📷 Bật camera · Tan ca", "📷 开相机 · 下班", "📷 เปิดกล้อง · เลิกงาน", "📷 Nyalakan kamera · Pulang", "📷 បើកកាមេរ៉ា · ចេញ", "📷 Kamera · Chiqish", "📷 Камер · Явах", "📷 क्यामेरा · जाने"],
@@ -3201,7 +3201,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // ── v1.3.12 — 메뉴 `?` 도움말 팝업 ──
     "help.kicker": ["❓ 도움말", "❓ Help", "❓ Trợ giúp", "❓ 帮助", "❓ ช่วยเหลือ", "❓ Bantuan", "❓ ជំនួយ", "❓ Yordam", "❓ Тусламж", "❓ सहयोग"],
     "help.ok": ["확인", "OK", "Đã hiểu", "知道了", "รับทราบ", "Mengerti", "យល់ព្រម", "Tushundim", "Ойлголоо", "बुझें"],
-    "help.home.admin": ["이 버튼 안에서 하는 일: 캠프 관리 · QR 및 GPS 설정\n1) 현장(캠프)을 만들고 일일 QR·GPS 반경을 정해요.\n2) 근무자 출근 현황과 일당 정산을 관리해요.\n※ 사업자 인증이 없으면 가입 신청 창이 먼저 열려요.", "In this button: camp management · QR and GPS settings\n1) Create a site (camp) and set its daily QR and GPS radius.\n2) Manage check-ins and daily pay settlement.\n※ Without business verification, the sign-up window opens first.", "Trong nút này: quản lý công trường · cài đặt QR và GPS\n1) Tạo công trường (camp), đặt QR ngày và bán kính GPS.\n2) Quản lý điểm danh và tính lương ngày.\n※ Chưa xác minh doanh nghiệp thì cửa sổ đăng ký mở trước.", "此按钮内：现场管理 · QR与GPS设置\n1) 创建现场(营地)，设置每日QR与GPS范围。\n2) 管理出勤情况和日薪结算。\n※ 未完成企业认证时先打开注册窗口。", "ในปุ่มนี้: จัดการแคมป์ · ตั้งค่า QR และ GPS\n1) สร้างแคมป์และตั้ง QR รายวันกับรัศมี GPS\n2) ดูแลการเข้างานและการคำนวณค่าจ้างรายวัน\n※ ยังไม่ยืนยันผู้ประกอบการ หน้าสมัครจะเปิดก่อน", "Di tombol ini: kelola camp · atur QR dan GPS\n1) Buat lokasi kerja (camp) dan atur QR harian serta radius GPS.\n2) Kelola absensi dan perhitungan upah harian.\n※ Tanpa verifikasi usaha, jendela pendaftaran terbuka lebih dulu.", "ក្នុងប៊ូតុងនេះ៖ គ្រប់គ្រងជំរុំ · កំណត់ QR និង GPS\n1) បង្កើតជំរុំ និងកំណត់ QR ប្រចាំថ្ងៃ និងរង្វង់ GPS។\n2) គ្រប់គ្រងវត្តមាន និងការគណនាប្រាក់ឈ្នួល។\n※ បើមិនទាន់ផ្ទៀងផ្ទាត់អាជីវកម្ម ផ្ទាំងចុះឈ្មោះនឹងបើកមុន។", "Bu tugma ichida: lagerni boshqarish · QR va GPS sozlamalari\n1) Lager yaratib, kunlik QR va GPS radiusini belgilang.\n2) Davomat va kunlik ish haqini boshqaring.\n※ Biznes tasdiqlanmagan boʻlsa, avval roʻyxatdan oʻtish oynasi ochiladi.", "Энэ товч дотор: бааз удирдах · QR болон GPS тохиргоо\n1) Бааз үүсгэж, өдрийн QR болон GPS радиусыг тохируулна.\n2) Ирц, өдрийн хөлсийн тооцоог удирдана.\n※ Бизнес баталгаажуулалт байхгүй бол эхлээд бүртгэлийн цонх нээгдэнэ.", "यो बटनभित्र: क्याम्प व्यवस्थापन · QR र GPS सेटिङ\n1) क्याम्प बनाएर दैनिक QR र GPS दायरा तोक्नुहोस्।\n2) हाजिरी र दैनिक ज्याला हिसाब व्यवस्थापन गर्नुहोस्।\n※ व्यवसाय प्रमाणित नभए पहिले दर्ता विन्डो खुल्छ।"],
+    "help.home.admin": ["이 버튼 안에서 하는 일: 캠프 관리 · QR 및 GPS 설정\n1) 현장(캠프)을 만들고 일일 QR·GPS 반경을 정해요.\n2) 직원 출근 현황과 일당 정산을 관리해요.\n※ 사업자 인증이 없으면 가입 신청 창이 먼저 열려요.", "In this button: camp management · QR and GPS settings\n1) Create a site (camp) and set its daily QR and GPS radius.\n2) Manage check-ins and daily pay settlement.\n※ Without business verification, the sign-up window opens first.", "Trong nút này: quản lý công trường · cài đặt QR và GPS\n1) Tạo công trường (camp), đặt QR ngày và bán kính GPS.\n2) Quản lý điểm danh và tính lương ngày.\n※ Chưa xác minh doanh nghiệp thì cửa sổ đăng ký mở trước.", "此按钮内：现场管理 · QR与GPS设置\n1) 创建现场(营地)，设置每日QR与GPS范围。\n2) 管理出勤情况和日薪结算。\n※ 未完成企业认证时先打开注册窗口。", "ในปุ่มนี้: จัดการแคมป์ · ตั้งค่า QR และ GPS\n1) สร้างแคมป์และตั้ง QR รายวันกับรัศมี GPS\n2) ดูแลการเข้างานและการคำนวณค่าจ้างรายวัน\n※ ยังไม่ยืนยันผู้ประกอบการ หน้าสมัครจะเปิดก่อน", "Di tombol ini: kelola camp · atur QR dan GPS\n1) Buat lokasi kerja (camp) dan atur QR harian serta radius GPS.\n2) Kelola absensi dan perhitungan upah harian.\n※ Tanpa verifikasi usaha, jendela pendaftaran terbuka lebih dulu.", "ក្នុងប៊ូតុងនេះ៖ គ្រប់គ្រងជំរុំ · កំណត់ QR និង GPS\n1) បង្កើតជំរុំ និងកំណត់ QR ប្រចាំថ្ងៃ និងរង្វង់ GPS។\n2) គ្រប់គ្រងវត្តមាន និងការគណនាប្រាក់ឈ្នួល។\n※ បើមិនទាន់ផ្ទៀងផ្ទាត់អាជីវកម្ម ផ្ទាំងចុះឈ្មោះនឹងបើកមុន។", "Bu tugma ichida: lagerni boshqarish · QR va GPS sozlamalari\n1) Lager yaratib, kunlik QR va GPS radiusini belgilang.\n2) Davomat va kunlik ish haqini boshqaring.\n※ Biznes tasdiqlanmagan boʻlsa, avval roʻyxatdan oʻtish oynasi ochiladi.", "Энэ товч дотор: бааз удирдах · QR болон GPS тохиргоо\n1) Бааз үүсгэж, өдрийн QR болон GPS радиусыг тохируулна.\n2) Ирц, өдрийн хөлсийн тооцоог удирдана.\n※ Бизнес баталгаажуулалт байхгүй бол эхлээд бүртгэлийн цонх нээгдэнэ.", "यो बटनभित्र: क्याम्प व्यवस्थापन · QR र GPS सेटिङ\n1) क्याम्प बनाएर दैनिक QR र GPS दायरा तोक्नुहोस्।\n2) हाजिरी र दैनिक ज्याला हिसाब व्यवस्थापन गर्नुहोस्।\n※ व्यवसाय प्रमाणित नभए पहिले दर्ता विन्डो खुल्छ।"],
     "help.home.worker": ["이 버튼 안에서 하는 일: QR 촬영 · GPS 인증 · 출퇴근 기록\n1) 현장 QR을 찍어 출근·퇴근을 기록해요.\n2) 이번 달 예상 급여와 내 출퇴근 기록을 봐요.", "In this button: scan QR · GPS check · check in and out\n1) Scan the site QR to record check-in and check-out.\n2) See this month's expected pay and your records.", "Trong nút này: quét QR · xác minh GPS · chấm công vào/ra\n1) Quét QR công trường để ghi vào/ra ca.\n2) Xem lương dự kiến tháng này và lịch sử chấm công.", "此按钮内：拍摄QR · GPS认证 · 上下班记录\n1) 扫描现场QR记录上下班。\n2) 查看本月预计工资和出勤记录。", "ในปุ่มนี้: ถ่าย QR · ยืนยัน GPS · บันทึกเข้า-ออกงาน\n1) สแกน QR สถานที่เพื่อบันทึกเข้า-ออกงาน\n2) ดูค่าจ้างคาดการณ์เดือนนี้และประวัติการเข้างาน", "Di tombol ini: foto QR · verifikasi GPS · absen masuk/pulang\n1) Pindai QR lokasi untuk mencatat masuk dan pulang.\n2) Lihat perkiraan upah bulan ini dan riwayat absensi.", "ក្នុងប៊ូតុងនេះ៖ ថត QR · ផ្ទៀងផ្ទាត់ GPS · កត់ត្រាចូល-ចេញ\n1) ស្កេន QR ទីតាំង ដើម្បីកត់ត្រាចូល និងចេញ។\n2) មើលប្រាក់ឈ្នួលប៉ាន់ស្មានខែនេះ និងប្រវត្តិវត្តមាន។", "Bu tugma ichida: QR skanerlash · GPS tasdiqlash · kirish-chiqish qaydi\n1) Joy QR kodini skanerlab, kirish-chiqishni qayd eting.\n2) Bu oyning taxminiy ish haqi va davomat tarixini koʻring.", "Энэ товч дотор: QR унших · GPS баталгаажуулалт · ирц бүртгэл\n1) Газрын QR-ыг уншуулж ирц, гаралтыг бүртгэнэ.\n2) Энэ сарын хөлс болон ирцийн түүхээ харна.", "यो बटनभित्र: QR स्क्यान · GPS प्रमाणीकरण · हाजिरी अभिलेख\n1) स्थलको QR स्क्यान गरी आउने-जाने अभिलेख गर्नुहोस्।\n2) यो महिनाको अनुमानित ज्याला र हाजिरी विवरण हेर्नुहोस्।"],
     "help.home.tier": ["1) 누적 급여가 쌓이면 캐릭터 레벨이 올라가요.\n2) 10레벨마다 모습이 바뀌고 계급장이 붙어요.\n3) 캐릭터 그림을 누르면 열린 단계 이미지로 바꿀 수 있어요.", "1) Your character levels up as total pay grows.\n2) Its look changes and a rank badge appears every 10 levels.\n3) Tap the character picture to switch to any unlocked tier image.", "1) Nhân vật lên cấp khi lương tích lũy tăng.\n2) Cứ 10 cấp đổi diện mạo và thêm cấp hiệu.\n3) Nhấn vào ảnh nhân vật để đổi sang ảnh cấp đã mở.", "1) 累计工资增加，角色等级随之提升。\n2) 每10级更换形象并加上阶级徽章。\n3) 点击角色图片可换成已解锁的等级形象。", "1) ตัวละครเลเวลเพิ่มเมื่อค่าจ้างสะสมมากขึ้น\n2) ทุก 10 เลเวล รูปจะเปลี่ยนและได้ตราชั้น\n3) แตะรูปตัวละครเพื่อเปลี่ยนเป็นรูปขั้นที่ปลดล็อก", "1) Karakter naik level seiring total upah bertambah.\n2) Tampilan berubah dan lencana pangkat muncul tiap 10 level.\n3) Ketuk gambar karakter untuk memakai gambar tingkat yang terbuka.", "1) តួអង្គឡើងកម្រិត ពេលប្រាក់ឈ្នួលសរុបកើន។\n2) រាល់ 10 កម្រិត រូបភាពប្តូរ និងបានសញ្ញាឋានៈ។\n3) ចុចរូបតួអង្គ ដើម្បីប្តូរទៅរូបកម្រិតដែលបានបើក។", "1) Jami ish haqi oshgani sari qahramon darajasi koʻtariladi.\n2) Har 10 darajada qiyofasi oʻzgarib, daraja belgisi qoʻshiladi.\n3) Qahramon rasmini bosib, ochilgan daraja rasmini tanlang.", "1) Нийт хөлс нэмэгдэхэд баатрын түвшин өснө.\n2) 10 түвшин тутамд дүр төрх өөрчлөгдөж, цолны тэмдэг нэмэгдэнэ.\n3) Баатрын зургийг дарж нээлттэй шатын зургийг сонгоно.", "1) कुल ज्याला बढ्दै जाँदा पात्रको स्तर बढ्छ।\n2) हरेक १० स्तरमा रूप फेरिन्छ र दर्जा चिन्ह थपिन्छ।\n3) पात्रको तस्बिर थिचेर खुलेको स्तरको तस्बिर रोज्नुहोस्।"],
     "help.admin.camps": ["1) 캠프별로 오늘 출근·대기 인원을 확인해요.\n2) 명단에서 '확정'을 누르면 출근으로 잡히고, '취소'로 되돌려요.\n3) QR·GPS·PIN·마감·초대 링크로 캠프를 관리해요.", "1) See today's checked-in and waiting people for each camp.\n2) Tap 'Confirm' in the list to mark a check-in, 'Cancel' to undo it.\n3) Manage each camp with QR, GPS, PIN, closing, and invite link.", "1) Xem số người đã vào và đang chờ của từng công trường.\n2) Nhấn 'Xác nhận' để tính là đi làm, 'Hủy' để trả lại.\n3) Quản lý bằng QR, GPS, PIN, chốt ngày và link mời.", "1) 查看各现场今天已出勤和等待的人数。\n2) 点名单中的“确认”即记为出勤，点“取消”可还原。\n3) 用QR、GPS、PIN、截止和邀请链接管理现场。", "1) ดูจำนวนคนเข้างานและรอของแต่ละแคมป์\n2) กด 'ยืนยัน' ในรายชื่อเพื่อนับเป็นการเข้างาน กด 'ยกเลิก' เพื่อคืนสถานะ\n3) จัดการด้วย QR, GPS, PIN, ปิดวัน และลิงก์เชิญ", "1) Lihat jumlah yang sudah masuk dan menunggu per lokasi.\n2) Ketuk 'Konfirmasi' di daftar untuk menghitung masuk, 'Batal' untuk membatalkan.\n3) Kelola dengan QR, GPS, PIN, tutup hari, dan tautan undangan.", "1) មើលចំនួនអ្នកចូលហើយ និងកំពុងរង់ចាំ តាមទីតាំង។\n2) ចុច 'បញ្ជាក់' ក្នុងបញ្ជី ដើម្បីរាប់ជាចូល ចុច 'បោះបង់' ដើម្បីត្រឡប់។\n3) គ្រប់គ្រងដោយ QR, GPS, PIN, បិទថ្ងៃ និងតំណអញ្ជើញ។", "1) Har bir joy uchun bugun kelgan va kutayotganlar sonini koʻring.\n2) Roʻyxatda 'Tasdiqlash' bosilsa keldi hisoblanadi, 'Bekor' bilan qaytariladi.\n3) QR, GPS, PIN, kunni yopish va taklif havolasi bilan boshqaring.", "1) Бааз тус бүрийн өнөөдрийн ирсэн, хүлээж буй тоог харна.\n2) Жагсаалтад 'Батлах' дарвал ирсэн гэж тооцогдоно, 'Цуцлах'-аар буцаана.\n3) QR, GPS, PIN, өдөр хаах, урилгын холбоосоор удирдана.", "1) हरेक स्थलको आज आएका र पर्खिरहेको संख्या हेर्नुहोस्।\n2) सूचीमा 'पुष्टि' थिचे हाजिर गनिन्छ, 'रद्द' ले फर्काउँछ।\n3) QR, GPS, PIN, दिन बन्द र निमन्त्रणा लिंकले व्यवस्थापन गर्नुहोस्।"],
@@ -3212,7 +3212,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "help.worker.scan": ["1) 현장에 붙은 일일 QR을 카메라로 비춰요.\n2) GPS로 반경 안에 있는지 확인해요.\n3) [출근]·[퇴근] 중 찍을 동작을 고르고 카메라를 켜요.", "1) Point the camera at the daily QR posted on site.\n2) GPS checks that you are inside the radius.\n3) Choose [Check in] or [Check out], then turn the camera on.", "1) Hướng camera vào QR ngày dán tại công trường.\n2) GPS kiểm tra bạn có trong bán kính không.\n3) Chọn [Vào ca] hoặc [Ra ca] rồi bật camera.", "1) 用摄像头对准现场贴的当日QR。\n2) GPS确认是否在范围内。\n3) 先选[上班]或[下班]，再打开摄像头。", "1) ส่องกล้องไปที่ QR รายวันที่ติดอยู่ที่สถานที่\n2) GPS ตรวจว่าอยู่ในรัศมีหรือไม่\n3) เลือก [เข้างาน] หรือ [ออกงาน] แล้วเปิดกล้อง", "1) Arahkan kamera ke QR harian yang tertempel di lokasi.\n2) GPS memeriksa apakah Anda di dalam radius.\n3) Pilih [Masuk] atau [Pulang], lalu nyalakan kamera.", "1) បង្ហាញកាមេរ៉ាទៅ QR ប្រចាំថ្ងៃដែលបិទនៅទីតាំង។\n2) GPS ពិនិត្យថាអ្នកនៅក្នុងរង្វង់។\n3) ជ្រើស [ចូល] ឬ [ចេញ] រួចបើកកាមេរ៉ា។", "1) Kamerani joyga yopishtirilgan kunlik QR ga qarating.\n2) GPS radius ichidaligingizni tekshiradi.\n3) [Kirish] yoki [Chiqish] ni tanlab, kamerani yoqing.", "1) Газрын өдрийн QR руу камерыг чиглүүлнэ.\n2) GPS радиуст дотор байгаа эсэхийг шалгана.\n3) [Ирэх] эсвэл [Гарах]-ыг сонгоод камерыг асаана.", "1) स्थलमा टाँसिएको दैनिक QR मा क्यामेरा देखाउनुहोस्।\n2) GPS ले दायराभित्र छ कि जाँच्छ।\n3) [आएको] वा [गएको] छानेर क्यामेरा खोल्नुहोस्।"],
     "help.worker.prereg": ["1) 초대 링크로 받은 현장이 여기에 떠요.\n2) '출근 등록'을 누르면 그날 대기 명단에 올라가요.\n3) 한 번 더 누르면 등록이 취소돼요.", "1) Sites you received by invite link appear here.\n2) Tap 'Register' to join that day's waiting list.\n3) Tap again to cancel the registration.", "1) Công trường nhận qua link mời sẽ hiện ở đây.\n2) Nhấn 'Đăng ký' để vào danh sách chờ ngày đó.\n3) Nhấn lần nữa để hủy đăng ký.", "1) 通过邀请链接收到的现场会显示在这里。\n2) 点“出勤登记”即加入当天等待名单。\n3) 再点一次即取消登记。", "1) แคมป์ที่ได้รับทางลิงก์เชิญจะแสดงที่นี่\n2) กด 'ลงทะเบียนเข้างาน' เพื่อเข้าทะเบียนรอของวันนั้น\n3) กดอีกครั้งเพื่อยกเลิกการลงทะเบียน", "1) Lokasi dari tautan undangan muncul di sini.\n2) Ketuk 'Daftar masuk' untuk masuk daftar tunggu hari itu.\n3) Ketuk sekali lagi untuk membatalkan.", "1) ទីតាំងដែលទទួលបានតាមតំណអញ្ជើញ នឹងបង្ហាញនៅទីនេះ។\n2) ចុច 'ចុះឈ្មោះចូល' ដើម្បីចូលបញ្ជីរង់ចាំថ្ងៃនោះ។\n3) ចុចម្តងទៀត ដើម្បីបោះបង់ការចុះឈ្មោះ។", "1) Taklif havolasi bilan kelgan joylar shu yerda chiqadi.\n2) 'Roʻyxatdan oʻtish' bosilsa, oʻsha kun kutish roʻyxatiga qoʻshiladi.\n3) Yana bosilsa, roʻyxatdan chiqadi.", "1) Урилгын холбоосоор ирсэн баазууд энд харагдана.\n2) 'Бүртгүүлэх' дарвал тухайн өдрийн хүлээлгийн жагсаалтад орно.\n3) Дахин дарвал бүртгэл цуцлагдана.", "1) निमन्त्रणा लिंकबाट आएको स्थल यहाँ देखिन्छ।\n2) 'दर्ता गर्नुहोस्' थिचे त्यो दिनको पर्खाइ सूचीमा पर्छ।\n3) फेरि थिचे दर्ता रद्द हुन्छ।"],
     "help.worker.calc": ["1) 이번 달 급여 계산기는 처음에 접혀 있어요. 금액은 보이지 않아요.\n2) 🔒 눌러서 보기를 누르고 비밀번호를 넣으면 이 자리에서 금액이 열려요.\n3) 열리면 이번 달 합계·3.3% 공제 후 실수령·현장별 일한 날수를 함께 봐요.\n4) 접기를 누르면 다시 가려지고, 앱을 새로 열어도 접힌 채로 시작해요.", "1) The pay calculator starts folded, so no amounts are shown.\n2) Tap 🔒 Tap to view and enter your password — the amounts open right here.\n3) Once open you see this month's total, the 3.3% take-home and days per site.\n4) Fold it to hide the amounts again; it also starts folded when the app reopens.", "1) Máy tính lương mở ra ở dạng thu gọn, không hiện số tiền.\n2) Nhấn 🔒 Nhấn để xem và nhập mật khẩu — số tiền mở ngay tại đây.\n3) Khi mở, bạn thấy tổng tháng này, thực nhận sau trừ 3,3% và số ngày theo công trường.\n4) Nhấn Thu gọn để ẩn lại; mở lại ứng dụng cũng thu gọn.", "1) 工资计算器默认收起，不显示金额。\n2) 点按 🔒 点按查看 并输入密码，金额就在这里展开。\n3) 展开后可看本月合计、扣除3.3%后的实收和按现场的工作天数。\n4) 点按收起即可再次隐藏，重新打开应用也保持收起。", "1) เครื่องคิดเลขค่าจ้างเริ่มแบบย่อ ไม่แสดงยอดเงิน\n2) แตะ 🔒 แตะเพื่อดู แล้วกรอกรหัส ยอดเงินจะเปิดตรงนี้\n3) เมื่อเปิดจะเห็นยอดรวมเดือนนี้ ยอดรับจริงหลังหัก 3.3% และจำนวนวันแยกตามสถานที่\n4) แตะย่อเพื่อซ่อนอีกครั้ง เปิดแอปใหม่ก็ยังย่ออยู่", "1) Kalkulator upah mulai dalam keadaan terlipat, nominal tidak tampil.\n2) Ketuk 🔒 Ketuk untuk lihat dan masukkan kata sandi — nominal terbuka di sini.\n3) Setelah terbuka terlihat total bulan ini, terima bersih setelah potongan 3,3% dan jumlah hari per lokasi.\n4) Ketuk Tutup untuk menyembunyikan lagi; saat aplikasi dibuka lagi juga terlipat.", "1) ម៉ាស៊ីនគិតប្រាក់ឈ្នួលចាប់ផ្តើមបិទទុក មិនបង្ហាញទឹកប្រាក់។\n2) ចុច 🔒 ចុចដើម្បីមើល ហើយបញ្ចូលពាក្យសម្ងាត់ ទឹកប្រាក់នឹងបើកនៅទីនេះ។\n3) ពេលបើក ឃើញសរុបខែនេះ ប្រាក់ទទួលក្រោយកាត់ 3.3% និងចំនួនថ្ងៃតាមទីតាំង។\n4) ចុចបិទវិញ ដើម្បីលាក់ម្តងទៀត។ បើកកម្មវិធីថ្មីក៏បិទទុកដែរ។", "1) Ish haqi kalkulyatori yigʻilgan holda ochiladi — summalar koʻrinmaydi.\n2) 🔒 Koʻrish uchun bosing ni bosib parolni kiriting — summalar shu yerda ochiladi.\n3) Ochilgach bu oy jami, 3,3% ushlangandan keyingi qoʻlga tegishi va joy boʻyicha kunlar koʻrinadi.\n4) Yigʻish ni bosib yana yashirasiz; ilova qayta ochilsa ham yigʻilgan turadi.", "1) Хөлсийн тооцоолуур эвхэгдсэн байдалтай нээгдэж, дүн харагдахгүй.\n2) 🔒 Харах бол дарна дарж нууц үгээ оруулбал дүн яг энд нээгдэнэ.\n3) Нээгдэхэд энэ сарын нийт, 3.3% суутгасны дараах гарт орох дүн, баазаар өдрийн тоо харагдана.\n4) Хураах дарж дахин нууна; апп дахин нээгдэхэд ч эвхэгдсэн байна.", "1) ज्याला क्याल्कुलेटर सुरुमा बन्द (folded) हुन्छ, रकम देखिँदैन।\n2) 🔒 हेर्न थिच्नुहोस् थिचेर पासवर्ड हाल्नुहोस्, रकम यहीँ खुल्छ।\n3) खुल्दा यो महिनाको जम्मा, ३.३% कटौतीपछिको हातमा आउने र स्थलअनुसार दिन देखिन्छ।\n4) बन्द गर्नुहोस् थिचेर फेरि लुकाउनुहोस्; एप फेरि खोल्दा पनि बन्द रहन्छ।"],
-    "help.worker.onetap": ["1) 근무자 화면에서 [출근]·[퇴근] 큰 버튼을 눌러요.\n2) 위치가 현장 반경 안이면 QR 없이 그대로 기록되고, 현장 안 표시와 거리가 함께 남아요.\n3) 반경 밖이거나 위치를 못 잡으면 이유를 알려 주고 카메라 QR로 넘겨요.\n4) 직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.", "1) On the worker screen, tap the big [Check in] or [Check out] button.\n2) Inside the site radius it records right away without a QR, with the distance noted.\n3) Outside the radius, or if the location fails, it tells you why and opens the QR camera.\n4) The job type follows your profile; scan the QR for another job type.", "1) Ở màn hình lao động, nhấn nút lớn [Vào ca] hoặc [Tan ca].\n2) Trong bán kính công trường, hệ thống ghi ngay không cần QR và lưu khoảng cách.\n3) Ngoài bán kính hoặc không đọc được vị trí, hệ thống báo lý do rồi mở camera QR.\n4) Loại việc theo hồ sơ của bạn; muốn loại khác hãy quét QR.", "1) 在工人画面点按大按钮[上班]或[下班]。\n2) 位置在现场范围内时无需QR，直接记录并保留距离。\n3) 超出范围或无法确认位置时，会告知原因并打开QR相机。\n4) 工种按个人资料；其他工种请扫QR。", "1) ที่หน้าพนักงาน กดปุ่มใหญ่ [เข้างาน] หรือ [ออกงาน]\n2) ถ้าอยู่ในรัศมี จะบันทึกทันทีโดยไม่ต้องสแกน QR พร้อมระยะทาง\n3) ถ้าอยู่นอกรัศมีหรืออ่านตำแหน่งไม่ได้ จะบอกสาเหตุแล้วเปิดกล้อง QR\n4) ประเภทงานใช้ตามโปรไฟล์ หากต้องการประเภทอื่นให้สแกน QR", "1) Di layar pekerja, ketuk tombol besar [Masuk] atau [Pulang].\n2) Di dalam radius lokasi, langsung tercatat tanpa QR beserta jaraknya.\n3) Di luar radius atau lokasi gagal, alasannya diberitahu lalu kamera QR terbuka.\n4) Jenis kerja mengikuti profil; untuk jenis lain pindai QR.", "1) នៅអេក្រង់កម្មករ ចុចប៊ូតុងធំ [ចូល] ឬ [ចេញ]។\n2) បើនៅក្នុងរង្វង់ទីតាំង កត់ត្រាភ្លាមដោយមិនត្រូវការ QR ព្រមទាំងចម្ងាយ។\n3) បើក្រៅរង្វង់ ឬអានទីតាំងមិនបាន នឹងប្រាប់មូលហេតុ ហើយបើកកាមេរ៉ា QR។\n4) ប្រភេទការងារតាមប្រវត្តិរូប។ ប្រភេទផ្សេង សូមស្កេន QR។", "1) Ishchi ekranida katta [Kirish] yoki [Chiqish] tugmasini bosing.\n2) Joy radiusi ichida QR siz darhol yoziladi va masofa saqlanadi.\n3) Radiusdan tashqarida yoki joy aniqlanmasa, sababi aytilib QR kamera ochiladi.\n4) Ish turi profilingizga mos; boshqa tur uchun QR ni skanerlang.", "1) Ажилтны дэлгэц дээр [Ирэх] эсвэл [Явах] том товчийг дарна.\n2) Радиуст дотор байвал QR-гүй шууд бүртгэгдэж, зай нь хамт хадгалагдана.\n3) Радиусаас гадна эсвэл байршил олдохгүй бол шалтгааныг хэлж QR камер нээнэ.\n4) Ажлын төрөл профайлаар; өөр төрөл бол QR-г уншуулна уу.", "1) कामदार स्क्रिनमा ठूलो [आउने] वा [जाने] बटन थिच्नुहोस्।\n2) दायराभित्र भए QR बिना तुरुन्तै हाजिरी हुन्छ र दूरी पनि रहन्छ।\n3) दायरा बाहिर वा स्थान नपाए कारण देखाएर QR क्यामेरा खोल्छ।\n4) कामको प्रकार प्रोफाइलअनुसार; अर्को प्रकारका लागि QR स्क्यान गर्नुहोस्।"],
+    "help.worker.onetap": ["1) 직원 화면에서 [출근]·[퇴근] 큰 버튼을 눌러요.\n2) 위치가 현장 반경 안이면 QR 없이 그대로 기록되고, 현장 안 표시와 거리가 함께 남아요.\n3) 반경 밖이거나 위치를 못 잡으면 이유를 알려 주고 카메라 QR로 넘겨요.\n4) 직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.", "1) On the worker screen, tap the big [Check in] or [Check out] button.\n2) Inside the site radius it records right away without a QR, with the distance noted.\n3) Outside the radius, or if the location fails, it tells you why and opens the QR camera.\n4) The job type follows your profile; scan the QR for another job type.", "1) Ở màn hình lao động, nhấn nút lớn [Vào ca] hoặc [Tan ca].\n2) Trong bán kính công trường, hệ thống ghi ngay không cần QR và lưu khoảng cách.\n3) Ngoài bán kính hoặc không đọc được vị trí, hệ thống báo lý do rồi mở camera QR.\n4) Loại việc theo hồ sơ của bạn; muốn loại khác hãy quét QR.", "1) 在工人画面点按大按钮[上班]或[下班]。\n2) 位置在现场范围内时无需QR，直接记录并保留距离。\n3) 超出范围或无法确认位置时，会告知原因并打开QR相机。\n4) 工种按个人资料；其他工种请扫QR。", "1) ที่หน้าพนักงาน กดปุ่มใหญ่ [เข้างาน] หรือ [ออกงาน]\n2) ถ้าอยู่ในรัศมี จะบันทึกทันทีโดยไม่ต้องสแกน QR พร้อมระยะทาง\n3) ถ้าอยู่นอกรัศมีหรืออ่านตำแหน่งไม่ได้ จะบอกสาเหตุแล้วเปิดกล้อง QR\n4) ประเภทงานใช้ตามโปรไฟล์ หากต้องการประเภทอื่นให้สแกน QR", "1) Di layar pekerja, ketuk tombol besar [Masuk] atau [Pulang].\n2) Di dalam radius lokasi, langsung tercatat tanpa QR beserta jaraknya.\n3) Di luar radius atau lokasi gagal, alasannya diberitahu lalu kamera QR terbuka.\n4) Jenis kerja mengikuti profil; untuk jenis lain pindai QR.", "1) នៅអេក្រង់កម្មករ ចុចប៊ូតុងធំ [ចូល] ឬ [ចេញ]។\n2) បើនៅក្នុងរង្វង់ទីតាំង កត់ត្រាភ្លាមដោយមិនត្រូវការ QR ព្រមទាំងចម្ងាយ។\n3) បើក្រៅរង្វង់ ឬអានទីតាំងមិនបាន នឹងប្រាប់មូលហេតុ ហើយបើកកាមេរ៉ា QR។\n4) ប្រភេទការងារតាមប្រវត្តិរូប។ ប្រភេទផ្សេង សូមស្កេន QR។", "1) Ishchi ekranida katta [Kirish] yoki [Chiqish] tugmasini bosing.\n2) Joy radiusi ichida QR siz darhol yoziladi va masofa saqlanadi.\n3) Radiusdan tashqarida yoki joy aniqlanmasa, sababi aytilib QR kamera ochiladi.\n4) Ish turi profilingizga mos; boshqa tur uchun QR ni skanerlang.", "1) Ажилтны дэлгэц дээр [Ирэх] эсвэл [Явах] том товчийг дарна.\n2) Радиуст дотор байвал QR-гүй шууд бүртгэгдэж, зай нь хамт хадгалагдана.\n3) Радиусаас гадна эсвэл байршил олдохгүй бол шалтгааныг хэлж QR камер нээнэ.\n4) Ажлын төрөл профайлаар; өөр төрөл бол QR-г уншуулна уу.", "1) कामदार स्क्रिनमा ठूलो [आउने] वा [जाने] बटन थिच्नुहोस्।\n2) दायराभित्र भए QR बिना तुरुन्तै हाजिरी हुन्छ र दूरी पनि रहन्छ।\n3) दायरा बाहिर वा स्थान नपाए कारण देखाएर QR क्यामेरा खोल्छ।\n4) कामको प्रकार प्रोफाइलअनुसार; अर्को प्रकारका लागि QR स्क्यान गर्नुहोस्।"],
     "help.worker.logs": ["1) 내가 찍은 출근·퇴근 기록이 날짜순으로 쌓여요.\n2) 날짜·시각·현장과 출근/퇴근 표시를 확인해요.\n3) 이번 달 기록은 위 급여 계산기에 바로 반영돼요.", "1) Your check-in and check-out records stack up by date.\n2) Each row shows date, time, site, and in/out.\n3) This month's records feed the pay calculator above.", "1) Lịch sử vào/ra ca của bạn xếp theo ngày.\n2) Mỗi dòng có ngày, giờ, công trường và vào/ra.\n3) Bản ghi tháng này tính ngay vào máy tính lương ở trên.", "1) 你拍的上下班记录按日期累积。\n2) 每行显示日期、时间、现场和上班/下班。\n3) 本月记录会立即计入上方工资计算器。", "1) ประวัติเข้า-ออกงานของคุณเรียงตามวันที่\n2) แต่ละแถวมีวันที่ เวลา สถานที่ และเข้า/ออก\n3) เดือนนี้ถูกคำนวณในเครื่องคิดเลขค่าจ้างด้านบนทันที", "1) Riwayat masuk-pulang Anda tersusun per tanggal.\n2) Tiap baris memuat tanggal, jam, lokasi, dan masuk/pulang.\n3) Data bulan ini langsung masuk ke kalkulator upah di atas.", "1) កំណត់ត្រាចូល-ចេញរបស់អ្នក តម្រៀបតាមកាលបរិច្ឆេទ។\n2) ជួរនីមួយៗមានកាលបរិច្ឆេទ ម៉ោង ទីតាំង និងចូល/ចេញ។\n3) ខែនេះត្រូវគណនាក្នុងម៉ាស៊ីនគិតលុយខាងលើភ្លាម។", "1) Kirish-chiqish yozuvlaringiz sana boʻyicha yigʻiladi.\n2) Har qatorda sana, vaqt, joy va kirish/chiqish koʻrinadi.\n3) Bu oy yozuvlari yuqoridagi kalkulyatorga darhol qoʻshiladi.", "1) Таны ирц, гаралтын бүртгэл огноогоор хуримтлагдана.\n2) Мөр бүрт огноо, цаг, бааз, ирсэн/гарсан харагдана.\n3) Энэ сарын бүртгэл дээрх хөлсийн тооцоололд шууд орно.", "1) तपाईंका आउने-जाने अभिलेख मितिअनुसार जम्मा हुन्छ।\n2) हरेक पङ्क्तिमा मिति, समय, स्थल र आएको/गएको देखिन्छ।\n3) यो महिनाको अभिलेख माथिको ज्याला क्याल्कुलेटरमा तुरुन्त जोडिन्छ।"],
     "help.set.lang": ["1) 앱 전체 메뉴가 고른 언어로 바뀌어요.\n2) 한국어·영어·베트남어 등 10개 언어를 지원해요.\n3) 언제든 다시 바꿀 수 있어요.", "1) All menus switch to the language you pick.\n2) 10 languages are supported, including Korean, English, and Vietnamese.\n3) You can change it any time.", "1) Toàn bộ menu đổi sang ngôn ngữ bạn chọn.\n2) Hỗ trợ 10 ngôn ngữ, gồm tiếng Hàn, Anh, Việt.\n3) Có thể đổi lại bất cứ lúc nào.", "1) 整个应用菜单切换为所选语言。\n2) 支持韩语、英语、越南语等10种语言。\n3) 随时可以再次更改。", "1) เมนูทั้งหมดเปลี่ยนเป็นภาษาที่เลือก\n2) รองรับ 10 ภาษา เช่น เกาหลี อังกฤษ เวียดนาม\n3) เปลี่ยนใหม่ได้ทุกเมื่อ", "1) Seluruh menu berganti ke bahasa pilihan Anda.\n2) Mendukung 10 bahasa, termasuk Korea, Inggris, Vietnam.\n3) Bisa diubah kapan saja.", "1) ម៉ឺនុយទាំងអស់ប្តូរទៅភាសាដែលអ្នកជ្រើស។\n2) គាំទ្រ 10 ភាសា ដូចជា កូរ៉េ អង់គ្លេស វៀតណាម។\n3) អាចប្តូរវិញបានគ្រប់ពេល។", "1) Barcha menyular tanlagan tilingizga oʻtadi.\n2) Koreys, ingliz, vyetnam kabi 10 til qoʻllanadi.\n3) Istalgan vaqtda oʻzgartirsangiz boʻladi.", "1) Бүх цэс сонгосон хэл рүү шилжинэ.\n2) Солонгос, англи, вьетнам зэрэг 10 хэл дэмжинэ.\n3) Хүссэн үедээ дахин сольж болно.", "1) सबै मेनु छानिएको भाषामा बदलिन्छ।\n2) कोरियन, अंग्रेजी, भियतनामी लगायत १० भाषा समर्थित।\n3) जुनसुकै बेला फेरि बदल्न सकिन्छ।"],
     "help.set.theme": ["1) 화면 색(테마)을 고를 수 있어요.\n2) 블루·그린의 밝은/어두운 4가지를 지원해요.\n3) 고르면 바로 적용되고 기억돼요.", "1) Choose the screen colour (theme).\n2) Four options: blue/green, light/dark.\n3) It applies right away and is remembered.", "1) Chọn màu màn hình (giao diện).\n2) Có 4 lựa chọn: xanh dương/xanh lá, sáng/tối.\n3) Áp dụng ngay và được ghi nhớ.", "1) 可以选择画面颜色(主题)。\n2) 支持蓝/绿的明亮/深色共4种。\n3) 选好立即生效并记住。", "1) เลือกสีหน้าจอ (ธีม)\n2) มี 4 แบบ: ฟ้า/เขียว อย่างละสว่าง-มืด\n3) เลือกแล้วใช้ทันทีและจำไว้", "1) Pilih warna layar (tema).\n2) Empat pilihan: biru/hijau, terang/gelap.\n3) Langsung berlaku dan diingat.", "1) ជ្រើសពណ៌អេក្រង់ (ផ្ទាំង)។\n2) មាន 4 ជម្រើស៖ ខៀវ/បៃតង ភ្លឺ/ងងឹត។\n3) អនុវត្តភ្លាម និងចងចាំ។", "1) Ekran rangini (mavzusini) tanlang.\n2) Toʻrt variant: koʻk/yashil, yorugʻ/qorongʻi.\n3) Darhol qoʻllanadi va eslab qolinadi.", "1) Дэлгэцийн өнгө (загвар) сонгоно.\n2) Хөх/ногоон, гэрэлт/бараан гэсэн 4 хувилбар.\n3) Сонгосон даруй хэрэгжиж, хадгалагдана.", "1) स्क्रिनको रङ (थिम) छान्नुहोस्।\n2) निलो/हरियो, उज्यालो/गाढा गरी ४ विकल्प।\n3) छानेपछि तुरुन्त लागू हुन्छ र सम्झिन्छ।"],
@@ -3295,7 +3295,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "set.paypass_note": ["동료에게 내 급여가 보이지 않게 금액을 가려 두고, 비밀번호로만 열어요. 앱을 다시 열면 자동으로 잠깁니다.", "Keeps your pay covered from coworkers and opens only with your password. It locks again when the app reopens.", "Che số tiền để đồng nghiệp không thấy lương của bạn, chỉ mở bằng mật khẩu. Khi mở lại ứng dụng sẽ tự khóa.", "把金额遮住，不让同事看到你的工资，只能用密码打开。重新打开应用会自动锁上。", "ปิดยอดเงินไม่ให้เพื่อนร่วมงานเห็นค่าจ้าง เปิดได้ด้วยรหัสเท่านั้น เปิดแอปใหม่จะล็อกอัตโนมัติ", "Menutup nominal agar rekan kerja tidak melihat upah Anda, hanya terbuka dengan kata sandi. Terkunci lagi saat aplikasi dibuka.", "បិទបាំងទឹកប្រាក់ កុំឱ្យសហការីឃើញប្រាក់ខែ បើកបានតែដោយពាក្យសម្ងាត់។ បើកកម្មវិធីឡើងវិញ នឹងចាក់សោវិញ។", "Ish haqingiz hamkasblarga koʻrinmasligi uchun summalar yopiq turadi, faqat parol bilan ochiladi. Ilova qayta ochilsa, yana qulflanadi.", "Хамт олонд цалин харагдахгүйн тулд дүнг бүрхэж, зөвхөн нууц үгээр нээнэ. Апп дахин нээгдэхэд дахин түгжигдэнэ.", "सहकर्मीले तपाईंको ज्याला नदेखून रकम छोपेर राख्छ, पासवर्डले मात्र खुल्छ। एप फेरि खोल्दा स्वतः लक हुन्छ।"],
     "set.paypass_on": ["✅ 설정됨 · 금액을 볼 때 입력해요", "✅ Set · asked when showing amounts", "✅ Đã đặt · hỏi khi xem số tiền", "✅ 已设置 · 查看金额时输入", "✅ ตั้งแล้ว · ต้องกรอกเมื่อดูยอดเงิน", "✅ Sudah diatur · diminta saat melihat nominal", "✅ កំណត់រួច · ត្រូវបញ្ចូលពេលមើលទឹកប្រាក់", "✅ Oʻrnatilgan · summalarni koʻrishda soʻraladi", "✅ Тогтоосон · дүн харахад асууна", "✅ सेट भयो · रकम हेर्दा सोधिन्छ"],
     "set.paypass_off": ["아직 설정 안 함 · 금액은 가려진 채로 보여요", "Not set · amounts stay covered", "Chưa đặt · số tiền vẫn bị che", "尚未设置 · 金额保持遮盖", "ยังไม่ตั้ง · ยอดเงินถูกปิดไว้", "Belum diatur · nominal tetap tertutup", "មិនទាន់កំណត់ · ទឹកប្រាក់នៅបិទបាំង", "Oʻrnatilmagan · summalar yopiq turadi", "Тогтоогоогүй · дүн бүрхэгдсэн хэвээр", "सेट भएको छैन · रकम छोपिएकै रहन्छ"],
-    "help.set.paypass": ["1) 근무자 화면의 급여 금액을 기본으로 가려 둬요.\n2) 상단 🔒 버튼 → 비밀번호로 열면 이번 화면에서만 보여요.\n3) 앱을 다시 열면 자동으로 잠기고, 바로 다시 잠글 수도 있어요.", "1) Pay amounts on worker screens are covered by default.\n2) Tap 🔒 at the top and enter your password to show them on this screen only.\n3) They lock again when the app reopens, and you can re-lock any time.", "1) Số tiền lương trên màn hình lao động được che mặc định.\n2) Nhấn 🔒 ở trên và nhập mật khẩu để xem chỉ trên màn hình này.\n3) Mở lại ứng dụng sẽ tự khóa, và có thể khóa lại bất cứ lúc nào.", "1) 工人画面的工资金额默认遮盖。\n2) 点按顶部 🔒 并输入密码，只在本次画面显示。\n3) 重新打开应用会自动锁上，也可随时再锁。", "1) ยอดค่าจ้างบนหน้าจอพนักงานถูกปิดไว้เป็นค่าเริ่มต้น\n2) แตะ 🔒 ด้านบนแล้วกรอกรหัสเพื่อดูเฉพาะหน้านี้\n3) เปิดแอปใหม่จะล็อกอัตโนมัติ และล็อกกลับได้ทุกเมื่อ", "1) Nominal upah di layar pekerja tertutup secara default.\n2) Ketuk 🔒 di atas dan masukkan kata sandi untuk melihat hanya di layar ini.\n3) Terkunci lagi saat aplikasi dibuka, dan bisa dikunci ulang kapan saja.", "1) ទឹកប្រាក់ឈ្នួលលើអេក្រង់កម្មករ ត្រូវបិទបាំងតាមលំនាំដើម។\n2) ចុច 🔒 ខាងលើ ហើយបញ្ចូលពាក្យសម្ងាត់ ដើម្បីមើលតែលើអេក្រង់នេះ។\n3) បើកកម្មវិធីឡើងវិញ នឹងចាក់សោវិញ ហើយអាចចាក់សោវិញបានគ្រប់ពេល។", "1) Ishchi ekranlaridagi ish haqi summalari odatda yopiq turadi.\n2) Yuqoridagi 🔒 ni bosib parolni kiriting — faqat shu ekranda koʻrinadi.\n3) Ilova qayta ochilsa yana qulflanadi va istalgan vaqtda qayta yopish mumkin.", "1) Ажилтны дэлгэц дээрх цалингийн дүн анхдагчаар бүрхэгдсэн байна.\n2) Дээд талын 🔒 дарж нууц үгээ оруулбал зөвхөн энэ дэлгэц дээр харагдана.\n3) Апп дахин нээгдэхэд дахин түгжигдэх бөгөөд хүссэн үедээ дахин түгжиж болно.", "1) कामदार स्क्रिनका ज्याला रकम पूर्वनिर्धारित रूपमा छोपिएको हुन्छ।\n2) माथिको 🔒 थिचेर पासवर्ड हाल्नुहोस्, यही स्क्रिनमा मात्र देखिन्छ।\n3) एप फेरि खोल्दा स्वतः लक हुन्छ र जुनसुकै बेला फेरि लक गर्न सकिन्छ।"],
+    "help.set.paypass": ["1) 직원 화면의 급여 금액을 기본으로 가려 둬요.\n2) 상단 🔒 버튼 → 비밀번호로 열면 이번 화면에서만 보여요.\n3) 앱을 다시 열면 자동으로 잠기고, 바로 다시 잠글 수도 있어요.", "1) Pay amounts on worker screens are covered by default.\n2) Tap 🔒 at the top and enter your password to show them on this screen only.\n3) They lock again when the app reopens, and you can re-lock any time.", "1) Số tiền lương trên màn hình lao động được che mặc định.\n2) Nhấn 🔒 ở trên và nhập mật khẩu để xem chỉ trên màn hình này.\n3) Mở lại ứng dụng sẽ tự khóa, và có thể khóa lại bất cứ lúc nào.", "1) 工人画面的工资金额默认遮盖。\n2) 点按顶部 🔒 并输入密码，只在本次画面显示。\n3) 重新打开应用会自动锁上，也可随时再锁。", "1) ยอดค่าจ้างบนหน้าจอพนักงานถูกปิดไว้เป็นค่าเริ่มต้น\n2) แตะ 🔒 ด้านบนแล้วกรอกรหัสเพื่อดูเฉพาะหน้านี้\n3) เปิดแอปใหม่จะล็อกอัตโนมัติ และล็อกกลับได้ทุกเมื่อ", "1) Nominal upah di layar pekerja tertutup secara default.\n2) Ketuk 🔒 di atas dan masukkan kata sandi untuk melihat hanya di layar ini.\n3) Terkunci lagi saat aplikasi dibuka, dan bisa dikunci ulang kapan saja.", "1) ទឹកប្រាក់ឈ្នួលលើអេក្រង់កម្មករ ត្រូវបិទបាំងតាមលំនាំដើម។\n2) ចុច 🔒 ខាងលើ ហើយបញ្ចូលពាក្យសម្ងាត់ ដើម្បីមើលតែលើអេក្រង់នេះ។\n3) បើកកម្មវិធីឡើងវិញ នឹងចាក់សោវិញ ហើយអាចចាក់សោវិញបានគ្រប់ពេល។", "1) Ishchi ekranlaridagi ish haqi summalari odatda yopiq turadi.\n2) Yuqoridagi 🔒 ni bosib parolni kiriting — faqat shu ekranda koʻrinadi.\n3) Ilova qayta ochilsa yana qulflanadi va istalgan vaqtda qayta yopish mumkin.", "1) Ажилтны дэлгэц дээрх цалингийн дүн анхдагчаар бүрхэгдсэн байна.\n2) Дээд талын 🔒 дарж нууц үгээ оруулбал зөвхөн энэ дэлгэц дээр харагдана.\n3) Апп дахин нээгдэхэд дахин түгжигдэх бөгөөд хүссэн үедээ дахин түгжиж болно.", "1) कामदार स्क्रिनका ज्याला रकम पूर्वनिर्धारित रूपमा छोपिएको हुन्छ।\n2) माथिको 🔒 थिचेर पासवर्ड हाल्नुहोस्, यही स्क्रिनमा मात्र देखिन्छ।\n3) एप फेरि खोल्दा स्वतः लक हुन्छ र जुनसुकै बेला फेरि लक गर्न सकिन्छ।"],
     // ══ v1.3.17 — master 전용 사업자 승인 관리 ══
     "master.title": ["👑 사업자 승인 관리", "👑 Business approvals", "👑 Duyệt doanh nghiệp", "👑 企业审批", "👑 อนุมัติผู้ประกอบการ", "👑 Persetujuan usaha", "👑 ការអនុម័តអាជីវកម្ម", "👑 Tadbirkor tasdiqlash", "👑 Бизнес зөвшөөрөл", "👑 व्यवसाय स्वीकृति"],
     "master.banner_desc": ["승인한 사업자만 관리자 기능을 쓸 수 있어요.", "Only approved businesses can use admin features.", "Chỉ doanh nghiệp được duyệt mới dùng được chức năng quản lý.", "只有获批准的企业才能使用管理功能。", "เฉพาะผู้ประกอบการที่อนุมัติแล้วเท่านั้นที่ใช้ฟังก์ชันผู้ดูแลได้", "Hanya usaha yang disetujui bisa memakai fitur admin.", "មានតែអាជីវកម្មដែលបានអនុម័តទេ ទើបប្រើមុខងារអ្នកគ្រប់គ្រងបាន។", "Faqat tasdiqlangan tadbirkor admin funksiyalaridan foydalanadi.", "Зөвшөөрөгдсөн бизнес л админ функцийг ашиглана.", "स्वीकृत व्यवसायले मात्र एड्मिन सुविधा प्रयोग गर्न सक्छ।"],
@@ -3361,7 +3361,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "ops.set_state": ["회원 {n}명 · 캠프 {c}개", "{n} members · {c} camps", "{n} thành viên · {c} điểm", "{n}名会员 · {c}个营地", "สมาชิก {n} · แคมป์ {c}", "{n} anggota · {c} kamp", "សមាជិក {n} · ជំរុំ {c}", "{n} aʼzo · {c} joy", "{n} гишүүн · {c} бааз", "{n} सदस्य · {c} स्थल"],
     "help.ops": ["1) 전체 회원수를 무료·유료로 나눠 보여 줘요.\n2) 캠프별 위치·인원·무료/유료 인원을 한 줄씩 보여 줘요.\n3) 활성은 오늘 이후 날짜의 캠프예요.\n4) 읽기 전용이라 DB를 바꾸지 않아요.", "1) Total members split into free and paid.\n2) Each camp's location, headcount and free/paid split.\n3) Active means a camp dated today or later.\n4) Read-only; it never changes the DB.", "1) Tổng thành viên chia miễn phí và trả phí.\n2) Mỗi điểm làm hiển thị vị trí, số người và số miễn phí/trả phí.\n3) Đang chạy là điểm làm có ngày hôm nay trở đi.\n4) Chỉ đọc, không thay đổi DB.", "1) 全体会员按免费、付费分开显示。\n2) 每个营地显示位置、人数及免费/付费人数。\n3) 进行中是指今天及以后日期的营地。\n4) 只读，不会更改数据库。", "1) แสดงสมาชิกทั้งหมดแยกฟรี/เสียเงิน\n2) แต่ละแคมป์แสดงตำแหน่ง จำนวนคน และจำนวนฟรี/เสียเงิน\n3) ใช้งานอยู่หมายถึงแคมป์ที่มีวันที่วันนี้หรือหลังจากนี้\n4) อ่านอย่างเดียว ไม่เปลี่ยนฐานข้อมูล", "1) Total anggota dipisah gratis dan berbayar.\n2) Tiap kamp menampilkan lokasi, jumlah orang, dan gratis/berbayar.\n3) Aktif berarti kamp bertanggal hari ini atau setelahnya.\n4) Hanya baca; tidak mengubah DB.", "1) ចំនួនសមាជិកសរុប បែងចែកឥតគិតថ្លៃ និងបង់ថ្លៃ។\n2) ជំរុំនីមួយៗបង្ហាញទីតាំង ចំនួនមនុស្ស និងចំនួនឥតគិតថ្លៃ/បង់ថ្លៃ។\n3) សកម្ម មានន័យថាជំរុំដែលមានកាលបរិច្ឆេទថ្ងៃនេះ ឬក្រោយ។\n4) អានតែប៉ុណ្ណោះ មិនផ្លាស់ប្តូរ DB ទេ។", "1) Jami aʼzolar bepul va toʻlovli boʻlib koʻrsatiladi.\n2) Har bir joyda joylashuv, odam soni va bepul/toʻlovli soni.\n3) Faol — bugun yoki keyingi sanadagi joy.\n4) Faqat oʻqish; DBni oʻzgartirmaydi.", "1) Нийт гишүүдийг үнэгүй, төлбөртэй гэж харуулна.\n2) Бааз бүрийн байршил, хүн, үнэгүй/төлбөртэй тоо.\n3) Идэвхтэй гэдэг нь өнөөдөр буюу дараагийн огноотой бааз.\n4) Зөвхөн уншина; DB-г өөрчлөхгүй.", "1) कुल सदस्यलाई निःशुल्क र सशुल्क गरी देखाउँछ।\n2) प्रत्येक स्थलको स्थान, जनसंख्या र निःशुल्क/सशुल्क संख्या।\n3) सक्रिय भन्नाले आज वा पछिको मितिको स्थल।\n4) पढ्ने मात्र; DB बदल्दैन।"],
 
-    // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 (근무자 가입·설정) ──
+    // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 (직원 가입·설정) ──
     "auth.career": ["근무 이력 (선택)", "Work history (optional)", "Kinh nghiệm làm việc (không bắt buộc)", "工作经历（选填）", "ประวัติการทำงาน (ไม่บังคับ)", "Riwayat kerja (opsional)", "ប្រវត្តិការងារ (ស្រេចចិត្ត)", "Ish tajribasi (ixtiyoriy)", "Ажлын түүх (сонголтоор)", "कामको इतिहास (वैकल्पिक)"],
     "auth.career_ph": ["예: 물류센터 3년, 식품센터 피킹", "e.g. 3 years at a logistics center", "VD: 3 năm ở trung tâm logistics", "例：物流中心3年", "เช่น ศูนย์โลจิสติกส์ 3 ปี", "Mis. 3 tahun di pusat logistik", "ឧ. មជ្ឈមណ្ឌលឡូជីស្ទីក ៣ ឆ្នាំ", "Mas. logistika markazida 3 yil", "Жишээ: логистикийн төвд 3 жил", "उदाहरण: लजिस्टिक केन्द्रमा ३ वर्ष"],
     "auth.skills": ["주 업무 (최대 3개, 선택)", "Main tasks (up to 3, optional)", "Việc chính (tối đa 3, không bắt buộc)", "主要工作（最多3项，选填）", "งานหลัก (ไม่เกิน 3 อย่าง)", "Pekerjaan utama (maks. 3)", "ការងារចម្បង (អតិបរមា ៣)", "Asosiy ishlar (3 tagacha)", "Үндсэн ажил (3 хүртэл)", "मुख्य काम (३ सम्म)"],
@@ -3386,7 +3386,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "back.twice": ["한 번 더 누르면 종료됩니다", "Press back again to exit", "Nhấn quay lại lần nữa để thoát", "再按一次返回即可退出", "กดย้อนกลับอีกครั้งเพื่อออก", "Tekan kembali lagi untuk keluar", "ចុចត្រឡប់ម្តងទៀត ដើម្បីចាកចេញ", "Chiqish uchun yana bir marta bosing", "Гарахын тулд дахин нэг дарна уу", "बाहिरिन फेरि एकपटक थिच्नुहोस्"],
   };
 
-  // ══ v1.4.1 — 근무자 화면(홈·달력·통계·설정) 문구 10개 언어 ══
+  // ══ v1.4.1 — 직원 화면(홈·달력·통계·설정) 문구 10개 언어 ══
   Object.assign(I18N_ROWS, {
     "wunit.day": ["일", "day", "ngày", "天", "วัน", "hari", "ថ្ងៃ", "kun", "өдөр", "दिन"],
     "wunit.min": ["분", "min", "phút", "分钟", "นาที", "menit", "នាទី", "daqiqa", "мин", "मिनेट"],
@@ -3502,7 +3502,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "wlv.remove": ["연차 취소", "Remove leave", "Hủy phép", "取消年假", "ยกเลิกวันลา", "Batalkan cuti", "បោះបង់ច្បាប់", "Taʼtilni bekor qilish", "Чөлөө цуцлах", "बिदा रद्द"],
     "wlv.removed": ["연차를 취소했어요.", "Leave removed.", "Đã hủy phép.", "已取消年假。", "ยกเลิกวันลาแล้ว", "Cuti dibatalkan.", "បោះបង់ច្បាប់ហើយ", "Taʼtil bekor qilindi.", "Чөлөө цуцаллаа.", "बिदा रद्द भयो।"],
     "worker.cam_off": ["카메라 끄기", "Turn camera off", "Tắt camera", "关闭相机", "ปิดกล้อง", "Matikan kamera", "បិទកាមេរ៉ា", "Kamerani oʻchirish", "Камерыг унтраах", "क्यामेरा बन्द"],
-    // v1.4.6 → v1.4.7 — 홈 화면(역할 선택)·근무자 홈 인사·연속 출근
+    // v1.4.6 → v1.4.7 — 홈 화면(역할 선택)·직원 홈 인사·연속 출근
     "home2.master_menu": ["👑 마스터 메뉴", "👑 Master menu", "", "", "", "", "", "", "", ""],
     "home2.hello": ["{n} 님", "{n}", "", "", "", "", "", "", "", ""],
     "home2.greet_morning": ["좋은 아침이에요", "Good morning", "", "", "", "", "", "", "", ""],
@@ -3537,7 +3537,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 ──────────────────────────────
-  //  근무자는 가입할 때(그리고 설정에서) '주로 하는 일'을 세 개까지 적는다.
+  //  직원는 가입할 때(그리고 설정에서) '주로 하는 일'을 세 개까지 적는다.
   //  사업자는 이 값을 출근 현황·정산에서 보고 일을 배치한다. (순위 개념 아님)
   const SKILL_CODES = ["상하차", "피킹", "패킹", "분류", "재고관리", "지게차(리치)", "지게차(카운터)", "기타"];
   const SKILL_KEYS = {
@@ -3635,7 +3635,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     [1, 2, 3].forEach(n => { const v = out["skill" + n]; if (!v) return; if (seen[v]) out["skill" + n] = ""; else seen[v] = 1; });
     return out;
   }
-  // 설정 화면 카드: 근무자에게만 보이고, 저장된 값으로 채운다
+  // 설정 화면 카드: 직원에게만 보이고, 저장된 값으로 채운다
   function paintSkillSetting(preserve) {
     const card = document.getElementById("setSkillCard");
     const user = getUser();
@@ -3713,7 +3713,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // v1.4.9 — tone "boss": 사업자 계정에서만 쓰는 토스트(세이지 틸 · 큰 글씨 · 가운데).
-  //   tone 을 주지 않으면 지금까지와 똑같이 동작한다(근무자 화면 색은 그대로).
+  //   tone 을 주지 않으면 지금까지와 똑같이 동작한다(직원 화면 색은 그대로).
   function showToast(msg, type = "ok", tone = "") {
     const t = document.getElementById("toastBox");
     const boss = tone === "boss";
@@ -3956,7 +3956,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const has = !!ws0.spPinHash;
     const v = await askDialog({
       title: "🔒 특수보직 PIN",
-      body: `${esc(ws0.name)}<br>${has ? "PIN이 설정되어 있어요. 새 PIN으로 바꾸거나 비우고 저장하면 해제됩니다." : "PIN이 없어 근무자가 특수보직 일당을 받을 수 없어요."}`,
+      body: `${esc(ws0.name)}<br>${has ? "PIN이 설정되어 있어요. 새 PIN으로 바꾸거나 비우고 저장하면 해제됩니다." : "PIN이 없어 직원가 특수보직 일당을 받을 수 없어요."}`,
       input: true, inputMode: "numeric", placeholder: "4~6자리 숫자 (비우면 해제)", okText: "저장", cancelText: "취소"
     });
     if (v === null) return;
@@ -4019,7 +4019,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </ul>
       <b>남을 수 있는 것</b>
       <ul>
-        <li>${isAdmin ? "내가 만든 현장(베이스캠프)은 함께 지우려고 시도해요. 다른 근무자가 그 현장에 남긴 출퇴근 기록은 남을 수 있어요." : "다른 사람이 만든 현장 정보는 내 것이 아니라서 지워지지 않아요."}</li>
+        <li>${isAdmin ? "내가 만든 현장(베이스캠프)은 함께 지우려고 시도해요. 다른 직원가 그 현장에 남긴 출퇴근 기록은 남을 수 있어요." : "다른 사람이 만든 현장 정보는 내 것이 아니라서 지워지지 않아요."}</li>
         <li>서버 권한상 지우지 못한 항목은 처리 결과에 그대로 보여드려요.</li>
       </ul>`;
   }
@@ -4329,7 +4329,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       kakaoId: r.kakao_id || p.kakaoId || ""
     });
   }
-  // 근무자 국적을 king_users.profile(jsonb)에서 국적 필드만 받아와 기기에 캐시한다 (스키마 변경 없음)
+  // 직원 국적을 king_users.profile(jsonb)에서 국적 필드만 받아와 기기에 캐시한다 (스키마 변경 없음)
   async function dbFetchWorkerNats(keys) {
     const uniq = [...new Set((keys || []).filter(Boolean))];
     if (!uniq.length) return;
@@ -4350,7 +4350,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     saveWorkerNatCache(cache);
   }
 
-  // 사업자 화면용: 근무자 이력·주 업무를 king_users.profile(jsonb)에서 받아 기기에 캐시한다
+  // 사업자 화면용: 직원 이력·주 업무를 king_users.profile(jsonb)에서 받아 기기에 캐시한다
   async function dbFetchWorkerSkills(keys) {
     const uniq = [...new Set((keys || []).filter(Boolean))];
     if (!uniq.length) return;
@@ -4529,7 +4529,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const alias = { userName: base.name, userPhone: base.phone, pay: base.dailyPay, wsDate: base.date, gpsText: r.dist_text || "" };
     const natCache = getWorkerNatCache()[userKeyOf({ phone: base.phone })] || null;
     if (natCache) { base.nationality = natCache.code || "KR"; base.nationalityName = natCache.name || ""; }
-    // v1.3.21 — 그 근무자의 이력·주 업무(캐시)를 기록에 붙여 사업자 화면에서 보이게 한다
+    // v1.3.21 — 그 직원의 이력·주 업무(캐시)를 기록에 붙여 사업자 화면에서 보이게 한다
     const skCache = getWorkerSkillCache()[userKeyOf({ phone: base.phone })] || null;
     if (skCache) { base.career = skCache.career || ""; base.skill1 = skCache.skill1 || ""; base.skill2 = skCache.skill2 || ""; base.skill3 = skCache.skill3 || ""; }
     if (r.check_in_time) logs.push(Object.assign({}, base, { time: r.check_in_time, mode: "출근", distText: r.dist_text || "" }, alias));
@@ -4623,7 +4623,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         if (ids.length) {
           const rows = await dbReq("king_attendance?ws_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=*");
           await applyAttendanceRows(rows, ids, myKey, true);
-          // v1.3.21 — 근무자 계정 키는 카카오 가입이면 'kakao:...' 이므로 행의 worker_key 를 먼저 쓴다
+          // v1.3.21 — 직원 계정 키는 카카오 가입이면 'kakao:...' 이므로 행의 worker_key 를 먼저 쓴다
           const wKeys = rows.map(r => r.worker_key || userKeyOf({ phone: r.worker_phone || "" }));
           try { await dbFetchWorkerNats(wKeys); } catch (e) { console.warn(e); }
           try { await dbFetchWorkerSkills(wKeys); } catch (e) { console.warn(e); }
@@ -4829,7 +4829,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   function userNatLabel(u) { return natLabel(u && u.nationality, u && u.nationalityName); }
   function getWorkerNatCache() { try { return JSON.parse(localStorage.getItem("king_worker_nats") || "{}"); } catch (e) { return {}; } }
   function saveWorkerNatCache(map) { try { localStorage.setItem("king_worker_nats", JSON.stringify(map || {})); } catch (e) {} }
-  // 기록에 국적이 없으면(다른 기기에서 올라온 출근 기록 등) 기기에 캐시된 근무자 국적을 쓴다
+  // 기록에 국적이 없으면(다른 기기에서 올라온 출근 기록 등) 기기에 캐시된 직원 국적을 쓴다
   function natLabelForRecord(rec) {
     const direct = natLabel(rec && rec.nationality, rec && rec.nationalityName);
     if (direct) return direct;
@@ -4882,7 +4882,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const vw = document.getElementById(which === "auth" ? "authVisaWrap" : "setVisaWrap");
     if (vw) vw.style.display = code === "KR" ? "none" : "block";
   }
-  // 체류 만료일 D-day (외국인 근로자에게만 표시)
+  // 체류 만료일 D-day (외국인 직원에게만 표시)
   function visaDday(until) {
     const d = String(until || "").trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
@@ -5061,7 +5061,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     const natSel = document.getElementById("authNat");
-    // v1.3.21 — 근무 이력(한 줄) + 주 업무 1·2·3 (근무자만)
+    // v1.3.21 — 근무 이력(한 줄) + 주 업무 1·2·3 (직원만)
     let career = "";
     let skillVals = { skill1: "", skill2: "", skill3: "" };
     if (signupRole === "worker") {
@@ -5071,7 +5071,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     const natCode = (natSel && natSel.value) || "KR";
-    // v1.6.1 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
+    // v1.7.0 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
     if (!natCode) { showToast("국가를 골라 주세요.", "err"); return; }
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
@@ -5111,7 +5111,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     localStorage.setItem("king_user", JSON.stringify(userObj));
     if (kakaoSession) saveKakaoProfile(kakaoSession.kakaoId, userObj);
-    const tag = userObj.role === "admin" ? "사업자" : "근무자";
+    const tag = userObj.role === "admin" ? "사업자" : "직원";
     showToast(`${name}님 (${tag}) ${restored ? "기존 계정으로 로그인 · 공용 DB 동기화 중..." : "가입 및 인증 완료!"}`, "ok", userObj.role === "admin" ? "boss" : "");
     initScreen();
     await dbSaveUser(userObj);
@@ -6544,7 +6544,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const state = document.getElementById("delPassState");
     const btn = document.getElementById("delPassBtn");
     const card = document.getElementById("delPassCard");
-    // 캠프를 지우는 사업자에게만 보여 준다 (근무자 화면에는 숨김)
+    // 캠프를 지우는 사업자에게만 보여 준다 (직원 화면에는 숨김)
     if (card) card.style.display = ((getUser() || {}).role === "admin") ? "" : "none";
     const on = hasDelPass();
     if (state) { state.textContent = on ? t("set.delpass_on") : t("set.delpass_off"); state.className = "dp-state" + (on ? " on" : ""); }
@@ -6610,7 +6610,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  💰 금액 숨기기 (v1.3.16) — 근무자끼리 급여가 보이지 않게 기본 잠금
+  //  💰 금액 숨기기 (v1.3.16) — 직원끼리 급여가 보이지 않게 기본 잠금
   //  · 기본값은 항상 잠금. 해제 상태는 이 화면(페이지) 메모리에만 두어
   //    새로고침 · 앱 재실행 시 자동으로 다시 잠긴다(localStorage/sessionStorage 미사용)
   //  · 비밀번호는 SHA-256 해시로만 저장(평문 0): king_user.payHidePassHash
@@ -6674,7 +6674,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     btn.setAttribute("aria-label", label);
     btn.setAttribute("aria-pressed", shown ? "true" : "false");
   }
-  // 금액이 나오는 근무자 화면(홈 · 근무자)에서만 보인다. 관리자 · 설정 · 로그인 전에는 숨김
+  // 금액이 나오는 직원 화면(홈 · 직원)에서만 보인다. 관리자 · 설정 · 로그인 전에는 숨김
   // ── v1.5.4 — 설정 첫 카드: 금액 숨기기 온/오프 ──────────────────
   function paintPayHideToggle() {
     const el = document.getElementById("payHideSwitch");
@@ -7125,7 +7125,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     renderWorkspaces();
     showQr(id);
     try { fillCampShortAddress(id); } catch (e) { console.warn(e); }
-    showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 근무자에게 보여주세요.");
+    showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 직원에게 보여주세요.");
   }
 
   // 한 캠프의 하루 출근/퇴근/대기 인원수
@@ -8179,7 +8179,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     paintCharCard("home", getCharState(logs), user.gender || "M");
   }
 
-  // 홈·근무자 두 카드를 같은 상태로 다시 그리기 (스킨 변경 직후)
+  // 홈·직원 두 카드를 같은 상태로 다시 그리기 (스킨 변경 직후)
   function refreshCharCards(userOverride) {
     const user = userOverride || getUser();
     if (!user) return;
@@ -8474,7 +8474,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (m) { m.classList.remove("open"); m.classList.remove("as-pop"); }
   }
 
-  // v1.4.7 — 근무자 화면에서는 화면을 덮는 큰 모달 대신, 시계 옆에서 열리는 작은 팝오버로 띄운다
+  // v1.4.7 — 직원 화면에서는 화면을 덮는 큰 모달 대신, 시계 옆에서 열리는 작은 팝오버로 띄운다
   function placeAvatarPop() {
     const m = document.getElementById("avatarPickerModal");
     if (!m || !m.classList.contains("as-pop")) return;
@@ -8742,7 +8742,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // ═══════════════════════════════════════════════════════════════
-  //  v1.4.1 — 근무자 화면 (홈 · 달력 · 통계)
+  //  v1.4.1 — 직원 화면 (홈 · 달력 · 통계)
   //  · 보여 주는 것은 '내가 얼마나 출근했는지'뿐 — 출근 일수와 근무 시간.
   //  · 기록·QR·GPS 반경·정산·등급·다국어 로직은 그대로 쓴다.
   // ═══════════════════════════════════════════════════════════════
@@ -8942,7 +8942,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
 
   // ═══════════════════════════════════════════════════════════════
-  //  v1.4.7 — 근무자 홈 히어로: 인사 · 연속 출근 · 등급 게이지 · 이번 주 스트립
+  //  v1.4.7 — 직원 홈 히어로: 인사 · 연속 출근 · 등급 게이지 · 이번 주 스트립
   //  · 새 값만 계산해서 새 칸에 채운다. 기존 출근·급여·QR 로직은 건드리지 않는다.
   // ═══════════════════════════════════════════════════════════════
   // 출근한 날 집합 (출근 기록이 있거나 일당이 잡힌 날)
@@ -9273,7 +9273,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (close) {
       const ok = await askDialog({
         title: "일자 마감",
-        body: `${esc(w.name)} (${w.date})<br>마감하면 이 날 출퇴근 기록·일당이 확정되고, 이후에는 근무자·관리자 모두 그 날 기록을 수정할 수 없어요.`,
+        body: `${esc(w.name)} (${w.date})<br>마감하면 이 날 출퇴근 기록·일당이 확정되고, 이후에는 직원·관리자 모두 그 날 기록을 수정할 수 없어요.`,
         okText: "마감하기", cancelText: "취소"
       });
       if (!ok) return;
@@ -9350,11 +9350,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const esc2 = v => `"${String(v === undefined || v === null ? "" : v).replace(/"/g, '""')}"`;
     const lines = [];
     lines.push(["출근온 월 정산서", report.ym].map(esc2).join(","));
-    lines.push(["근무자", "국적", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"].map(esc2).join(","));
+    lines.push(["직원", "국적", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"].map(esc2).join(","));
     report.summary.forEach(r => lines.push([r.name, r.nat || "", r.phone || "-", r.days, r.jobType, r.pay, r.closedDays].map(esc2).join(",")));
     lines.push(["합계", "", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""].map(esc2).join(","));
     lines.push("");
-    lines.push(["날짜", "현장", "근무자", "국적", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"].map(esc2).join(","));
+    lines.push(["날짜", "현장", "직원", "국적", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"].map(esc2).join(","));
     report.rows.slice().sort((a, b) => a.date === b.date ? String(a.name).localeCompare(String(b.name)) : a.date.localeCompare(b.date))
       .forEach(r => lines.push([r.date, r.wsName, r.name, r.nat || "", r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin].map(esc2).join(",")));
     return new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
@@ -9364,13 +9364,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (!window.XLSX) return null;
     const wb = XLSX.utils.book_new();
     const aoaS = [["출근온 월 정산서", report.ym],
-      ["근무자", "국적", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"]];
+      ["직원", "국적", "연락처", "근무일수", "직종", "월 지급액(원)", "마감일수"]];
     report.summary.forEach(r => aoaS.push([r.name, r.nat || "", r.phone || "-", r.days, r.jobType, r.pay, r.closedDays]));
     aoaS.push(["합계", "", "", report.summary.reduce((s, r) => s + r.days, 0), "", report.summary.reduce((s, r) => s + r.pay, 0), ""]);
     const ws1 = XLSX.utils.aoa_to_sheet(aoaS);
     ws1["!cols"] = [{ wch: 12 }, { wch: 14 }, { wch: 16 }, { wch: 9 }, { wch: 16 }, { wch: 14 }, { wch: 9 }];
     XLSX.utils.book_append_sheet(wb, ws1, "요약");
-    const aoaD = [["날짜", "현장", "근무자", "국적", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"]];
+    const aoaD = [["날짜", "현장", "직원", "국적", "연락처", "직종", "출근", "퇴근", "일당(원)", "마감", "PIN"]];
     report.rows.slice().sort((a, b) => a.date === b.date ? String(a.name).localeCompare(String(b.name)) : a.date.localeCompare(b.date))
       .forEach(r => aoaD.push([r.date, r.wsName, r.name, r.nat || "", r.phone || "-", r.jobType, r.inTime, r.outTime, r.pay, r.closed, r.pin]));
     const ws2 = XLSX.utils.aoa_to_sheet(aoaD);
@@ -9518,7 +9518,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const includeUnclosed = !!((document.getElementById("exportIncludeUnclosed") || {}).checked);
     const report = buildMonthReport(ym, includeUnclosed, false);
     const total = report.summary.reduce((s, r) => s + r.pay, 0);
-    const body = [`${ym} 출근온 월 정산서 요약`, "", `근무자 ${report.summary.length}명 · 총 지급액 ${total.toLocaleString()}원`, ""]
+    const body = [`${ym} 출근온 월 정산서 요약`, "", `직원 ${report.summary.length}명 · 총 지급액 ${total.toLocaleString()}원`, ""]
       .concat(report.summary.map(r => `- ${r.name}: ${r.days}일 · ${r.jobType} · ${r.pay.toLocaleString()}원`))
       .concat(["", "※ 이 메일에는 파일이 첨부되지 않아요. 정산서 파일은 '공유하기'로 보내 주세요."]).join("\n");
     location.href = `mailto:?subject=${encodeURIComponent("출근온 월 정산서 " + ym)}&body=${encodeURIComponent(body)}`;
