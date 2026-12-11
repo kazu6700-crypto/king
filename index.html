@@ -460,6 +460,21 @@
     font-weight: 700;
     text-align: center;
   }
+  /* v1.4.9 — 사업자 계정 토스트: 형광 초록 대신 눈이 편한 세이지 틸,
+     글씨는 크게(16px) 가운데, 한 줄에 들어가도록 폭을 넓히고 모서리·테두리·그림자를 정돈 */
+  #toastBox.toast-boss {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 12px 26px rgba(30, 74, 64, 0.30);
+  }
   .log-row {
     display: flex;
     justify-content: space-between;
@@ -658,6 +673,8 @@
 
   /* v1.3.12 — 아바타 선택 모달 (simple-mode 에서도 열린다) */
   #toastBox { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: auto; max-width: calc(100% - 28px); z-index: 1200; box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
+  /* v1.4.9 — 맨 아래 상태줄: 위에서 시선을 끌던 동기화 배지를 10.5px 흐린 회색 한 줄로 내렸다 */
+  .app-foot #dbBadge { margin: 14px auto 0; font-size: 10.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.55; color: #9aa6b5; cursor: pointer; }
   #avatarPickerModal { z-index: 1100; }
   #avatarPickerModal .avatar-ap-card {
     background: linear-gradient(160deg, #1e1b4b 0%, #312e81 58%, #1e3a8a 100%);
@@ -1291,7 +1308,6 @@
     --wt-text: var(--text); --wt-muted: var(--muted);
     --wt-accent: var(--accent); --wt-accent-soft: var(--accent-soft);
   }
-  body.wt-mode #dbBadge { display: none !important; }
   /* 근로자 화면에서도 맨 아래 로그아웃이 보이게 (하단 탭 높이만큼 띄움) */
   body.wt-mode .app-foot { display: block !important; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
 
@@ -1432,7 +1448,7 @@
   body.wt-mode .hero-btns .save-btn { background: var(--wt-accent); color: var(--accent-text); border-color: transparent; box-shadow: none; }
   body.wt-mode .hero-btns .pay-lock-btn { background: transparent; border: 1px solid var(--wt-line); color: var(--wt-muted); }
   body.wt-mode .hero-btns .pay-lock-btn.on { background: var(--wt-accent-soft); color: var(--wt-accent); border-color: transparent; }
-  body.wt-mode #homeIntroBtn,
+  body.wt-mode #footIntroBtn,
   body.wt-mode #saveInfoBtn { display: none !important; }
   body.wt-mode .app-shell { padding-bottom: 0; }
   /* 근무자 화면의 급여 카드도 같은 카드 결로 */
@@ -1483,8 +1499,7 @@
     --shadow: rgba(30, 45, 70, 0.07);
     background: #eef2f7;
   }
-  body.ad-mode #dbBadge { display: none !important; }
-  body.ad-mode #homeIntroBtn,
+  body.ad-mode #footIntroBtn,
   body.ad-mode #saveInfoBtn { display: none !important; }
   body.ad-mode .app-shell { padding-bottom: 0; }
   /* 사업자 화면도 근로자 화면처럼 가운데 460px · 좌우 16px 여백 (앱 셸 밖에 있는 화면이라 자체 여백) */
@@ -1623,13 +1638,11 @@
    ══════════════════════════════════════════════════════════════ */
 
 /* ── ① 역할 선택 홈 ───────────────────────────────────────── */
-.home-pick-head { text-align: center; padding: 8px 6px 16px; }
-.home-pick-hi { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: var(--text); word-break: keep-all; line-height: 1.35; }
-.home-pick-sub { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+/* v1.4.9 — 홈 머리 문구('어떤 화면으로 들어갈까요?')는 지웠다. 카드가 화면 위쪽에서 바로 시작한다. */
 /* v1.4.8 — 역할 카드는 '캐릭터가 뒤에서 손으로 잡고 있는' 구도.
    카드는 앱이 그리고(흰 종이 + 진한 테두리), 캐릭터는 손끝만 카드 위로 넘어오게 얹는다.
    캐릭터가 카드 밖으로 삐져나오므로 wrap 패딩·overflow:visible 로 자리를 비워 둔다. */
-.role-pick-wrap { display: flex; flex-direction: column; gap: 16px; padding: 0 50px; --role-h: 122px; }
+.role-pick-wrap { display: flex; flex-direction: column; gap: 18px; padding: 6px 50px 0; --role-h: 122px; }
 .role-pick {
   position: relative; display: flex; align-items: center; justify-content: center;
   height: var(--role-h); width: 100%; min-width: 0; padding: 0 12px;
@@ -1647,9 +1660,14 @@
 }
 .role-pick-admin .role-char { height: calc(var(--role-h) * 1.3165); left: calc(-2px - var(--role-h) * 0.38751); top: calc(-2px - var(--role-h) * 0.20560); }
 .role-pick-worker .role-char { height: calc(var(--role-h) * 1.2069); right: calc(-2px - var(--role-h) * 0.44806); top: calc(-2px - var(--role-h) * 0.10659); }
-.role-pick-name { position: relative; z-index: 1; font-size: 17.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; word-break: keep-all; }
-.role-pick-admin { padding-left: 26px; }
-.role-pick-worker { padding-right: 26px; }
+/* v1.4.9 — 라벨 + 한 줄 설명을 한 덩어리로 묶어 카드 정중앙에 (좌우 패딩을 같게 두어 flex 중앙이 정확히 맞는다) */
+.role-pick-txt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
+.role-pick-name { display: block; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; word-break: keep-all; text-align: center; }
+.role-pick-sub { display: block; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; word-break: keep-all; text-align: center; color: #7d8b9c; }
+.role-pick-admin { padding-left: 12px; }
+.role-pick-worker { padding-right: 12px; }
+.role-pick-admin .role-pick-sub { color: #6f8299; }
+.role-pick-worker .role-pick-sub { color: #6f8a7d; }
 .role-pick-admin .role-pick-name { color: #24406b; }
 .role-pick-worker .role-pick-name { color: #1f5d47; }
 /* 다크 테마에서도 카드는 '종이' 그대로 — 캐릭터 그림이 흰 바탕 기준이라 */
@@ -1829,7 +1847,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.4.5</div>
+    <div class="intro-ver">v1.4.9</div>
   </div>
 </div>
 
@@ -1851,7 +1869,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.4.5 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -2061,7 +2078,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      출근온 v1.4.7
+      출근온 v1.4.9
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2121,25 +2138,23 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <!-- 2. 위아래 큰 역할 선택 -->
   <div id="screenHome" style="display:none;">
     <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
-    <div class="home-pick-head">
-      <div class="home-pick-hi" data-i18n="home2.pick_hi">어떤 화면으로 들어갈까요?</div>
-      <div class="home-pick-sub" data-i18n="home2.pick_sub">역할을 고르면 바로 시작해요</div>
-    </div>
-
     <div class="role-pick-wrap">
       <button type="button" class="role-pick role-pick-admin" onclick="enterAdmin()">
         <img class="role-char" src="brand/role_boss_640.png?v=150" alt="" aria-hidden="true">
-        <span class="role-pick-name" data-i18n="home.admin_title">사업자용</span>
+        <span class="role-pick-txt">
+          <span class="role-pick-name" data-i18n="home.admin_title">사업자용</span>
+          <span class="role-pick-sub" data-i18n="home.role_admin_sub">현장 사장님 · 출근부 관리</span>
+        </span>
       </button>
 
       <button type="button" class="role-pick role-pick-worker" onclick="openRole('worker')">
         <img class="role-char" src="brand/role_worker_640.png?v=150" alt="" aria-hidden="true">
-        <span class="role-pick-name" data-i18n="home.worker_title">근무자용</span>
+        <span class="role-pick-txt">
+          <span class="role-pick-name" data-i18n="home.worker_title">근무자용</span>
+          <span class="role-pick-sub" data-i18n="home.role_worker_sub">일용 근로자 · QR 출근</span>
+        </span>
       </button>
     </div>
-
-    <!-- v1.3.10 — 홈 화면(역할 선택)에서 인트로 첫 화면으로 -->
-    <button type="button" class="btn btn-outline" id="homeIntroBtn" style="width:calc(100% - 100px);margin:16px auto 0;padding:12px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
   </div>
 
   <!-- 3. 사업자용 화면 — v1.4.7: 근로자 화면과 같은 결(요약 + 카드 + 하단 3탭) -->
@@ -2542,7 +2557,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.7 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;margin:2px 0 6px;">로그아웃</button><br><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <!-- v1.4.9 — 맨 아래 순서: 로그아웃 → 캐시 비우기 → 초기화면으로(홈에서만) → 회색 상태 한 줄 -->
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">
+    <div class="foot-logout"><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;">로그아웃</button></div>
+    <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
+    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    <div id="dbBadge" onclick="syncAll('manual')">v1.4.9 · ☁️ 공용 DB 연결 중...</div>
+  </div>
 </div>
 
 <!-- Lv.99 출근온 인증서 모달 -->
@@ -2905,6 +2926,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "home.admin_title": ["사업자용", "For business", "Dành cho doanh nghiệp", "企业用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
     "home.admin_desc": ["관리자만 클릭하세요", "Managers only — tap here", "Chỉ quản lý bấm vào đây", "仅管理员点击", "เฉพาะผู้จัดการกดที่นี่", "Hanya pengelola yang menekan", "មានតែអ្នកគ្រប់គ្រងទេដែលចុច", "Faqat menejer bosadi", "Зөвхөн менежер дарна", "प्रबन्धकले मात्र थिच्नुहोस्"],
     "home.worker_title": ["근무자용", "For workers", "Dành cho lao động", "工人用", "สำหรับพนักงาน", "Untuk pekerja", "សម្រាប់កម្មករ", "Ishchilar uchun", "Ажилчдад", "कामदारका लागि"],
+    // v1.4.9 — 역할 카드 라벨 밑 한 줄 설명. 바꿀 때는 이 두 줄만 고치면 된다.
+    "home.role_admin_sub": ["현장 사장님 · 출근부 관리", "Site owner · Attendance book", "", "", "", "", "", "", "", ""],
+    "home.role_worker_sub": ["일용 근로자 · QR 출근", "Daily worker · QR check-in", "", "", "", "", "", "", "", ""],
     "home.worker_desc": ["출퇴근 시 클릭하세요", "Tap when checking in or out", "Bấm khi chấm công vào/ra", "上下班时点击", "กดเมื่อเข้า-ออกงาน", "Tekan saat absen masuk/pulang", "ចុចពេលចុះវត្តមានចូល-ចេញ", "Kirish-chiqishda bosing", "Ирц, гаралтын үед дарна", "आउँदा-जाँदा थिच्नुहोस्"],
     "tab.daily": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.title": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
@@ -3401,8 +3425,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "wlv.removed": ["연차를 취소했어요.", "Leave removed.", "Đã hủy phép.", "已取消年假。", "ยกเลิกวันลาแล้ว", "Cuti dibatalkan.", "បោះបង់ច្បាប់ហើយ", "Taʼtil bekor qilindi.", "Чөлөө цуцаллаа.", "बिदा रद्द भयो।"],
     "worker.cam_off": ["카메라 끄기", "Turn camera off", "Tắt camera", "关闭相机", "ปิดกล้อง", "Matikan kamera", "បិទកាមេរ៉ា", "Kamerani oʻchirish", "Камерыг унтраах", "क्यामेरा बन्द"],
     // v1.4.6 → v1.4.7 — 홈 화면(역할 선택)·근무자 홈 인사·연속 출근
-    "home2.pick_hi": ["어떤 화면으로 들어갈까요?", "Which screen will you use?", "", "", "", "", "", "", "", ""],
-    "home2.pick_sub": ["역할을 고르면 바로 시작해요", "Pick a role to get started", "", "", "", "", "", "", "", ""],
     "home2.master_menu": ["👑 마스터 메뉴", "👑 Master menu", "", "", "", "", "", "", "", ""],
     "home2.hello": ["{n} 님", "{n}", "", "", "", "", "", "", "", ""],
     "home2.greet_morning": ["좋은 아침이에요", "Good morning", "", "", "", "", "", "", "", ""],
@@ -3571,8 +3593,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     updateUserBanner();
     try { paintNatForm(); } catch (e) {}
     if (_dbOk !== null) setDbHealth(_dbOk, _dbMsg);
-    const footTop = document.getElementById("appFootTop");
-    if (footTop) footTop.textContent = `${t("db.ok")} · Supabase · Seoul`;
     applyHeroTitle();
     if (isAvatarPickerOpen()) renderAvatarPicker();
     if (isHelpOpen()) renderHelp();
@@ -3614,10 +3634,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
-  function showToast(msg, type = "ok") {
+  // v1.4.9 — tone "boss": 사업자 계정에서만 쓰는 토스트(세이지 틸 · 큰 글씨 · 가운데).
+  //   tone 을 주지 않으면 지금까지와 똑같이 동작한다(근무자 화면 색은 그대로).
+  function showToast(msg, type = "ok", tone = "") {
     const t = document.getElementById("toastBox");
+    const boss = tone === "boss";
     t.textContent = msg;
-    t.style.background = type === "err" ? "#dc2626" : "#059669";
+    t.className = boss ? "toast toast-boss" : "toast";
+    t.style.background = type === "err" ? "#dc2626" : (boss ? "linear-gradient(135deg, #3E8271 0%, #2C6156 100%)" : "#059669");
     t.style.display = "block";
     setTimeout(() => { t.style.display = "none"; }, 3200);
   }
@@ -4170,10 +4194,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     _dbOk = ok; _dbMsg = msg || "";
     const el = document.getElementById("dbBadge");
     if (!el) return;
-    el.style.color = ok ? "#059669" : "#dc2626";
+    el.style.color = ok ? "#9aa6b5" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.4.5 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.4.5 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.4.9 · ${t("db.ok")} · Supabase · Seoul<span style="display:block;color:#b6c0cb;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.4.9 · ${t("db.fail")} · Supabase · Seoul<span style="display:block;color:#b6c0cb;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -4842,7 +4866,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (saved) {
         localStorage.setItem("king_user", JSON.stringify(saved));
         sessionStorage.setItem("king_intro_seen", "1");
-        showToast(`${saved.name}님, 카카오 로그인 완료!`);
+        showToast(`${saved.name}님, 카카오 로그인 완료!`, "ok", saved.role === "admin" ? "boss" : "");
         initScreen();
         await dbSaveUser(saved);
         await syncAll("kakao-login");
@@ -4959,7 +4983,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     localStorage.setItem("king_user", JSON.stringify(userObj));
     if (kakaoSession) saveKakaoProfile(kakaoSession.kakaoId, userObj);
     const tag = userObj.role === "admin" ? "사업자" : "근무자";
-    showToast(`${name}님 (${tag}) ${restored ? "기존 계정으로 로그인 · 공용 DB 동기화 중..." : "가입 및 인증 완료!"}`);
+    showToast(`${name}님 (${tag}) ${restored ? "기존 계정으로 로그인 · 공용 DB 동기화 중..." : "가입 및 인증 완료!"}`, "ok", userObj.role === "admin" ? "boss" : "");
     initScreen();
     await dbSaveUser(userObj);
     await syncAll("login");
@@ -4978,6 +5002,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     });
     try { document.body.classList.remove("wt-mode"); } catch (e) {}
     try { document.body.classList.remove("ad-mode"); } catch (e) {}
+    // v1.4.9 — 맨 아래 '초기화면으로'는 홈 화면에서만 보인다
+    const fib0 = document.getElementById("footIntroBtn");
+    if (fib0) fib0.style.display = "none";
   }
 
   // v1.3.9 — 상단 헤더는 화면 이름만 (아이콘·로고 없음). 저장 버튼은 오른쪽 공통 자리.
@@ -5023,6 +5050,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       updatePayLockBtn();
     } else {
       document.getElementById("screenHome").style.display = "block";
+      { const fib = document.getElementById("footIntroBtn"); if (fib) fib.style.display = "flex"; }
       document.getElementById("logoutBtn").style.display = "block";
       { const sb = document.getElementById("saveInfoBtn"); if (sb) sb.style.display = "block"; }
       const sLogout = document.getElementById("settingsLogout");
@@ -5038,6 +5066,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   function goHome() {
     hideAllScreens();
     document.getElementById("screenHome").style.display = "block";
+    { const fib = document.getElementById("footIntroBtn"); if (fib) fib.style.display = "flex"; }
     applyHeroTitle("title.home");
     renderHomeCharacter();
     updatePayLockBtn();
@@ -9490,8 +9519,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   importInviteFromUrl();
   applySettings();
   paintNatForm();
-  const footTop0 = document.getElementById("appFootTop");
-  if (footTop0) footTop0.textContent = `${t("db.ok")} · Supabase · Seoul`;
   applyLang();
   initScreen();
   backInstall();
