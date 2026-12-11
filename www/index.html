@@ -1247,6 +1247,265 @@
   .ops-meta { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 3px; line-height: 1.5; }
   .ops-empty { font-size: 11.5px; color: var(--muted); font-weight: 700; text-align: center; padding: 16px 6px; line-height: 1.6; word-break: keep-all; }
 
+  /* ══════════════════════════════════════════════════════════════
+     v1.4.0 — 근무자 화면 (인터페이스 새로 설계)
+     홈 · 달력 · 통계 · 설정 4탭. 카드·버튼·탭·타이포를 이 블록에서만 정의한다.
+     (관리자 화면·기존 화면 스타일은 건드리지 않는다)
+     ══════════════════════════════════════════════════════════════ */
+  #screenWorker {
+    max-width: 460px; margin: 0 auto; padding: 0 16px 92px;
+    --wt-surface: var(--card);
+    --wt-line: var(--line);
+    --wt-soft: var(--bg-soft);
+    --wt-text: var(--text);
+    --wt-muted: var(--muted);
+    --wt-accent: var(--accent);
+    --wt-accent-soft: var(--accent-soft);
+  }
+  body.wt-mode {
+    --wt-surface: var(--card); --wt-line: var(--line); --wt-soft: var(--bg-soft);
+    --wt-text: var(--text); --wt-muted: var(--muted);
+    --wt-accent: var(--accent); --wt-accent-soft: var(--accent-soft);
+  }
+  body.wt-mode .app-foot,
+  body.wt-mode #dbBadge,
+  body.wt-mode #settingsBtn { display: none !important; }
+
+  /* ── 공통 ─────────────────────────────────────────────── */
+  .wt-panel { display: block; }
+  .wt-card {
+    background: var(--wt-surface);
+    border: 1px solid var(--wt-line);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-top: 12px;
+  }
+  .wt-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .wt-card-head b { font-size: 13px; font-weight: 800; color: var(--wt-text); letter-spacing: -0.01em; }
+  .wt-card-head span { font-size: 11.5px; font-weight: 600; color: var(--wt-muted); }
+  .wt-kv { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; }
+  .wt-kv > span { font-size: 13.5px; font-weight: 600; color: var(--wt-muted); }
+  .wt-kv > b { font-size: 16px; font-weight: 800; color: var(--wt-text); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .wt-kv.total { border-top: 1px solid var(--wt-line); margin-top: 6px; padding-top: 13px; }
+  .wt-kv.total > span { font-size: 13px; font-weight: 800; color: var(--wt-text); }
+  .wt-kv.total > b { font-size: 19px; }
+  .wt-empty { font-size: 12.5px; color: var(--wt-muted); text-align: center; padding: 14px 0 4px; line-height: 1.6; }
+
+  /* ── 홈 ───────────────────────────────────────────────── */
+  .wt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 16px; }
+  .wt-date { font-size: 12.5px; font-weight: 700; color: var(--wt-muted); letter-spacing: 0.01em; }
+  .wt-clock {
+    margin-top: 6px; font-size: 42px; line-height: 1.04; font-weight: 300;
+    letter-spacing: -0.03em; color: var(--wt-text);
+    font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  }
+  .wt-avatar {
+    flex: 0 0 auto; width: 62px; padding: 0; border: 0; background: none;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-family: inherit; cursor: pointer;
+  }
+  .wt-avatar-img {
+    width: 54px; height: 54px; border-radius: 17px; object-fit: cover;
+    border: 1.5px solid var(--wt-line); background: var(--wt-soft); display: block;
+  }
+  .wt-avatar-lv { font-size: 10px; font-weight: 800; color: var(--wt-muted); letter-spacing: 0.01em; }
+
+  .wt-status { background: var(--wt-surface); border: 1px solid var(--wt-line); border-radius: 22px; padding: 18px 18px 16px; }
+  .wt-status-title { font-size: 11.5px; font-weight: 800; color: var(--wt-muted); letter-spacing: 0.04em; margin-bottom: 12px; }
+  .wt-status-line { display: flex; align-items: center; gap: 9px; }
+  .wt-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--wt-muted); flex: 0 0 auto; }
+  .wt-status.is-in .wt-dot { background: var(--wt-accent); box-shadow: 0 0 0 4px var(--wt-accent-soft); }
+  .wt-status.is-out .wt-dot { background: var(--wt-muted); }
+  .wt-status-word { font-size: 20px; font-weight: 800; color: var(--wt-text); letter-spacing: -0.02em; }
+  #screenWorker .onetap-state { margin-top: 9px; font-size: 13px; font-weight: 600; color: var(--wt-muted); line-height: 1.55; word-break: keep-all; text-align: left; }
+  #screenWorker .onetap-state.on { color: var(--wt-accent); font-weight: 700; }
+  #screenWorker .onetap-state.off { color: var(--danger); font-weight: 700; }
+  .wt-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .wt-btn {
+    height: 56px; border-radius: 999px; border: 1.5px solid transparent;
+    font-family: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; transition: opacity .12s;
+  }
+  .wt-btn.in { background: var(--wt-accent); color: var(--accent-text); }
+  .wt-btn.out { background: transparent; color: var(--wt-text); border-color: var(--wt-line); }
+  .wt-btn.in.ghost { background: transparent; color: var(--wt-text); border-color: var(--wt-line); }
+  .wt-btn.out.fill { background: var(--wt-accent); color: var(--accent-text); border-color: transparent; }
+  .wt-btn:disabled { opacity: .35; cursor: default; }
+  #screenWorker .onetap-desc { margin-top: 14px; font-size: 11.5px; color: var(--wt-muted); line-height: 1.6; word-break: keep-all; text-align: left; }
+  #screenWorker .onetap-note { margin-top: 2px; font-size: 11px; color: var(--wt-muted); opacity: .75; line-height: 1.55; word-break: keep-all; text-align: left; }
+  #screenWorker .cam-wrap { margin-top: 12px; }
+
+  /* ── 달력 ─────────────────────────────────────────────── */
+  .wt-monthbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 12px; }
+  .wt-monthbar b { font-size: 15.5px; font-weight: 800; color: var(--wt-text); letter-spacing: -0.01em; }
+  .wt-mbtn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--wt-line);
+    background: var(--wt-surface); color: var(--wt-text); font-size: 16px; line-height: 1;
+    font-family: inherit; cursor: pointer; padding: 0;
+  }
+  .wt-week, .wt-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .wt-week span { text-align: center; font-size: 11px; font-weight: 800; color: var(--wt-muted); padding: 4px 0 8px; }
+  .wt-week span.sun { color: var(--danger); opacity: .85; }
+  .wt-cell {
+    min-height: 58px; border: 0; background: none; padding: 3px 1px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    font-family: inherit; cursor: pointer; border-radius: 12px;
+  }
+  .wt-cell .n {
+    width: 27px; height: 27px; line-height: 27px; border-radius: 50%;
+    text-align: center; font-size: 13.5px; font-weight: 700; color: var(--wt-text);
+  }
+  .wt-cell.other .n { color: var(--wt-muted); opacity: .45; }
+  .wt-cell.today .n { box-shadow: inset 0 0 0 1.5px var(--wt-accent); color: var(--wt-accent); }
+  .wt-cell.sel .n { background: var(--wt-accent); color: var(--accent-text); box-shadow: none; }
+  .wt-cell .c {
+    max-width: 100%; font-size: 8.5px; line-height: 1.2; font-weight: 800;
+    color: var(--wt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .wt-cell .c.on { color: var(--wt-accent); }
+  .wt-cell .lv { font-size: 8.5px; font-weight: 800; color: var(--wt-accent); }
+  .wt-day-title { font-size: 15px; font-weight: 800; color: var(--wt-text); letter-spacing: -0.01em; padding-bottom: 4px; }
+  .wt-day-row { padding: 12px 0 2px; border-top: 1px solid var(--wt-line); margin-top: 10px; }
+  .wt-day-camp { font-size: 14px; font-weight: 800; color: var(--wt-text); }
+  .wt-day-meta { margin-top: 4px; font-size: 12.5px; color: var(--wt-muted); line-height: 1.6; font-variant-numeric: tabular-nums; }
+  .wt-chiprow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .wt-chip { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--wt-accent-soft); color: var(--wt-accent); }
+  .wt-chip.gray { background: var(--chip-bg); color: var(--wt-muted); }
+  .wt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .wt-btn-line {
+    height: 46px; border-radius: 999px; border: 1.5px solid var(--wt-line);
+    background: transparent; color: var(--wt-text); font-family: inherit;
+    font-size: 13px; font-weight: 800; cursor: pointer; letter-spacing: -0.01em;
+  }
+  .wt-monthsum { font-size: 12.5px; color: var(--wt-muted); line-height: 1.65; word-break: keep-all; }
+  .wt-monthsum b { color: var(--wt-text); font-weight: 800; }
+
+  /* ── 통계 ─────────────────────────────────────────────── */
+  .wt-seg { display: flex; padding: 4px; border-radius: 999px; background: var(--chip-bg); border: 1px solid var(--wt-line); }
+  .wt-seg-btn {
+    flex: 1; height: 40px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--wt-muted); font-family: inherit; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; letter-spacing: -0.01em;
+  }
+  .wt-seg-btn.on { background: var(--wt-surface); color: var(--wt-accent); box-shadow: 0 1px 4px var(--shadow); }
+  .wt-bar-row { display: grid; grid-template-columns: 20px 1fr 62px; align-items: center; gap: 9px; padding: 5px 0; }
+  .wt-bar-row > span { font-size: 11.5px; font-weight: 800; color: var(--wt-muted); }
+  .wt-bar-track { height: 9px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; }
+  .wt-bar-fill { height: 100%; border-radius: 999px; background: var(--wt-accent); }
+  .wt-bar-val { font-size: 11.5px; font-weight: 700; color: var(--wt-muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ── 설정 ─────────────────────────────────────────────── */
+  .wt-sec { font-size: 11.5px; font-weight: 800; color: var(--wt-accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .wt-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--wt-line); }
+  .wt-field:first-of-type { border-top: 0; padding-top: 6px; }
+  .wt-field-label { min-width: 0; flex: 1 1 auto; }
+  .wt-field-label b { display: block; font-size: 13.5px; font-weight: 700; color: var(--wt-text); letter-spacing: -0.01em; }
+  .wt-field-label small { display: block; margin-top: 3px; font-size: 11px; color: var(--wt-muted); line-height: 1.5; word-break: keep-all; }
+  .wt-field-val { flex: 0 0 auto; font-size: 15px; font-weight: 800; color: var(--wt-text); font-variant-numeric: tabular-nums; }
+  .wt-field-val.accent { color: var(--wt-accent); }
+  .wt-num, .wt-sel, .wt-time {
+    flex: 0 0 auto; padding: 9px 11px; border-radius: 11px; border: 1.5px solid var(--wt-line);
+    background: var(--wt-soft); color: var(--wt-text); font-family: inherit;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .wt-num { width: 66px; text-align: right; }
+  .wt-sel { max-width: 176px; }
+  .wt-time { text-align: center; }
+  .wt-range { flex: 1 1 auto; min-width: 0; accent-color: var(--wt-accent); }
+  .wt-field-stack { display: block; }
+  .wt-slider-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .wt-slider-row span { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--wt-text); font-variant-numeric: tabular-nums; }
+  .wt-me { display: flex; align-items: center; gap: 14px; }
+  .wt-me-img { width: 72px; height: 72px; border-radius: 20px; object-fit: cover; border: 1.5px solid var(--wt-line); background: var(--wt-soft); cursor: pointer; }
+  .wt-me-body { flex: 1 1 auto; min-width: 0; }
+  .wt-me-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--wt-text); }
+  .wt-me-bar { height: 6px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; margin-top: 8px; }
+  .wt-me-bar i { display: block; height: 100%; border-radius: 999px; background: var(--wt-accent); }
+  .wt-me-sub { margin-top: 6px; font-size: 11px; color: var(--wt-muted); line-height: 1.5; }
+  .wt-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    padding: 14px 2px; border: 0; border-top: 1px solid var(--wt-line); background: none;
+    font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--wt-text);
+    text-align: left; cursor: pointer;
+  }
+  .wt-link:first-of-type { border-top: 0; }
+  .wt-link small { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; color: var(--wt-muted); }
+  .wt-link .arw { color: var(--wt-muted); font-size: 15px; }
+
+  /* 근무자 화면에서는 공통 헤더를 평평한 제목 줄로 (색 덩어리·중복 진입 제거) */
+  body.wt-mode .hero {
+    background: transparent; box-shadow: none; border-radius: 0;
+    padding: 2px 2px 0; color: var(--wt-text); overflow: visible;
+  }
+  body.wt-mode .hero h1 { color: var(--wt-text); font-size: 17px; font-weight: 800; }
+  body.wt-mode .hero .logout-btn { background: transparent; border: 1px solid var(--wt-line); color: var(--wt-muted); }
+  body.wt-mode .hero-btns .save-btn { background: var(--wt-accent); color: var(--accent-text); border-color: transparent; box-shadow: none; }
+  body.wt-mode .hero-btns .pay-lock-btn { background: transparent; border: 1px solid var(--wt-line); color: var(--wt-muted); }
+  body.wt-mode .hero-btns .pay-lock-btn.on { background: var(--wt-accent-soft); color: var(--wt-accent); border-color: transparent; }
+  body.wt-mode #homeIntroBtn,
+  body.wt-mode #saveInfoBtn { display: none !important; }
+  body.wt-mode .app-shell { padding-bottom: 0; }
+  /* 근무자 화면의 급여 카드도 같은 카드 결로 */
+  body.wt-mode #workerPayCard { background: var(--wt-surface); border: 1px solid var(--wt-line); border-radius: 18px; padding: 16px 18px; box-shadow: none; }
+  body.wt-mode #workerPayCard .card-head { margin-bottom: 6px; }
+  body.wt-mode #workerPayCard .card-head h2 { font-size: 13px; font-weight: 800; color: var(--wt-muted); }
+
+  /* ── 하단 탭 ──────────────────────────────────────────── */
+  #wTabBar {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 460px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: var(--wt-surface); border-top: 1px solid var(--wt-line); z-index: 45;
+  }
+  .wt-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    border: 0; background: none; font-family: inherit; cursor: pointer;
+    color: var(--wt-muted); font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em;
+    padding: 3px 0 2px;
+  }
+  .wt-tab-ico { display: flex; align-items: center; justify-content: center; width: 54px; height: 28px; border-radius: 999px; }
+  .wt-tab-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .wt-tab.on { color: var(--wt-accent); }
+  .wt-tab.on .wt-tab-ico { background: var(--wt-accent-soft); }
+
+  /* 설정 탭 '내 캐릭터' 안 등급 안내는 밝은 카드 결로 (기존 다크 히어로용 색 덮기) */
+  #wtabSet .tier-guide { border-top: 1px solid var(--wt-line); }
+  #wtabSet .tier-guide summary { color: var(--wt-muted); }
+  #wtabSet .tier-guide summary:after { color: var(--wt-muted); }
+  #wtabSet .tier-chip { background: var(--wt-soft); border: 1px solid var(--wt-line); color: var(--wt-muted); }
+  #wtabSet .tier-chip b { color: var(--wt-text); }
+  #wtabSet .tier-chip .tier-thumb { background: var(--bg-soft); border-color: var(--wt-line); }
+  #wtabSet .tier-chip .tier-state { color: var(--wt-accent); }
+  #wtabSet .tier-chip.on, #wtabSet .tier-chip.applied { background: var(--wt-accent-soft); border-color: var(--wt-accent); color: var(--wt-text); }
+  #wtabSet .tier-chip.on b, #wtabSet .tier-chip.applied b, #wtabSet .tier-chip.applied .tier-state { color: var(--wt-accent); }
+  #wtabSet .tier-chip.locked .tier-state { color: var(--wt-muted); }
+  #wtabSet .tier-realm { color: var(--wt-accent); border-top: 1px dashed var(--wt-line); }
+  #wtabSet .tier-reset { border-color: var(--wt-line); color: var(--wt-muted); }
+  #wtabSet .tier-guide-note { color: var(--wt-muted); }
+  #wtabSet .skin-tag { background: var(--wt-accent-soft); color: var(--wt-accent); }
+  #wtabSet .wt-range { flex-basis: 116px; }
+
+  /* ── 기록 추가 · 연차 등록 모달 ───────────────────────── */
+  .wm-card { background: var(--card); color: var(--text); border-radius: 22px; width: 100%; max-width: 340px; padding: 20px 18px 16px; }
+  .wm-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .wm-field { margin-bottom: 12px; }
+  .wm-field > label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .wm-field input, .wm-field select {
+    width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--soft-line);
+    background: var(--input-bg); color: var(--text); font-family: inherit; font-size: 14px;
+  }
+  .wm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wm-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .wm-seg button {
+    height: 40px; border-radius: 11px; border: 1.5px solid var(--soft-line); background: var(--input-bg);
+    color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .wm-seg button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .wm-msg { min-height: 16px; font-size: 11.5px; color: var(--danger); margin: 2px 0 8px; }
+  .wm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .wm-btn { height: 46px; border-radius: 13px; border: 1.5px solid var(--soft-line); background: transparent; color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .wm-btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-text); }
+  .wm-btn.danger { color: var(--danger); border-color: var(--danger-line); }
 </style>
 <script>
   // 테마·간단 모드를 첫 그리기 전에 적용 (깜박임 방지)
@@ -1300,7 +1559,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.24 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.4.0 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1497,7 +1756,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.24
+      👑 출근왕 v1.4.0
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1816,115 +2075,250 @@
     </div>
   </div>
 
-  <!-- 4. 근무자용 화면 -->
+  <!-- 4. 근무자용 화면 (v1.4.0 — 홈 · 달력 · 통계 · 설정) -->
   <div id="screenWorker" style="display:none;">
-    <div class="nav-duo" id="workerNavDuo">
-      <button type="button" class="btn btn-outline" id="workerHomeBtn" onclick="stopCameraAndHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
-      <button type="button" class="btn btn-outline" id="workerIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    <span id="myInfoInline" style="display:none;"></span>
+
+    <!-- ── 홈 ───────────────────────────────────────────── -->
+    <div class="wt-panel" id="wtabHome">
+      <div class="wt-head">
+        <div>
+          <div class="wt-date" id="wTodayDate">-</div>
+          <div class="wt-clock" id="wClock">--:--:--</div>
+        </div>
+        <button type="button" class="wt-avatar" onclick="openAvatarPicker('w')" aria-label="내 캐릭터" data-i18n-title="avatar.title">
+          <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
+          <span class="wt-avatar-lv" id="wCharLv">Lv.1</span>
+        </button>
+      </div>
+
+      <div class="wt-status" id="oneTapCard">
+        <h2 class="wt-status-title" data-i18n="oneTap.title">오늘 근무</h2>
+        <div class="wt-status-line">
+          <span class="wt-dot" aria-hidden="true"></span>
+          <b class="wt-status-word" id="wStatusText" data-i18n="wstatus.before">출근 전</b>
+        </div>
+        <div class="onetap-state" id="oneTapState" role="status" aria-live="polite" data-i18n="oneTap.guide">현장에 도착했으면 눌러 주세요. 위치를 확인하고 바로 기록해요.</div>
+        <div class="wt-btns">
+          <button type="button" id="oneTapInBtn" class="wt-btn in" onclick="oneTouchCheck('출근')" data-i18n="oneTap.in">출근</button>
+          <button type="button" id="oneTapOutBtn" class="wt-btn out" onclick="oneTouchCheck('퇴근')" data-i18n="oneTap.out">퇴근</button>
+        </div>
+        <p class="onetap-desc" data-i18n="oneTap.desc">현장 반경 안이면 QR 없이 버튼 한 번으로 출퇴근이 기록돼요. 반경 밖이면 QR로 안내해요.</p>
+        <p class="onetap-note" data-i18n="oneTap.profile_job">직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.</p>
+        <div class="cam-wrap" id="camWrap" style="display:none;">
+          <video id="camVideo" playsinline></video>
+          <canvas id="camCanvas"></canvas>
+        </div>
+        <button type="button" class="wt-btn-line" id="camStopBtn" style="display:none;margin-top:10px;width:100%;" onclick="stopCamera()" data-i18n="worker.cam_off">카메라 끄기</button>
+      </div>
+
+      <div class="wt-card">
+        <div class="wt-card-head"><b data-i18n="wweek.title">이번 주</b><span id="wWeekRange"></span></div>
+        <div class="wt-kv"><span data-i18n="wstat.work">실근무</span><b id="wWeekWork">-</b></div>
+        <div class="wt-kv"><span data-i18n="wstat.over">초과근무</span><b id="wWeekOver">-</b></div>
+        <div class="wt-kv"><span data-i18n="wstat.days">근무일수</span><b id="wWeekDays">-</b></div>
+      </div>
+
+      <div class="wt-card">
+        <div class="wt-card-head"><b data-i18n="wleave.title">연차</b><span id="wLeaveBase"></span></div>
+        <div class="wt-kv"><span data-i18n="wleave.left">남은 연차</span><b id="wLeaveVal">-</b></div>
+      </div>
+
+      <!-- 이번 달 예상 급여 — 기본은 접힘(눌러서 비밀번호 → 금액) -->
+      <div class="card" id="workerPayCard" style="margin-top:12px;">
+        <div class="card-head"><h2 data-i18n="worker.calc">🧮 이번 달 내 급여 계산기</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.calc" onclick="openHelp(event,'worker.calc')" onkeydown="helpKey(event,'worker.calc')">?</span></div>
+        <button type="button" class="pay-open-row" id="payOpenRow" onclick="openPayCard()" aria-expanded="false" aria-controls="payCardBody">
+          <span class="pay-open-label">🔒 <span data-i18n="paycard.open">눌러서 보기</span></span>
+          <span class="pay-open-chev" aria-hidden="true">▾</span>
+        </button>
+        <div id="payCardBody" style="display:none;">
+          <div class="pay-lock-panel" id="payLockPanel">
+            <div class="pay-pad" id="payPad" style="display:none;">
+              <div class="pay-pad-label" id="payPadLabel">비밀번호 4~8자리</div>
+              <div class="pay-pad-row">
+                <input class="pay-pad-input" id="payPadInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="●●●●" oninput="onPayPadInput()" onkeydown="payPadKey(event)" aria-label="비밀번호">
+                <button type="button" class="pay-pad-ok" id="payPadOk" onclick="submitPayPad()">열기</button>
+              </div>
+              <div class="pay-pad-err" id="payPadErr"></div>
+            </div>
+          </div>
+          <div id="payCalcBody" style="display:none;">
+            <div class="calc-box">
+              <div class="calc-sub" id="calcMonthLabel" data-i18n="worker.est_total">이번 달 총 예상 급여</div>
+              <div class="calc-total" id="calcTotalPay">0원</div>
+              <div class="calc-sub" id="calcNetPay">3.3% 공제 후 예상 실수령: 0원</div>
+            </div>
+            <div id="workerSiteCalc"></div>
+          </div>
+          <button type="button" class="pay-fold-btn" id="payFoldBtn" onclick="foldPayCard()" data-i18n="paycard.fold">접기</button>
+        </div>
+      </div>
     </div>
 
-    <!-- 내 성장 캐릭터 (근무자 화면 맨 상단) -->
-    <div class="card" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="home.my_char">👑 내 출근왕 캐릭터 성장</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.tier" onclick="openHelp(event,'home.tier')" onkeydown="helpKey(event,'home.tier')">?</span></div>
-      <div class="home-hero" style="padding:14px;">
-        <div class="home-hero-top">
-          <div class="home-hero-avatar">
-            <img id="wCharImg" class="home-hero-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('w')" onkeydown="avatarKeyOpen(event,'w')" role="button" tabindex="0" title="아바타 선택" alt="내 출근왕 캐릭터" style="width:112px;height:112px;">
-            <span class="avatar-edit-badge" aria-hidden="true">🎨</span>
-          </div>
-          <div style="flex:1;min-width:0;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="home-hero-lv" id="wCharLv">Lv.1</span>
-              <span id="wCharRank" style="display:inline-flex;align-items:center;"></span>
-              <span class="skin-tag" id="wCharSkinTag" style="display:none;"></span>
-            </div>
-            <div class="home-hero-title" id="wCharTitle"></div>
-            <div class="lv-bar-bg"><div class="lv-bar-fill" id="wCharFill" style="width:0%;"></div></div>
-            <div class="home-hero-sub" id="wCharEarned">누적 0원 · 1단계</div>
-            <div class="home-hero-next" id="wCharNext">다음 레벨까지 -</div>
+    <!-- ── 달력 ─────────────────────────────────────────── -->
+    <div class="wt-panel" id="wtabCal" style="display:none;">
+      <div class="wt-monthbar">
+        <button type="button" class="wt-mbtn" onclick="shiftWorkerCal(-1)" aria-label="이전 달">‹</button>
+        <b id="wCalTitle">-</b>
+        <button type="button" class="wt-mbtn" onclick="shiftWorkerCal(1)" aria-label="다음 달">›</button>
+      </div>
+      <div class="wt-week">
+        <span data-i18n="wdow.mon">월</span><span data-i18n="wdow.tue">화</span><span data-i18n="wdow.wed">수</span>
+        <span data-i18n="wdow.thu">목</span><span data-i18n="wdow.fri">금</span><span data-i18n="wdow.sat">토</span>
+        <span class="sun" data-i18n="wdow.sun">일</span>
+      </div>
+      <div class="wt-grid" id="wCalGrid"></div>
+
+      <div class="wt-card">
+        <div class="wt-day-title" id="wDayTitle">-</div>
+        <div id="wDayDetail"></div>
+        <div class="wt-actions">
+          <button type="button" class="wt-btn-line" onclick="openWorkerRecord()" data-i18n="wcal.add">기록 추가</button>
+          <button type="button" class="wt-btn-line" onclick="openWorkerLeave()" data-i18n="wcal.leave">연차 등록</button>
+        </div>
+      </div>
+
+      <div class="wt-card"><div class="wt-monthsum" id="wMonthSum"></div></div>
+
+      <div class="wt-card" id="preRegCard" style="display:none;">
+        <div class="wt-card-head"><b data-i18n="worker.prereg">현장 출근 등록</b><span data-i18n="prereg.sub">그 날 현장에 미리 이름을 올려 둘 수 있어요</span></div>
+        <div id="preRegList"></div>
+      </div>
+      <div id="myLogList" style="display:none;"></div>
+    </div>
+
+    <!-- ── 통계 ─────────────────────────────────────────── -->
+    <div class="wt-panel" id="wtabStats" style="display:none;">
+      <div class="wt-seg" id="wStatsSeg">
+        <button type="button" class="wt-seg-btn on" data-mode="week" onclick="setWorkerStatsMode('week')" data-i18n="wstats.week">주간</button>
+        <button type="button" class="wt-seg-btn" data-mode="month" onclick="setWorkerStatsMode('month')" data-i18n="wstats.month">월간</button>
+      </div>
+      <div class="wt-monthbar" style="margin-top:14px;">
+        <button type="button" class="wt-mbtn" onclick="shiftWorkerStats(-1)" aria-label="이전 기간">‹</button>
+        <b id="wStatsRange">-</b>
+        <button type="button" class="wt-mbtn" onclick="shiftWorkerStats(1)" aria-label="다음 기간">›</button>
+      </div>
+      <div class="wt-card">
+        <div class="wt-kv"><span data-i18n="wstat.days">근무일수</span><b id="wStatsDays">-</b></div>
+        <div class="wt-kv"><span data-i18n="wstat.work">실근무</span><b id="wStatsWork">-</b></div>
+        <div class="wt-kv"><span data-i18n="wstat.over">초과근무</span><b id="wStatsOver">-</b></div>
+        <div class="wt-kv"><span data-i18n="wstats.leave_used">사용 연차</span><b id="wStatsLeave">-</b></div>
+        <div class="wt-kv total"><span data-i18n="wstats.total">합계 (연차 포함)</span><b id="wStatsTotal">-</b></div>
+      </div>
+      <div class="wt-card">
+        <div class="wt-card-head"><b data-i18n="wstats.byday">요일별 근무</b></div>
+        <div id="wStatsBars"></div>
+      </div>
+    </div>
+
+    <!-- ── 설정 ─────────────────────────────────────────── -->
+    <div class="wt-panel" id="wtabSet" style="display:none;">
+      <div class="nav-duo" id="workerNavDuo" style="margin-bottom:12px;">
+        <button type="button" class="btn btn-outline" id="workerHomeBtn" onclick="stopCameraAndHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+        <button type="button" class="btn btn-outline" id="workerIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+      </div>
+
+      <div class="wt-card">
+        <div class="wt-sec" data-i18n="wset.leave">연차</div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.leave_total">총 연차</b><small data-i18n="wset.leave_total_desc">1년 동안 사용할 수 있는 연차 일수</small></div>
+          <div class="wt-field-val"><input class="wt-num" id="wSetLeaveTotal" type="number" min="0" max="40" step="1" onchange="saveWorkerPref('leaveTotal', this.value)"> <span data-i18n="wunit.day">일</span></div>
+        </div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.leave_used">사용 연차</b><small data-i18n="wset.leave_used_desc">달력에 기록한 연차</small></div>
+          <span class="wt-field-val" id="wSetLeaveUsed">0일</span>
+        </div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.leave_left">남은 연차</b><small data-i18n="wset.leave_left_desc">총 연차 − 사용 연차</small></div>
+          <span class="wt-field-val accent" id="wSetLeaveLeft">0일</span>
+        </div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.leave_base">연차년도 기준일</b><small data-i18n="wset.leave_base_desc">연차가 새로 시작하는 날 (월-일)</small></div>
+          <input class="wt-num" id="wSetLeaveBase" type="text" inputmode="numeric" maxlength="5" placeholder="01-01" style="width:78px;text-align:center;" onchange="saveWorkerPref('leaveBase', this.value)">
+        </div>
+      </div>
+
+      <div class="wt-card">
+        <div class="wt-sec" data-i18n="wset.work">근무 기준</div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.std">1일 소정근로시간</b><small data-i18n="wset.std_desc">초과근무 판정 기준 (시간)</small></div>
+          <div class="wt-field-val"><input class="wt-num" id="wSetStdHours" type="number" min="1" max="12" step="1" onchange="saveWorkerPref('stdHours', this.value)"></div>
+        </div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.break">휴게 차감</b><small data-i18n="wset.break_desc">실근무 시간에서 빼는 휴게 시간</small></div>
+          <select class="wt-sel" id="wSetBreak" onchange="onWorkerBreakMode()">
+            <option value="legal" data-i18n="wset.break_legal">법정 (4시간마다 30분)</option>
+            <option value="none" data-i18n="wset.break_none">차감 없음</option>
+            <option value="custom" data-i18n="wset.break_custom">직접 입력</option>
+          </select>
+        </div>
+        <div class="wt-field" id="wSetBreakRow" style="display:none;">
+          <div class="wt-field-label"><b data-i18n="wset.break_min">휴게 시간</b><small data-i18n="wset.break_min_desc">하루 근무에서 빼는 분</small></div>
+          <div class="wt-field-val"><input class="wt-num" id="wSetBreakMin" type="number" min="0" max="180" step="10" onchange="saveWorkerPref('breakMin', this.value)"> <span data-i18n="wunit.min">분</span></div>
+        </div>
+        <div class="wt-field">
+          <div class="wt-field-label"><b data-i18n="wset.default_in">기본 출근 시간</b><small data-i18n="wset.default_in_desc">기록을 직접 넣을 때 처음 값</small></div>
+          <input class="wt-time" id="wSetDefaultIn" type="time" onchange="saveWorkerPref('defaultIn', this.value)">
+        </div>
+        <div class="wt-field wt-field-stack">
+          <div class="wt-field-label"><b data-i18n="wset.radius">반경</b><small data-i18n="wset.radius_desc">이 거리 안이면 원터치로 기록 (현장 반경보다 넓힐 수 없어요)</small></div>
+          <div class="wt-slider-row"><input class="wt-range" id="wSetRadius" type="range" min="50" max="300" step="10" oninput="onWorkerRadiusInput(this.value)"><span id="wSetRadiusVal">150m</span></div>
+        </div>
+      </div>
+
+      <div class="wt-card">
+        <div class="wt-card-head"><b data-i18n="wset.me">내 캐릭터</b><span data-i18n="wset.me_sub">등급은 누적 급여로 올라가요</span></div>
+        <div class="wt-me">
+          <img id="setCharImg" class="wt-me-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('w')" role="button" tabindex="0" onkeydown="avatarKeyOpen(event,'w')" alt="내 캐릭터">
+          <div class="wt-me-body">
+            <div class="wt-me-name"><span id="wCharTitle">-</span><span id="wCharRank"></span><span class="skin-tag" id="wCharSkinTag" style="display:none;"></span></div>
+            <div class="wt-me-bar"><i id="wCharFill" style="width:0%;"></i></div>
+            <div class="wt-me-sub" id="wCharEarned">누적 0원 · 1단계</div>
+            <div class="wt-me-sub" id="wCharNext">다음 레벨까지 -</div>
           </div>
         </div>
-        <details class="tier-guide">
+        <details class="tier-guide" style="margin-top:12px;">
           <summary><span class="sum-line"><span data-i18n="home.tier_guide">📖 등급 안내 · 이미지 선택</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.tier" onclick="openHelp(event,'home.tier')" onkeydown="helpKey(event,'home.tier')">?</span></span></summary>
           <div class="tier-grid" id="wTierGrid"></div>
-            <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
+          <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
         </details>
         <button id="cert99Btn" class="btn-sm" style="display:none;margin-top:10px;background:#fbbf24;color:#0f172a;width:100%;" onclick="openCert99()">🏆 Lv.99 출근왕 인증서 보기</button>
       </div>
-    </div>
 
-    <!-- v1.3.24 — 반경 안 원터치 출퇴근: 위치가 캠프 반경 안이면 QR 없이 버튼 한 번 -->
-    <div class="card" id="oneTapCard" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="oneTap.title">📍 한 번에 출퇴근</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.onetap" onclick="openHelp(event,'worker.onetap')" onkeydown="helpKey(event,'worker.onetap')">?</span></div>
-      <p class="onetap-desc" data-i18n="oneTap.desc">현장 반경 안이면 QR 없이 버튼 한 번으로 출퇴근이 기록돼요. 반경 밖이면 QR로 안내해요.</p>
-      <button type="button" class="onetap-btn onetap-in" id="oneTapInBtn" onclick="oneTouchCheck('출근')" data-i18n="oneTap.in">📍 출근</button>
-      <button type="button" class="onetap-btn onetap-out" id="oneTapOutBtn" onclick="oneTouchCheck('퇴근')" data-i18n="oneTap.out">🌙 퇴근</button>
-      <div class="onetap-state" id="oneTapState" role="status" aria-live="polite" data-i18n="oneTap.guide">현장에 도착했으면 눌러 주세요. 위치를 확인하고 바로 기록해요.</div>
-      <p class="onetap-note" data-i18n="oneTap.profile_job">직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.</p>
-    </div>
-
-    <div class="card" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="worker.scan_title">📷 QR 카메라 출퇴근</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.scan" onclick="openHelp(event,'worker.scan')" onkeydown="helpKey(event,'worker.scan')">?</span></div>
-      <p style="font-size:13px;color:#64748b;margin-bottom:12px;">
-        카메라를 켜서 현장의 <strong>일일 QR</strong>을 비추면<br>
-        내 정보(<strong id="myInfoInline">-</strong>) + 📍현장 위치 확인 후 자동 처리됩니다.
-      </p>
-
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn btn-green" onclick="startCamera('출근')" data-i18n="worker.scan_in">📷 카메라 켜고 [출근] 찍기</button>
-        <button class="btn btn-amber" onclick="startCamera('퇴근')" data-i18n="worker.scan_out">📷 카메라 켜고 [퇴근] 찍기</button>
+      <div class="wt-card">
+        <button type="button" class="wt-link" onclick="openSettings()">
+          <span><span data-i18n="wset.app">앱 설정</span><small data-i18n="wset.app_desc">언어 · 테마 · 이력·주 업무 · 비밀번호</small></span>
+          <span class="arw">›</span>
+        </button>
+        <button type="button" class="wt-link" onclick="syncAll('manual')">
+          <span><span data-i18n="wset.sync">공용 DB에서 새로 불러오기</span><small data-i18n="wset.sync_desc">다른 기기에서 기록한 출퇴근을 가져와요</small></span>
+          <span class="arw">›</span>
+        </button>
       </div>
-
-      <div class="cam-wrap" id="camWrap" style="display:none;">
-        <video id="camVideo" playsinline></video>
-        <canvas id="camCanvas"></canvas>
-      </div>
-      <button class="btn btn-outline" id="camStopBtn" style="display:none;margin-top:8px;" onclick="stopCamera()">카메라 끄기</button>
     </div>
 
-    <div class="card" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="worker.prereg">📅 현장 출근 등록</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.prereg" onclick="openHelp(event,'worker.prereg')" onkeydown="helpKey(event,'worker.prereg')">?</span></div>
-      <div id="preRegList"></div>
-    </div>
-
-    <div class="card" id="workerPayCard" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="worker.calc">🧮 이번 달 내 급여 계산기</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.calc" onclick="openHelp(event,'worker.calc')" onkeydown="helpKey(event,'worker.calc')">?</span></div>
-      <!-- v1.3.23 — 기본은 접힘: 금액·합계·건수를 두지 않고 '눌러서 보기' 한 줄만.
-           누르면 같은 자리에서 비밀번호(v1.3.20 잠금) → 맞으면 금액 · '접기'로 다시 가림 -->
-      <button type="button" class="pay-open-row" id="payOpenRow" onclick="openPayCard()" aria-expanded="false" aria-controls="payCardBody">
-        <span class="pay-open-label">🔒 <span data-i18n="paycard.open">눌러서 보기</span></span>
-        <span class="pay-open-chev" aria-hidden="true">▾</span>
+    <!-- 하단 탭 -->
+    <div id="wTabBar" role="tablist">
+      <button type="button" class="wt-tab on" data-tab="home" role="tab" onclick="switchWorkerTab('home')">
+        <span class="wt-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.6 9.6V20.5h12.8V9.6"/></svg></span>
+        <span data-i18n="wtab.home">홈</span>
       </button>
-      <div id="payCardBody" style="display:none;">
-        <div class="pay-lock-panel" id="payLockPanel">
-          <div class="pay-pad" id="payPad" style="display:none;">
-            <div class="pay-pad-label" id="payPadLabel">비밀번호 4~8자리</div>
-            <div class="pay-pad-row">
-              <input class="pay-pad-input" id="payPadInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="●●●●" oninput="onPayPadInput()" onkeydown="payPadKey(event)" aria-label="비밀번호">
-              <button type="button" class="pay-pad-ok" id="payPadOk" onclick="submitPayPad()">열기</button>
-            </div>
-            <div class="pay-pad-err" id="payPadErr"></div>
-          </div>
-        </div>
-        <div id="payCalcBody" style="display:none;">
-          <div class="calc-box">
-            <div class="calc-sub" id="calcMonthLabel" data-i18n="worker.est_total">이번 달 총 예상 급여</div>
-            <div class="calc-total" id="calcTotalPay">0원</div>
-            <div class="calc-sub" id="calcNetPay">3.3% 공제 후 예상 실수령: 0원</div>
-          </div>
-          <div id="workerSiteCalc"></div>
-        </div>
-        <button type="button" class="pay-fold-btn" id="payFoldBtn" onclick="foldPayCard()" data-i18n="paycard.fold">접기</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h2 data-i18n="worker.logs">📋 내 출퇴근 기록</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.logs" onclick="openHelp(event,'worker.logs')" onkeydown="helpKey(event,'worker.logs')">?</span></div>
-      <div id="myLogList"></div>
+      <button type="button" class="wt-tab" data-tab="cal" role="tab" onclick="switchWorkerTab('cal')">
+        <span class="wt-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span data-i18n="wtab.cal">달력</span>
+      </button>
+      <button type="button" class="wt-tab" data-tab="stats" role="tab" onclick="switchWorkerTab('stats')">
+        <span class="wt-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4.5M19 20v-6"/></svg></span>
+        <span data-i18n="wtab.stats">통계</span>
+      </button>
+      <button type="button" class="wt-tab" data-tab="set" role="tab" onclick="switchWorkerTab('set')">
+        <span class="wt-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.3M12 18.5v2.3M4.9 7.7l2 1.2M17.1 15.1l2 1.2M4.9 16.3l2-1.2M17.1 8.9l2-1.2"/></svg></span>
+        <span data-i18n="wtab.set">설정</span>
+      </button>
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.24 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.4.0 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -1997,6 +2391,60 @@
     </div>
     <div class="help-body" id="helpBody"></div>
     <button type="button" class="help-ok" id="helpOkBtn" onclick="closeHelp()" data-i18n="help.ok">확인</button>
+  </div>
+</div>
+
+<!-- v1.4.0 — 근무 기록 직접 추가 -->
+<div class="modal-bg" id="wRecordModal" onclick="wRecBackdrop(event)">
+  <div class="wm-card" role="dialog" aria-modal="true" aria-labelledby="wRecTitle">
+    <h2 class="wm-title" id="wRecTitle" data-i18n="wrec.title">기록 추가</h2>
+    <div class="wm-field">
+      <label for="wRecDate" data-i18n="wrec.date">날짜</label>
+      <input type="date" id="wRecDate">
+    </div>
+    <div class="wm-field">
+      <label for="wRecCamp" data-i18n="wrec.camp">사업장</label>
+      <input type="text" id="wRecCamp" list="wRecCampList" maxlength="30" placeholder="셰프스푸드">
+      <datalist id="wRecCampList"></datalist>
+    </div>
+    <div class="wm-row">
+      <div class="wm-field">
+        <label for="wRecIn" data-i18n="wrec.in">출근 시각</label>
+        <input type="time" id="wRecIn">
+      </div>
+      <div class="wm-field">
+        <label for="wRecOut" data-i18n="wrec.out">퇴근 시각</label>
+        <input type="time" id="wRecOut">
+      </div>
+    </div>
+    <div class="wm-msg" id="wRecMsg"></div>
+    <div class="wm-actions">
+      <button type="button" class="wm-btn" onclick="closeWorkerRecord()" data-i18n="btn.cancel">취소</button>
+      <button type="button" class="wm-btn primary" onclick="saveWorkerRecord()" data-i18n="wrec.save">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.4.0 — 연차 등록 -->
+<div class="modal-bg" id="wLeaveModal" onclick="wLvBackdrop(event)">
+  <div class="wm-card" role="dialog" aria-modal="true" aria-labelledby="wLvTitle">
+    <h2 class="wm-title" id="wLvTitle" data-i18n="wlv.title">연차 등록</h2>
+    <div class="wm-field">
+      <label for="wLvDate" data-i18n="wlv.date">날짜</label>
+      <input type="date" id="wLvDate">
+    </div>
+    <div class="wm-field">
+      <div class="wm-seg" id="wLvSeg">
+        <button type="button" data-kind="full" class="on" onclick="pickLeaveKind('full')" data-i18n="wlv.full">종일</button>
+        <button type="button" data-kind="am" onclick="pickLeaveKind('am')" data-i18n="wlv.am">오전 반차</button>
+        <button type="button" data-kind="pm" onclick="pickLeaveKind('pm')" data-i18n="wlv.pm">오후 반차</button>
+      </div>
+    </div>
+    <div class="wm-actions">
+      <button type="button" class="wm-btn" onclick="closeWorkerLeave()" data-i18n="btn.cancel">취소</button>
+      <button type="button" class="wm-btn primary" onclick="saveWorkerLeave()" data-i18n="wlv.save">연차로 등록</button>
+    </div>
+    <button type="button" class="wm-btn danger" id="wLvRemove" style="display:none;width:100%;margin-top:8px;" onclick="removeWorkerLeave()" data-i18n="wlv.remove">연차 취소</button>
   </div>
 </div>
 
@@ -2604,6 +3052,124 @@
     // ══ v1.3.22 — 안드로이드 뒤로가기 안내 ══
     "back.twice": ["한 번 더 누르면 종료됩니다", "Press back again to exit", "Nhấn quay lại lần nữa để thoát", "再按一次返回即可退出", "กดย้อนกลับอีกครั้งเพื่อออก", "Tekan kembali lagi untuk keluar", "ចុចត្រឡប់ម្តងទៀត ដើម្បីចាកចេញ", "Chiqish uchun yana bir marta bosing", "Гарахын тулд дахин нэг дарна уу", "बाहिरिन फेरि एकपटक थिच्नुहोस्"],
   };
+
+  // ══ v1.4.0 — 근무자 화면(홈·달력·통계·설정) 문구 10개 언어 ══
+  Object.assign(I18N_ROWS, {
+    "wunit.day": ["일", "day", "ngày", "天", "วัน", "hari", "ថ្ងៃ", "kun", "өдөр", "दिन"],
+    "wunit.min": ["분", "min", "phút", "分钟", "นาที", "menit", "នាទី", "daqiqa", "мин", "मिनेट"],
+    "wunit.hm": ["{h}시간 {m}분", "{h}h {m}m", "{h} giờ {m} phút", "{h}小时{m}分钟", "{h} ชม. {m} น.", "{h} jam {m} mnt", "{h}ម៉ោង {m}នាទី", "{h} soat {m} daq.", "{h} цаг {m} мин", "{h} घण्टा {m} मिनेट"],
+    "wunit.h": ["{h}시간", "{h}h", "{h} giờ", "{h}小时", "{h} ชม.", "{h} jam", "{h}ម៉ោង", "{h} soat", "{h} цаг", "{h} घण्टा"],
+    "wunit.m": ["{m}분", "{m}m", "{m} phút", "{m}分钟", "{m} น.", "{m} mnt", "{m}នាទី", "{m} daq.", "{m} мин", "{m} मिनेट"],
+    "wunit.n_day": ["{n}일", "{n} days", "{n} ngày", "{n}天", "{n} วัน", "{n} hari", "{n} ថ្ងៃ", "{n} kun", "{n} өдөр", "{n} दिन"],
+
+    "oneTap.in": ["출근", "Clock in", "Vào làm", "上班", "เข้างาน", "Masuk", "ចូលធ្វើការ", "Ishga kirish", "Ажилд орох", "काममा आउनु"],
+    "oneTap.out": ["퇴근", "Clock out", "Tan ca", "下班", "เลิกงาน", "Pulang", "ចេញពីការងារ", "Ishdan chiqish", "Ажлаас гарах", "कामबाट जानु"],
+    "oneTap.title": ["오늘 근무", "Today", "Hôm nay", "今日工作", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
+    "wstatus.before": ["출근 전", "Not checked in", "Chưa vào làm", "未上班", "ยังไม่เข้างาน", "Belum masuk", "មិនទាន់ចូល", "Hali kirmagan", "Ирээгүй", "अझै आएको छैन"],
+    "wstatus.in": ["근무 중", "Working", "Đang làm việc", "工作中", "กำลังทำงาน", "Sedang bekerja", "កំពុងធ្វើការ", "Ishda", "Ажиллаж байна", "काम गर्दै"],
+    "wstatus.out": ["퇴근 완료", "Checked out", "Đã tan ca", "已下班", "เลิกงานแล้ว", "Sudah pulang", "ចេញហើយ", "Ish tugagan", "Ажил дууссан", "काम सकियो"],
+    "wstatus.in_line": ["{t} 출근 · {d} 근무 중", "In at {t} · {d} so far", "Vào {t} · đã làm {d}", "{t} 上班 · 已工作 {d}", "เข้า {t} · ทำแล้ว {d}", "Masuk {t} · sudah {d}", "ចូល {t} · ធ្វើបាន {d}", "{t} kirdi · {d} ishladi", "{t} ирсэн · {d} ажилласан", "{t} आएको · {d} काम"],
+    "wstatus.out_line": ["{a} ~ {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} ~ {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}"],
+
+    "wweek.title": ["이번 주", "This week", "Tuần này", "本周", "สัปดาห์นี้", "Minggu ini", "សប្តាហ៍នេះ", "Bu hafta", "Энэ долоо хоног", "यो हप्ता"],
+    "wstat.work": ["실근무", "Hours worked", "Giờ làm thực tế", "实际工作", "ชั่วโมงทำงาน", "Jam kerja", "ម៉ោងធ្វើការ", "Ishlangan vaqt", "Ажилласан цаг", "काम गरेको समय"],
+    "wstat.over": ["초과근무", "Overtime", "Tăng ca", "加班", "ล่วงเวลา", "Lembur", "ម៉ោងបន្ថែម", "Qoʻshimcha vaqt", "Илүү цаг", "अतिरिक्त समय"],
+    "wstat.days": ["근무일수", "Days worked", "Số ngày làm", "出勤天数", "จำนวนวัน", "Jumlah hari", "ចំនួនថ្ងៃ", "Ish kunlari", "Ажлын өдөр", "काम गरेका दिन"],
+
+    "wleave.title": ["연차", "Leave", "Phép năm", "年假", "วันลา", "Cuti", "ច្បាប់ឈប់សម្រាក", "Taʼtil", "Чөлөө", "बिदा"],
+    "wleave.left": ["남은 연차", "Leave left", "Phép còn lại", "剩余年假", "วันลาคงเหลือ", "Sisa cuti", "ច្បាប់នៅសល់", "Qolgan taʼtil", "Үлдсэн чөлөө", "बाँकी बिदा"],
+    "wleave.left_val": ["{a}일 / {b}일", "{a} / {b} days", "{a} / {b} ngày", "{a} / {b}天", "{a} / {b} วัน", "{a} / {b} hari", "{a} / {b} ថ្ងៃ", "{a} / {b} kun", "{a} / {b} өдөр", "{a} / {b} दिन"],
+    "wleave.base_line": ["기준 {d}", "from {d}", "từ {d}", "起 {d}", "เริ่ม {d}", "mulai {d}", "ចាប់ពី {d}", "{d} dan", "{d}-с", "{d} देखि"],
+
+    "wtab.home": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр", "गृह"],
+    "wtab.cal": ["달력", "Calendar", "Lịch", "日历", "ปฏิทิน", "Kalender", "ប្រតិទិន", "Kalendar", "Календарь", "पात्रो"],
+    "wtab.stats": ["통계", "Stats", "Thống kê", "统计", "สถิติ", "Statistik", "ស្ថិតិ", "Statistika", "Статистик", "तथ्याङ्क"],
+    "wtab.set": ["설정", "Settings", "Cài đặt", "设置", "ตั้งค่า", "Pengaturan", "ការកំណត់", "Sozlamalar", "Тохиргоо", "सेटिङ"],
+    "title.w_cal": ["달력", "Calendar", "Lịch", "日历", "ปฏิทิน", "Kalender", "ប្រតិទិន", "Kalendar", "Календарь", "पात्रो"],
+    "title.w_stats": ["통계", "Stats", "Thống kê", "统计", "สถิติ", "Statistik", "ស្ថិតិ", "Statistika", "Статистик", "तथ्याङ्क"],
+    "title.w_set": ["설정", "Settings", "Cài đặt", "设置", "ตั้งค่า", "Pengaturan", "ការកំណត់", "Sozlamalar", "Тохиргоо", "सेटिङ"],
+
+    "wdow.mon": ["월", "Mon", "T2", "周一", "จ.", "Sen", "ចន្ទ", "Dush", "Дав", "सोम"],
+    "wdow.tue": ["화", "Tue", "T3", "周二", "อ.", "Sel", "អង្គារ", "Sesh", "Мяг", "मंगल"],
+    "wdow.wed": ["수", "Wed", "T4", "周三", "พ.", "Rab", "ពុធ", "Chor", "Лха", "बुध"],
+    "wdow.thu": ["목", "Thu", "T5", "周四", "พฤ.", "Kam", "ព្រហស្បតិ៍", "Pay", "Пүр", "बिही"],
+    "wdow.fri": ["금", "Fri", "T6", "周五", "ศ.", "Jum", "សុក្រ", "Jum", "Баа", "शुक्र"],
+    "wdow.sat": ["토", "Sat", "T7", "周六", "ส.", "Sab", "សៅរ៍", "Shan", "Бям", "शनि"],
+    "wdow.sun": ["일", "Sun", "CN", "周日", "อา.", "Min", "អាទិត្យ", "Yak", "Ням", "आइत"],
+    "wdate.full": ["{y}년 {m}월 {d}일 {w}요일", "{w}, {m}/{d}/{y}", "{w}, {d}/{m}/{y}", "{y}年{m}月{d}日 ({w})", "{w} {d}/{m}/{y}", "{w}, {d}/{m}/{y}", "{w} {d}/{m}/{y}", "{w}, {d}.{m}.{y}", "{y}.{m}.{d} ({w})", "{w}, {y}/{m}/{d}"],
+    "wdate.month": ["{y}년 {m}월", "{m}/{y}", "Tháng {m}/{y}", "{y}年{m}月", "{m}/{y}", "{m}/{y}", "{m}/{y}", "{m}.{y}", "{y}.{m}", "{y}/{m}"],
+
+    "wcal.add": ["기록 추가", "Add record", "Thêm bản ghi", "添加记录", "เพิ่มบันทึก", "Tambah catatan", "បន្ថែមកំណត់ត្រា", "Yozuv qoʻshish", "Бүртгэл нэмэх", "रेकर्ड थप्नुहोस्"],
+    "wcal.leave": ["연차 등록", "Add leave", "Đăng ký phép", "登记年假", "ลงวันลา", "Daftar cuti", "ចុះច្បាប់ឈប់", "Taʼtil kiritish", "Чөлөө бүртгэх", "बिदा दर्ता"],
+    "wcal.none": ["기록 없음", "No record", "Không có bản ghi", "无记录", "ไม่มีบันทึก", "Tidak ada catatan", "គ្មានកំណត់ត្រា", "Yozuv yoʻq", "Бүртгэл байхгүй", "रेकर्ड छैन"],
+    "wcal.leave_mark": ["연차", "Leave", "Phép", "年假", "ลา", "Cuti", "ឈប់សម្រាក", "Taʼtil", "Чөлөө", "बिदा"],
+    "wcal.unspecified": ["미지정", "Unspecified", "Chưa rõ", "未指定", "ไม่ระบุ", "Tidak ditentukan", "មិនបានកំណត់", "Belgilanmagan", "Тодорхойгүй", "निर्दिष्ट नभएको"],
+    "wcal.no_in": ["출근 기록 없음", "No check-in", "Không có giờ vào", "无上班记录", "ไม่มีเวลาเข้า", "Tanpa jam masuk", "គ្មានម៉ោងចូល", "Kirish vaqti yoʻq", "Ирсэн цаг байхгүй", "आएको समय छैन"],
+    "wcal.over_chip": ["초과 {d}", "OT {d}", "Tăng ca {d}", "加班 {d}", "ล่วงเวลา {d}", "Lembur {d}", "បន្ថែម {d}", "Qoʻshimcha {d}", "Илүү {d}", "अतिरिक्त {d}"],
+    "wcal.manual_chip": ["직접 기록", "Added by me", "Tự ghi", "手动记录", "บันทึกเอง", "Ditambah sendiri", "កត់ដោយខ្លួនឯង", "Oʻzim kiritdim", "Өөрөө бүртгэсэн", "आफैं थपेको"],
+    "wcal.month_days": ["이번 달 {n}일 근무", "{n} days this month", "{n} ngày tháng này", "本月出勤 {n}天", "เดือนนี้ {n} วัน", "{n} hari bulan ini", "ខែនេះ {n} ថ្ងៃ", "Bu oy {n} kun", "Энэ сард {n} өдөр", "यो महिना {n} दिन"],
+    "prereg.sub": ["그 날 현장에 미리 이름을 올려 둘 수 있어요", "You can register for that day in advance", "Bạn có thể đăng ký trước cho ngày đó", "可以提前登记那天的现场", "ลงชื่อล่วงหน้าสำหรับวันนั้นได้", "Bisa mendaftar lebih awal untuk hari itu", "អាចចុះឈ្មោះជាមុនសម្រាប់ថ្ងៃនោះ", "Oʻsha kunga oldindan yozilish mumkin", "Тэр өдөрт урьдчилан бүртгүүлж болно", "त्यो दिनका लागि अग्रिम दर्ता गर्न सकिन्छ"],
+
+    "wstats.week": ["주간", "Week", "Tuần", "周", "สัปดาห์", "Minggu", "សប្តាហ៍", "Hafta", "Долоо хоног", "हप्ता"],
+    "wstats.month": ["월간", "Month", "Tháng", "月", "เดือน", "Bulan", "ខែ", "Oy", "Сар", "महिना"],
+    "wstats.leave_used": ["사용 연차", "Leave used", "Phép đã dùng", "已用年假", "วันลาที่ใช้แล้ว", "Cuti terpakai", "ច្បាប់បានប្រើ", "Ishlatilgan taʼtil", "Ашигласан чөлөө", "प्रयोग भएको बिदा"],
+    "wstats.total": ["합계 (연차 포함)", "Total (incl. leave)", "Tổng (gồm phép)", "合计（含年假）", "รวม (รวมวันลา)", "Total (termasuk cuti)", "សរុប (រួមច្បាប់)", "Jami (taʼtil bilan)", "Нийт (чөлөөтэй)", "जम्मा (बिदासहित)"],
+    "wstats.byday": ["요일별 근무", "By weekday", "Theo thứ", "按星期", "ตามวัน", "Per hari", "តាមថ្ងៃ", "Kun boʻyicha", "Өдрөөр", "दिन अनुसार"],
+
+    "wset.leave": ["연차", "Leave", "Phép năm", "年假", "วันลา", "Cuti", "ច្បាប់ឈប់សម្រាក", "Taʼtil", "Чөлөө", "बिदा"],
+    "wset.leave_total": ["총 연차", "Total leave", "Tổng phép", "总年假", "วันลารวม", "Total cuti", "ច្បាប់សរុប", "Jami taʼtil", "Нийт чөлөө", "कुल बिदा"],
+    "wset.leave_total_desc": ["1년 동안 사용할 수 있는 연차 일수", "Days you can use in a year", "Số ngày phép dùng trong năm", "一年可用的年假天数", "จำนวนวันลาที่ใช้ได้ในหนึ่งปี", "Hari cuti yang bisa dipakai setahun", "ចំនួនថ្ងៃឈប់ក្នុងមួយឆ្នាំ", "Bir yilda ishlatiladigan taʼtil kunlari", "Жилд ашиглах чөлөөний өдөр", "वर्षभरि प्रयोग गर्न सकिने बिदा दिन"],
+    "wset.leave_used": ["사용 연차", "Leave used", "Phép đã dùng", "已用年假", "วันลาที่ใช้แล้ว", "Cuti terpakai", "ច្បាប់បានប្រើ", "Ishlatilgan taʼtil", "Ашигласан чөлөө", "प्रयोग भएको बिदा"],
+    "wset.leave_used_desc": ["달력에 기록한 연차", "Leave you marked on the calendar", "Phép bạn đã ghi trên lịch", "在日历上登记的年假", "วันลาที่ลงในปฏิทิน", "Cuti yang ditandai di kalender", "ច្បាប់ដែលបានកត់ក្នុងប្រតិទិន", "Kalendarga belgilangan taʼtil", "Календарт тэмдэглэсэн чөлөө", "पात्रोमा दर्ता गरेको बिदा"],
+    "wset.leave_left": ["남은 연차", "Leave left", "Phép còn lại", "剩余年假", "วันลาคงเหลือ", "Sisa cuti", "ច្បាប់នៅសល់", "Qolgan taʼtil", "Үлдсэн чөлөө", "बाँकी बिदा"],
+    "wset.leave_left_desc": ["총 연차 − 사용 연차", "Total − used", "Tổng − đã dùng", "总年假 − 已用", "รวม − ใช้แล้ว", "Total − terpakai", "សរុប − ប្រើ", "Jami − ishlatilgan", "Нийт − ашигласан", "कुल − प्रयोग"],
+    "wset.leave_base": ["연차년도 기준일", "Leave year start", "Ngày bắt đầu năm phép", "年假年度起算日", "วันเริ่มปีการลา", "Awal tahun cuti", "ថ្ងៃចាប់ផ្តើមឆ្នាំច្បាប់", "Taʼtil yili boshlanishi", "Чөлөөний жил эхлэх өдөр", "बिदा वर्ष सुरु मिति"],
+    "wset.leave_base_desc": ["연차가 새로 시작하는 날 (월-일)", "Day your leave resets (MM-DD)", "Ngày phép bắt đầu lại (MM-DD)", "年假重新开始的日子 (月-日)", "วันที่วันลาเริ่มใหม่ (MM-DD)", "Hari cuti mulai lagi (MM-DD)", "ថ្ងៃច្បាប់ចាប់ផ្តើមឡើងវិញ (MM-DD)", "Taʼtil qayta boshlanadigan kun (MM-DD)", "Чөлөө дахин эхлэх өдөр (MM-DD)", "बिदा पुनः सुरु हुने दिन (MM-DD)"],
+    "wset.base_bad": ["월-일 형식으로 적어 주세요. (예: 01-01)", "Use MM-DD. (e.g. 01-01)", "Dùng MM-DD. (vd: 01-01)", "请按月-日填写。(例: 01-01)", "ใช้ MM-DD (เช่น 01-01)", "Pakai MM-DD. (mis. 01-01)", "ប្រើ MM-DD (ឧ. 01-01)", "MM-DD shaklida yozing. (mas. 01-01)", "MM-DD хэлбэрээр бичнэ үү. (жишээ 01-01)", "MM-DD ढाँचामा लेख्नुहोस्। (जस्तै 01-01)"],
+    "wset.work": ["근무 기준", "Work rules", "Tiêu chuẩn làm việc", "工作基准", "เกณฑ์การทำงาน", "Standar kerja", "លក្ខខណ្ឌការងារ", "Ish shartlari", "Ажлын нөхцөл", "कार्य मापदण्ड"],
+    "wset.std": ["1일 소정근로시간", "Standard hours per day", "Giờ làm chuẩn mỗi ngày", "每日标准工时", "ชั่วโมงทำงานมาตรฐานต่อวัน", "Jam kerja standar per hari", "ម៉ោងការងារស្តង់ដារក្នុងមួយថ្ងៃ", "Kunlik meʼyor ish soati", "Өдрийн стандарт ажлын цаг", "दैनिक मानक काम घण्टा"],
+    "wset.std_desc": ["초과근무 판정 기준 (시간)", "Hours before overtime counts", "Ngưỡng tính tăng ca (giờ)", "加班判定基准 (小时)", "เกณฑ์คิดล่วงเวลา (ชั่วโมง)", "Batas lembur (jam)", "មូលដ្ឋានគិតម៉ោងបន្ថែម (ម៉ោង)", "Qoʻshimcha vaqt chegarasi (soat)", "Илүү цаг тооцох хязгаар (цаг)", "अतिरिक्त समयको आधार (घण्टा)"],
+    "wset.break": ["휴게 차감", "Break deduction", "Trừ giờ nghỉ", "休息扣除", "หักเวลาพัก", "Potongan istirahat", "កាត់ពេលសម្រាក", "Tanaffus chegirmasi", "Завсарлага хасах", "विश्राम कटौती"],
+    "wset.break_desc": ["실근무 시간에서 빼는 휴게 시간", "Rest time taken out of worked hours", "Giờ nghỉ trừ khỏi giờ làm", "从实际工时中扣除休息", "เวลาพักที่หักจากชั่วโมงทำงาน", "Waktu istirahat dipotong dari jam kerja", "ពេលសម្រាកដកចេញពីម៉ោងធ្វើការ", "Ishlangan vaqtdan tanaffus ayriladi", "Ажилласан цагаас завсарлага хасна", "काम गरेको समयबाट विश्राम घटाइन्छ"],
+    "wset.break_legal": ["법정 (4시간마다 30분)", "Legal (30 min per 4 h)", "Theo luật (30 phút/4 giờ)", "法定（每4小时30分钟）", "ตามกฎหมาย (30 นาที/4 ชม.)", "Sesuai aturan (30 mnt/4 jam)", "តាមច្បាប់ (៣០នាទី/៤ម៉ោង)", "Qonun boʻyicha (4 soatga 30 daq.)", "Хуулиар (4 цагт 30 мин)", "कानुनअनुसार (४ घण्टामा ३० मिनेट)"],
+    "wset.break_none": ["차감 없음", "No deduction", "Không trừ", "不扣除", "ไม่หัก", "Tanpa potongan", "មិនកាត់", "Chegirma yoʻq", "Хасахгүй", "कटौती छैन"],
+    "wset.break_custom": ["직접 입력", "Custom", "Tự nhập", "直接输入", "กำหนดเอง", "Isi sendiri", "បញ្ចូលដោយខ្លួនឯង", "Oʻzim kiritaman", "Өөрөө оруулах", "आफैं हाल्नुहोस्"],
+    "wset.break_min": ["휴게 시간", "Break time", "Giờ nghỉ", "休息时间", "เวลาพัก", "Waktu istirahat", "ពេលសម្រាក", "Tanaffus vaqti", "Завсарлага", "विश्राम समय"],
+    "wset.break_min_desc": ["하루 근무에서 빼는 분", "Minutes taken out per day", "Số phút trừ mỗi ngày", "每天扣除分钟", "นาทีที่หักต่อวัน", "Menit dipotong per hari", "នាទីដកក្នុងមួយថ្ងៃ", "Kuniga ayriladigan daqiqa", "Өдөрт хасах минут", "दिनमा घटाइने मिनेट"],
+    "wset.default_in": ["기본 출근 시간", "Default start time", "Giờ vào mặc định", "默认上班时间", "เวลาเข้าเริ่มต้น", "Jam masuk bawaan", "ម៉ោងចូលលំនាំដើម", "Standart kirish vaqti", "Анхны ирэх цаг", "पूर्वनिर्धारित आउने समय"],
+    "wset.default_in_desc": ["기록을 직접 넣을 때 처음 값", "Starting value when adding a record", "Giá trị đầu khi thêm bản ghi", "手动添加记录时的初始值", "ค่าเริ่มต้นเมื่อเพิ่มบันทึก", "Nilai awal saat menambah catatan", "តម្លៃដំបូងពេលបន្ថែមកំណត់ត្រា", "Yozuv qoʻshganda boshlangʻich qiymat", "Бүртгэл нэмэхэд гарах анхны утга", "रेकर्ड थप्दा सुरुको मान"],
+    "wset.radius": ["반경", "Radius", "Bán kính", "半径", "รัศมี", "Radius", "កាំ", "Radius", "Радиус", "त्रिज्या"],
+    "wset.radius_desc": ["이 거리 안이면 원터치로 기록 (현장 반경보다 넓힐 수 없어요)", "Within this distance one tap records (cannot exceed the site radius)", "Trong khoảng này nhấn một lần để ghi (không vượt quá bán kính công trường)", "在此距离内一键记录（不能大于现场半径）", "ภายในระยะนี้แตะครั้งเดียวบันทึก (เกินรัศมีหน้างานไม่ได้)", "Dalam jarak ini sekali tekan tercatat (tidak bisa melebihi radius lokasi)", "ក្នុងចម្ងាយនេះចុចម្តង (មិនអាចលើសកាំទីតាំង)", "Shu masofada bir bosishda yoziladi (joy radiusidan oshirib boʻlmaydi)", "Энэ зайд нэг товшилтоор бүртгэнэ (газрын радиусаас хэтэрч болохгүй)", "यो दूरीभित्र एक थिचाइमा रेकर्ड (स्थलको त्रिज्याभन्दा बढी हुँदैन)"],
+    "wset.me": ["내 캐릭터", "My character", "Nhân vật của tôi", "我的角色", "ตัวละครของฉัน", "Karakter saya", "តួអង្គរបស់ខ្ញុំ", "Mening qahramonim", "Миний баатар", "मेरो पात्र"],
+    "wset.me_sub": ["등급은 누적 급여로 올라가요", "Tiers rise with total pay", "Cấp tăng theo tổng lương", "等级随累计工资上升", "ระดับเพิ่มตามค่าแรงสะสม", "Tingkat naik sesuai total upah", "ថ្នាក់កើនតាមប្រាក់ឈ្នួលសរុប", "Daraja jami haq bilan oshadi", "Шат нийт хөлсөөр өснө", "स्तर कुल ज्यालासँग बढ्छ"],
+    "wset.app": ["앱 설정", "App settings", "Cài đặt ứng dụng", "应用设置", "ตั้งค่าแอป", "Pengaturan aplikasi", "ការកំណត់កម្មវិធី", "Ilova sozlamalari", "Апп тохиргоо", "एप सेटिङ"],
+    "wset.app_desc": ["언어 · 테마 · 이력·주 업무 · 비밀번호", "Language · theme · history · passwords", "Ngôn ngữ · giao diện · kinh nghiệm · mật khẩu", "语言 · 主题 · 经历 · 密码", "ภาษา · ธีม · ประวัติ · รหัส", "Bahasa · tema · riwayat · sandi", "ភាសា · រចនាប័ទ្ម · ប្រវត្តិ · ពាក្យសម្ងាត់", "Til · mavzu · tajriba · parollar", "Хэл · загвар · туршлага · нууц үг", "भाषा · थिम · इतिहास · पासवर्ड"],
+    "wset.sync": ["공용 DB에서 새로 불러오기", "Reload from shared DB", "Tải lại từ DB chung", "从共享数据库重新加载", "โหลดใหม่จาก DB กลาง", "Muat ulang dari DB bersama", "ផ្ទុកឡើងវិញពី DB រួម", "Umumiy DB dan qayta yuklash", "Нийтийн DB-ээс дахин ачаалах", "साझा DB बाट पुनः लोड"],
+    "wset.sync_desc": ["다른 기기에서 기록한 출퇴근을 가져와요", "Brings in attendance from other devices", "Lấy chấm công từ thiết bị khác", "获取其他设备的出勤记录", "ดึงข้อมูลลงเวลาจากเครื่องอื่น", "Mengambil absensi dari perangkat lain", "នាំយកវត្តមានពីឧបករណ៍ផ្សេង", "Boshqa qurilmadagi davomatni oladi", "Бусад төхөөрөмжийн ирцийг авна", "अन्य यन्त्रको हाजिरी ल्याउँछ"],
+    "wset.exit": ["처음 화면으로", "To start screen", "Về màn hình đầu", "返回初始画面", "ไปหน้าเริ่มต้น", "Ke layar awal", "ទៅអេក្រង់ដើម", "Boshlangʻich ekranga", "Эхлэх дэлгэц рүү", "सुरु स्क्रिनमा"],
+    "wset.exit_desc": ["로그인은 그대로 유지돼요", "You stay signed in", "Vẫn đăng nhập", "保持登录状态", "ยังเข้าสู่ระบบอยู่", "Tetap masuk", "នៅចូលដដែល", "Kirish saqlanadi", "Нэвтрэлт хэвээр", "लगइन रहन्छ"],
+
+    "wrec.title": ["기록 추가", "Add record", "Thêm bản ghi", "添加记录", "เพิ่มบันทึก", "Tambah catatan", "បន្ថែមកំណត់ត្រា", "Yozuv qoʻshish", "Бүртгэл нэмэх", "रेकर्ड थप्नुहोस्"],
+    "wrec.date": ["날짜", "Date", "Ngày", "日期", "วันที่", "Tanggal", "កាលបរិច្ឆេទ", "Sana", "Огноо", "मिति"],
+    "wrec.camp": ["사업장", "Workplace", "Nơi làm việc", "工作单位", "สถานที่ทำงาน", "Tempat kerja", "កន្លែងធ្វើការ", "Ish joyi", "Ажлын газар", "कार्यस्थल"],
+    "wrec.in": ["출근 시각", "Check-in time", "Giờ vào", "上班时间", "เวลาเข้า", "Jam masuk", "ម៉ោងចូល", "Kirish vaqti", "Ирэх цаг", "आएको समय"],
+    "wrec.out": ["퇴근 시각", "Check-out time", "Giờ ra", "下班时间", "เวลาออก", "Jam pulang", "ម៉ោងចេញ", "Chiqish vaqti", "Явах цаг", "गएको समय"],
+    "wrec.save": ["저장", "Save", "Lưu", "保存", "บันทึก", "Simpan", "រក្សាទុក", "Saqlash", "Хадгалах", "सुरक्षित"],
+    "wrec.saved": ["기록을 저장했어요.", "Saved.", "Đã lưu.", "已保存记录。", "บันทึกแล้ว", "Tersimpan.", "បានរក្សាទុក", "Saqlandi.", "Хадгаллаа.", "रेकर्ड सुरक्षित भयो।"],
+    "wrec.need_in": ["출근 시각을 입력해 주세요.", "Enter the check-in time.", "Hãy nhập giờ vào.", "请输入上班时间。", "กรุณากรอกเวลาเข้า", "Masukkan jam masuk.", "សូមបញ្ចូលម៉ោងចូល", "Kirish vaqtini kiriting.", "Ирэх цагаа оруулна уу.", "आएको समय हाल्नुहोस्।"],
+    "wrec.bad_range": ["퇴근이 출근보다 빨라요.", "Check-out is before check-in.", "Giờ ra sớm hơn giờ vào.", "下班早于上班。", "เวลาออกก่อนเวลาเข้า", "Jam pulang sebelum masuk.", "ម៉ោងចេញមុនម៉ោងចូល", "Chiqish kirishdan oldin.", "Явах цаг ирэх цагаас өмнө байна.", "जाने समय आउने भन्दा अघि छ।"],
+
+    "wlv.title": ["연차 등록", "Add leave", "Đăng ký phép", "登记年假", "ลงวันลา", "Daftar cuti", "ចុះច្បាប់ឈប់", "Taʼtil kiritish", "Чөлөө бүртгэх", "बिदा दर्ता"],
+    "wlv.date": ["날짜", "Date", "Ngày", "日期", "วันที่", "Tanggal", "កាលបរិច្ឆេទ", "Sana", "Огноо", "मिति"],
+    "wlv.full": ["종일", "Full day", "Cả ngày", "全天", "เต็มวัน", "Sehari penuh", "ពេញមួយថ្ងៃ", "Butun kun", "Бүтэн өдөр", "पूरा दिन"],
+    "wlv.am": ["오전 반차", "Morning half", "Nửa ngày sáng", "上午半天", "ครึ่งวันเช้า", "Setengah pagi", "កន្លះព្រឹក", "Yarim kun (ertalab)", "Хагас өдөр (өглөө)", "आधा दिन (बिहान)"],
+    "wlv.pm": ["오후 반차", "Afternoon half", "Nửa ngày chiều", "下午半天", "ครึ่งวันบ่าย", "Setengah siang", "កន្លះល្ងាច", "Yarim kun (kechqurun)", "Хагас өдөр (үдээс хойш)", "आधा दिन (दिउँसो)"],
+    "wlv.save": ["연차로 등록", "Save leave", "Lưu phép", "登记年假", "บันทึกวันลา", "Simpan cuti", "រក្សាទុកច្បាប់", "Taʼtilga yozish", "Чөлөө болгож бүртгэх", "बिदा दर्ता गर्नुहोस्"],
+    "wlv.saved": ["연차로 등록했어요.", "Marked as leave.", "Đã đánh dấu phép.", "已登记为年假。", "ลงเป็นวันลาแล้ว", "Ditandai cuti.", "កត់ជាច្បាប់ហើយ", "Taʼtilga yozildi.", "Чөлөө гэж бүртгэлээ.", "बिदा दर्ता भयो।"],
+    "wlv.remove": ["연차 취소", "Remove leave", "Hủy phép", "取消年假", "ยกเลิกวันลา", "Batalkan cuti", "បោះបង់ច្បាប់", "Taʼtilni bekor qilish", "Чөлөө цуцлах", "बिदा रद्द"],
+    "wlv.removed": ["연차를 취소했어요.", "Leave removed.", "Đã hủy phép.", "已取消年假。", "ยกเลิกวันลาแล้ว", "Cuti dibatalkan.", "បោះបង់ច្បាប់ហើយ", "Taʼtil bekor qilindi.", "Чөлөө цуцаллаа.", "बिदा रद्द भयो।"],
+    "worker.cam_off": ["카메라 끄기", "Turn camera off", "Tắt camera", "关闭相机", "ปิดกล้อง", "Matikan kamera", "បិទកាមេរ៉ា", "Kamerani oʻchirish", "Камерыг унтраах", "क्यामेरा बन्द"]
+  });
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
   function langIndex() { const i = I18N_COLS.indexOf(getLang()); return i < 0 ? 0 : i; }
@@ -4159,6 +4725,7 @@
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
+    try { document.body.classList.remove("wt-mode"); } catch (e) {}
   }
 
   // v1.3.9 — 상단 헤더는 화면 이름만 (아이콘·로고 없음). 저장 버튼은 오른쪽 공통 자리.
@@ -4804,11 +5371,14 @@
     } else {
       const u = getUser();
       document.getElementById("screenWorker").style.display = "block";
+      try { document.body.classList.add("wt-mode"); } catch (e) {}
       applyHeroTitle("title.worker");
       document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
       renderPreRegsWorker();
       renderMyLogs();
       try { oneTapSetState(); } catch (e) { console.warn(e); }
+      try { switchWorkerTab("home"); } catch (e) { console.warn(e); }
+      try { startWorkerClock(); } catch (e) { console.warn(e); }
       updatePayLockBtn();
     }
   }
@@ -6855,9 +7425,9 @@
     showToast(`${rec.userName || rec.name || ""} · ${t("prereg.unconfirmed")}`);
   }
 
-  function renderPreRegsWorker() {
+  function renderPreRegsWorker(dateFilter) {
     const user = getUser();
-    const list = getWorkspaces();
+    const list = getWorkspaces().filter(w => !dateFilter || w.date === dateFilter);
     const regs = getPreRegs();
     const el = document.getElementById("preRegList");
     if (!list.length) {
@@ -7078,6 +7648,14 @@
       img.onerror = function () { onCharImgError(this); };
       img.src = charImgSrcTier(gender, shown);
       img.alt = `Lv.${s.lv} ${tierName(s.tier, gender)} 캐릭터`;
+    }
+    if (prefix === "w") {
+      const sImg = document.getElementById("setCharImg");
+      if (sImg) {
+        sImg.dataset.gender = gender === "F" ? "F" : "M";
+        sImg.dataset.fb = "";
+        sImg.src = charImgSrcTier(gender, shown);
+      }
     }
     const lvEl = document.getElementById(prefix + "CharLv");
     if (lvEl) lvEl.textContent = s.maxed ? "Lv.MAX" : `Lv.${s.lv}`;
@@ -7580,6 +8158,571 @@
     document.getElementById("certModal").classList.add("open");
   }
 
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.4.0 — 근무자 화면 (홈 · 달력 · 통계 · 설정)
+  //  · 화면(HTML/CSS)은 새로 만들고, 기록·QR·GPS 반경·정산·등급·다국어 로직은 그대로 쓴다.
+  //  · 새 설정(연차·근무 기준)은 계정 프로필(user.workerPrefs)에 담아 다른 기기에서도 따라간다.
+  // ═══════════════════════════════════════════════════════════════
+  let wTab = "home";
+  let wCalY = new Date().getFullYear();
+  let wCalM = new Date().getMonth();
+  let wSelDate = todayStr();
+  let wStatsMode = "week";
+  let wStatsAnchor = todayStr();
+  let wClockTimer = null;
+  let wLastDay = todayStr();
+  let wLeaveKindSel = "full";
+
+  const WT_DOW_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+
+  function wtRepaintFromLogs() {
+    try { paintWorkerHome(); } catch (e) { console.warn(e); }
+    try { if ((document.getElementById("wtabCal") || {}).style.display === "block") renderWorkerCalendar(); } catch (e) { console.warn(e); }
+    try { if ((document.getElementById("wtabStats") || {}).style.display === "block") renderWorkerStats(); } catch (e) { console.warn(e); }
+    try { if ((document.getElementById("wtabSet") || {}).style.display === "block") paintWorkerSettings(); } catch (e) { console.warn(e); }
+  }
+  function wtSetText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+  function wtSetVal(id, v) { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; }
+  function wtDateStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function wtAddDays(d, n) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function wtParse(tstr) { const m = String(tstr || "").match(/^(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function wtHHMM(tstr) { const m = String(tstr || "").match(/^(\d{1,2}):(\d{2})/); return m ? (m[1].length === 1 ? "0" + m[1] : m[1]) + ":" + m[2] : ""; }
+  function wtHM(min) {
+    const m = Math.max(0, Math.round(Number(min) || 0));
+    const h = Math.floor(m / 60), r = m % 60;
+    if (!h) return t("wunit.m", { m: r });
+    if (!r) return t("wunit.h", { h: h });
+    return t("wunit.hm", { h: h, m: r });
+  }
+  function wtShortCamp(name) {
+    const s = String(name || "").replace(/\s+/g, " ").trim();
+    return s.length > 6 ? s.substring(0, 6) : s;
+  }
+  function wtDateLabel(d) {
+    return t("wdate.full", { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), w: t("wdow." + WT_DOW_KEYS[d.getDay()]) });
+  }
+
+  // ── 계정에 저장되는 근무자 설정 ──────────────────────────────
+  function wPrefs() {
+    const u = getUser() || {};
+    const p = (u && u.workerPrefs && typeof u.workerPrefs === "object") ? u.workerPrefs : {};
+    const num = (v, d) => (v === "" || v === null || v === undefined || isNaN(Number(v))) ? d : Number(v);
+    return {
+      leaveTotal: Math.max(0, Math.min(60, num(p.leaveTotal, 15))),
+      leaveBase: /^\d{2}-\d{2}$/.test(String(p.leaveBase || "")) ? String(p.leaveBase) : "01-01",
+      stdHours: Math.max(1, Math.min(12, num(p.stdHours, 8))),
+      breakMode: ["legal", "none", "custom"].indexOf(p.breakMode) >= 0 ? p.breakMode : "legal",
+      breakMin: Math.max(0, Math.min(180, num(p.breakMin, 30))),
+      defaultIn: /^\d{2}:\d{2}$/.test(String(p.defaultIn || "")) ? String(p.defaultIn) : "09:00",
+      radius: Math.max(50, Math.min(300, num(p.radius, 150))),
+      leaves: Array.isArray(p.leaves) ? p.leaves.filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || ""))) : []
+    };
+  }
+  function saveWorkerPrefs(p) {
+    const u = getUser();
+    if (!u) return;
+    u.workerPrefs = p;
+    try { localStorage.setItem("king_user", JSON.stringify(u)); } catch (e) { console.warn(e); }
+    if (u.kakaoId) { try { saveKakaoProfile(u.kakaoId, u); } catch (e) { console.warn(e); } }
+    try { dbSaveUser(u); } catch (e) { console.warn(e); }
+  }
+  function saveWorkerPref(key, value) {
+    const p = wPrefs();
+    if (key === "leaveTotal") p.leaveTotal = Math.max(0, Math.min(60, parseInt(value, 10) || 0));
+    else if (key === "stdHours") p.stdHours = Math.max(1, Math.min(12, parseInt(value, 10) || 8));
+    else if (key === "breakMin") p.breakMin = Math.max(0, Math.min(180, parseInt(value, 10) || 0));
+    else if (key === "breakMode") p.breakMode = ["legal", "none", "custom"].indexOf(value) >= 0 ? value : "legal";
+    else if (key === "leaveBase") {
+      const m = String(value || "").trim().match(/^(\d{1,2})\s*[-\/.]\s*(\d{1,2})$/);
+      if (!m) { paintWorkerSettings(); showToast(t("wset.base_bad"), "err"); return; }
+      const mm = Math.max(1, Math.min(12, +m[1])), dd = Math.max(1, Math.min(31, +m[2]));
+      p.leaveBase = String(mm).padStart(2, "0") + "-" + String(dd).padStart(2, "0");
+    }
+    else if (key === "defaultIn") { if (value) p.defaultIn = value; }
+    else if (key === "radius") p.radius = Math.max(50, Math.min(300, parseInt(value, 10) || 150));
+    else if (key === "leaves") p.leaves = Array.isArray(value) ? value : p.leaves;
+    saveWorkerPrefs(p);
+    paintWorkerSettings();
+    paintWorkerHome();
+    renderWorkerCalendar();
+    renderWorkerStats();
+  }
+  function onWorkerBreakMode() {
+    const el = document.getElementById("wSetBreak");
+    saveWorkerPref("breakMode", el ? el.value : "legal");
+  }
+  function onWorkerRadiusInput(v) {
+    wtSetText("wSetRadiusVal", (parseInt(v, 10) || 150) + "m");
+  }
+
+  // ── 기록 계산 ───────────────────────────────────────────────
+  function wtMyLogs() {
+    const u = getUser();
+    if (!u) return [];
+    const my = dg(u.phone);
+    return getLogs().filter(l => dg(l.userPhone || l.phone) === my);
+  }
+  function wtBreakMinutes(gross, p) {
+    if (gross <= 0) return 0;
+    if (p.breakMode === "none") return 0;
+    if (p.breakMode === "custom") return Math.min(gross, p.breakMin);
+    return Math.floor(gross / 240) * 30;   // 근로기준법: 4시간마다 30분
+  }
+  // 그 날 사업장별 기록 (출근·퇴근 시각, 실근무 분, 초과 분)
+  function wtDayCamps(dateStr, prefs) {
+    const p = prefs || wPrefs();
+    const map = new Map();
+    wtMyLogs().filter(l => l.date === dateStr).forEach(l => {
+      const k = (l.wsId || "") + "|" + (l.wsName || "");
+      let r = map.get(k);
+      if (!r) {
+        r = { wsId: l.wsId || "", wsName: l.wsName || "", inAt: "", outAt: "", pay: 0, manual: !!(l.manual || String(l.wsId || "").indexOf("manual:") === 0) };
+        map.set(k, r);
+      }
+      if (l.mode === "출근" && !r.inAt) r.inAt = l.time || "";
+      if (l.mode === "퇴근" && !r.outAt) r.outAt = l.time || "";
+      if (Number(l.dailyPay) > 0) r.pay = Number(l.dailyPay);
+    });
+    const today = todayStr();
+    const nowD = new Date();
+    const nowMin = nowD.getHours() * 60 + nowD.getMinutes();
+    return Array.from(map.values()).map(r => {
+      const inM = wtParse(r.inAt), outM = wtParse(r.outAt);
+      let gross = 0, live = false;
+      if (inM !== null) {
+        if (outM !== null) gross = Math.max(0, outM - inM);
+        else if (dateStr === today) { gross = Math.max(0, nowMin - inM); live = true; }
+      }
+      const brk = wtBreakMinutes(gross, p);
+      const net = Math.max(0, gross - brk);
+      const over = Math.max(0, net - p.stdHours * 60);
+      return Object.assign(r, { inMin: inM, outMin: outM, gross: gross, net: net, breakMin: brk, over: over, live: live });
+    }).sort((a, b) => (a.wsName || "").localeCompare(b.wsName || ""));
+  }
+  function wtWeekStart(d) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const dow = x.getDay() || 7;
+    return wtAddDays(x, -(dow - 1));
+  }
+  function wtPeriodSummary(startStr, endStr, prefs) {
+    const p = prefs || wPrefs();
+    const seen = {};
+    wtMyLogs().forEach(l => { if (l.date >= startStr && l.date <= endStr) seen[l.date] = true; });
+    let days = 0, net = 0, over = 0;
+    Object.keys(seen).sort().forEach(ds => {
+      const camps = wtDayCamps(ds, p);
+      const dNet = camps.reduce((s, c) => s + c.net, 0);
+      if (camps.some(c => c.inMin !== null) || dNet > 0) days += 1;
+      net += dNet;
+      over += camps.reduce((s, c) => s + c.over, 0);
+    });
+    const leaveHalf = p.leaves.filter(x => x.date >= startStr && x.date <= endStr)
+      .reduce((s, x) => s + ((x.kind === "am" || x.kind === "pm") ? 0.5 : 1), 0);
+    return { days: days, net: net, over: over, leaveDays: leaveHalf, total: net + leaveHalf * p.stdHours * 60 };
+  }
+  // 연차년도 (기준일 ~ 다음 해 하루 전)
+  function wtLeaveYear(p) {
+    const now = new Date();
+    const parts = String(p.leaveBase || "01-01").split("-");
+    const mm = Math.max(1, Math.min(12, parseInt(parts[0], 10) || 1));
+    const dd = Math.max(1, Math.min(28, parseInt(parts[1], 10) || 1));
+    let start = new Date(now.getFullYear(), mm - 1, dd);
+    if (start > now) start = new Date(now.getFullYear() - 1, mm - 1, dd);
+    const end = wtAddDays(new Date(start.getFullYear() + 1, start.getMonth(), start.getDate()), -1);
+    return { start: wtDateStr(start), end: wtDateStr(end) };
+  }
+  function wtLeaveUsed(p) {
+    const y = wtLeaveYear(p || wPrefs());
+    return (p || wPrefs()).leaves.filter(x => x.date >= y.start && x.date <= y.end)
+      .reduce((s, x) => s + ((x.kind === "am" || x.kind === "pm") ? 0.5 : 1), 0);
+  }
+  function wtLeaveKindLabel(kind) {
+    return kind === "am" ? t("wlv.am") : kind === "pm" ? t("wlv.pm") : t("wlv.full");
+  }
+
+  // ── 탭 이동 ─────────────────────────────────────────────────
+  function switchWorkerTab(tab) {
+    wTab = tab;
+    const map = { home: "wtabHome", cal: "wtabCal", stats: "wtabStats", set: "wtabSet" };
+    Object.keys(map).forEach(k => {
+      const el = document.getElementById(map[k]);
+      if (el) el.style.display = (k === tab) ? "block" : "none";
+    });
+    document.querySelectorAll("#wTabBar .wt-tab").forEach(b => {
+      const on = b.getAttribute("data-tab") === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const titles = { home: "title.worker", cal: "title.w_cal", stats: "title.w_stats", set: "title.w_set" };
+    applyHeroTitle(titles[tab] || "title.worker");
+    if (tab === "home") paintWorkerHome();
+    if (tab === "cal") renderWorkerCalendar();
+    if (tab === "stats") renderWorkerStats();
+    if (tab === "set") paintWorkerSettings();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // ── 홈 ─────────────────────────────────────────────────────
+  function paintClock() {
+    const el = document.getElementById("wClock");
+    if (!el) return;
+    const d = new Date();
+    el.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
+  }
+  function startWorkerClock() {
+    if (wClockTimer) { clearInterval(wClockTimer); wClockTimer = null; }
+    paintClock();
+    wClockTimer = setInterval(() => {
+      const sc = document.getElementById("screenWorker");
+      if (!sc || sc.style.display !== "block") return;
+      paintClock();
+      if (wLastDay !== todayStr()) { wLastDay = todayStr(); paintWorkerHome(); }
+    }, 1000);
+  }
+  function wtTodayStatus(p) {
+    const camps = wtDayCamps(todayStr(), p || wPrefs());
+    const inC = camps.filter(c => c.inMin !== null);
+    const outC = camps.filter(c => c.outMin !== null);
+    const state = (inC.length && outC.length >= inC.length) ? "out" : (inC.length ? "in" : "before");
+    return { camps: camps, inC: inC, outC: outC, state: state };
+  }
+  function paintWorkerHome() {
+    const u = getUser();
+    if (!u) return;
+    const p = wPrefs();
+    const now = new Date();
+    wtSetText("wTodayDate", wtDateLabel(now));
+    paintClock();
+
+    const st = wtTodayStatus(p);
+    const card = document.getElementById("oneTapCard");
+    if (card) {
+      card.classList.toggle("is-in", st.state === "in");
+      card.classList.toggle("is-out", st.state === "out");
+    }
+    wtSetText("wStatusText", t(st.state === "in" ? "wstatus.in" : st.state === "out" ? "wstatus.out" : "wstatus.before"));
+
+    const inBtn = document.getElementById("oneTapInBtn");
+    const outBtn = document.getElementById("oneTapOutBtn");
+    if (inBtn) {
+      inBtn.disabled = st.inC.length > 0;
+      inBtn.classList.toggle("in", st.inC.length === 0);
+      inBtn.classList.toggle("ghost", st.inC.length > 0);
+    }
+    if (outBtn) {
+      outBtn.disabled = st.inC.length === 0;
+      outBtn.classList.toggle("out", st.inC.length === 0);
+      outBtn.classList.toggle("fill", st.inC.length > 0);
+    }
+
+    const stateEl = document.getElementById("oneTapState");
+    if (stateEl) {
+      stateEl.className = "onetap-state";
+      if (st.state === "in") {
+        const c = st.inC[0];
+        stateEl.textContent = t("wstatus.in_line", { t: wtHHMM(c.inAt), d: wtHM(c.net) });
+      } else if (st.state === "out") {
+        const c = st.outC[0];
+        stateEl.textContent = t("wstatus.out_line", { a: wtHHMM(c.inAt), b: wtHHMM(c.outAt), d: wtHM(c.net) });
+      } else {
+        stateEl.textContent = t("oneTap.guide");
+      }
+    }
+
+    const ws = wtWeekStart(now), we = wtAddDays(ws, 6);
+    const sum = wtPeriodSummary(wtDateStr(ws), wtDateStr(we), p);
+    wtSetText("wWeekWork", wtHM(sum.net));
+    wtSetText("wWeekOver", wtHM(sum.over));
+    wtSetText("wWeekDays", t("wunit.n_day", { n: sum.days }));
+    wtSetText("wWeekRange", (ws.getMonth() + 1) + "." + ws.getDate() + " ~ " + (we.getMonth() + 1) + "." + we.getDate());
+
+    const used = wtLeaveUsed(p);
+    const left = Math.max(0, p.leaveTotal - used);
+    wtSetText("wLeaveVal", t("wleave.left_val", { a: left, b: p.leaveTotal }));
+    wtSetText("wLeaveBase", t("wleave.base_line", { d: p.leaveBase }));
+  }
+
+  // ── 달력 ───────────────────────────────────────────────────
+  function shiftWorkerCal(dir) {
+    wCalM += dir;
+    if (wCalM < 0) { wCalM = 11; wCalY -= 1; }
+    if (wCalM > 11) { wCalM = 0; wCalY += 1; }
+    renderWorkerCalendar();
+  }
+  function selectWorkerDay(ds) {
+    wSelDate = ds;
+    renderWorkerCalendar();
+  }
+  function renderWorkerCalendar() {
+    const u = getUser();
+    if (!u) return;
+    const p = wPrefs();
+    const first = new Date(wCalY, wCalM, 1);
+    const startDow = (first.getDay() + 6) % 7;      // 월요일 = 0
+    const daysInMonth = new Date(wCalY, wCalM + 1, 0).getDate();
+    const prevDays = new Date(wCalY, wCalM, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < startDow; i++) {
+      const dnum = prevDays - startDow + 1 + i;
+      cells.push({ ds: wtDateStr(new Date(wCalY, wCalM - 1, dnum)), n: dnum, other: true });
+    }
+    for (let i = 1; i <= daysInMonth; i++) cells.push({ ds: wtDateStr(new Date(wCalY, wCalM, i)), n: i, other: false });
+    let nextN = 1;
+    while (cells.length % 7) { cells.push({ ds: wtDateStr(new Date(wCalY, wCalM + 1, nextN)), n: nextN, other: true }); nextN += 1; }
+
+    const today = todayStr();
+    const grid = document.getElementById("wCalGrid");
+    if (grid) {
+      grid.innerHTML = cells.map(c => {
+        const names = wtDayCamps(c.ds, p).map(x => x.wsName || t("wcal.unspecified")).filter(Boolean);
+        const leaves = p.leaves.filter(x => x.date === c.ds);
+        let inner = "";
+        names.slice(0, 2).forEach(n => { inner += '<span class="c">' + esc(wtShortCamp(n)) + "</span>"; });
+        if (names.length > 2) inner += '<span class="c">…</span>';
+        if (leaves.length) inner += '<span class="lv">' + esc(t("wcal.leave_mark")) + "</span>";
+        const cls = "wt-cell" + (c.other ? " other" : "") + (c.ds === today ? " today" : "") + (c.ds === wSelDate ? " sel" : "");
+        return '<button type="button" class="' + cls + '" data-date="' + c.ds + '" onclick="selectWorkerDay(\'' + c.ds + '\')" aria-label="' + c.ds + '">' +
+          '<span class="n">' + c.n + "</span>" + inner + "</button>";
+      }).join("");
+    }
+    wtSetText("wCalTitle", t("wdate.month", { y: wCalY, m: wCalM + 1 }));
+    renderWorkerDay(p);
+    // 이 달 사업장별 일수 (한 줄)
+    const ym = wCalY + "-" + String(wCalM + 1).padStart(2, "0");
+    const daySet = {};
+    wtMyLogs().forEach(l => { if ((l.date || "").indexOf(ym) === 0) daySet[l.date] = true; });
+    const byCamp = {};
+    Object.keys(daySet).forEach(ds => wtDayCamps(ds, p).forEach(c => {
+      const k = c.wsName || t("wcal.unspecified");
+      byCamp[k] = (byCamp[k] || 0) + 1;
+    }));
+    const parts = Object.keys(byCamp).sort((a, b) => byCamp[b] - byCamp[a]).map(k => esc(k) + " " + t("wunit.n_day", { n: byCamp[k] }));
+    const sumEl = document.getElementById("wMonthSum");
+    if (sumEl) {
+      if (!Object.keys(daySet).length) sumEl.innerHTML = esc(t("wcal.none"));
+      else sumEl.innerHTML = "<b>" + esc(t("wcal.month_days", { n: Object.keys(daySet).length })) + "</b>" + (parts.length ? " · " + parts.join(" · ") : "");
+    }
+    // 그 날 현장 출근 등록 (현장이 있는 날만)
+    const campsForDay = getWorkspaces().filter(w => w.date === wSelDate && !wsClosedFor(w.date, w.name));
+    const preCard = document.getElementById("preRegCard");
+    if (preCard) preCard.style.display = campsForDay.length ? "block" : "none";
+    if (campsForDay.length) { try { renderPreRegsWorker(wSelDate); } catch (e) { console.warn(e); } }
+  }
+  function renderWorkerDay(p) {
+    const prefs = p || wPrefs();
+    const ds = wSelDate;
+    const d = new Date(ds + "T00:00:00");
+    wtSetText("wDayTitle", wtDateLabel(d));
+    const box = document.getElementById("wDayDetail");
+    if (!box) return;
+    const camps = wtDayCamps(ds, prefs);
+    const leaves = prefs.leaves.filter(x => x.date === ds);
+    if (!camps.length && !leaves.length) { box.innerHTML = '<div class="wt-empty">' + esc(t("wcal.none")) + "</div>"; return; }
+    let html = "";
+    camps.forEach(c => {
+      const chips = [];
+      if (c.over > 0) chips.push('<span class="wt-chip">' + esc(t("wcal.over_chip", { d: wtHM(c.over) })) + "</span>");
+      if (c.live) chips.push('<span class="wt-chip gray">' + esc(t("wstatus.in")) + "</span>");
+      if (c.manual) chips.push('<span class="wt-chip gray">' + esc(t("wcal.manual_chip")) + "</span>");
+      if (leaves.length) chips.push('<span class="wt-chip">' + esc(t("wcal.leave_mark")) + "</span>");
+      const timeTxt = c.inAt ? wtHHMM(c.inAt) : t("wcal.no_in");
+      const range = c.inAt && c.outAt ? (wtHHMM(c.inAt) + " ~ " + wtHHMM(c.outAt)) : timeTxt;
+      html += '<div class="wt-day-row">' +
+        '<div class="wt-day-camp">' + esc(c.wsName || t("wcal.unspecified")) + "</div>" +
+        '<div class="wt-day-meta">' + esc(range) + (c.net ? " · " + esc(wtHM(c.net)) : "") + "</div>" +
+        (chips.length ? '<div class="wt-chiprow">' + chips.join("") + "</div>" : "") +
+        "</div>";
+    });
+    if (leaves.length && !camps.length) {
+      html += '<div class="wt-day-row"><div class="wt-day-camp">' + esc(t("wcal.leave_mark")) + "</div>" +
+        '<div class="wt-day-meta">' + esc(leaves.map(l => wtLeaveKindLabel(l.kind)).join(" · ")) + "</div></div>";
+    }
+    box.innerHTML = html;
+  }
+
+  // ── 통계 ───────────────────────────────────────────────────
+  function setWorkerStatsMode(mode) {
+    wStatsMode = mode;
+    document.querySelectorAll("#wStatsSeg .wt-seg-btn").forEach(b => b.classList.toggle("on", b.getAttribute("data-mode") === mode));
+    renderWorkerStats();
+  }
+  function shiftWorkerStats(dir) {
+    if (wStatsMode === "week") wStatsAnchor = wtDateStr(wtAddDays(new Date(wStatsAnchor + "T00:00:00"), dir * 7));
+    else {
+      const d = new Date(wStatsAnchor + "T00:00:00");
+      d.setMonth(d.getMonth() + dir);
+      wStatsAnchor = wtDateStr(d);
+    }
+    renderWorkerStats();
+  }
+  function renderWorkerStats() {
+    const u = getUser();
+    if (!u) return;
+    const p = wPrefs();
+    let start, end, label;
+    if (wStatsMode === "week") {
+      const s = wtWeekStart(new Date(wStatsAnchor + "T00:00:00"));
+      const e = wtAddDays(s, 6);
+      start = wtDateStr(s); end = wtDateStr(e);
+      label = (s.getMonth() + 1) + "." + s.getDate() + " ~ " + (e.getMonth() + 1) + "." + e.getDate();
+    } else {
+      const d = new Date(wStatsAnchor + "T00:00:00");
+      const s = new Date(d.getFullYear(), d.getMonth(), 1);
+      const e = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+      start = wtDateStr(s); end = wtDateStr(e);
+      label = t("wdate.month", { y: s.getFullYear(), m: s.getMonth() + 1 });
+    }
+    wtSetText("wStatsRange", label);
+    const sum = wtPeriodSummary(start, end, p);
+    wtSetText("wStatsDays", t("wunit.n_day", { n: sum.days }));
+    wtSetText("wStatsWork", wtHM(sum.net));
+    wtSetText("wStatsOver", wtHM(sum.over));
+    wtSetText("wStatsLeave", t("wunit.n_day", { n: sum.leaveDays }));
+    wtSetText("wStatsTotal", wtHM(sum.total));
+
+    const per = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0];
+    for (let d = new Date(start + "T00:00:00"); wtDateStr(d) <= end; d = wtAddDays(d, 1)) {
+      const camps = wtDayCamps(wtDateStr(d), p);
+      const dNet = camps.reduce((s, c) => s + c.net, 0);
+      const idx = (d.getDay() + 6) % 7;
+      per[idx] += dNet;
+      if (dNet > 0) cnt[idx] += 1;
+    }
+    const vals = per.map((v, i) => (wStatsMode === "month" && cnt[i]) ? Math.round(v / cnt[i]) : v);
+    const max = Math.max.apply(null, vals.concat([1]));
+    const bars = document.getElementById("wStatsBars");
+    if (bars) {
+      bars.innerHTML = vals.map((v, i) => {
+        const w = v > 0 ? Math.max(6, Math.round((v / max) * 100)) : 0;
+        return '<div class="wt-bar-row"><span>' + esc(t("wdow." + WT_DOW_KEYS[(i + 1) % 7])) + "</span>" +
+          '<div class="wt-bar-track"><div class="wt-bar-fill" style="width:' + w + '%"></div></div>' +
+          '<div class="wt-bar-val">' + (v > 0 ? esc(wtHM(v)) : "-") + "</div></div>";
+      }).join("");
+    }
+  }
+
+  // ── 설정 ───────────────────────────────────────────────────
+  function paintWorkerSettings() {
+    const u = getUser();
+    if (!u) return;
+    const p = wPrefs();
+    const used = wtLeaveUsed(p);
+    wtSetVal("wSetLeaveTotal", String(p.leaveTotal));
+    wtSetText("wSetLeaveUsed", t("wunit.n_day", { m: used, n: used }));
+    wtSetText("wSetLeaveLeft", t("wunit.n_day", { n: Math.max(0, p.leaveTotal - used) }));
+    wtSetVal("wSetLeaveBase", p.leaveBase);
+    wtSetVal("wSetStdHours", String(p.stdHours));
+    const brk = document.getElementById("wSetBreak");
+    if (brk) brk.value = p.breakMode;
+    const brkRow = document.getElementById("wSetBreakRow");
+    if (brkRow) brkRow.style.display = p.breakMode === "custom" ? "flex" : "none";
+    wtSetVal("wSetBreakMin", String(p.breakMin));
+    wtSetVal("wSetDefaultIn", p.defaultIn);
+    const rg = document.getElementById("wSetRadius");
+    if (rg) rg.value = String(p.radius);
+    wtSetText("wSetRadiusVal", p.radius + "m");
+    try { paintCharCard("w", getCharState(wtMyLogs()), u.gender || "M"); } catch (e) { console.warn(e); }
+  }
+
+  // ── 기록 추가 · 연차 등록 ───────────────────────────────────
+  function openWorkerRecord() {
+    const p = wPrefs();
+    const dEl = document.getElementById("wRecDate");
+    if (dEl) dEl.value = wSelDate;
+    const campSel = document.getElementById("wRecCamp");
+    const camps = getWorkspaces().filter(w => w.date === wSelDate).map(w => w.name).filter(Boolean);
+    if (campSel) {
+      campSel.innerHTML = camps.map(n => '<option value="' + esc(n) + '">' + esc(n) + "</option>").join("");
+      if (!camps.length) campSel.innerHTML = '<option value="">' + esc(t("wcal.unspecified")) + "</option>";
+    }
+    const inEl = document.getElementById("wRecIn");
+    const outEl = document.getElementById("wRecOut");
+    if (inEl) inEl.value = p.defaultIn;
+    if (outEl) outEl.value = "";
+    const msg = document.getElementById("wRecMsg");
+    if (msg) msg.textContent = "";
+    const m = document.getElementById("wRecordModal");
+    if (m) m.classList.add("open");
+  }
+  function closeWorkerRecord() {
+    const m = document.getElementById("wRecordModal");
+    if (m) m.classList.remove("open");
+  }
+  function saveWorkerRecord() {
+    const u = getUser();
+    if (!u) return;
+    const ds = (document.getElementById("wRecDate") || {}).value || wSelDate;
+    const camp = ((document.getElementById("wRecCamp") || {}).value || "").trim();
+    const inT = (document.getElementById("wRecIn") || {}).value || "";
+    const outT = (document.getElementById("wRecOut") || {}).value || "";
+    const msg = document.getElementById("wRecMsg");
+    if (!inT) { if (msg) msg.textContent = t("wrec.need_in"); return; }
+    if (outT && outT <= inT) { if (msg) msg.textContent = t("wrec.bad_range"); return; }
+    const wsId = "manual:" + ds;
+    const logs = getLogs().filter(l => !(l.wsId === wsId && dg(l.userPhone || l.phone) === dg(u.phone)));
+    const base = {
+      date: ds, wsName: camp || t("wcal.unspecified"), wsId: wsId, name: u.name, phone: u.phone,
+      workerType: u.workerType || "일반직", dailyPay: 0,
+      birthDate: u.birthDate || "", birth6: u.birth6 || "",
+      nationality: u.nationality || "KR", nationalityName: u.nationalityName || "",
+      userName: u.name, userPhone: u.phone, pay: 0, wsDate: ds, manual: true, gpsText: ""
+    };
+    logs.unshift(Object.assign({}, base, { mode: "출근", time: inT + ":00" }));
+    if (outT) logs.unshift(Object.assign({}, base, { mode: "퇴근", time: outT + ":00" }));
+    saveLogs(logs);
+    closeWorkerRecord();
+    showToast(t("wrec.saved"));
+    wSelDate = ds;
+    try { renderMyLogs(); } catch (e) { console.warn(e); }
+    renderWorkerCalendar();
+    renderWorkerStats();
+    paintWorkerHome();
+  }
+  function openWorkerLeave() {
+    const existing = wPrefs().leaves.find(x => x.date === wSelDate);
+    wLeaveKindSel = existing ? existing.kind : "full";
+    const dEl = document.getElementById("wLvDate");
+    if (dEl) dEl.value = wSelDate;
+    paintLeaveSeg();
+    const rm = document.getElementById("wLvRemove");
+    if (rm) rm.style.display = existing ? "block" : "none";
+    const m = document.getElementById("wLeaveModal");
+    if (m) m.classList.add("open");
+  }
+  function closeWorkerLeave() {
+    const m = document.getElementById("wLeaveModal");
+    if (m) m.classList.remove("open");
+  }
+  function paintLeaveSeg() {
+    document.querySelectorAll("#wLvSeg button").forEach(b => b.classList.toggle("on", b.getAttribute("data-kind") === wLeaveKindSel));
+  }
+  function pickLeaveKind(kind) {
+    wLeaveKindSel = kind;
+    paintLeaveSeg();
+  }
+  function saveWorkerLeave() {
+    const ds = (document.getElementById("wLvDate") || {}).value || wSelDate;
+    const p = wPrefs();
+    const leaves = p.leaves.filter(x => x.date !== ds);
+    leaves.push({ date: ds, kind: wLeaveKindSel });
+    leaves.sort((a, b) => a.date.localeCompare(b.date));
+    saveWorkerPref("leaves", leaves);
+    closeWorkerLeave();
+    showToast(t("wlv.saved"));
+    wSelDate = ds;
+    renderWorkerCalendar();
+  }
+  function wRecBackdrop(e) { if (e && e.target && e.target.id === "wRecordModal") closeWorkerRecord(); }
+  function wLvBackdrop(e) { if (e && e.target && e.target.id === "wLeaveModal") closeWorkerLeave(); }
+  function removeWorkerLeave() {
+    const ds = wSelDate;
+    const p = wPrefs();
+    saveWorkerPref("leaves", p.leaves.filter(x => x.date !== ds));
+    closeWorkerLeave();
+    showToast(t("wlv.removed"));
+    renderWorkerCalendar();
+  }
+
   function renderMyLogs() {
     const user = getUser();
     const logs = getLogs().filter(l => dg(l.phone) === dg(user.phone));
@@ -7619,8 +8762,10 @@
     try { paintPayCard(); } catch (e) { console.warn(e); }
 
     const el = document.getElementById("myLogList");
+    if (!el) { wtRepaintFromLogs(); return; }
     if (!logs.length) {
       el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">아직 QR 스캔 기록이 없습니다.</p>';
+      wtRepaintFromLogs();
       return;
     }
     el.innerHTML = logs.map(l => `
@@ -7632,6 +8777,7 @@
         <span class="badge ${l.mode === "퇴근" ? "badge-out" : ""}">${l.mode}</span>
       </div>
     `).join("");
+    wtRepaintFromLogs();
   }
 
   function esc(s) {
