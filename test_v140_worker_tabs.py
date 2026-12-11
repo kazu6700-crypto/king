@@ -1,10 +1,11 @@
-"""v1.4.0 — 근무자 화면 4탭(홈·달력·통계·설정) 검증.
+"""v1.4.1 — 근무자 화면 3탭(홈·달력·통계) 검증.
 
-- 홈: 오늘 날짜·현재 시각, 상태(출근 전/근무 중/퇴근 완료), 큰 출근/퇴근 버튼 하나뿐
-- 달력: 날짜 칸에 사업장 이름, 날짜 선택 시 상세(사업장·출근~퇴근·근무시간), 월 요약 한 줄
-- 통계: 주간/월간 토글·기간 이동·요일별 막대
-- 설정: 연차(총·사용·남은·기준일), 근무 기준(소정근로시간·휴게·기본 출근시간·반경), 내 캐릭터
-- 기록 추가·연차 등록이 저장되고 통계/달력에 반영, 10개 언어·360px 넘침 없음, 콘솔 에러 0
+- 홈: 오늘 날짜·현재 시각, 상태(출근 전/근무 중/퇴근 완료), 큰 출근/퇴근 버튼 하나뿐,
+  이번 주는 '출근 일수·근무 시간' 두 줄만 (연차·초과근무·주휴 없음)
+- 달력: 날짜 칸에 사업장 이름, 날짜 선택 시 상세(사업장·출근~퇴근·근무시간), 이 달 사업장별 일수 한 줄
+- 통계: 주간/월간 토글·기간 이동, 출근 일수·근무 시간 두 줄 (요일 막대·연차 없음)
+- 설정 탭 없음 · 언어·계정·로그아웃은 헤더 ⚙ 설정으로 (근무자 화면에서도 보인다)
+- 기록 추가가 달력에 반영, 10개 언어·360px 넘침 없음, 콘솔 에러 0
 사용: python3 test_v140_worker_tabs.py [--site DIR] [--out DIR]
 """
 import argparse, asyncio, json, os, subprocess, sys, time
@@ -25,8 +26,7 @@ WORKER = {"name": "김근무", "phone": "01022223333", "role": "worker", "kakaoI
           "workerType": "일반직", "gender": "M", "nationality": "KR", "nationalityName": "한국"}
 
 
-def day(n):
-    return "2026-12-%02d" % n
+def day(n): return "2026-12-%02d" % n
 
 
 def log(n, mode, hhmm, ws="셰프스푸드", wsid=None):
@@ -42,10 +42,9 @@ LOGS = [log(9, "출근", "08:00"), log(9, "퇴근", "17:30", "쿠팡", "ws1209b"
 
 ATT = []
 for l in LOGS:
-    key = l["wsId"]
-    row = next((r for r in ATT if r["ws_id"] == key), None)
+    row = next((r for r in ATT if r["ws_id"] == l["wsId"]), None)
     if not row:
-        row = {"id": key + "_" + WKEY, "ws_id": key, "ws_name": l["wsName"], "worker_key": WKEY,
+        row = {"id": l["wsId"] + "_" + WKEY, "ws_id": l["wsId"], "ws_name": l["wsName"], "worker_key": WKEY,
                "worker_name": l["name"], "worker_phone": l["phone"], "job_type": "일반직",
                "work_date": l["date"], "status": "checked_in", "daily_pay": 0,
                "check_in_time": None, "check_out_time": None, "dist_text": None}
@@ -66,8 +65,7 @@ def check(name, cond, detail=""):
 
 
 class FakeDB:
-    def __init__(self):
-        self.posts = []
+    def __init__(self): self.posts = []
 
     async def handle(self, route):
         req, url = route.request, route.request.url
@@ -89,13 +87,9 @@ class FakeDB:
         self.posts.append({"url": url, "body": req.post_data or ""})
         return await route.fulfill(status=201, content_type="application/json", body="[]")
 
-    def user_posts(self):
-        return [p for p in self.posts if "king_users" in p["url"]]
 
-
-async def boot(br, db, lang="ko", user=None, logs=None):
+async def boot(br, db, lang="ko"):
     ctx = await br.new_context(viewport={"width": 360, "height": 820}, locale="ko-KR", device_scale_factor=2)
-    await ctx.route("**://sojlcsdrmgxkokocoj.supabase.co/**", db.handle)
     await ctx.route("**://sojlcsdrmgqxykokocoj.supabase.co/**", db.handle)
 
     async def serve(route):
@@ -121,8 +115,8 @@ async def boot(br, db, lang="ko", user=None, logs=None):
     pg.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
     init = ("try{sessionStorage.setItem('king_intro_seen','1');}catch(e){}"
             "localStorage.setItem('king_lang',%s);" % json.dumps(lang))
-    init += "localStorage.setItem('king_user',%s);" % json.dumps(json.dumps(user or WORKER, ensure_ascii=False))
-    init += "localStorage.setItem('king_logs',%s);" % json.dumps(json.dumps(logs if logs is not None else LOGS, ensure_ascii=False))
+    init += "localStorage.setItem('king_user',%s);" % json.dumps(json.dumps(WORKER, ensure_ascii=False))
+    init += "localStorage.setItem('king_logs',%s);" % json.dumps(json.dumps(LOGS, ensure_ascii=False))
     await pg.add_init_script(init)
     await pg.goto("http://localhost/index.html", wait_until="domcontentloaded")
     await pg.wait_for_timeout(1500)
@@ -133,19 +127,21 @@ async def boot(br, db, lang="ko", user=None, logs=None):
 
 HOME = """() => {
   const t = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : null; };
+  const vis = id => { const e = document.getElementById(id); return !!(e && getComputedStyle(e).display !== 'none'); };
   return {
-    status: t('wStatusText'), state: t('oneTapState'),
-    date: t('wTodayDate'), clock: t('wClock'),
-    inTxt: (document.getElementById('oneTapInBtn')||{}).textContent || '',
-    outTxt: (document.getElementById('oneTapOutBtn')||{}).textContent || '',
+    status: t('wStatusText'), state: t('oneTapState'), date: t('wTodayDate'), clock: t('wClock'),
+    inTxt: ((document.getElementById('oneTapInBtn')||{}).textContent||'').trim(),
+    outTxt: ((document.getElementById('oneTapOutBtn')||{}).textContent||'').trim(),
     inDis: (document.getElementById('oneTapInBtn')||{}).disabled,
     outDis: (document.getElementById('oneTapOutBtn')||{}).disabled,
-    week: [t('wWeekWork'), t('wWeekOver'), t('wWeekDays')],
-    leave: t('wLeaveVal'),
-    tabs: [...document.querySelectorAll('#wTabBar .wt-tab')].map(b => b.textContent.trim()),
+    week: [t('wWeekDays'), t('wWeekWork')],
+    weekLabels: [...document.querySelectorAll('#wtabHome .wt-kv > span')].map(e => e.textContent.trim()),
+    tabs: [...document.querySelectorAll('#wTabBar .wt-tab')].map(b => b.innerText.trim()),
     active: ((document.querySelector('#wTabBar .wt-tab.on')||{}).textContent || '').trim(),
-    qrCards: [...document.querySelectorAll('#screenWorker button')].filter(b => /QR|현장 출근 등록|캐릭터 출퇴근/.test(b.textContent)).length,
-    roleBtns: [...document.querySelectorAll('#screenWorker button')].filter(b => /사업자|캠프|관리자/.test(b.textContent)).length,
+    hasLeave: vis('wLeaveVal') || !!document.getElementById('wLeaveVal'),
+    settingsTab: !!document.querySelector('#wTabBar .wt-tab[data-tab="set"]'),
+    gearShown: vis('settingsBtn'),
+    extraBtns: [...document.querySelectorAll('#screenWorker button')].filter(b => /QR|현장 출근 등록|캐릭터 출퇴근|사업자|캠프|관리자/.test(b.textContent)).length,
     docW: document.documentElement.scrollWidth
   };
 }"""
@@ -170,7 +166,7 @@ async def main():
                 kw["executable_path"] = CHROME
             br = await p.chromium.launch(**kw)
 
-            print("[A] 홈 — 오늘 상태·큰 버튼·주간 요약·연차")
+            print("[A] 홈 — 오늘 상태·큰 버튼·이번 주(출근 일수·근무 시간)")
             db = FakeDB()
             ctx, pg, errs = await boot(br, db)
             s = await pg.evaluate(HOME)
@@ -180,32 +176,35 @@ async def main():
             check("상태 = 출근 전", s["status"] == "출근 전", s["status"])
             check("큰 출근/퇴근 버튼 두 개(이모지 없음)", s["inTxt"] == "출근" and s["outTxt"] == "퇴근", (s["inTxt"], s["outTxt"]))
             check("출근 전엔 출근만 활성(퇴근 비활성)", s["inDis"] is False and s["outDis"] is True, (s["inDis"], s["outDis"]))
-            check("이번 주 요약 3줄", all(s["week"]) and "시간" in (s["week"][0] or ""), s["week"])
-            check("연차 카드 n일 / n일", "15" in (s["leave"] or "") and "/" in (s["leave"] or ""), s["leave"])
-            check("하단 탭 4개 = 홈·달력·통계·설정", s["tabs"] == ["홈", "달력", "통계", "설정"], s["tabs"])
-            check("홈에서 QR·현장 등록·캐릭터 출퇴근 버튼 없음(단일 흐름)", s["qrCards"] == 0, s["qrCards"])
-            check("근무자 화면에 사업자·관리자 진입 없음", s["roleBtns"] == 0, s["roleBtns"])
+            check("이번 주 = 출근 일수·근무 시간 두 줄", s["weekLabels"] == ["출근 일수", "근무 시간"], s["weekLabels"])
+            check("이번 주 값 표시", bool(s["week"][0]) and bool(s["week"][1]), s["week"])
+            check("연차 요소 없음", s["hasLeave"] is False, s["hasLeave"])
+            check("하단 탭 3개 = 홈·달력·통계", s["tabs"] == ["홈", "달력", "통계"], s["tabs"])
+            check("설정 탭 없음", s["settingsTab"] is False, s["settingsTab"])
+            check("헤더 ⚙ 설정 보임(언어·계정·로그아웃 진입)", s["gearShown"] is True, s["gearShown"])
+            check("홈에서 QR·현장 등록·캐릭터 출퇴근·관리자 버튼 없음", s["extraBtns"] == 0, s["extraBtns"])
             check("360px 넘침 없음", s["docW"] <= 360, s["docW"])
             check("콘솔·페이지 에러 0", len(errs) == 0, errs[:3])
             await pg.screenshot(path=f"{OUT}/01-home-360.png")
 
-            print("[B] 탭 이동 — 달력·통계·설정")
+            print("[B] 탭 이동 — 달력·통계")
             await pg.click("#wTabBar .wt-tab[data-tab='cal']")
             await pg.wait_for_timeout(400)
             cal = await pg.evaluate("""() => ({
               title: (document.getElementById('wCalTitle')||{}).textContent,
               cells: document.querySelectorAll('#wCalGrid .wt-cell').length,
-              campCells: [...document.querySelectorAll('#wCalGrid .wt-cell')].filter(c => c.querySelector('.c')).length,
               labels: [...document.querySelectorAll('#wCalGrid .wt-cell .c')].map(e=>e.textContent),
               detail: (document.getElementById('wDayDetail')||{}).innerText,
               sum: (document.getElementById('wMonthSum')||{}).innerText,
               active: ((document.querySelector('#wTabBar .wt-tab.on')||{}).textContent || '').trim(),
+              leaveBtn: [...document.querySelectorAll('#wtabCal button')].filter(b => b.textContent.indexOf('연차') >= 0).length,
               docW: document.documentElement.scrollWidth })""")
             print("   ", json.dumps(cal, ensure_ascii=False))
             check("달력 제목 = 2026년 12월", "2026" in (cal["title"] or "") and "12" in (cal["title"] or ""), cal["title"])
-            check("월 그리드 35칸(월~일)", cal["cells"] % 7 == 0 and cal["cells"] >= 28, cal["cells"])
+            check("월 그리드 7의 배수", cal["cells"] % 7 == 0 and cal["cells"] >= 28, cal["cells"])
             check("날짜 칸에 사업장 이름", "셰프스푸드" in cal["labels"] and "쿠팡" in cal["labels"], cal["labels"])
             check("이 달 사업장별 일수 한 줄", "셰프스푸드" in (cal["sum"] or "") and "일" in (cal["sum"] or ""), cal["sum"])
+            check("연차 버튼 없음", cal["leaveBtn"] == 0, cal["leaveBtn"])
             check("탭 활성 표시 = 달력", cal["active"] == "달력", cal["active"])
             await pg.screenshot(path=f"{OUT}/02-calendar-360.png")
 
@@ -224,49 +223,28 @@ async def main():
             await pg.wait_for_timeout(350)
             st = await pg.evaluate("""() => ({
               range: (document.getElementById('wStatsRange')||{}).textContent,
-              days: (document.getElementById('wStatsDays')||{}).textContent,
-              work: (document.getElementById('wStatsWork')||{}).textContent,
-              over: (document.getElementById('wStatsOver')||{}).textContent,
-              leave: (document.getElementById('wStatsLeave')||{}).textContent,
-              total: (document.getElementById('wStatsTotal')||{}).textContent,
-              bars: document.querySelectorAll('#wStatsBars .wt-bar-row').length,
+              rows: [...document.querySelectorAll('#wtabStats .wt-big')].map(r => r.innerText.replace(/\\n/g,' ')),
+              bars: document.querySelectorAll('#wStatsBars, #wtabStats .wt-bar-row').length,
               seg: [...document.querySelectorAll('#wStatsSeg .wt-seg-btn')].map(b=>b.textContent.trim()),
               docW: document.documentElement.scrollWidth })""")
             print("   ", json.dumps(st, ensure_ascii=False))
             check("주간/월간 세그먼트", st["seg"] == ["주간", "월간"], st["seg"])
-            check("기간 표기", bool(st["range"]) and "~" in (st["range"] or ""), st["range"])
-            check("근무일수·실근무·초과·연차·합계 5줄", all([st["days"], st["work"], st["over"], st["leave"], st["total"]]), st)
-            check("요일별 막대 7줄", st["bars"] == 7, st["bars"])
+            check("기간 표기", bool(st["range"]) and ("~" in (st["range"] or "")), st["range"])
+            check("통계는 두 칸(출근 일수·근무 시간)", len(st["rows"]) == 2 and "출근 일수" in st["rows"][0] and "근무 시간" in st["rows"][1], st["rows"])
+            check("요일 막대·연차 없음", st["bars"] == 0, st["bars"])
             await pg.evaluate("() => setWorkerStatsMode('month')")
             await pg.wait_for_timeout(300)
             mr = await pg.evaluate("() => (document.getElementById('wStatsRange')||{}).textContent")
             check("월간 전환 시 월 표기", "12" in (mr or ""), mr)
-            await pg.evaluate("() => setWorkerStatsMode('week')")
-            await pg.wait_for_timeout(200)
+            await pg.evaluate("() => shiftWorkerStats(-1)")
+            await pg.wait_for_timeout(250)
+            mr2 = await pg.evaluate("() => (document.getElementById('wStatsRange')||{}).textContent")
+            check("기간 이동(이전 달)", "11" in (mr2 or ""), mr2)
+            await pg.evaluate("() => { setWorkerStatsMode('week'); }")
+            await pg.wait_for_timeout(250)
             await pg.screenshot(path=f"{OUT}/03-stats-360.png")
 
-            print("[E] 설정 — 연차·근무 기준 저장")
-            await pg.click("#wTabBar .wt-tab[data-tab='set']")
-            await pg.wait_for_timeout(350)
-            await pg.fill("#wSetLeaveTotal", "20")
-            await pg.evaluate("() => saveWorkerPref('leaveTotal', document.getElementById('wSetLeaveTotal').value)")
-            await pg.wait_for_timeout(300)
-            s2 = await pg.evaluate("() => ({left: (document.getElementById('wSetLeaveLeft')||{}).textContent, prefs: (JSON.parse(localStorage.getItem('king_user')).workerPrefs||{})})")
-            check("총 연차 저장 → 남은 연차 20일", s2["left"] == "20일" and s2["prefs"].get("leaveTotal") == 20, s2)
-            await pg.evaluate("() => saveWorkerPref('stdHours', '7')")
-            await pg.wait_for_timeout(250)
-            s3 = await pg.evaluate("() => (JSON.parse(localStorage.getItem('king_user')).workerPrefs||{}).stdHours")
-            check("소정근로시간 저장", s3 == 7, s3)
-            check("계정 프로필에 저장(DB upsert)", any("king_users" in x["url"] for x in db.posts), db.posts[-2:])
-            await pg.evaluate("() => saveWorkerPref('stdHours', '8')")
-            await pg.wait_for_timeout(200)
-            await pg.screenshot(path=f"{OUT}/04-settings-360.png")
-            check("설정 탭 360px 넘침 없음", (await pg.evaluate("() => document.documentElement.scrollWidth")) <= 360)
-            check("콘솔·페이지 에러 0", len(errs) == 0, errs[:3])
-            await ctx.close()
-
-            print("[F] 기록 추가 → 달력·통계 반영")
-            ctx, pg, errs = await boot(br, FakeDB())
+            print("[E] 기록 추가 → 달력 반영")
             await pg.click("#wTabBar .wt-tab[data-tab='cal']")
             await pg.wait_for_timeout(300)
             await pg.evaluate("() => selectWorkerDay('2026-12-06')")
@@ -282,33 +260,31 @@ async def main():
                logs: getLogs().filter(l => l.date === '2026-12-06').map(l => l.mode + ' ' + l.time + ' ' + l.wsName),
                detail: (document.getElementById('wDayDetail')||{}).innerText,
                labels: [...document.querySelectorAll('#wCalGrid .wt-cell')].map(c=>c.innerText.replace(/\\n/g,' ')).filter(x=>x.indexOf('쿠팡')>=0) })""")
-            print("   ", json.dumps(rec, ensure_ascii=False))
             check("기록 추가 → 로컬 저장(출근·퇴근)", len(rec["logs"]) == 2 and "쿠팡" in (rec["logs"][0] or ""), rec["logs"])
             check("달력 상세에 반영", "08:30" in (rec["detail"] or "") and "쿠팡" in (rec["detail"] or ""), rec["detail"])
             check("달력 칸에 사업장 표시", any("쿠팡" in x for x in rec["labels"]), rec["labels"])
-            await pg.screenshot(path=f"{OUT}/05-record-added-360.png")
 
-            print("[G] 연차 등록 → 남은 연차·통계 사용 연차")
-            await pg.evaluate("() => openWorkerLeave()")
-            await pg.wait_for_timeout(250)
-            await pg.evaluate("() => { document.getElementById('wLvDate').value = '2026-12-08'; pickLeaveKind('full'); saveWorkerLeave(); }")
-            await pg.wait_for_timeout(450)
-            lv = await pg.evaluate("""() => ({prefs: JSON.parse(localStorage.getItem('king_user')).workerPrefs,
-               cell: [...document.querySelectorAll('#wCalGrid .wt-cell')].filter(c=>c.innerText.indexOf('연차')>=0).length})""")
-            check("연차 저장", lv["prefs"] and any(x["date"] == "2026-12-08" for x in lv["prefs"]["leaves"]), lv["prefs"])
-            check("달력 칸에 연차 표시", lv["cell"] >= 1, lv["cell"])
-            await pg.click("#wTabBar .wt-tab[data-tab='home']")
-            await pg.wait_for_timeout(350)
-            hv = await pg.evaluate("() => (document.getElementById('wLeaveVal')||{}).textContent")
-            check("홈 남은 연차 14일 / 15일", "14" in (hv or ""), hv)
+            print("[F] 헤더 ⚙ 설정 — 언어·계정·로그아웃 진입")
+            await pg.evaluate("() => openSettings()")
+            await pg.wait_for_timeout(500)
+            setState = await pg.evaluate("""() => ({
+              settings: (document.getElementById('screenSettings')||{}).style.display,
+              lang: !!document.getElementById('langGrid'),
+              logout: ((document.getElementById('settingsLogout')||{}).style.display || ''),
+              docW: document.documentElement.scrollWidth })""")
+            check("⚙ → 설정 화면 열림", setState["settings"] == "block", setState["settings"])
+            check("언어 그리드 있음", setState["lang"] is True, setState["lang"])
+            await pg.evaluate("() => initScreen()")
+            await pg.wait_for_timeout(300)
+            check("콘솔·페이지 에러 0", len(errs) == 0, errs[:3])
             await ctx.close()
 
-            print("[H] 10개 언어 — 탭·상태·요약 문구 번역·넘침")
+            print("[G] 10개 언어 — 탭·상태·요약 문구 번역·넘침")
             for lang in ["ko", "en", "vi", "zh", "th", "id", "km", "uz", "mn", "ne"]:
                 ctx, pg, errs = await boot(br, FakeDB(), lang=lang)
                 s = await pg.evaluate(HOME)
-                ok = all([s["date"], s["clock"], s["status"], s["state"], s["week"][0], s["leave"]]) and s["tabs"] and all(s["tabs"])
-                bad = [k for k in ("date", "status", "state", "leave") if ("wstatus." in (s[k] or "") or "wdate." in (s[k] or "") or "wleave." in (s[k] or ""))]
+                ok = all([s["date"], s["clock"], s["status"], s["state"], s["week"][0], s["week"][1]]) and s["tabs"] and all(s["tabs"])
+                bad = [k for k in ("date", "status", "state") if any(x in (s[k] or "") for x in ("wstatus.", "wdate."))]
                 check(f"[{lang}] 번역 누락 없음", ok and not bad, (s, bad))
                 check(f"[{lang}] 360px 넘침 없음", s["docW"] <= 360, s["docW"])
                 await ctx.close()

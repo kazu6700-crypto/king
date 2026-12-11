@@ -17,8 +17,8 @@ CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64
 LOCAL = "/workspace/work/attendance/king-repo/index.html"
 LIVE_PAGE = "https://kazu6700-crypto.github.io/king/"
 LIVE_HTML = "https://kazu6700-crypto.github.io/king/index.html"
-OUT = "/workspace/downloads/chulgeunwang-v140-live"
-VER, PREV = "v1.4.0", "v1.3.24"
+OUT = "/workspace/downloads/chulgeunwang-v141-live"
+VER, PREV = "v1.4.1", "v1.3.24"
 TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
 CAMP_LAT, CAMP_LNG, CAMP_R = 37.27050, 127.44200, 150
 
@@ -83,7 +83,11 @@ async def boot(br, db, lang="ko"):
     await pg.add_init_script(init)
     url = LIVE_PAGE + "?invite=ws1&d=%s&n=%s&p=150000,180000,220000" % (TODAY, "실크밸리")
     await pg.goto(url, wait_until="domcontentloaded")
-    await pg.wait_for_timeout(2200)
+    try:
+        await pg.wait_for_function("() => typeof openRole === 'function'", timeout=20000)
+    except Exception:
+        pass
+    await pg.wait_for_timeout(1200)
     await pg.evaluate("() => openRole('worker')")
     await pg.wait_for_timeout(900)
     return ctx, pg, errs
@@ -98,7 +102,7 @@ async def main():
           (hashlib.md5(live).hexdigest(), hashlib.md5(loc).hexdigest()))
     html = live.decode("utf-8", "ignore")
     check("표기 %s" % VER, VER in html, html[:80])
-    check("예전 표기(%s) 없음" % PREV, ("v1.3.24</div>" not in html) and ("v1.3.24 · " not in html))
+    check("예전 표기(%s) 없음" % PREV, ("v1.3.24" not in html))
 
     async with async_playwright() as p:
         kw = {"args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
