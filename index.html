@@ -1075,6 +1075,15 @@
   /* v1.3.15 — 삭제 비밀번호 모달 · 베이스캠프 안전 삭제 모달 */
   #deleteWsModal { z-index: 1130; }
   #delPassModal { z-index: 1140; }
+  /* v1.5.4 — 설정 첫 카드 금액 숨기기 스위치 */
+  .pay-switch { position: relative; display: inline-block; width: 46px; height: 27px; flex: 0 0 auto; }
+  .pay-switch { display: inline-block; }
+  .pay-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .pay-slider { position: absolute; inset: 0; background: #c9d2e0; border-radius: 999px; transition: background .18s ease; cursor: pointer; }
+  .pay-slider::before { content: ""; position: absolute; left: 3px; top: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .18s ease; }
+  .pay-switch input:checked + .pay-slider { background: #4f6fa6; }
+  .pay-switch input:checked + .pay-slider::before { transform: translateX(19px); }
+  .pay-switch input:focus-visible + .pay-slider { outline: 2px solid #93b4e6; outline-offset: 2px; }
   #payPassModal { z-index: 1150; }
   #deleteWsModal .modal-card, #delPassModal .modal-card, #payPassModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
   .dws-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -1965,6 +1974,19 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <button type="button" class="btn btn-outline" onclick="closeSettings()" data-i18n="btn.back">← 뒤로</button>
       <button type="button" class="btn btn-outline" id="settingsHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
       <button type="button" class="btn btn-outline nav-wide" id="settingsIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
+    </div>
+
+    <div class="card set-card" id="payHideCard" style="margin-bottom:12px;">
+      <div class="set-row" style="align-items:center;justify-content:space-between;gap:14px;">
+        <div style="min-width:0;flex:1 1 auto;">
+          <div style="font-size:14.5px;font-weight:900;letter-spacing:-.01em;" data-i18n="set.payhide">💰 금액 숨기기</div>
+          <div class="set-desc" id="payHideState" style="margin:4px 0 0;" data-i18n="set.payhide_on">금액이 가려져 있어요</div>
+        </div>
+        <label class="pay-switch" aria-label="금액 숨기기 켜기/끄기">
+          <input type="checkbox" id="payHideSwitch" onchange="onPayHideToggle(this)">
+          <span class="pay-slider"></span>
+        </label>
+      </div>
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
@@ -3230,6 +3252,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "pp.unlocked": ["비밀번호가 맞아요. 금액을 보여 드릴게요.", "Password confirmed. Showing your amounts.", "Mật khẩu đúng. Đang hiện số tiền.", "密码正确，正在显示金额。", "รหัสถูกต้อง กำลังแสดงยอดเงิน", "Kata sandi benar. Menampilkan nominal.", "ពាក្យសម្ងាត់ត្រូវ។ កំពុងបង្ហាញទឹកប្រាក់។", "Parol toʻgʻri. Summalar koʻrsatilmoqda.", "Нууц үг зөв. Дүнг харуулж байна.", "पासवर्ड मिल्यो। रकम देखाइँदै छ।"],
     "pp.saved": ["금액 숨기기 비밀번호를 저장했어요.", "Hide password saved.", "Đã lưu mật khẩu ẩn tiền.", "已保存隐藏金额密码。", "บันทึกรหัสซ่อนยอดเงินแล้ว", "Kata sandi sembunyi tersimpan.", "បានរក្សាទុកពាក្យសម្ងាត់លាក់។", "Yashirish paroli saqlandi.", "Нуух нууц үг хадгалагдлаа.", "लुकाउने पासवर्ड सुरक्षित भयो।"],
     "pp.saved_open": ["비밀번호를 저장했어요. 금액을 보여 드릴게요.", "Password saved. Showing your amounts now.", "Đã lưu mật khẩu. Đang hiện số tiền.", "已保存密码，正在显示金额。", "บันทึกรหัสแล้ว กำลังแสดงยอดเงิน", "Kata sandi tersimpan. Nominal ditampilkan.", "បានរក្សាទុកពាក្យសម្ងាត់។ កំពុងបង្ហាញទឹកប្រាក់។", "Parol saqlandi. Summalar koʻrsatilmoqda.", "Нууц үг хадгалагдлаа. Дүнг харуулж байна.", "पासवर्ड सुरक्षित भयो। रकम देखाइँदै छ।"],
+    "set.payhide": ["💰 금액 숨기기", "💰 Hide amounts", "💰 Ẩn số tiền", "💰 隐藏金额", "💰 ซ่อนยอดเงิน", "💰 Sembunyikan nominal", "💰 លាក់ទឹកប្រាក់", "💰 Summalarni yashirish", "💰 Дүн нуух", "💰 रकम लुकाउने"],
+    "set.payhide_on": ["켜짐 · 금액이 가려져 있어요", "On · amounts hidden", "Bật · đã ẩn số tiền", "开 · 已隐藏金额", "เปิด · ซ่อนยอดเงินแล้ว", "Aktif · nominal disembunyikan", "បើក · បានលាក់ទឹកប្រាក់", "Yoniq · summalar yashirilgan", "Асаалттай · дүн нуугдсан", "सक्रिय · रकम लुकाइयो"],
+    "set.payhide_off": ["꺼짐 · 금액이 보여요", "Off · amounts visible", "Tắt · hiện số tiền", "关 · 显示金额", "ปิด · แสดงยอดเงิน", "Mati · nominal terlihat", "បិទ · បង្ហាញទឹកប្រាក់", "Oʻchiq · summalar koʻrinadi", "Унтраалттай · дүн харагдана", "निष्क्रिय · रकम देखिन्छ"],
     "set.paypass": ["💰 금액 숨기기 비밀번호", "💰 Hide-amounts password", "💰 Mật khẩu ẩn số tiền", "💰 隐藏金额密码", "💰 รหัสซ่อนยอดเงิน", "💰 Kata sandi sembunyi nominal", "💰 ពាក្យសម្ងាត់លាក់ទឹកប្រាក់", "💰 Summalarni yashirish paroli", "💰 Дүн нуух нууц үг", "💰 रकम लुकाउने पासवर्ड"],
     "set.paypass_note": ["동료에게 내 급여가 보이지 않게 금액을 가려 두고, 비밀번호로만 열어요. 앱을 다시 열면 자동으로 잠깁니다.", "Keeps your pay covered from coworkers and opens only with your password. It locks again when the app reopens.", "Che số tiền để đồng nghiệp không thấy lương của bạn, chỉ mở bằng mật khẩu. Khi mở lại ứng dụng sẽ tự khóa.", "把金额遮住，不让同事看到你的工资，只能用密码打开。重新打开应用会自动锁上。", "ปิดยอดเงินไม่ให้เพื่อนร่วมงานเห็นค่าจ้าง เปิดได้ด้วยรหัสเท่านั้น เปิดแอปใหม่จะล็อกอัตโนมัติ", "Menutup nominal agar rekan kerja tidak melihat upah Anda, hanya terbuka dengan kata sandi. Terkunci lagi saat aplikasi dibuka.", "បិទបាំងទឹកប្រាក់ កុំឱ្យសហការីឃើញប្រាក់ខែ បើកបានតែដោយពាក្យសម្ងាត់។ បើកកម្មវិធីឡើងវិញ នឹងចាក់សោវិញ។", "Ish haqingiz hamkasblarga koʻrinmasligi uchun summalar yopiq turadi, faqat parol bilan ochiladi. Ilova qayta ochilsa, yana qulflanadi.", "Хамт олонд цалин харагдахгүйн тулд дүнг бүрхэж, зөвхөн нууц үгээр нээнэ. Апп дахин нээгдэхэд дахин түгжигдэнэ.", "सहकर्मीले तपाईंको ज्याला नदेखून रकम छोपेर राख्छ, पासवर्डले मात्र खुल्छ। एप फेरि खोल्दा स्वतः लक हुन्छ।"],
     "set.paypass_on": ["✅ 설정됨 · 금액을 볼 때 입력해요", "✅ Set · asked when showing amounts", "✅ Đã đặt · hỏi khi xem số tiền", "✅ 已设置 · 查看金额时输入", "✅ ตั้งแล้ว · ต้องกรอกเมื่อดูยอดเงิน", "✅ Sudah diatur · diminta saat melihat nominal", "✅ កំណត់រួច · ត្រូវបញ្ចូលពេលមើលទឹកប្រាក់", "✅ Oʻrnatilgan · summalarni koʻrishda soʻraladi", "✅ Тогтоосон · дүн харахад асууна", "✅ सेट भयो · रकम हेर्दा सोधिन्छ"],
@@ -3758,6 +3783,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     try { paintPayPassRow(); } catch (e) {}
     try { updateMasterUI(); } catch (e) { console.warn(e); }
     updatePayLockBtn();
+    try { paintPayHideToggle(); } catch (e) {}
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   function closeSettings() { initScreen(); }
@@ -6564,6 +6590,35 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     btn.setAttribute("aria-pressed", shown ? "true" : "false");
   }
   // 금액이 나오는 근무자 화면(홈 · 근무자)에서만 보인다. 관리자 · 설정 · 로그인 전에는 숨김
+  // ── v1.5.4 — 설정 첫 카드: 금액 숨기기 온/오프 ──────────────────
+  function paintPayHideToggle() {
+    const el = document.getElementById("payHideSwitch");
+    if (!el) return;
+    const hidden = isPayHidden();
+    el.checked = hidden;
+    const lab = document.getElementById("payHideState");
+    if (lab) lab.innerHTML = '<span data-i18n="' + (hidden ? "set.payhide_on" : "set.payhide_off") + '">' + t(hidden ? "set.payhide_on" : "set.payhide_off") + '</span>';
+  }
+  function onPayHideToggle(el) {
+    if (el.checked) {                     // 켜기 → 바로 가림
+      PAY_UNLOCKED = false;
+      try { closePayPad(); } catch (e) {}
+      refreshPayViews();
+      paintPayLockBtn();
+      paintPayHideToggle();
+      try { showToast(t("pay.locked_toast")); } catch (e) {}
+      return;
+    }
+    if (hasPayPass()) {                   // 끄기 → 비밀번호가 있으면 확인 후
+      el.checked = true;
+      try { openPayPassModal("unlock"); } catch (e) {}
+      return;
+    }
+    PAY_UNLOCKED = true;                  // 비밀번호 없으면 그대로 보임
+    refreshPayViews();
+    paintPayLockBtn();
+    paintPayHideToggle();
+  }
   function updatePayLockBtn() {
     const btn = document.getElementById("payLockBtn");
     if (!btn) return;
@@ -9564,7 +9619,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.5.3-20261211-2050";
+  var BUILD = "1.5.4-20261211-2100";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
