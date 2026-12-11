@@ -8839,7 +8839,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     wtSetText("wLvTier", tierName(cs.tier, gender));
     const lvMaxEl = document.getElementById("wLvMax");
     if (lvMaxEl) { lvMaxEl.textContent = t("home.lv_max"); lvMaxEl.style.display = cs.maxed ? "inline-flex" : "none"; }
-    wtSetText("wLvNext", cs.maxed ? t("home2.maxed") : t("home.next_level", { v: payWonN(cs.rem) }));
+    wtSetText("wLvNext", cs.maxed ? "" : t("home.next_level", { v: payWonN(cs.rem) }));
     const fill = document.getElementById("wLvFill");
     if (fill) fill.style.width = cs.pct + "%";
     wtSetText("wLvEarned", t("home.earned", { won: payWonN(cs.totalEarned), tier: cs.tier.tier }));
