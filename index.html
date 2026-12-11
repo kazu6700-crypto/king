@@ -1954,7 +1954,18 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <label for="authNat" data-i18n="auth.nat">국가 (국적)</label>
         <select id="authNat" onchange="toggleNatOther('auth')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
         <input id="authNatOther" type="text" placeholder="국가명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;">
-        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;" data-i18n="auth.nat_note">비자·외국인등록번호는 받지 않아요. 나라만 골라 주세요.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;" data-i18n="auth.nat_note">외국인등록번호는 받지 않아요. 비자 종류와 체류 만료일만 선택으로 받습니다.</p>
+      <div id="authVisaWrap" style="display:none;">
+        <div class="field" style="margin-top:10px;">
+          <label for="authVisa">체류자격 (비자 종류, 선택)</label>
+          <select id="authVisa" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"><option value="">선택 안 함</option><option value="E-9">E-9 비전문취업</option><option value="H-2">H-2 방문취업</option><option value="F-4">F-4 재외동포</option><option value="F-6">F-6 결혼이민</option><option value="D-2">D-2 유학</option><option value="G-1">G-1 기타</option><option value="ETC">기타</option></select>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="authVisaUntil">체류 만료일 (선택)</label>
+          <input id="authVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">사업자에게 체류 만료 D-day로만 보여요. 외국인등록번호는 받지 않습니다.</p>
+        </div>
+      </div>
       </div>
       <div class="field">
         <label for="authName" data-i18n="auth.name">이름</label>
@@ -2019,6 +2030,17 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.nat_note">출근 현황·정산서에 표시될 나라예요.</p>
       <select id="setNat" onchange="toggleNatOther('set')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
       <input id="setNatOther" type="text" placeholder="국가명 직접 입력" style="display:none;margin-top:8px;">
+      <div id="setVisaWrap" style="display:none;">
+        <div class="field" style="margin-top:10px;">
+          <label for="setVisa">체류자격 (비자 종류, 선택)</label>
+          <select id="setVisa" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"><option value="">선택 안 함</option><option value="E-9">E-9 비전문취업</option><option value="H-2">H-2 방문취업</option><option value="F-4">F-4 재외동포</option><option value="F-6">F-6 결혼이민</option><option value="D-2">D-2 유학</option><option value="G-1">G-1 기타</option><option value="ETC">기타</option></select>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="setVisaUntil">체류 만료일 (선택)</label>
+          <input id="setVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">사업자에게 체류 만료 D-day로만 보여요. 외국인등록번호는 받지 않습니다.</p>
+        </div>
+      </div>
       <div class="set-row" style="margin-top:10px;align-items:center;">
         <div class="set-desc" id="setNatNow">현재: 🇰🇷 한국</div>
         <button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="saveNationality()" data-i18n="btn.save">저장</button>
@@ -3118,7 +3140,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "set.lang": ["🌐 언어 (Language)", "🌐 Language", "🌐 Ngôn ngữ", "🌐 语言", "🌐 ภาษา", "🌐 Bahasa", "🌐 ភាសា", "🌐 Til", "🌐 Хэл", "🌐 भाषा"],
     "set.lang_note": ["앱 전체 메뉴가 고른 언어로 바뀝니다. 언제든 다시 바꿀 수 있어요.", "The whole app switches to this language. You can change it anytime.", "Toàn bộ ứng dụng đổi sang ngôn ngữ này. Có thể đổi lại bất cứ lúc nào.", "整个应用会切换为该语言，随时可更改。", "ทั้งแอปจะเปลี่ยนเป็นภาษานี้ เปลี่ยนได้ตลอดเวลา", "Seluruh aplikasi berganti ke bahasa ini. Bisa diubah kapan saja.", "កម្មវិធីទាំងមូលប្តូរទៅភាសានេះ ប្តូរវិញបានគ្រប់ពេល", "Butun ilova shu tilga oʻtadi. Istalgan vaqtda oʻzgartirish mumkin.", "Бүх апп энэ хэл рүү шилжинэ. Хүссэн үедээ солино.", "पूरै एप यो भाषामा बदलिन्छ। जहिले पनि फेर्न सकिन्छ"],
     "set.nat": ["🌍 국가 (국적)", "🌍 Country", "🌍 Quốc gia", "🌍 国家", "🌍 ประเทศ", "🌍 Negara", "🌍 ប្រទេស", "🌍 Davlat", "🌍 Улс", "🌍 देश"],
-    "set.nat_note": ["출근 현황·정산서에 표시될 나라예요. 비자·외국인등록번호는 묻지 않습니다.", "Shown in attendance and pay reports. We never ask for visa or ID numbers.", "Hiển thị trong chấm công và bảng lương. Không hỏi visa hay số ID.", "显示在出勤和结算中，不问签证或登录号。", "แสดงในรายงานลงเวลาและค่าแรง ไม่ถามวีซ่าหรือเลขบัตร", "Tampil di absensi dan laporan gaji. Tidak menanyakan visa/ID.", "បង្ហាញក្នុងរបាយការណ៍វត្តមាន និងប្រាក់ខែ មិនសួរវីសា", "Davomat va ish haqida koʻrinadi. Viza soʻralmaydi.", "Ирц, цалингийн тайланд харагдана. Виз асуухгүй.", "हाजिरी र ज्यालामा देखिन्छ। भिसा सोध्दैन"],
+    "set.nat_note": ["출근 현황·정산서에 표시될 나라예요. 외국인등록번호는 묻지 않고, 비자 종류·체류 만료일만 선택으로 받습니다.", "Shown in attendance and pay reports. We never ask for visa or ID numbers.", "Hiển thị trong chấm công và bảng lương. Không hỏi visa hay số ID.", "显示在出勤和结算中，不问签证或登录号。", "แสดงในรายงานลงเวลาและค่าแรง ไม่ถามวีซ่าหรือเลขบัตร", "Tampil di absensi dan laporan gaji. Tidak menanyakan visa/ID.", "បង្ហាញក្នុងរបាយការណ៍វត្តមាន និងប្រាក់ខែ មិនសួរវីសា", "Davomat va ish haqida koʻrinadi. Viza soʻralmaydi.", "Ирц, цалингийн тайланд харагдана. Виз асуухгүй.", "हाजिरी र ज्यालामा देखिन्छ। भिसा सोध्दैन"],
     "set.theme_note": ["화면 색을 골라 주세요. 누르면 바로 바뀌고 앱을 다시 열어도 유지됩니다.", "Pick a screen color. It applies at once and stays.", "Chọn màu màn hình. Đổi ngay và giữ nguyên.", "选择界面颜色，立即生效并保留。", "เลือกสีหน้าจอ เปลี่ยนทันทีและคงอยู่", "Pilih warna layar. Langsung berubah dan tersimpan.", "ជ្រើសពណ៌អេក្រង់ ប្តូរភ្លាម និងរក្សា", "Ekran rangini tanlang. Darhol oʻzgaradi.", "Дэлгэцийн өнгө сонгоно. Шууд солигдоно.", "स्क्रिन रङ छान्नुहोस्। तुरुन्तै लागू हुन्छ"],
     "set.simple_note": ["글자는 크게, 화면은 간단히", "Bigger text, simpler screen", "Chữ lớn hơn, màn hình gọn hơn", "字更大，界面更简洁", "ตัวอักษรใหญ่ขึ้น หน้าจอง่ายขึ้น", "Teks lebih besar, layar lebih ringkas", "អក្សរធំជាង អេក្រង់សាមញ្ញ", "Kattaroq matn, sodda ekran", "Том үсэг, энгийн дэлгэц", "ठूलो अक्षर, सरल स्क्रिन"],
     "set.haptic_note": ["QR 찍을 때 알려주기", "Alert when scanning QR", "Báo khi quét QR", "扫码时提醒", "แจ้งเมื่อสแกน QR", "Beri tahu saat pindai QR", "ជូនដំណឹងពេលស្កេន QR", "QR skanerlaganda bildirish", "QR уншихад мэдэгдэх", "QR स्क्यान गर्दा जनाउने"],
@@ -4842,6 +4864,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       so.style.display = code === "ETC" ? "block" : "none";
       if (document.activeElement !== so) so.value = u.nationalityName || "";
     }
+    ["auth", "set"].forEach(pre => {
+      const vw = document.getElementById(pre + "VisaWrap");
+      if (vw) vw.style.display = code === "KR" ? "none" : "block";
+      const vs = document.getElementById(pre + "Visa");
+      if (vs && document.activeElement !== vs) vs.value = String(u.visaType || "");
+      const vu = document.getElementById(pre + "VisaUntil");
+      if (vu && document.activeElement !== vu) vu.value = String(u.visaUntil || "");
+    });
     const now = document.getElementById("setNatNow");
     if (now) now.textContent = t("home.profile_now", { v: userNatLabel(u) || natLabel("KR") });
   }
@@ -4849,6 +4879,26 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const code = ((document.getElementById(which === "auth" ? "authNat" : "setNat") || {}).value) || "KR";
     const el = document.getElementById(which === "auth" ? "authNatOther" : "setNatOther");
     if (el) el.style.display = code === "ETC" ? "block" : "none";
+    const vw = document.getElementById(which === "auth" ? "authVisaWrap" : "setVisaWrap");
+    if (vw) vw.style.display = code === "KR" ? "none" : "block";
+  }
+  // 체류 만료일 D-day (외국인 근로자에게만 표시)
+  function visaDday(until) {
+    const d = String(until || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+    const t = new Date(d + "T00:00:00");
+    if (isNaN(t.getTime())) return null;
+    const now = new Date(); const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((t - a) / 86400000);
+  }
+  function visaLineOf(p) {
+    const type = String((p && p.visaType) || "").trim();
+    const until = String((p && p.visaUntil) || "").trim();
+    if (!type && !until) return "";
+    const dd = visaDday(until);
+    let tail = "";
+    if (dd !== null) tail = dd < 0 ? ` ⚠️ 만료 ${Math.abs(dd)}일 지남` : ` (D-${dd})`;
+    return `🛂 ${type || "체류자격 미기재"}${tail}`;
   }
   // ⚙ 설정에서 국적 변경 — 계정(profile jsonb)에 저장하고 로그에도 이어 반영
   function saveNationality() {
@@ -4860,6 +4910,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (!user) return;
     user.nationality = code;
     user.nationalityName = custom;
+    const vs = document.getElementById("setVisa");
+    const vu = document.getElementById("setVisaUntil");
+    user.visaType = code === "KR" ? "" : String((vs && vs.value) || "").trim();
+    user.visaUntil = code === "KR" ? "" : String((vu && vu.value) || "").trim();
     localStorage.setItem("king_user", JSON.stringify(user));
     if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
     dbSaveUser(user);
@@ -5021,6 +5075,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const userObj = {
       nationality: natCode || "KR",
       nationalityName: natCustom,
+      visaType: natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim(),
+      visaUntil: natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim(),
       name, phone, role: signupRole, bizNo: formattedBizNo || bizNo,
       gender, idMasked, idHash,
       birthDate: window._kakaoBirthDate || "",
@@ -5034,7 +5090,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "visaType", "visaUntil", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -5357,6 +5413,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <div class="ap-sub">${sub}</div>
           ${skillLineOf(p) ? `<div class="ap-sub" style="color:#1d4ed8;font-weight:800;">${escapeHtml(skillLineOf(p))}</div>` : ""}
           ${p.career ? `<div class="ap-sub">📋 ${escapeHtml(String(p.career))}</div>` : ""}
+          ${visaLineOf(p) ? `<div class="ap-sub" style="color:#9a5b00;font-weight:800;">${escapeHtml(visaLineOf(p))}</div>` : ""}
         </div>
         ${action}
       </div>`;
@@ -8282,6 +8339,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         const other = document.getElementById("setNatOther");
         user.nationality = code;
         user.nationalityName = code === "ETC" ? String((other && other.value) || "").trim() : "";
+        const vs = document.getElementById("setVisa");
+        const vu = document.getElementById("setVisaUntil");
+        user.visaType = code === "KR" ? "" : String((vs && vs.value) || "").trim();
+        user.visaUntil = code === "KR" ? "" : String((vu && vu.value) || "").trim();
       }
     }
     if (screen === "settings" && user && user.role !== "admin") {
@@ -9637,7 +9698,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.5.7-20261211-2230";
+  var BUILD = "1.5.8-20261211-2300";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
