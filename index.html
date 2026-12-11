@@ -1490,10 +1490,10 @@
 
   <div class="intro-hero">
     <div class="intro-logo-card">
-      <!-- v1.4.4 — 인트로 태그라인을 공식 문구(출퇴근을 빠르고 정확하게)로 교체 -->
-      <img src="brand/intro_art_card_384.png?v=1.4.4" alt="출근온" class="intro-logo-art">
+      <!-- v1.4.5 — 인트로 캐릭터 스웨터를 민트로, 가슴 마크는 공식 2색(청록 링+주황 획) -->
+      <img src="brand/intro_art_card_384.png?v=1.4.5" alt="출근온" class="intro-logo-art">
     </div>
-    <img src="brand/intro_pair_hero_928.png" alt="출근온 캐릭터 남녀가 폰 화면의 QR을 보여 주는 모습" class="intro-pair">
+    <img src="brand/intro_pair_hero_928.png?v=1.4.5" alt="출근온 캐릭터 남녀가 폰 화면의 QR을 보여 주는 모습" class="intro-pair">
   </div>
 
   <div class="intro-cta">
@@ -1501,7 +1501,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.4.4</div>
+    <div class="intro-ver">v1.4.5</div>
   </div>
 </div>
 
@@ -1521,7 +1521,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.4.4 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.4.5 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1718,7 +1718,7 @@
     </div>
 
     <div class="settings-foot">
-      출근온 v1.4.4
+      출근온 v1.4.5
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1781,7 +1781,7 @@
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
         <div class="home-hero-avatar">
-          <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('home')" onkeydown="avatarKeyOpen(event,'home')" role="button" tabindex="0" title="아바타 선택" alt="내 출근온 캐릭터">
+          <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=140" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('home')" onkeydown="avatarKeyOpen(event,'home')" role="button" tabindex="0" title="아바타 선택" alt="내 출근온 캐릭터">
           <span class="avatar-edit-badge" aria-hidden="true">🎨</span>
         </div>
         <div style="flex:1;min-width:0;">
@@ -2049,7 +2049,7 @@
           <div class="wt-clock" id="wClock">--:--:--</div>
         </div>
         <button type="button" class="wt-avatar" onclick="openAvatarPicker('w')" aria-label="내 캐릭터" data-i18n-title="avatar.title">
-          <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=139" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
+          <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=140" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
           <span class="wt-avatar-lv" id="wCharLv">Lv.1</span>
         </button>
       </div>
@@ -2176,7 +2176,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.4 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.5 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근온 인증서 모달 -->
@@ -3762,8 +3762,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.4.4 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.4.4 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.4.5 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.4.5 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -7363,7 +7363,7 @@
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_15.jpg, chars/f_1.jpg~f_15.jpg)
   // CHAR_ASSET_VER: 캐릭터 이미지를 새로 갈아끼울 때 올리면 브라우저·앱 캐시가 즉시 갱신된다
-  const CHAR_ASSET_VER = "139";
+  const CHAR_ASSET_VER = "140";
   function charImgSrcTier(gender, tier) {
     const t = (tier && typeof tier === "object") ? tier : tierByNo(tier);
     return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg?v=${CHAR_ASSET_VER}`;
