@@ -1482,6 +1482,198 @@
   } catch (e) {}
 </script>
 <link rel="stylesheet" href="room.css?v=1">
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   v1.4.7 — 홈 화면 새 단장
+   ① #screenHome : 남자 캐릭터(사업자용) · 여자 캐릭터(근무자용) · 초기화면으로 — 세 개만
+   ② #wtabHome   : 캐릭터·인사·연속 출근·등급 게이지가 한 장에 모이는 활기찬 홈
+   ③ 헤더 우측 끝 👑 마스터 버튼(대표님 계정에만)
+   ④ 아바타 선택은 시계 옆에서 열리는 작은 팝오버
+   새 클래스는 home2- / role-pick / mm- 접두사로만 만든다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 역할 선택 홈 ───────────────────────────────────────── */
+.home-pick-head { text-align: center; padding: 8px 6px 16px; }
+.home-pick-hi { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: var(--text); word-break: keep-all; line-height: 1.35; }
+.home-pick-sub { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.role-pick-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.role-pick {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 9px 8px 14px; border-radius: 24px; border: 2px solid transparent;
+  background: var(--card); font-family: inherit; cursor: pointer; text-align: center;
+  box-shadow: 0 10px 22px var(--shadow); overflow: hidden; min-width: 0;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.role-pick:active { transform: scale(.98); box-shadow: 0 4px 10px var(--shadow); }
+.role-pick-art { position: relative; width: 100%; border-radius: 18px; overflow: hidden; display: block; }
+.role-pick-art img { width: 100%; height: auto; display: block; transform-origin: 50% 92%; animation: h2-idle 4.4s ease-in-out infinite; }
+.role-pick-admin { background: linear-gradient(180deg, #f8fbff 0%, #e7f0ff 100%); border-color: #bcd0f2; }
+.role-pick-worker { background: linear-gradient(180deg, #f6fdfa 0%, #e0f5ea 100%); border-color: #aedcc6; }
+.role-pick-admin .role-pick-art { background: linear-gradient(160deg, #e9f1ff, #d6e5ff); }
+.role-pick-worker .role-pick-art { background: linear-gradient(160deg, #e8f8f0, #d2efe2); }
+.role-pick-badge { position: absolute; left: 6px; top: 6px; font-size: 9.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.9); letter-spacing: 0.01em; }
+.role-pick-admin .role-pick-badge { color: #2a4a80; }
+.role-pick-worker .role-pick-badge { color: #1d6b4f; }
+.role-pick-name { font-size: 16.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+.role-pick-admin .role-pick-name { color: #24406b; }
+.role-pick-worker .role-pick-name { color: #1f5d47; }
+.role-pick-desc { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+html[data-theme$="-dark"] .role-pick-admin { background: linear-gradient(180deg, #182338 0%, #1b2d49 100%); border-color: #34527d; }
+html[data-theme$="-dark"] .role-pick-worker { background: linear-gradient(180deg, #152a23 0%, #17382c 100%); border-color: #2f6a53; }
+html[data-theme$="-dark"] .role-pick-name { color: #e7edf7; }
+html[data-theme$="-dark"] .role-pick-admin .role-pick-name { color: #cfe0f7; }
+html[data-theme$="-dark"] .role-pick-worker .role-pick-name { color: #c8ecdb; }
+html[data-theme$="-dark"] .role-pick-badge { background: rgba(15, 23, 42, .55); }
+html[data-theme$="-dark"] .role-pick-admin .role-pick-badge { color: #a8c8f0; }
+html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
+
+/* ── ② 근무자 홈 히어로 ───────────────────────────────────── */
+#wtabHome .home2-hero {
+  position: relative; overflow: hidden; border-radius: 26px;
+  background: var(--hero-card-bg); color: #fff;
+  padding: 16px 16px 14px; margin-top: 2px;
+  box-shadow: 0 14px 30px rgba(20, 32, 58, .22);
+}
+#wtabHome .home2-hero::after {
+  content: ""; position: absolute; top: -55%; left: -25%; width: 62%; height: 190%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.62), rgba(255,255,255,0) 68%);
+  transform: rotate(16deg); pointer-events: none; opacity: .30;
+  animation: h2-shine 8s ease-in-out infinite;
+}
+#wtabHome .home2-hero > * { position: relative; z-index: 1; }
+#wtabHome .wt-head { padding: 0 0 12px; align-items: flex-start; }
+.home2-hi { min-width: 0; flex: 1 1 auto; }
+.home2-greet { font-size: 12px; font-weight: 800; color: rgba(255,255,255,.82); letter-spacing: 0.01em; }
+.home2-name { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; margin-top: 1px; word-break: break-all; line-height: 1.3; }
+.home2-name:empty { display: none; }
+#wtabHome .wt-date { color: rgba(255,255,255,.68); font-size: 11.5px; margin-top: 5px; }
+.home2-clockrow { display: flex; align-items: flex-end; gap: 8px; }
+#wtabHome .wt-clock { color: #fff; font-size: 34px; font-weight: 300; letter-spacing: -0.035em; margin-top: 0; white-space: nowrap; line-height: 1.1; }
+.home2-streak {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
+  padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.26); font-size: 11.5px; font-weight: 900;
+  color: #fff; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.home2-streak.hot {
+  background: linear-gradient(135deg, #ffa64d, #ff6b35); border-color: rgba(255,255,255,.42);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, .38);
+}
+#wtabHome .wt-avatar { width: 86px; }
+#wtabHome .wt-avatar-img {
+  width: 80px; height: 80px; border-radius: 24px;
+  border: 2px solid rgba(255,255,255,.62); background: rgba(255,255,255,.12);
+  box-shadow: 0 10px 22px rgba(0,0,0,.30);
+  animation: h2-breathe 4.2s ease-in-out infinite;
+}
+#wtabHome .wt-avatar:active .wt-avatar-img { transform: scale(.97); animation-play-state: paused; }
+#wtabHome .wt-avatar-lv { color: #fde68a; font-size: 10.5px; font-weight: 900; }
+.home2-lv { margin-top: 4px; }
+.home2-lvrow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.home2-lvrow b { font-size: 13px; font-weight: 900; letter-spacing: -0.01em; }
+.home2-lvrow span { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,.78); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home2-bar { margin-top: 7px; height: 9px; border-radius: 999px; background: rgba(255,255,255,.20); overflow: hidden; }
+.home2-bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd166, #ff9f45); box-shadow: 0 0 10px rgba(255,193,94,.55); transition: width .5s ease; }
+.home2-lvfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 10.5px; font-weight: 800; color: rgba(255,255,255,.74); }
+.home2-rank { display: inline-flex; align-items: center; gap: 4px; }
+.home2-rank svg { filter: drop-shadow(0 2px 4px rgba(0,0,0,.28)); }
+
+/* 오늘 근무 — 주 행동을 제일 눈에 띄게 */
+#wtabHome .wt-status { border-radius: 24px; padding: 16px 18px 18px; }
+#wtabHome .wt-status-title { font-size: 11.5px; letter-spacing: 0.06em; }
+#wtabHome .wt-status-word { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; }
+#wtabHome .wt-dot { width: 10px; height: 10px; }
+#wtabHome .wt-status.is-in .wt-dot { animation: h2-pulse 1.7s ease-out infinite; }
+#wtabHome .wt-btns { margin-top: 18px; gap: 10px; }
+#wtabHome .wt-btn { height: 60px; font-size: 18px; font-weight: 900; }
+#wtabHome .wt-btn:not(:disabled):active { transform: scale(.975); }
+#wtabHome .wt-btn.in:not(.ghost) { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); box-shadow: 0 10px 22px var(--accent-shadow); }
+#wtabHome .wt-btn.out.fill { background: linear-gradient(135deg, #f7a23b 0%, #ef7a1a 100%); color: #fff; border-color: transparent; box-shadow: 0 10px 22px rgba(239,122,26,.32); }
+#screenWorker .onetap-state.on { animation: h2-pop .5s cubic-bezier(.2,.9,.3,1.2); }
+
+/* 이번 주 스트립 */
+.home2-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin: 10px 0 6px; }
+.home2-wd { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.home2-wd span { font-size: 9.5px; font-weight: 800; color: var(--wt-muted); }
+.home2-wd i {
+  width: 27px; height: 27px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 11px; font-weight: 900; background: var(--chip-bg); color: var(--wt-muted);
+}
+.home2-wd.on i { background: var(--accent); color: var(--accent-text); box-shadow: 0 3px 8px var(--accent-shadow); }
+.home2-wd.today i { box-shadow: 0 0 0 2px var(--accent); }
+.home2-wd.on.today i { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+
+/* ── ③ 헤더 👑 마스터 버튼 ───────────────────────────────── */
+.hero-btns .master-btn {
+  position: relative; padding: 5px 9px; border-radius: 10px;
+  background: linear-gradient(135deg, #f7cd63 0%, #e2a423 100%);
+  border: 1px solid rgba(255,255,255,.42); color: #402d05;
+  font-size: 13px; font-weight: 900; line-height: 1.2;
+  box-shadow: 0 4px 10px rgba(180, 130, 10, .30);
+}
+.hero-btns .master-btn:active { transform: scale(.96); }
+.master-btn-badge {
+  position: absolute; top: -5px; right: -5px; min-width: 15px; height: 15px; padding: 0 3px;
+  box-sizing: border-box; border-radius: 999px; background: #dc2626; color: #fff;
+  font-size: 9px; font-weight: 900; line-height: 15px; text-align: center;
+  box-shadow: 0 0 0 1.5px var(--header-bg);
+}
+#masterMenuModal { z-index: 1150; }
+#masterMenuModal .mm-card {
+  background: var(--card); color: var(--text); text-align: left;
+  max-width: 358px; padding: 18px 16px 14px; border-radius: 22px;
+}
+.mm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.mm-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 0.16em; color: #b8860b; }
+.mm-title { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; margin-top: 2px; }
+.mm-close {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--soft-line);
+  background: var(--bg-soft); color: var(--muted); font-size: 13px; font-weight: 900; cursor: pointer; font-family: inherit;
+}
+.mm-row {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 13px 12px; margin-bottom: 8px; border-radius: 16px;
+  border: 1.5px solid var(--line); background: var(--bg-soft);
+  font-family: inherit; cursor: pointer; color: var(--text);
+}
+.mm-row:active { transform: scale(.988); }
+.mm-row .mm-tt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mm-row .mm-tt b { font-size: 13.5px; font-weight: 900; }
+.mm-row .mm-tt small { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.mm-row .mm-arrow { flex: 0 0 auto; font-size: 12px; color: var(--muted); }
+.mm-row .mm-badge { flex: 0 0 auto; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.mm-done { width: 100%; height: 44px; margin-top: 4px; border-radius: 13px; border: 1.5px solid var(--soft-line); background: transparent; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+/* ── ④ 아바타 팝오버 (근무자: 시계 옆에서 열린다) ─────────── */
+#avatarPickerModal.as-pop {
+  background: rgba(15, 23, 42, .18); padding: 0;
+  align-items: flex-start; justify-content: flex-start;
+}
+#avatarPickerModal.as-pop .avatar-ap-card {
+  position: absolute; left: var(--pop-left, 12px); top: var(--pop-top, 140px);
+  width: auto; max-width: none; max-height: 74vh; padding: 13px 12px 10px;
+  border-radius: 20px; box-shadow: 0 20px 46px rgba(15, 23, 42, .42);
+  animation: h2-drop .22s ease-out;
+}
+#avatarPickerModal.as-pop .avatar-ap-title { font-size: 14px; }
+#avatarPickerModal.as-pop .avatar-ap-now { padding: 6px; }
+#avatarPickerModal.as-pop .avatar-ap-grid { max-height: 42vh; }
+#avatarPickerModal.as-pop .avatar-ap-hint { display: none; }
+#avatarPickerModal.as-pop .avatar-ap-foot button { padding: 8px 6px; font-size: 11.5px; }
+
+/* ── 모션 ─────────────────────────────────────────────────── */
+@keyframes h2-idle { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03) translateY(-2px); } }
+@keyframes h2-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes h2-shine { 0%, 100% { transform: translateX(-14%) rotate(16deg); opacity: .22; } 50% { transform: translateX(22%) rotate(16deg); opacity: .38; } }
+@keyframes h2-pulse { 0% { box-shadow: 0 0 0 0 var(--wt-accent-soft); } 70% { box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+@keyframes h2-pop { 0% { transform: scale(.94); opacity: .4; } 60% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes h2-drop { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .role-pick-art img, #wtabHome .wt-avatar-img, #wtabHome .home2-hero::after, #wtabHome .wt-status.is-in .wt-dot { animation: none !important; }
+  #avatarPickerModal.as-pop .avatar-ap-card { animation: none; }
+}
+</style>
 </head>
 <body>
 
@@ -1513,11 +1705,13 @@
   <div class="hero">
     <div class="hero-top">
       <h1 id="heroTitle">출근온</h1>
+      <!-- v1.4.7 — 기존 버튼은 왼쪽으로, 맨 오른쪽 끝에 👑 마스터(대표님 계정에만 보인다) -->
       <div class="hero-btns">
         <button class="logout-btn pay-lock-btn" id="payLockBtn" style="display:none;" onclick="togglePayHide()" title="금액 숨기기" aria-label="금액 숨기기">🔒 숨김</button>
         <button class="logout-btn save-btn" id="saveInfoBtn" onclick="saveCurrentInfo()" data-i18n="btn.save_info">💾 저장</button>
         <button class="logout-btn" id="settingsBtn" onclick="openSettings()" data-i18n="btn.settings">⚙ 설정</button>
         <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()" data-i18n="btn.logout">로그아웃</button>
+        <button class="logout-btn master-btn" id="masterBtn" style="display:none;" onclick="openMasterMenu()" title="마스터 메뉴" aria-label="마스터 메뉴">👑<span class="master-btn-badge" id="masterBtnBadge" style="display:none;">0</span></button>
       </div>
     </div>
   </div>
@@ -1734,7 +1928,7 @@
     </div>
 
     <div class="settings-foot">
-      출근온 v1.4.6
+      출근온 v1.4.7
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1793,72 +1987,34 @@
 
   <!-- 2. 위아래 큰 역할 선택 -->
   <div id="screenHome" style="display:none;">
-    <!-- 내 성장 캐릭터 (로그인 후 첫 화면) -->
-    <div class="home-hero" style="margin-bottom:12px;">
-      <div class="home-hero-top">
-        <div class="home-hero-avatar">
-          <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=141" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('home')" onkeydown="avatarKeyOpen(event,'home')" role="button" tabindex="0" title="아바타 선택" alt="내 출근온 캐릭터">
-          <span class="avatar-edit-badge" aria-hidden="true">🎨</span>
-        </div>
-        <div style="flex:1;min-width:0;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="home-hero-lv" id="homeCharLv">Lv.1</span>
-            <span id="homeCharRank" style="display:inline-flex;align-items:center;"></span>
-            <span class="skin-tag" id="homeCharSkinTag" style="display:none;"></span>
-          </div>
-          <div class="home-hero-title" id="homeCharTitle"></div>
-          <div class="lv-bar-bg"><div class="lv-bar-fill" id="homeCharFill" style="width:0%;"></div></div>
-          <div class="home-hero-sub" id="homeCharEarned">누적 0원 · 1단계</div>
-          <div class="home-hero-next" id="homeCharNext">다음 레벨까지 -</div>
-        </div>
-      </div>
-      <details class="tier-guide">
-        <summary><span class="sum-line"><span data-i18n="home.tier_guide">📖 등급 안내 · 이미지 선택</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.tier" onclick="openHelp(event,'home.tier')" onkeydown="helpKey(event,'home.tier')">?</span></span></summary>
-        <div class="tier-grid" id="homeTierGrid"></div>
-        <button type="button" class="tier-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
-      </details>
+    <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
+    <div class="home-pick-head">
+      <div class="home-pick-hi" data-i18n="home2.pick_hi">어떤 화면으로 들어갈까요?</div>
+      <div class="home-pick-sub" data-i18n="home2.pick_sub">역할을 고르면 바로 시작해요</div>
     </div>
 
-    <!-- 👑 사업자 승인 관리 (v1.3.17) — master(대표님) 계정에만 보인다 -->
-    <button type="button" class="master-banner" id="masterBanner" style="display:none;" onclick="openApprove()">
-      <span class="mb-ico">👑</span>
-      <span class="mb-tt">
-        <b data-i18n="master.title">👑 사업자 승인 관리</b>
-        <small id="masterBannerSub" data-i18n="master.banner_desc">승인한 사업자만 관리자 기능을 쓸 수 있어요.</small>
-      </span>
-      <span class="mb-badge" id="masterBannerBadge" style="display:none;">0</span>
-      <span class="role-icon">〉</span>
-    </button>
-
-    <!-- 📊 운영 현황 (v1.3.18) — master(대표님) 계정에만 보인다 -->
-    <button type="button" class="master-banner ops-banner" id="masterOpsBanner" style="display:none;" onclick="openOps()">
-      <span class="mb-ico">📊</span>
-      <span class="mb-tt">
-        <b data-i18n="ops.title">📊 운영 현황</b>
-        <small data-i18n="ops.banner_desc">전체 회원·캠프·무료/유료 현황을 한눈에 봐요.</small>
-      </span>
-      <span class="role-icon">〉</span>
-    </button>
-
-      <button class="role-big-btn role-admin" onclick="enterAdmin()">
-        <div>
-          <h3 class="role-h3"><span data-i18n="home.admin_title">사업자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.admin" onclick="openHelp(event,'home.admin')" onkeydown="helpKey(event,'home.admin')">?</span></h3>
-          <p data-i18n="home.admin_desc">관리자만 클릭하세요</p>
-        </div>
-        <span class="role-icon">〉</span>
+    <div class="role-pick-wrap">
+      <button type="button" class="role-pick role-pick-admin" onclick="enterAdmin()">
+        <span class="role-pick-art">
+          <img src="chars/m_8.jpg?v=141" data-gender="M" onerror="onCharImgError(this)" alt="사업자용 캐릭터">
+          <span class="role-pick-badge" data-i18n="common.member">사업자</span>
+        </span>
+        <span class="role-pick-name" data-i18n="home.admin_title">사업자용</span>
+        <span class="role-pick-desc" data-i18n="home.admin_desc">관리자만 클릭하세요</span>
       </button>
 
-      <button class="role-big-btn role-worker" onclick="openRole('worker')">
-        <div>
-          <h3 class="role-h3"><span data-i18n="home.worker_title">근무자용</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="home.worker" onclick="openHelp(event,'home.worker')" onkeydown="helpKey(event,'home.worker')">?</span></h3>
-          <p data-i18n="home.worker_desc">출퇴근 시 클릭하세요</p>
-        </div>
-        <span class="role-icon">〉</span>
+      <button type="button" class="role-pick role-pick-worker" onclick="openRole('worker')">
+        <span class="role-pick-art">
+          <img src="chars/f_8.jpg?v=141" data-gender="F" onerror="onCharImgError(this)" alt="근무자용 캐릭터">
+          <span class="role-pick-badge" data-i18n="common.worker">근무자</span>
+        </span>
+        <span class="role-pick-name" data-i18n="home.worker_title">근무자용</span>
+        <span class="role-pick-desc" data-i18n="home.worker_desc">출퇴근 시 클릭하세요</span>
       </button>
     </div>
 
     <!-- v1.3.10 — 홈 화면(역할 선택)에서 인트로 첫 화면으로 -->
-    <button type="button" class="btn btn-outline" id="homeIntroBtn" style="margin-top:14px;padding:12px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    <button type="button" class="btn btn-outline" id="homeIntroBtn" style="margin-top:16px;padding:12px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
   </div>
 
   <!-- 3. 관리자용 화면 -->
@@ -2059,15 +2215,26 @@
 
     <!-- ── 홈 ───────────────────────────────────────────── -->
     <div class="wt-panel" id="wtabHome">
-      <div class="wt-head">
-        <div>
-          <div class="wt-date" id="wTodayDate">-</div>
-          <div class="wt-clock" id="wClock">--:--:--</div>
+      <!-- v1.4.7 — 캐릭터·인사·연속 출근·등급을 한 장에 -->
+      <div class="home2-hero">
+        <div class="wt-head">
+          <div class="home2-hi">
+            <div class="home2-greet" id="wGreet">좋은 하루 보내세요</div>
+            <div class="home2-name" id="wMyName"></div>
+            <div class="wt-date" id="wTodayDate">-</div>
+            <div class="home2-clockrow"><span class="wt-clock" id="wClock">--:--:--</span></div>
+            <div class="home2-streak" id="wStreak">연속 출근 0일</div>
+          </div>
+          <button type="button" class="wt-avatar" onclick="openAvatarPicker('w')" aria-label="내 캐릭터" data-i18n-title="avatar.title">
+            <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=141" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
+            <span class="wt-avatar-lv" id="wCharLv">Lv.1</span>
+          </button>
         </div>
-        <button type="button" class="wt-avatar" onclick="openAvatarPicker('w')" aria-label="내 캐릭터" data-i18n-title="avatar.title">
-          <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=141" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
-          <span class="wt-avatar-lv" id="wCharLv">Lv.1</span>
-        </button>
+        <div class="home2-lv">
+          <div class="home2-lvrow"><b id="wLvTier">시민</b><span id="wLvNext">다음 등급까지 -</span></div>
+          <div class="home2-bar"><div id="wLvFill" style="width:0%;"></div></div>
+          <div class="home2-lvfoot"><span id="wLvEarned">누적 0원</span><span class="home2-rank" id="wRankMini"></span></div>
+        </div>
       </div>
 
       <div class="wt-status" id="oneTapCard">
@@ -2092,6 +2259,7 @@
 
       <div class="wt-card">
         <div class="wt-card-head"><b data-i18n="wweek.title">이번 주</b><span id="wWeekRange"></span></div>
+        <div class="home2-week" id="wWeekStrip"></div>
         <div class="wt-kv"><span data-i18n="wstat.days">출근 일수</span><b id="wWeekDays">-</b></div>
         <div class="wt-kv"><span data-i18n="wstat.work">근무 시간</span><b id="wWeekWork">-</b></div>
       </div>
@@ -2192,7 +2360,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.6 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;margin:2px 0 6px;">로그아웃</button><br><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.7 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;margin:2px 0 6px;">로그아웃</button><br><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근온 인증서 모달 -->
@@ -2222,6 +2390,29 @@
       <button class="btn" style="flex:1;background:#e2e8f0;color:#334155;" onclick="closeBizUpgradeModal()">취소</button>
       <button class="btn btn-primary" style="flex:2;" onclick="submitBizUpgrade()">가입 완료 및 입장</button>
     </div>
+  </div>
+</div>
+
+<!-- 👑 마스터 메뉴 (v1.4.7) — 대표님(master) 계정에만 헤더 버튼이 보인다 -->
+<div class="modal-bg" id="masterMenuModal" onclick="masterMenuBackdrop(event)">
+  <div class="modal-card mm-card" role="dialog" aria-modal="true" aria-labelledby="masterMenuTitle">
+    <div class="mm-head">
+      <div>
+        <div class="mm-kicker">MASTER</div>
+        <h2 class="mm-title" id="masterMenuTitle" data-i18n="home2.master_menu">👑 마스터 메뉴</h2>
+      </div>
+      <button type="button" class="mm-close" onclick="closeMasterMenu()" data-i18n-title="btn.close" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <button type="button" class="mm-row" onclick="masterMenuGo('ops')">
+      <span class="mm-tt"><b data-i18n="ops.title">📊 운영 현황</b><small data-i18n="ops.banner_desc">전체 회원·캠프·무료/유료 현황을 한눈에 봐요.</small></span>
+      <span class="mm-arrow">〉</span>
+    </button>
+    <button type="button" class="mm-row" onclick="masterMenuGo('approve')">
+      <span class="mm-tt"><b data-i18n="master.title">👑 사업자 승인 관리</b><small data-i18n="master.banner_desc">승인한 사업자만 관리자 기능을 쓸 수 있어요.</small></span>
+      <span class="mm-badge" id="mmPendingBadge" style="display:none;">0</span>
+      <span class="mm-arrow">〉</span>
+    </button>
+    <button type="button" class="mm-done" onclick="closeMasterMenu()" data-i18n="btn.close">닫기</button>
   </div>
 </div>
 
@@ -3019,7 +3210,18 @@
     "wlv.saved": ["연차로 등록했어요.", "Marked as leave.", "Đã đánh dấu phép.", "已登记为年假。", "ลงเป็นวันลาแล้ว", "Ditandai cuti.", "កត់ជាច្បាប់ហើយ", "Taʼtilga yozildi.", "Чөлөө гэж бүртгэлээ.", "बिदा दर्ता भयो।"],
     "wlv.remove": ["연차 취소", "Remove leave", "Hủy phép", "取消年假", "ยกเลิกวันลา", "Batalkan cuti", "បោះបង់ច្បាប់", "Taʼtilni bekor qilish", "Чөлөө цуцлах", "बिदा रद्द"],
     "wlv.removed": ["연차를 취소했어요.", "Leave removed.", "Đã hủy phép.", "已取消年假。", "ยกเลิกวันลาแล้ว", "Cuti dibatalkan.", "បោះបង់ច្បាប់ហើយ", "Taʼtil bekor qilindi.", "Чөлөө цуцаллаа.", "बिदा रद्द भयो।"],
-    "worker.cam_off": ["카메라 끄기", "Turn camera off", "Tắt camera", "关闭相机", "ปิดกล้อง", "Matikan kamera", "បិទកាមេរ៉ា", "Kamerani oʻchirish", "Камерыг унтраах", "क्यामेरा बन्द"]
+    "worker.cam_off": ["카메라 끄기", "Turn camera off", "Tắt camera", "关闭相机", "ปิดกล้อง", "Matikan kamera", "បិទកាមេរ៉ា", "Kamerani oʻchirish", "Камерыг унтраах", "क्यामेरा बन्द"],
+    // v1.4.6 → v1.4.7 — 홈 화면(역할 선택)·근무자 홈 인사·연속 출근
+    "home2.pick_hi": ["어떤 화면으로 들어갈까요?", "Which screen will you use?", "", "", "", "", "", "", "", ""],
+    "home2.pick_sub": ["역할을 고르면 바로 시작해요", "Pick a role to get started", "", "", "", "", "", "", "", ""],
+    "home2.master_menu": ["👑 마스터 메뉴", "👑 Master menu", "", "", "", "", "", "", "", ""],
+    "home2.hello": ["{n} 님", "{n}", "", "", "", "", "", "", "", ""],
+    "home2.greet_morning": ["좋은 아침이에요", "Good morning", "", "", "", "", "", "", "", ""],
+    "home2.greet_day": ["좋은 하루 보내세요", "Have a good day", "", "", "", "", "", "", "", ""],
+    "home2.greet_evening": ["오늘도 수고 많으셨어요", "Nice work today", "", "", "", "", "", "", "", ""],
+    "home2.greet_night": ["편안한 밤 보내세요", "Good night", "", "", "", "", "", "", "", ""],
+    "home2.streak": ["🔥 {n}일 연속 출근", "🔥 {n}-day streak", "", "", "", "", "", "", "", ""],
+    "home2.streak_zero": ["오늘 출근하면 연속 기록 시작!", "Check in today to start a streak", "", "", "", "", "", "", "", ""],
   });
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -3194,6 +3396,8 @@
     try { updatePayLockBtn(); } catch (e) {}
     try { paintPayCard(); } catch (e) {}
     try { oneTapSetState(); } catch (e) {}
+    try { if (typeof paintHome2 === "function") paintHome2(new Date()); } catch (e) {}
+    try { if (typeof paintMasterMenu === "function") paintMasterMenu(); } catch (e) {}
     try { updateMasterUI(); } catch (e) {}
     if (isApproveOpen()) { apSetText("apDesc", t("ap.desc")); const s = document.getElementById("apSearch"); if (s) s.setAttribute("placeholder", t("ap.search")); paintApproveTabs(); renderApproveList(); }
     const pendM = document.getElementById("pendingModal");
@@ -4776,6 +4980,10 @@
     const pending = apCountOf("pending");
     const badge = document.getElementById("masterBannerBadge");
     if (badge) { badge.textContent = String(pending); badge.style.display = pending > 0 ? "flex" : "none"; }
+    const hBadge = document.getElementById("masterBtnBadge");
+    if (hBadge) { hBadge.textContent = pending > 9 ? "9+" : String(pending); hBadge.style.display = pending > 0 ? "block" : "none"; }
+    const mBadge = document.getElementById("mmPendingBadge");
+    if (mBadge) { mBadge.textContent = String(pending); mBadge.style.display = pending > 0 ? "flex" : "none"; }
     const st = document.getElementById("masterSetState");
     if (st) { st.textContent = t("master.pending_n", { n: pending }); st.className = "dp-state" + (pending > 0 ? " on" : ""); }
   }
@@ -4972,6 +5180,9 @@
     if (setCard) setCard.style.display = master ? "block" : "none";
     const row = document.getElementById("adminMasterRow");
     if (row) row.style.display = master ? "block" : "none";
+    const mBtn = document.getElementById("masterBtn");
+    if (mBtn) mBtn.style.display = master ? "inline-flex" : "none";
+    if (master) { try { paintMasterMenu(); } catch (e) {} }
     if (master) {
       if (AP_STATE.loaded) paintApproveCounts();
       if (OPS_STATE.data) paintOpsSummary();
@@ -5207,6 +5418,43 @@
     const m = document.getElementById("opsStatsModal");
     if (m) m.classList.remove("open");
   }
+
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.4.7 — 헤더 👑 마스터 버튼 + 마스터 메뉴
+  //  · 노출 조건은 기존 master 판별(isMasterUser) 하나만 쓴다 — 일반 사용자에게는 절대 안 보인다.
+  //  · 메뉴는 기존 openOps(운영 현황) · openApprove(승인 관리)를 그대로 부른다.
+  // ═══════════════════════════════════════════════════════════════
+  function isMasterMenuOpen() {
+    const m = document.getElementById("masterMenuModal");
+    return !!(m && m.classList.contains("open"));
+  }
+  function paintMasterMenu() {
+    let pend = 0;
+    try { if (typeof apCountOf === "function" && AP_STATE && AP_STATE.loaded) pend = apCountOf("pending"); } catch (e) { pend = 0; }
+    const b = document.getElementById("mmPendingBadge");
+    if (b) { b.textContent = String(pend); b.style.display = pend > 0 ? "flex" : "none"; }
+  }
+  function openMasterMenu() {
+    if (!isMasterUser(getUser())) return;
+    paintMasterMenu();
+    const m = document.getElementById("masterMenuModal");
+    if (m) m.classList.add("open");
+  }
+  function closeMasterMenu() {
+    const m = document.getElementById("masterMenuModal");
+    if (m) m.classList.remove("open");
+  }
+  function masterMenuBackdrop(e) {
+    if (e && e.target && e.target.id === "masterMenuModal") closeMasterMenu();
+  }
+  function masterMenuGo(what) {
+    if (!isMasterUser(getUser())) { closeMasterMenu(); return; }
+    closeMasterMenu();
+    setTimeout(() => {
+      try { if (what === "ops") openOps(); else openApprove(); } catch (e) { console.warn(e); }
+    }, 60);
+  }
+
   function opsBackdrop(e) {
     if (e && e.target && e.target.id === "opsStatsModal") closeOps();
   }
@@ -7760,15 +8008,38 @@
     renderAvatarPicker();
     const m = document.getElementById("avatarPickerModal");
     if (m) {
+      m.classList.toggle("as-pop", avatarPickerPrefix === "w");
       m.classList.add("open");
+      if (avatarPickerPrefix === "w") requestAnimationFrame(() => { try { placeAvatarPop(); } catch (e) { console.warn(e); } });
       const closeBtn = m.querySelector(".avatar-ap-close");
       if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
     }
   }
   function closeAvatarPicker() {
     const m = document.getElementById("avatarPickerModal");
-    if (m) m.classList.remove("open");
+    if (m) { m.classList.remove("open"); m.classList.remove("as-pop"); }
   }
+
+  // v1.4.7 — 근무자 화면에서는 화면을 덮는 큰 모달 대신, 시계 옆에서 열리는 작은 팝오버로 띄운다
+  function placeAvatarPop() {
+    const m = document.getElementById("avatarPickerModal");
+    if (!m || !m.classList.contains("as-pop")) return;
+    const card = m.querySelector(".modal-card");
+    if (!card) return;
+    const anchor = document.getElementById("wClock") || document.querySelector("#wtabHome .wt-head");
+    const r = anchor ? anchor.getBoundingClientRect() : { top: 90, bottom: 140, left: 16 };
+    const vh = window.innerHeight || 640;
+    const vw = window.innerWidth || 360;
+    const w = Math.min(360, vw - 24);
+    card.style.width = w + "px";
+    m.style.setProperty("--pop-left", Math.max(12, Math.min(vw - w - 12, (r.left || 16) - 4)) + "px");
+    const h = card.offsetHeight || 360;
+    const below = (r.bottom || 140) + 10;
+    const above = (r.top || 90) - h - 10;
+    const top = (below + h <= vh - 12) ? below : (above >= 8 ? above : Math.max(8, vh - h - 12));
+    m.style.setProperty("--pop-top", Math.round(top) + "px");
+  }
+
   function avatarModalBackdrop(e) {
     if (e && e.target && e.target.id === "avatarPickerModal") closeAvatarPicker();
   }
@@ -7791,6 +8062,7 @@
     if (isDelPassOpen()) { closeDelPass(); return; }
     if (isDeleteWsOpen()) { closeDeleteWs(); return; }
     if (isHelpOpen()) { closeHelp(); return; }
+    if (isMasterMenuOpen()) { closeMasterMenu(); return; }
     if (isAvatarPickerOpen()) closeAvatarPicker();
   });
 
@@ -8210,7 +8482,84 @@
     wtSetText("wWeekDays", t("wunit.n_day", { n: sum.days }));
     wtSetText("wWeekWork", wtHM(sum.net));
     wtSetText("wWeekRange", (ws.getMonth() + 1) + "." + ws.getDate() + " ~ " + (we.getMonth() + 1) + "." + we.getDate());
+
+    try { paintHome2(now); } catch (e) { console.warn(e); }
   }
+
+
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.4.7 — 근무자 홈 히어로: 인사 · 연속 출근 · 등급 게이지 · 이번 주 스트립
+  //  · 새 값만 계산해서 새 칸에 채운다. 기존 출근·급여·QR 로직은 건드리지 않는다.
+  // ═══════════════════════════════════════════════════════════════
+  // 출근한 날 집합 (출근 기록이 있거나 일당이 잡힌 날)
+  function home2AttendedSet() {
+    const set = {};
+    wtMyLogs().forEach(l => {
+      if (!l || !l.date) return;
+      if (l.mode === "출근" || Number(l.dailyPay) > 0) set[l.date] = true;
+    });
+    return set;
+  }
+  // 연속 출근 일수 — 오늘(아직이면 어제)부터 하루씩 거슬러 올라가며 센다
+  function home2Streak(set) {
+    let d = new Date();
+    if (!set[wtDateStr(d)]) d = wtAddDays(d, -1);
+    let n = 0;
+    for (let i = 0; i < 730; i++) {
+      if (!set[wtDateStr(d)]) break;
+      n += 1;
+      d = wtAddDays(d, -1);
+    }
+    return n;
+  }
+  function paintHome2(now) {
+    const u = getUser();
+    if (!u) return;
+    now = now || new Date();
+    const h = now.getHours();
+    const gkey = h < 5 ? "home2.greet_night" : h < 11 ? "home2.greet_morning" : h < 17 ? "home2.greet_day" : h < 22 ? "home2.greet_evening" : "home2.greet_night";
+    wtSetText("wGreet", t(gkey));
+    const nm = String(u.name || "").trim();
+    wtSetText("wMyName", nm ? t("home2.hello", { n: nm }) : "");
+
+    // 캐릭터 · 등급 · 누적 (기존 paintCharCard 를 그대로 쓴다)
+    const cs = getCharState(wtMyLogs(), u);
+    const gender = u.gender || "M";
+    try { paintCharCard("w", cs, gender); } catch (e) { console.warn(e); }
+    wtSetText("wLvTier", tierName(cs.tier, gender));
+    wtSetText("wLvNext", cs.maxed
+      ? t("home.max", { tier: getLang() === "ko" ? tierName(cs.tier, gender) : "Lv." + cs.lv })
+      : t("home.next_level", { v: payWonN(cs.rem) }));
+    const fill = document.getElementById("wLvFill");
+    if (fill) fill.style.width = cs.pct + "%";
+    wtSetText("wLvEarned", t("home.earned", { won: payWonN(cs.totalEarned), tier: cs.tier.tier }));
+    const rank = document.getElementById("wRankMini");
+    if (rank) rank.innerHTML = buildRankBadge(cs.tier.tier, 18) + '<span>' + esc(tierName(cs.tier, gender)) + '</span>';
+
+    // 연속 출근
+    const set = home2AttendedSet();
+    const streak = home2Streak(set);
+    const sEl = document.getElementById("wStreak");
+    if (sEl) {
+      sEl.textContent = streak > 0 ? t("home2.streak", { n: streak }) : t("home2.streak_zero");
+      sEl.classList.toggle("hot", streak >= 3);
+    }
+
+    // 이번 주 스트립 (월~일)
+    const strip = document.getElementById("wWeekStrip");
+    if (strip) {
+      const ws = wtWeekStart(now);
+      const todayDs = wtDateStr(now);
+      const keys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+      strip.innerHTML = keys.map((k, i) => {
+        const ds = wtDateStr(wtAddDays(ws, i));
+        const on = !!set[ds];
+        const cls = "home2-wd" + (on ? " on" : "") + (ds === todayDs ? " today" : "");
+        return '<div class="' + cls + '"><span>' + esc(t("wdow." + k)) + "</span><i>" + (on ? "✓" : "") + "</i></div>";
+      }).join("");
+    }
+  }
+
 
   // ── 달력 ───────────────────────────────────────────────────
   function shiftWorkerCal(dir) {
