@@ -833,7 +833,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     b.className = "avatar-ap-done";
     b.id = "roomFromAvatar";
     if (foot) foot.style.flexWrap = "wrap";
-    b.style.cssText = "flex:1 0 100%;background:#5b7fae;border-color:#5b7fae;color:#fff;";
+    b.style.cssText = "flex:1 0 100%;background:#3fbfae;border-color:#3fbfae;color:#08312c;";
     b.textContent = "🛋️ " + t("room.open");
     b.addEventListener("click", () => {
       if (typeof closeAvatarPicker === "function") closeAvatarPicker();
