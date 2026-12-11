@@ -1587,6 +1587,19 @@
         <label for="authPhone" data-i18n="auth.phone">연락처</label>
         <input id="authPhone" type="tel" placeholder="010-1234-5678">
       </div>
+      <!-- v1.4.6 — 가입 동의(필수) -->
+      <div id="authConsentBox" style="margin:4px 0 14px;padding:12px 13px;border:1.5px solid var(--soft-line);border-radius:12px;background:var(--bg-soft);text-align:left;">
+        <b style="display:block;font-size:12.5px;margin-bottom:6px;color:var(--text);">가입하면 이렇게 활용됩니다</b>
+        <p style="font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 10px;">적어 주신 이름·직종·경력·가능 지역은 출근온에 사업자 회원으로 가입한 관련 업체에 구인 정보로 게시·노출될 수 있어요. 연락처는 내가 수락할 때만 전달되고, 회원 탈퇴 시 바로 파기됩니다.</p>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;margin-bottom:8px;cursor:pointer;">
+          <input type="checkbox" id="agreePrivacy" style="margin-top:2px;width:16px;height:16px;flex:none;">
+          <span>[필수] 개인정보 수집·이용 동의 — 본인 확인, 인력풀 등록·관리, 업체 매칭, 급여 정산에 사용하며 탈퇴 시 파기합니다.</span>
+        </label>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;cursor:pointer;">
+          <input type="checkbox" id="agreeExpose" style="margin-top:2px;width:16px;height:16px;flex:none;">
+          <span>[필수] 구인 정보 노출 동의 — 일부 가린 이름·직종·경력·평점·가능 지역이 관련 업체에 게시·노출될 수 있습니다.</span>
+        </label>
+      </div>
       <button class="btn" id="authSubmitBtn" onclick="verifyLogin()" data-i18n="auth.submit">가입 완료 및 입장하기</button>
     </div>
   </div>
@@ -1720,7 +1733,7 @@
     </div>
 
     <div class="settings-foot">
-      출근온 v1.4.5
+      출근온 v1.4.6
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2178,7 +2191,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.5 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;margin:2px 0 6px;">로그아웃</button><br><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.6 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;margin:2px 0 6px;">로그아웃</button><br><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근온 인증서 모달 -->
@@ -4473,6 +4486,12 @@
   }
 
   async function verifyLogin() {
+    const agP = document.getElementById("agreePrivacy");
+    const agE = document.getElementById("agreeExpose");
+    if (!(agP && agP.checked) || !(agE && agE.checked)) {
+      showToast("가입하려면 아래 두 가지 동의에 체크해 주세요.", "err");
+      return;
+    }
     const name = document.getElementById("authName").value.trim();
     const phone = document.getElementById("authPhone").value.trim();
     const bizNo = document.getElementById("authBizNo").value.trim();
