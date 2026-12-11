@@ -1472,6 +1472,115 @@
   .wm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
   .wm-btn { height: 46px; border-radius: 13px; border: 1.5px solid var(--soft-line); background: transparent; color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
   .wm-btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-text); }
+
+  /* ══ v1.4.7 — 사업자 화면: 근로자 화면과 같은 결 (요약 카드 + 카드 패널 + 하단 3탭) ══ */
+  body.ad-mode {
+    /* 사업자 화면은 테마와 무관하게 같은 밝은 결로 그린다 (카드·글자 대비 고정) */
+    --bg: #f1f4f9; --bg-soft: #f7f9fc; --card: #ffffff; --text: #26324a; --muted: #6b7a90;
+    --line: #dfe6ef; --soft-line: #ccd6e2; --chip-bg: #eef2f8; --input-bg: #f7f9fc;
+    --accent: #5b7fae; --accent-2: #4a6b96; --accent-text: #ffffff;
+    --accent-soft: rgba(91, 127, 174, 0.22); --accent-shadow: rgba(74, 107, 150, 0.22);
+    --shadow: rgba(30, 45, 70, 0.07);
+    background: #eef2f7;
+  }
+  body.ad-mode #dbBadge { display: none !important; }
+  body.ad-mode #homeIntroBtn,
+  body.ad-mode #saveInfoBtn { display: none !important; }
+  body.ad-mode .app-shell { padding-bottom: 0; }
+  /* 사업자 화면도 근로자 화면처럼 가운데 460px · 좌우 16px 여백 (앱 셸 밖에 있는 화면이라 자체 여백) */
+  body.ad-mode #screenAdmin { width: 100%; max-width: 460px; margin: 0 auto; padding: 0 16px 92px; }
+  /* 사업자 화면에서도 맨 아래 로그아웃이 보이게 (하단 탭 높이만큼 띄움) */
+  body.ad-mode .app-foot { display: block !important; padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* 헤더는 색 덩어리 대신 평평한 제목 줄로 */
+  body.ad-mode .hero {
+    background: transparent; box-shadow: none; border-radius: 0;
+    padding: 2px 2px 0; color: var(--text); overflow: visible;
+  }
+  body.ad-mode .hero h1 { color: var(--text); font-size: 17px; font-weight: 800; }
+  body.ad-mode .hero .logout-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 800; }
+  body.ad-mode .hero-btns .pay-lock-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  body.ad-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+  /* ── 사업자 · 공통 ─────────────────────────────────────── */
+  .ad-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 2px 10px; }
+  .ad-bar-btn {
+    height: 32px; border-radius: 999px; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    opacity: 0.85;
+  }
+  .ad-bar-btn:active { transform: scale(0.985); }
+  .ad-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 0 2px 12px; }
+  .ad-date { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+  .ad-hello { margin-top: 5px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+  .ad-sync {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted); font-size: 16px; line-height: 1; font-family: inherit;
+    cursor: pointer; padding: 0;
+  }
+  .ad-sync:active { transform: scale(0.96); }
+
+  /* ── 홈 요약(히어로) ──────────────────────────────────── */
+  .ad-hero { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 18px 14px; }
+  .ad-hero-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ad-hero-big b {
+    display: block; font-size: 34px; line-height: 1.06; font-weight: 800; letter-spacing: -0.03em;
+    color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .ad-hero-big span { display: block; margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ad-hero-rows { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .ad-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; }
+  .ad-row > span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .ad-row > b { font-size: 16px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+  /* ── 카드 ─────────────────────────────────────────────── */
+  .ad-card {
+    background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 18px !important;
+    padding: 16px 18px !important; box-shadow: none !important; margin-top: 12px;
+  }
+  .ad-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .ad-card-head > b { font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .ad-link {
+    border: 0; background: none; font-family: inherit; font-size: 12px; font-weight: 800;
+    color: var(--accent); cursor: pointer; padding: 2px 0;
+  }
+  .ad-actions2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ad-btn-primary, .ad-btn-line {
+    height: 48px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; letter-spacing: -0.01em; border: 1.5px solid transparent;
+  }
+  .ad-btn-primary { background: var(--accent); color: var(--accent-text); }
+  .ad-btn-line { background: transparent; color: var(--text); border-color: var(--line); }
+  #adminMasterRow { margin: 12px 0 0; display: none; }
+  /* 어두운 '월 정산서' 버튼: 새 화면의 밝은 결에 맞춰 부드러운 강조색으로 */
+  body.ad-mode .ad-card .btn-sm.btn-dark { background: var(--accent-soft) !important; color: var(--accent) !important; }
+  /* 캠프 카드의 6개 버튼: 색을 하나로 눕히고 첫 버튼(일일 QR)만 강조 */
+  body.ad-mode #wsList .ws-actions .btn-sm {
+    background: var(--chip-bg) !important; color: var(--text) !important;
+    border: 1px solid var(--line) !important; box-shadow: none !important;
+  }
+  body.ad-mode #wsList .ws-actions .btn-sm:first-child {
+    background: var(--accent) !important; color: var(--accent-text) !important; border-color: transparent !important;
+  }
+  body.ad-mode #wsList .ws-actions .btn-sm:last-child {
+    background: #fdeceb !important; color: var(--danger) !important; border-color: #f1cfcb !important;
+  }
+
+  /* ── 하단 고정 3탭 ────────────────────────────────────── */
+  #adminTabBar {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 460px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: var(--card); border-top: 1px solid var(--line); z-index: 45;
+  }
+  .ad-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    border: 0; background: none; font-family: inherit; cursor: pointer;
+    color: var(--muted); font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; padding: 3px 0 2px;
+  }
+  .ad-tab-ico { display: flex; align-items: center; justify-content: center; width: 54px; height: 28px; border-radius: 999px; }
+  .ad-tab-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ad-tab.on { color: var(--accent); }
+  .ad-tab.on .ad-tab-ico { background: var(--accent-soft); }
 </style>
 <script>
   // 테마·간단 모드를 첫 그리기 전에 적용 (깜박임 방지)
@@ -2016,27 +2125,96 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     <button type="button" class="btn btn-outline" id="homeIntroBtn" style="margin-top:16px;padding:12px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
   </div>
 
-  <!-- 3. 관리자용 화면 -->
+  <!-- 3. 사업자용 화면 — v1.4.7: 근로자 화면과 같은 결(요약 + 카드 + 하단 3탭) -->
   <div id="screenAdmin" style="display:none;">
-    <div class="nav-duo" id="adminNavDuo">
-      <button type="button" class="btn btn-outline" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
-      <button type="button" class="btn btn-outline" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    <div class="ad-bar" id="adminNavDuo">
+      <button type="button" class="ad-bar-btn" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+      <button type="button" class="ad-bar-btn" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
     </div>
 
-    <!-- v1.3.17 — master 전용: 관리자 화면에서도 승인 관리 바로 열기 -->
-    <div id="adminMasterRow" style="display:none;">
-      <button type="button" class="btn" style="width:auto;padding:8px 12px;font-size:12px;" onclick="openOps()">📊 <span data-i18n="ops.admin_btn">운영 현황</span></button>
-      <button type="button" class="btn" style="width:auto;padding:8px 12px;font-size:12px;" onclick="openApprove()">👑 <span data-i18n="admin.master_btn">승인 관리</span></button>
+    <!-- ── 홈 ─────────────────────────────────────────────── -->
+    <div class="ad-panel" id="adTabHome">
+      <div class="ad-head">
+        <div>
+          <div class="ad-date" id="adminTodayDate">-</div>
+          <div class="ad-hello" data-i18n="adhome.today_ops">오늘의 운영</div>
+        </div>
+        <button type="button" class="ad-sync" id="adminHomeSync" onclick="refreshAdminHome()" aria-label="새로고침" data-i18n-title="btn.refresh">↻</button>
+      </div>
+
+      <div class="ad-hero">
+        <div class="ad-hero-nums">
+          <div class="ad-hero-big"><b id="adHomeIn">0</b><span data-i18n="camps.in_today">오늘 출근</span></div>
+          <div class="ad-hero-big"><b id="adHomeWorking">0</b><span data-i18n="camps.in_now">출근 중</span></div>
+        </div>
+        <div class="ad-hero-rows">
+          <div class="ad-row"><span data-i18n="camps.waiting">출근 대기</span><b id="adHomeWait">-</b></div>
+          <div class="ad-row"><span data-i18n="adhome.camps_today">오늘 캠프</span><b id="adHomeCamps">-</b></div>
+          <div class="ad-row"><span data-i18n="adhome.month_pay">이번 달 누적 인건비</span><b id="adHomePay">-</b></div>
+        </div>
+      </div>
+
+      <!-- master(대표님) 전용 — 운영 현황 · 승인 관리 -->
+      <div id="adminMasterRow" class="ad-card" style="display:none;">
+        <div class="ad-card-head"><b>👑 마스터 전용</b></div>
+        <div class="ad-actions2">
+          <button type="button" class="ad-btn-line" onclick="openOps()">📊 <span data-i18n="ops.admin_btn">운영 현황</span></button>
+          <button type="button" class="ad-btn-line" onclick="openApprove()">👑 <span data-i18n="admin.master_btn">승인 관리</span></button>
+        </div>
+      </div>
+
+      <!-- 자주 쓰는 두 가지 -->
+      <div class="ad-card">
+        <div class="ad-actions2">
+          <button type="button" class="ad-btn-primary" onclick="switchAdminTab('create')">➕ <span data-i18n="camps.new_camp">새 캠프 생성</span></button>
+          <button type="button" class="ad-btn-line" onclick="openExport()"><span data-i18n="stats.export">📤 월 정산서</span></button>
+        </div>
+      </div>
+
+    <div id="adminPanelDaily" class="card ad-card" style="display:none;">
+      <div class="ad-card-head"><b data-i18n="daily.title">📋 일일 출근현황</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.daily" onclick="openHelp(event,'admin.daily')" onkeydown="helpKey(event,'admin.daily')">?</span></div>
+
+      <div class="daily-tools">
+        <button type="button" id="dailyExportBtn" onclick="exportDailyExcel()" style="background:#0f766e;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;white-space:nowrap;" data-i18n="daily.export">📊 엑셀 내보내기</button>
+        <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <label for="dailyDate" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.date">날짜</label>
+          <input id="dailyDate" type="date" onchange="onDailyDateChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;">
+        </div>
+        <div>
+          <label for="dailyCampFilter" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.camp">현장</label>
+          <select id="dailyCampFilter" onchange="onDailyCampChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
+        </div>
+      </div>
+      <div id="campDailySummary" style="margin-bottom:10px;"></div>
+      <div id="dailyListBox"></div>
+    </div>
     </div>
 
-    <div class="seg-wrap admin-tabs" style="margin-bottom:12px;gap:4px;">
-      <button type="button" class="seg-btn active-admin" id="adminMenuList" onclick="switchAdminTab('list')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.camps">📁 캠프 현황</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.camps" onclick="openHelp(event,'admin.camps')" onkeydown="helpKey(event,'admin.camps')">?</span></button>
-      <button type="button" class="seg-btn" id="adminMenuDaily" onclick="switchAdminTab('daily')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.daily">📋 일일 출근현황</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.daily" onclick="openHelp(event,'admin.daily')" onkeydown="helpKey(event,'admin.daily')">?</span></button>
-      <button type="button" class="seg-btn" id="adminMenuStats" onclick="switchAdminTab('stats')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.stats">📊 데이터 누적</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.stats" onclick="openHelp(event,'admin.stats')" onkeydown="helpKey(event,'admin.stats')">?</span></button>
-      <button type="button" class="seg-btn" id="adminMenuPay" onclick="switchAdminTab('pay')" style="font-size:11px;padding:9px 2px;"><span data-i18n="tab.pay">💰 일당 정산</span><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.pay" onclick="openHelp(event,'admin.pay')" onkeydown="helpKey(event,'admin.pay')">?</span></button>
+    <!-- ── 캠프 ───────────────────────────────────────────── -->
+    <div class="ad-panel" id="adTabCamps" style="display:none;">
+    <div id="adminPanelList" class="card ad-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+        <div style="font-size:11px;color:var(--muted);font-weight:600;line-height:1.5;min-width:0;"><span data-i18n="camps.per_camp">현장별 실시간 출근 인원</span><span id="campListStamp"></span></div>
+        <div style="display:flex;align-items:center;gap:6px;flex:0 0 auto;">
+          <span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.camps" onclick="openHelp(event,'admin.camps')" onkeydown="helpKey(event,'admin.camps')">?</span>
+          <button type="button" id="campRefreshBtn" onclick="refreshCampList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
+        </div>
+      </div>
+      <div id="wsList"></div>
+      <button type="button" class="new-camp-banner" onclick="switchAdminTab('create')">
+        <span class="ncb-plus">+</span>
+        <span class="ncb-text">
+          <span class="ncb-title"><b data-i18n="camps.new_camp">새 캠프 생성</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.create" onclick="openHelp(event,'admin.create')" onkeydown="helpKey(event,'admin.create')">?</span></span>
+          <small data-i18n="camps.new_camp_sub">일자별 캠프와 일일 QR을 만듭니다</small>
+        </span>
+      </button>
     </div>
+    <div id="adminPanelCreate" class="card ad-card" style="display:none;">
+      <div class="ad-card-head"><b data-i18n="camps.new_camp">➕ 새 캠프 생성</b><button type="button" class="ad-link" onclick="switchAdminTab('list')">← 캠프 목록</button></div>
 
-    <div id="adminPanelCreate" class="card" style="margin-bottom:12px;display:none;">
       <div class="field">
         <label for="wsDate" data-i18n="create.date">날짜</label>
         <input id="wsDate" type="date">
@@ -2130,42 +2308,26 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
       </div>
       <button class="btn" onclick="createWorkspace()" data-i18n="create.submit">캠프 + 일일 QR 생성</button>
     </div>
-
-    <div id="adminPanelList" class="card" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;">
-        <button type="button" id="campRefreshBtn" onclick="refreshCampList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
-      </div>
-      <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5;"><span data-i18n="camps.per_camp">현장별 실시간 출근 인원</span><span id="campListStamp"></span></div>
-      <div id="wsList"></div>
-      <button type="button" class="new-camp-banner" onclick="switchAdminTab('create')">
-        <span class="ncb-plus">+</span>
-        <span class="ncb-text">
-          <span class="ncb-title"><b data-i18n="camps.new_camp">새 캠프 생성</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.create" onclick="openHelp(event,'admin.create')" onkeydown="helpKey(event,'admin.create')">?</span></span>
-          <small data-i18n="camps.new_camp_sub">일자별 캠프와 일일 QR을 만듭니다</small>
-        </span>
-      </button>
     </div>
 
-    <div id="adminPanelDaily" class="card" style="margin-bottom:12px;display:none;">
-      <div class="daily-tools">
-        <button type="button" id="dailyExportBtn" onclick="exportDailyExcel()" style="background:#0f766e;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;white-space:nowrap;" data-i18n="daily.export">📊 엑셀 내보내기</button>
-        <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
+    <!-- ── 정산 ───────────────────────────────────────────── -->
+    <div class="ad-panel" id="adTabPay" style="display:none;">
+    <div id="adminPanelPay" class="card ad-card">
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:10px;">
+        <span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.pay" onclick="openHelp(event,'admin.pay')" onkeydown="helpKey(event,'admin.pay')">?</span>
+        <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-        <div>
-          <label for="dailyDate" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.date">날짜</label>
-          <input id="dailyDate" type="date" onchange="onDailyDateChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;">
-        </div>
-        <div>
-          <label for="dailyCampFilter" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.camp">현장</label>
-          <select id="dailyCampFilter" onchange="onDailyCampChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
-        </div>
+      <div class="field" style="margin-bottom:10px;">
+        <select id="adminSiteFilter" onchange="renderAdminPaySummary()" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:14px;font-weight:700;">
+          <option value="ALL">전체 사업장 보기</option>
+        </select>
       </div>
-      <div id="campDailySummary" style="margin-bottom:10px;"></div>
-      <div id="dailyListBox"></div>
+      <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;font-size:13px;" onclick="openExport()">📤 이번 달 정산서 내보내기 (엑셀 · 공유)</button>
+      <div id="adminPaySummary"></div>
     </div>
+    <div id="adminPanelStats" class="card ad-card">
+      <div class="ad-card-head"><b data-i18n="tab.stats">📊 데이터 누적</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.stats" onclick="openHelp(event,'admin.stats')" onkeydown="helpKey(event,'admin.stats')">?</span></div>
 
-    <div id="adminPanelStats" class="card" style="margin-bottom:12px;display:none;">
       <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:10px;">
         <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
       </div>
@@ -2194,20 +2356,24 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
       <div id="adminStatsTimeline"></div>
     </div>
 
-    <div id="adminPanelPay" class="card" style="display:none;">
-      <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:10px;">
-        <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
-      </div>
-      <div class="field" style="margin-bottom:10px;">
-        <select id="adminSiteFilter" onchange="renderAdminPaySummary()" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:14px;font-weight:700;">
-          <option value="ALL">전체 사업장 보기</option>
-        </select>
-      </div>
-      <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;font-size:13px;" onclick="openExport()">📤 이번 달 정산서 내보내기 (엑셀 · 공유)</button>
-      <div id="adminPaySummary"></div>
+    </div>
+
+    <!-- 하단 고정 3탭 -->
+    <div id="adminTabBar" role="tablist">
+      <button type="button" class="ad-tab on" data-tab="home" role="tab" aria-selected="true" onclick="switchAdminTab('home')">
+        <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.6 9.6V20.5h12.8V9.6"/></svg></span>
+        <span data-i18n="atab.home">홈</span>
+      </button>
+      <button type="button" class="ad-tab" data-tab="camps" role="tab" aria-selected="false" onclick="switchAdminTab('camps')">
+        <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4 12 4.2l8 4.2-8 4.2z"/><path d="M4 12.4 12 16.6l8-4.2"/><path d="M4 16.4 12 20.6l8-4.2"/></svg></span>
+        <span data-i18n="atab.camps">캠프</span>
+      </button>
+      <button type="button" class="ad-tab" data-tab="pay" role="tab" aria-selected="false" onclick="switchAdminTab('pay')">
+        <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10.5h17"/><path d="M16 15.2h1.6"/></svg></span>
+        <span data-i18n="atab.pay">정산</span>
+      </button>
     </div>
   </div>
-
   <!-- 4. 근무자용 화면 (v1.4.1 — 홈 · 달력 · 통계) -->
   <div id="screenWorker" style="display:none;">
     <span id="myInfoInline" style="display:none;"></span>
@@ -2760,6 +2926,13 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     "tab.create": ["캠프 생성", "Create camp", "Tạo camp", "创建营地", "สร้างแคมป์", "Buat camp", "បង្កើតជំរុំ", "Lager yaratish", "Бааз үүсгэх", "क्याम्प बनाउनु"],
     "tab.stats": ["📊 데이터 누적", "📊 Records", "📊 Dữ liệu", "📊 累计数据", "📊 ข้อมูลสะสม", "📊 Data", "📊 ទិន្នន័យ", "📊 Maʼlumot", "📊 Өгөгдөл", "📊 तथ्याङ्क"],
     "tab.pay": ["💰 일당 정산", "💰 Pay", "💰 Tính lương", "💰 日薪结算", "💰 ค่าแรง", "💰 Gaji", "💰 ប្រាក់ឈ្នួល", "💰 Ish haqi", "💰 Цалин", "💰 ज्याला"],
+    // v1.4.7 — 사업자 화면 하단 3탭 · 홈 요약
+    "atab.home": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр", "गृह"],
+    "atab.camps": ["캠프", "Camps", "Camp", "营地", "แคมป์", "Camp", "ជំរុំ", "Lagerlar", "Баазууд", "क्याम्प"],
+    "atab.pay": ["정산", "Pay", "Quyết toán", "结算", "สรุปค่าจ้าง", "Gaji", "ការទូទាត់", "Hisob", "Тооцоо", "हिसाब"],
+    "adhome.today_ops": ["오늘의 운영", "Today at a glance", "Tổng quan hôm nay", "今日运营", "ภาพรวมวันนี้", "Ringkasan hari ini", "សង្ខេបថ្ងៃនេះ", "Bugungi holat", "Өнөөдрийн байдал", "आजको अवस्था"],
+    "adhome.camps_today": ["오늘 캠프", "Camps today", "Camp hôm nay", "今日营地", "แคมป์วันนี้", "Camp hari ini", "ជំរុំថ្ងៃនេះ", "Bugungi lagerlar", "Өнөөдрийн бааз", "आजका क्याम्प"],
+    "adhome.month_pay": ["이번 달 누적 인건비", "Pay total this month", "Tổng lương tháng này", "本月累计人工费", "ค่าแรงรวมเดือนนี้", "Total upah bulan ini", "ប្រាក់ឈ្នួលសរុបខែនេះ", "Bu oy jami ish haqi", "Энэ сарын нийт хөлс", "यो महिनाको कुल ज्याला"],
     // ── 캠프 현황 ──
     "camps.title": ["📁 캠프 현황", "📁 Camps", "📁 Danh sách camp", "📁 营地现况", "📁 แคมป์", "📁 Camp", "📁 ជំរុំ", "📁 Lagerlar", "📁 Баазууд", "📁 क्याम्प"],
     "camps.daily": ["📋 일일 출근현황", "📋 Today's attendance", "📋 Chấm công hôm nay", "📋 今日出勤现况", "📋 การมาทำงานวันนี้", "📋 Absensi hari ini", "📋 វត្តមានថ្ងៃនេះ", "📋 Bugungi davomat", "📋 Өнөөдрийн ирц", "📋 आजको हाजिरी"],
@@ -4364,7 +4537,7 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
       const admin = document.getElementById("screenAdmin");
       const worker = document.getElementById("screenWorker");
       const home = document.getElementById("screenHome");
-      if (admin && admin.style.display === "block") { renderWorkspaces(); if ((document.getElementById("adminPanelDaily") || {}).style.display === "block") renderDailyAttendance(); renderAdminStats(); renderAdminPaySummary(); }
+      if (admin && admin.style.display === "block") { renderAdminHome(); renderWorkspaces(); if ((document.getElementById("adminPanelDaily") || {}).style.display === "block") renderDailyAttendance(); renderAdminStats(); renderAdminPaySummary(); }
       if (worker && worker.style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
       if (home && home.style.display === "block") renderHomeCharacter();
     } catch (e) { console.warn(e); }
@@ -4787,6 +4960,7 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
       if (el) el.style.display = "none";
     });
     try { document.body.classList.remove("wt-mode"); } catch (e) {}
+    try { document.body.classList.remove("ad-mode"); } catch (e) {}
   }
 
   // v1.3.9 — 상단 헤더는 화면 이름만 (아이콘·로고 없음). 저장 버튼은 오른쪽 공통 자리.
@@ -5466,11 +5640,12 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     try { updateMasterUI(); } catch (e) { console.warn(e); }
     if (role === "admin") {
       document.getElementById("screenAdmin").style.display = "block";
+      try { document.body.classList.add("ad-mode"); } catch (e) {}
       document.getElementById("wsDate").value = todayStr();
       renderWorkspaces();
       renderAdminStats();
       renderAdminPaySummary();
-      switchAdminTab("list");
+      switchAdminTab("home");
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("admin-open"); }, 50);
       updatePayLockBtn();
     } else {
@@ -5488,26 +5663,90 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     }
   }
 
+  // ══ v1.4.7 — 사업자 화면 3탭 (홈 · 캠프 · 정산) ══
+  //   예전 탭 이름(list·create·daily·stats·pay)도 그대로 받아 알맞은 탭으로 보낸다.
+  const AD_TAB_PANELS = { home: "adTabHome", camps: "adTabCamps", pay: "adTabPay" };
   function switchAdminTab(tab) {
-    const map = {
-      create: ["adminPanelCreate", null],
-      list: ["adminPanelList", "adminMenuList"],
-      daily: ["adminPanelDaily", "adminMenuDaily"],
-      stats: ["adminPanelStats", "adminMenuStats"],
-      pay: ["adminPanelPay", "adminMenuPay"]
-    };
-    Object.keys(map).forEach(k => {
-      const [panelId, btnId] = map[k];
-      const p = document.getElementById(panelId);
-      const b = document.getElementById(btnId);
-      if (p) p.style.display = (k === tab) ? "block" : "none";
-      if (b) b.className = "seg-btn" + (k === tab ? " active-admin" : "");
+    const where = { home: "home", daily: "home", list: "camps", create: "camps", camps: "camps", pay: "pay", stats: "pay" };
+    const key = where[tab] || "home";
+    try { window.scrollTo(0, 0); } catch (e) {}
+    Object.keys(AD_TAB_PANELS).forEach(k => {
+      const p = document.getElementById(AD_TAB_PANELS[k]);
+      if (p) p.style.display = (k === key) ? "block" : "none";
     });
-    if (tab === "create") { applyHeroTitle("title.create"); hydratePayInputsFromAccount(); }
-    if (tab === "list") { applyHeroTitle("title.camps"); renderWorkspaces(); }
-    if (tab === "daily") { applyHeroTitle("title.daily"); renderDailyAttendance(); }
-    if (tab === "stats") { applyHeroTitle("title.stats"); renderAdminStats(); }
-    if (tab === "pay") { applyHeroTitle("title.pay"); renderAdminPaySummary(); }
+    document.querySelectorAll("#adminTabBar .ad-tab").forEach(b => {
+      const on = b.getAttribute("data-tab") === key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    // 홈 탭 안의 섹션: 일일 출근현황
+    const dailyP = document.getElementById("adminPanelDaily");
+    if (dailyP) dailyP.style.display = (key === "home") ? "block" : "none";
+    // 캠프 탭 안: 목록 ↔ 새 캠프 폼
+    const listP = document.getElementById("adminPanelList");
+    const createP = document.getElementById("adminPanelCreate");
+    if (listP) listP.style.display = (key === "camps" && tab !== "create") ? "block" : "none";
+    if (createP) createP.style.display = (key === "camps" && tab === "create") ? "block" : "none";
+
+    const titles = { home: "common.member", camps: "title.camps", pay: "title.pay" };
+    if (tab === "create") applyHeroTitle("title.create");
+    else if (tab === "daily") applyHeroTitle("title.daily");
+    else if (tab === "stats") applyHeroTitle("title.stats");
+    else applyHeroTitle(titles[key]);
+
+    if (key === "home") { renderAdminHome(); renderDailyAttendance(); }
+    if (key === "camps") { if (tab === "create") hydratePayInputsFromAccount(); else renderWorkspaces(); }
+    if (key === "pay") {
+      renderAdminPaySummary();
+      renderAdminStats();
+      if (tab === "stats") {
+        const box = document.getElementById("adminPanelStats");
+        if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: "start" }); } catch (e) {} }
+      }
+    }
+  }
+
+  // 사업자 홈 요약 — 오늘 출근·출근 중·대기·오늘 캠프·이번 달 누적 인건비
+  function renderAdminHome() {
+    const dateEl = document.getElementById("adminTodayDate");
+    if (dateEl) {
+      try { dateEl.textContent = new Date().toLocaleDateString(localeOfLang(), { month: "long", day: "numeric", weekday: "short" }); }
+      catch (e) { dateEl.textContent = todayStr(); }
+    }
+    const rows = dailyRows(todayStr(), "ALL");
+    const inN = rows.filter(r => r.status === "in" || r.status === "done" || r.status === "confirmed").length;
+    const doneN = rows.filter(r => r.status === "done").length;
+    const waitN = rows.filter(r => r.status === "wait").length;
+    const activeN = Math.max(0, inN - doneN);
+    const campsN = getWorkspaces().filter(w => w.date === todayStr()).length;
+    const ym = todayStr().slice(0, 7);
+    const monthPay = getLogs()
+      .filter(l => String(l.date || "").indexOf(ym) === 0 && l.mode === "출근")
+      .reduce((s, l) => s + (Number(l.pay || l.dailyPay) || 0), 0);
+    const ko = getLang() === "ko";
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("adHomeIn", String(inN));
+    set("adHomeWorking", String(activeN));
+    set("adHomeWait", ko ? waitN + "명" : String(waitN));
+    set("adHomeCamps", ko ? campsN + "곳" : String(campsN));
+    set("adHomePay", monthPay ? monthPay.toLocaleString() + (ko ? "원" : " KRW") : (ko ? "0원" : "0 KRW"));
+  }
+  async function refreshAdminHome() {
+    const btn = document.getElementById("adminHomeSync");
+    if (btn) btn.disabled = true;
+    try {
+      if (dbOn()) await syncAll("admin-home");
+      renderAdminHome();
+      renderWorkspaces();
+      renderDailyAttendance();
+      renderAdminStats();
+      renderAdminPaySummary();
+      showToast(dbOn() ? t("camps.refreshed") : t("camps.refreshed_local"));
+    } catch (e) {
+      showToast(String(e.message || e), "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   function escapeHtml(s) {
@@ -6271,6 +6510,7 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     try {
       if ((document.getElementById("screenWorker") || {}).style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
     } catch (e) { console.warn(e); }
+    try { if ((document.getElementById("screenAdmin") || {}).style.display === "block") renderAdminHome(); } catch (e) { console.warn(e); }
     try { paintPayCard(); } catch (e) { console.warn(e); }
     try { if (document.getElementById("certModal").classList.contains("open")) openCert99(); } catch (e) { console.warn(e); }
   }
