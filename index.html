@@ -1541,6 +1541,9 @@
   body.home-mode .hero-btns .pay-lock-btn { background: #fff; border: 1px solid var(--line); color: var(--muted); }
   body.home-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
   body.home-mode .hero-btns .save-btn { display: none !important; }
+  /* v1.7.0 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 늘어나지 않고, 하단은 바닥에 붙인다 */
+  body.home-mode #screenHome { flex: 0 0 auto; }
+  body.home-mode .app-foot { margin-top: auto; padding-bottom: 10px; }
 
   /* ── 사업자 · 공통 ─────────────────────────────────────── */
   .ad-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 2px 10px; }
