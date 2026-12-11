@@ -1628,7 +1628,7 @@
     if (_st.simple) document.documentElement.classList.add("simple-mode");
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="room.css?v=1">
+<link rel="stylesheet" href="room.css?v=2">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -1724,6 +1724,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 #wtabHome .wt-avatar-lv { color: #fde68a; font-size: 10.5px; font-weight: 900; }
 .home2-lv { margin-top: 4px; }
 .home2-lvrow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.home2-lvleft { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.home2-lvmax { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 900; color: #fde68a; white-space: nowrap; }
 .home2-lvrow b { font-size: 13px; font-weight: 900; letter-spacing: -0.01em; }
 .home2-lvrow span { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,.78); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .home2-bar { margin-top: 7px; height: 9px; border-radius: 999px; background: rgba(255,255,255,.20); overflow: hidden; }
@@ -2441,7 +2443,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           </button>
         </div>
         <div class="home2-lv">
-          <div class="home2-lvrow"><b id="wLvTier">시민</b><span id="wLvNext">다음 등급까지 -</span></div>
+          <div class="home2-lvrow"><span class="home2-lvleft"><span class="home2-lvmax" id="wLvMax" style="display:none;">👑 최고 레벨</span><b id="wLvTier">시민</b></span><span id="wLvNext">다음 등급까지 -</span></div>
           <div class="home2-bar"><div id="wLvFill" style="width:0%;"></div></div>
           <div class="home2-lvfoot"><span id="wLvEarned">누적 0원</span><span class="home2-rank" id="wRankMini"></span></div>
         </div>
@@ -8071,7 +8073,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       }
     }
     const lvEl = document.getElementById(prefix + "CharLv");
-    if (lvEl) lvEl.textContent = s.maxed ? t("home.lv_max") : `Lv.${s.lv}`;
+    if (lvEl) lvEl.textContent = `Lv.${s.lv}`;
     const rankEl = document.getElementById(prefix + "CharRank");
     if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
     // 지금 적용 중인 아바타(스킨) 표시 — 선택이 반영됐음을 바로 알 수 있게
@@ -8835,6 +8837,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const gender = u.gender || "M";
     try { paintCharCard("w", cs, gender); } catch (e) { console.warn(e); }
     wtSetText("wLvTier", tierName(cs.tier, gender));
+    const lvMaxEl = document.getElementById("wLvMax");
+    if (lvMaxEl) { lvMaxEl.textContent = t("home.lv_max"); lvMaxEl.style.display = cs.maxed ? "inline-flex" : "none"; }
     wtSetText("wLvNext", cs.maxed ? t("home2.maxed") : t("home.next_level", { v: payWonN(cs.rem) }));
     const fill = document.getElementById("wLvFill");
     if (fill) fill.style.width = cs.pct + "%";
