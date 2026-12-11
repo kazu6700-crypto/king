@@ -15,7 +15,7 @@
   /* ── 0. 문구 (한국어·영어. 나머지 언어는 영어 → 한국어 순으로 자동 폴백) ── */
   Object.assign(I18N_ROWS, {
     "room.title": ["내 방", "My room"],
-    "room.pill": ["내 방", "My room"],
+    "room.pill": ["내 방 가기", "My room"],
     "room.days": ["출근 {n}일", "{n} days"],
     "room.days_all": ["전체 해금", "All unlocked"],
     "room.cat.set": ["세트", "Set"],

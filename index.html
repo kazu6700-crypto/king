@@ -1713,9 +1713,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   background: linear-gradient(135deg, #ffa64d, #ff6b35); border-color: rgba(255,255,255,.42);
   box-shadow: 0 4px 12px rgba(255, 107, 53, .38);
 }
-#wtabHome .wt-avatar { width: 86px; }
+#wtabHome .wt-avatar { width: 112px; }
 #wtabHome .wt-avatar-img {
-  width: 80px; height: 80px; border-radius: 24px;
+  width: 104px; height: 104px; border-radius: 28px;
   border: 2px solid rgba(255,255,255,.62); background: rgba(255,255,255,.12);
   box-shadow: 0 10px 22px rgba(0,0,0,.30);
   animation: h2-breathe 4.2s ease-in-out infinite;
@@ -2086,6 +2086,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.5.0 · ☁️ 공용 DB 연결 중...</div>
       출근온 v1.5.0
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
@@ -2571,10 +2572,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   <!-- v1.4.9 — 맨 아래 순서: 로그아웃 → 캐시 비우기 → 초기화면으로(홈에서만) → 회색 상태 한 줄 -->
   <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">
-    <div class="foot-logout"><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;">로그아웃</button></div>
     <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
     <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
-    <div id="dbBadge" onclick="syncAll('manual')">v1.5.0 · ☁️ 공용 DB 연결 중...</div>
   </div>
 </div>
 
@@ -2921,8 +2920,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // ── 홈 / 역할 선택 ──
     "home.my_char": ["내 출근온 캐릭터 성장", "My attendance hero", "Nhân vật của tôi", "我的出勤英雄", "ตัวละครของฉัน", "Karakter saya", "តួអង្គរបស់ខ្ញុំ", "Mening qahramonim", "Миний баатар", "मेरो पात्र"],
     "home.next_level": ["다음 레벨까지 {v}", "{v} to next level", "Còn {v} đến cấp tiếp", "距下一级 {v}", "อีก {v} ถึงระดับถัดไป", "{v} lagi ke level berikut", "នៅ {v} ដល់កម្រិតបន្ទាប់", "Keyingi darajaga {v}", "Дараагийн түвшинд {v}", "अर्को स्तरसम्म {v}"],
-    "home.max": ["🏆 MAX 달성! {tier}", "🏆 MAX reached! {tier}", "🏆 Đạt MAX! {tier}", "🏆 已达MAX！{tier}", "🏆 ถึง MAX! {tier}", "🏆 MAX tercapai! {tier}", "🏆 ដល់ MAX! {tier}", "🏆 MAX ga erishdi! {tier}", "🏆 MAX хүрлээ! {tier}", "🏆 MAX पुग्यो! {tier}"],
-    "home.earned": ["누적 {won} · {tier}단계", "Total {won} · Tier {tier}", "Tổng {won} · Bậc {tier}", "累计 {won} · {tier}级", "รวม {won} · ขั้น {tier}", "Total {won} · Tingkat {tier}", "សរុប {won} · ថ្នាក់ {tier}", "Jami {won} · Bosqich {tier}", "Нийт {won} · {tier} шат", "कुल {won} · चरण {tier}"],
+    "home.max": ["🏆 {tier}단계 완료", "🏆 MAX reached! {tier}", "🏆 Đạt MAX! {tier}", "🏆 已达MAX！{tier}", "🏆 ถึง MAX! {tier}", "🏆 MAX tercapai! {tier}", "🏆 ដល់ MAX! {tier}", "🏆 MAX ga erishdi! {tier}", "🏆 MAX хүрлээ! {tier}", "🏆 MAX पुग्यो! {tier}"],
+    "home.lv_max": ["👑 최고 레벨", "👑 Top level", "👑 Cấp cao nhất", "👑 最高等级", "👑 ระดับสูงสุด", "👑 Level tertinggi", "👑 កម្រិតខ្ពស់បំផុត", "👑 Eng yuqori daraja", "👑 Дээд түвшин", "👑 उच्च स्तर"],
+    "home.earned": ["누적 {won}", "Total {won} · Tier {tier}", "Tổng {won} · Bậc {tier}", "累计 {won} · {tier}级", "รวม {won} · ขั้น {tier}", "Total {won} · Tingkat {tier}", "សរុប {won} · ថ្នាក់ {tier}", "Jami {won} · Bosqich {tier}", "Нийт {won} · {tier} шат", "कुल {won} · चरण {tier}"],
     "home.tier_guide": ["📖 등급 안내 · 이미지 선택", "📖 Tiers · Choose image", "📖 Cấp bậc · Chọn ảnh", "📖 等级说明 · 选择形象", "📖 ขั้นระดับ · เลือกรูป", "📖 Tingkat · Pilih gambar", "📖 ថ្នាក់ · ជ្រើសរូប", "📖 Bosqich · Rasm tanlash", "📖 Шат · Зураг сонгох", "📖 स्तर · तस्बिर छनोट"],
     "home.reset_img": ["🎨 이미지 자동(현재 등급)으로 되돌리기", "🎨 Reset to current tier image", "🎨 Trả về ảnh theo cấp hiện tại", "🎨 恢复当前等级形象", "🎨 กลับไปรูปตามระดับปัจจุบัน", "🎨 Kembali ke gambar tingkat ini", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន", "🎨 Joriy daraja rasmiga qaytish", "🎨 Одоогийн шатын зурагт буцаах", "🎨 हालको स्तरको तस्बिरमा फर्क"],
     // v1.3.12 — 아바타 선택 모달
@@ -4605,6 +4605,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // 이 기기의 임시 캐시만 비우고 공용 DB에서 다시 불러온다 (다른 기기에서는 서버 데이터 그대로)
+  function confirmSync() {
+    if (!confirm("공용 DB에서 최신 기록을 다시 불러옵니다.\n이 기기에 저장된 임시 자료는 서버 자료로 덮어써집니다. 계속할까요?")) return;
+    syncAll("manual");
+  }
+
   function wipeLocalCache() {
     if (!confirm("이 기기에 저장된 임시 자료을 지우고 공용 DB에서 다시 불러옵니다.\n로그인도 다시 해야 합니다. 서버에 저장된 계정·캠프·출퇴근 기록은 그대로 남습니다.")) return;
     ["king_user", "king_workspaces", "king_logs", "king_prereg", "king_kakao_profiles"].forEach(k => localStorage.removeItem(k));
@@ -8066,7 +8071,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       }
     }
     const lvEl = document.getElementById(prefix + "CharLv");
-    if (lvEl) lvEl.textContent = s.maxed ? "Lv.MAX" : `Lv.${s.lv}`;
+    if (lvEl) lvEl.textContent = s.maxed ? t("home.lv_max") : `Lv.${s.lv}`;
     const rankEl = document.getElementById(prefix + "CharRank");
     if (rankEl) rankEl.innerHTML = buildRankBadge(s.tier.tier, 24);
     // 지금 적용 중인 아바타(스킨) 표시 — 선택이 반영됐음을 바로 알 수 있게
@@ -8093,7 +8098,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (earnedEl) earnedEl.textContent = t("home.earned", { won: wonTxt, tier: s.tier.tier });
     const nextEl = document.getElementById(prefix + "CharNext");
     if (nextEl) nextEl.textContent = s.maxed
-      ? t("home.max", { tier: getLang() === "ko" ? tierName(s.tier, gender) : "Lv." + s.lv })
+      ? t("home.max", { tier: getLang() === "ko" ? s.tier.tier : "Lv." + s.lv })
       : t("home.next_level", { v: payWonN(s.rem) });
     renderTierGuide(prefix + "TierGrid", s, gender);
   }
