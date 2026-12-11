@@ -1541,8 +1541,8 @@
   body.home-mode .hero-btns .pay-lock-btn { background: #fff; border: 1px solid var(--line); color: var(--muted); }
   body.home-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
   body.home-mode .hero-btns .save-btn { display: none !important; }
-  /* v1.7.4 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
-  /* v1.7.4 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
+  /* v1.7.5 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
+  /* v1.7.5 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
   body.home-mode #appShell { min-height: 100vh; min-height: 100dvh; }
   body.home-mode #screenHome { flex: 1 1 auto; display: flex !important; flex-direction: column; }
   body.home-mode #screenHome .role-pick-wrap { flex: 1 1 auto; justify-content: center; }
@@ -2215,7 +2215,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <div class="role-pick-wrap">
       <div class="role-pick-head">
         <h2 data-i18n="home.pick_hi">어떻게 시작할까요?</h2>
-        <p data-i18n="home.pick_sub">내 역할을 선택해 주세요</p>
+        <p data-i18n="home.pick_sub">역할을 선택해 주세요</p>
       </div>
       <button type="button" class="role-pick role-pick-admin" onclick="enterAdmin()">
         <img class="role-char" src="brand/role_boss_640.png?v=151" alt="" aria-hidden="true">
@@ -3184,7 +3184,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "share.saved": ["📤 화면을 이미지로 저장했어요.", "📤 Saved the screen as an image.", "📤 Đã lưu màn hình thành ảnh.", "📤 已将屏幕保存为图片。", "📤 บันทึกหน้าจอเป็นรูปภาพแล้ว", "📤 Layar disimpan sebagai gambar.", "📤 បានរក្សាទុកអេក្រង់ជារូបភាព។", "📤 Ekran rasm sifatida saqlandi.", "📤 Дэлгэцийг зураг болгон хадгаллаа.", "📤 स्क्रिनलाई तस्बिरमा सुरक्षित गरियो।"],
     "share.fail": ["화면 공유에 실패했어요. 잠시 후 다시 시도해 주세요.", "Sharing the screen failed. Please try again.", "Chia sẻ màn hình thất bại. Vui lòng thử lại.", "分享屏幕失败，请重试。", "แชร์หน้าจอไม่สำเร็จ กรุณาลองอีกครั้ง", "Gagal membagikan layar. Coba lagi.", "ការចែករំលែកអេក្រង់បរាជ័យ។ សូមព្យាយាមម្តងទៀត។", "Ekranni ulashish amalga oshmadi. Qayta urinib koʻring.", "Дэлгэц хуваалцаж чадсангүй. Дахин оролдоно уу.", "स्क्रिन साझा गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"],
     "home.pick_hi": ["어떻게 시작할까요?", "How would you like to start?", "Bắt đầu thế nào?", "想怎么开始？", "เริ่มอย่างไรดี", "Mau mulai bagaimana?", "ចាប់ផ្តើមយ៉ាងណា?", "Qanday boshlaysiz?", "Хэрхэн эхлэх вэ?", "कसरी सुरु गर्ने?"],
-    "home.pick_sub": ["내 역할을 선택해 주세요", "Choose your role", "Chọn vai trò của bạn", "请选择你的角色", "เลือกบทบาทของคุณ", "Pilih peran Anda", "ជ្រើសតួនាទីរបស់អ្នក", "Rolingizni tanlang", "Өөрийн үүргээ сонгоно уу", "आफ्नो भूमिका छान्नुहोस्"],
+    "home.pick_sub": ["역할을 선택해 주세요", "Choose your role", "Chọn vai trò của bạn", "请选择你的角色", "เลือกบทบาทของคุณ", "Pilih peran Anda", "ជ្រើសតួនាទីរបស់អ្នក", "Rolingizni tanlang", "Өөрийн үүргээ сонгоно уу", "आफ्नो भूमिका छान्नुहोस्"],
     "home.pick_avatar": ["🎨 아바타 선택", "🎨 Choose avatar", "🎨 Chọn ảnh đại diện", "🎨 选择形象", "🎨 เลือกรูปตัวละคร", "🎨 Pilih avatar", "🎨 ជ្រើសរូបតំណាង", "🎨 Avatar tanlash", "🎨 Аватар сонгох", "🎨 अवतार छान्नुहोस्"],
     "home.avatar_now": ["지금 이미지: {v}", "Current image: {v}", "Ảnh hiện tại: {v}", "当前形象：{v}", "รูปปัจจุบัน: {v}", "Gambar saat ini: {v}", "រូបបច្ចុប្បន្ន៖ {v}", "Hozirgi rasm: {v}", "Одоогийн зураг: {v}", "हालको तस्बिर: {v}"],
     "title.home": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
@@ -5077,7 +5077,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     const natCode = (natSel && natSel.value) || "KR";
-    // v1.7.4 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
+    // v1.7.5 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
     if (!natCode) { showToast("국가를 골라 주세요.", "err"); return; }
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
