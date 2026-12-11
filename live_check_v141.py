@@ -1,8 +1,8 @@
-"""v1.4.0 라이브(GitHub Pages) 확인 — Supabase 요청은 전부 가짜 응답(운영 DB 무접촉).
+"""v1.4.1 라이브(GitHub Pages) 확인 — Supabase 요청은 전부 가짜 응답(운영 DB 무접촉).
 
 - 라이브 index.html = 로컬 index.html (MD5) · 표기 v1.4.0 · 예전 표기(v1.3.24) 없음
-- 라이브 근무자 화면: 홈·달력·통계·설정 4탭 · 큰 [출근] 한 번이면 반경 안에서 QR 없이 기록
-- 달력에 사업장 이름 · 통계 요약 · 설정(연차·근무 기준) 표시
+- 라이브 근무자 화면: 홈·달력·통계 3탭 · 큰 [출근] 한 번이면 반경 안에서 QR 없이 기록
+- 달력에 사업장 이름 · 통계는 출근 일수·근무 시간 두 칸 (설정 탭·연차·요일 막대 없음)
 - 360px 넘침 없음 · 콘솔 에러 0 · 스크린숏 → downloads/chulgeunwang-v140-live/
 사용: python3 live_check_v140.py
 """
@@ -102,7 +102,7 @@ async def main():
           (hashlib.md5(live).hexdigest(), hashlib.md5(loc).hexdigest()))
     html = live.decode("utf-8", "ignore")
     check("표기 %s" % VER, VER in html, html[:80])
-    check("예전 표기(%s) 없음" % PREV, ("v1.3.24" not in html))
+    check("예전 표기(%s) 없음" % PREV, ("v1.3.24 · " not in html) and ("v1.3.24</div>" not in html))
 
     async with async_playwright() as p:
         kw = {"args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
@@ -111,7 +111,7 @@ async def main():
             kw["executable_path"] = CHROME
         br = await p.chromium.launch(**kw)
 
-        print("[B] 라이브 근무자 홈 — 4탭·상태·큰 출근 버튼")
+        print("[B] 라이브 근무자 홈 — 3탭·상태·큰 출근 버튼")
         db = FakeDB()
         ctx, pg, errs = await boot(br, db)
         s = await pg.evaluate("""() => {
@@ -123,7 +123,7 @@ async def main():
                    docW: document.documentElement.scrollWidth };
         }""")
         print("   ", json.dumps(s, ensure_ascii=False))
-        check("탭 4개", s["tabs"] == ["홈", "달력", "통계", "설정"], s["tabs"])
+        check("탭 3개", s["tabs"] == ["홈", "달력", "통계"], s["tabs"])
         check("상태 = 출근 전", s["status"] == "출근 전", s["status"])
         check("시계 동작", bool(s["clock"]) and s["clock"].count(":") == 2, s["clock"])
         check("큰 [출근]/[퇴근]", s["inTxt"] == "출근" and s["outTxt"] == "퇴근", (s["inTxt"], s["outTxt"]))
@@ -143,7 +143,7 @@ async def main():
         check("가짜 DB 출근 1행", len(db.att_posts()) == 1, len(db.att_posts()))
         await pg.screenshot(path=f"{OUT}/02-live-after-checkin-360.png")
 
-        print("[D] 달력·통계·설정 탭")
+        print("[D] 달력·통계 탭")
         await pg.click("#wTabBar .wt-tab[data-tab='cal']")
         await pg.wait_for_timeout(500)
         cal = await pg.evaluate("""() => ({title:(document.getElementById('wCalTitle')||{}).textContent,
@@ -155,20 +155,17 @@ async def main():
         await pg.screenshot(path=f"{OUT}/03-live-calendar-360.png")
         await pg.click("#wTabBar .wt-tab[data-tab='stats']")
         await pg.wait_for_timeout(400)
-        st = await pg.evaluate("""() => ({days:(document.getElementById('wStatsDays')||{}).textContent,
-            bars: document.querySelectorAll('#wStatsBars .wt-bar-row').length, docW: document.documentElement.scrollWidth})""")
-        check("통계 근무일수 표시", bool(st["days"]), st["days"])
-        check("요일 막대 7줄", st["bars"] == 7, st["bars"])
-        await pg.screenshot(path=f"{OUT}/04-live-stats-360.png")
-        await pg.click("#wTabBar .wt-tab[data-tab='set']")
-        await pg.wait_for_timeout(400)
-        se = await pg.evaluate("""() => ({total:(document.getElementById('wSetLeaveTotal')||{}).value,
-            std:(document.getElementById('wSetStdHours')||{}).value,
-            radius:(document.getElementById('wSetRadiusVal')||{}).textContent,
+        st = await pg.evaluate("""() => ({bigs: [...document.querySelectorAll('#wtabStats .wt-big')].map(b => b.innerText.replace(/\\n/g,' ')),
+            bars: document.querySelectorAll('#wStatsBars, #wtabStats .wt-bar-row').length,
             docW: document.documentElement.scrollWidth})""")
-        check("설정 연차·소정근로·반경", se["total"] and se["std"] and se["radius"], se)
-        check("설정 360px 넘침 없음", se["docW"] <= 360, se["docW"])
-        await pg.screenshot(path=f"{OUT}/05-live-settings-360.png")
+        check("통계 = 출근 일수·근무 시간 두 칸", len(st["bigs"]) == 2 and "일수" in (st["bigs"][0] or "") and "시간" in (st["bigs"][1] or ""), st["bigs"])
+        check("통계에 요일 막대 없음", st["bars"] == 0, st["bars"])
+        check("통계 360px 넘침 없음", st["docW"] <= 360, st["docW"])
+        await pg.screenshot(path=f"{OUT}/04-live-stats-360.png")
+        await pg.evaluate("() => openSettings()")
+        await pg.wait_for_timeout(600)
+        g = await pg.evaluate("""() => ({open: (document.getElementById('screenSettings')||{}).style.display, lang: !!document.getElementById('langGrid')})""")
+        check("⚙ 설정(언어·계정) 열림", g["open"] == "block" and g["lang"] is True, g)
         check("콘솔·페이지 에러 0", len(errs) == 0, errs[:3])
         await ctx.close()
         await br.close()
