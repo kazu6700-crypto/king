@@ -677,6 +677,8 @@
   /* v1.3.12 — 아바타 선택 모달 (simple-mode 에서도 열린다) */
   #toastBox { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: auto; max-width: calc(100% - 28px); z-index: 1200; box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
   /* v1.4.9 — 맨 아래 상태줄: 위에서 시선을 끌던 동기화 배지를 10.5px 흐린 회색 한 줄로 내렸다 */
+  .brand-mark { margin: 10px auto 0; font-size: 10px; letter-spacing: .16em; text-transform: lowercase; color: var(--muted); opacity: .38; font-weight: 700; }
+  .brand-mark b { font-weight: 900; letter-spacing: .12em; }
   .app-foot #dbBadge { margin: 14px auto 0; font-size: 10.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.55; color: #9aa6b5; cursor: pointer; }
   #avatarPickerModal { z-index: 1100; }
   #avatarPickerModal .avatar-ap-card {
@@ -1666,7 +1668,7 @@
 /* v1.4.8 — 역할 카드는 '캐릭터가 뒤에서 손으로 잡고 있는' 구도.
    카드는 앱이 그리고(흰 종이 + 진한 테두리), 캐릭터는 손끝만 카드 위로 넘어오게 얹는다.
    캐릭터가 카드 밖으로 삐져나오므로 wrap 패딩·overflow:visible 로 자리를 비워 둔다. */
-.role-pick-wrap { display: flex; flex-direction: column; gap: 18px; padding: 6px 50px 0; --role-h: 122px; }
+.role-pick-wrap { display: flex; flex-direction: column; gap: 20px; padding: 22px 50px 0; --role-h: 122px; }
 .role-pick {
   position: relative; display: flex; align-items: center; justify-content: center;
   height: var(--role-h); width: 100%; min-width: 0; padding: 0 12px;
@@ -2608,6 +2610,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <!-- v1.4.9 — 맨 아래 순서: 로그아웃 → 캐시 비우기 → 초기화면으로(홈에서만) → 회색 상태 한 줄 -->
   <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">
     <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
+    <div class="brand-mark" aria-hidden="true">made by <b>LINTRIO</b></div>
     <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
   </div>
 </div>
@@ -9634,7 +9637,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.5.6-20261211-2205";
+  var BUILD = "1.5.7-20261211-2230";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
