@@ -147,7 +147,7 @@ async def main():
             print("   INTRO", json.dumps({k: d[k] for k in ("ver", "badge", "primary", "ghost", "contDisp", "order")},
                                          ensure_ascii=False))
             check("인트로 화면 표시", d["visible"] == "flex", d["visible"])
-            check("버전 표기 v1.4.3", d["ver"] == "v1.4.3", d["ver"])
+            check("버전 표기 v1.4.4", d["ver"] == "v1.4.4", d["ver"])
             check("뱃지 문구 유지", d["badge"] == EXPECT_KO["badge"], d["badge"])
             check("로고 아트 로드", d["artImg"]["ok"] and d["artImg"]["nw"] >= 384, d["artImg"])
             check("캐릭터 아트 로드(고해상 928px)", d["pairImg"]["ok"] and d["pairImg"]["nw"] >= 900, d["pairImg"])
