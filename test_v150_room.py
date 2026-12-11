@@ -203,6 +203,8 @@ async def main():
             check("방 그림(SVG)·캐릭터 렌더", r["scene"] is True and r["char"] is True, (r["scene"], r["char"]))
             check("캐릭터 등급 표시", "Lv." in (r["name"] or ""), r["name"])
             check("360px 넘침 없음(방)", r["docW"] <= 360, r["docW"])
+            first = await pg.evaluate("() => ({ props: document.querySelectorAll('#roomScene .ri').length })")
+            check("처음 여는 방은 열린 아이템으로 채워짐(12일 → 소품 4 + 앞치마)", first["props"] >= 5, first)
             await pg.screenshot(path=f"{OUT}/02-room-360.png")
 
             print("[C] 해금 규칙 — 12일 기준 잠금/해금")
@@ -238,6 +240,13 @@ async def main():
 
             print("[E] 해금 아이템 적용 → 방 그림·저장 반영")
             db.posts.clear()
+            # 처음 방은 열린 아이템으로 채워져 있다 → 빈 상태에서 시작해 '추가'를 검사한다
+            await pg.evaluate("""() => { const u = getUser();
+              u.room = { wall: "wall_basic", floor: "floor_wood", head: "", body: "", chest: "", props: [] };
+              localStorage.setItem('king_user', JSON.stringify(u)); roomOpen(); }""")
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("() => document.querySelector('[data-cat=\"prop\"]').click()")
+            await pg.wait_for_timeout(200)
             await pg.evaluate("() => document.querySelector('[data-item=\"prop_desk\"]').click()")
             await pg.wait_for_timeout(500)
             e = await pg.evaluate("""() => ({
@@ -271,7 +280,14 @@ async def main():
             check("배지 사라짐", dot == "none", dot)
 
             print("[H] 착용 아이템(안전모·앞치마) 자리 규칙")
-            await pg.evaluate("() => { Room.items.forEach(i => { i.day = 0; }); }")
+            await pg.evaluate("""() => {
+              const u = getUser();
+              u.room = { wall: "wall_basic", floor: "floor_wood", head: "", body: "", chest: "", props: [] };
+              localStorage.setItem("king_user", JSON.stringify(u));
+              Room.items.forEach(i => { i.day = 0; });
+              roomOpen();
+            }""")
+            await pg.wait_for_timeout(700)
             await pg.evaluate("() => document.querySelector('[data-cat=\"wear\"]').click()")
             await pg.wait_for_timeout(200)
             await pg.evaluate("() => document.querySelector('[data-item=\"wear_helmet\"]').click()")

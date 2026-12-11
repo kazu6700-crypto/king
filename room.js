@@ -385,10 +385,24 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     return Object.keys(set).length;
   }
   function roomUnlocked(it, days) { return days >= Number(it.day || 0); }
+  // 처음 방을 열 때는 지금까지 열린 아이템으로 미리 채워 둔다 (허전하지 않게, 언제든 바꿀 수 있음)
+  function roomDefaults(days) {
+    const d = (typeof days === "number") ? days : roomDays();
+    const out = Object.assign({}, DEFAULT_ROOM, { props: [] });
+    const pick = {};
+    ITEMS.forEach(it => {
+      if (!roomUnlocked(it, d)) return;
+      if (it.slot === "prop") out.props.push(it.id);
+      else if (["wall", "floor", "head", "body", "chest"].indexOf(it.slot) >= 0) pick[it.slot] = it.id;
+    });
+    Object.keys(pick).forEach(k => { out[k] = pick[k]; });
+    return out;
+  }
   // 계정에 저장된 꾸미기 상태 (없으면 기본값으로 채운다)
   function roomGet() {
     const u = typeof getUser === "function" ? getUser() : null;
-    const src = (u && u.room && typeof u.room === "object") ? u.room : {};
+    const src = (u && u.room && typeof u.room === "object") ? u.room : null;
+    if (!src) return roomDefaults();
     const out = Object.assign({}, DEFAULT_ROOM, {
       props: Array.isArray(src.props) ? src.props.filter(id => !!itemById(id)) : []
     });
