@@ -1557,6 +1557,7 @@
   body.ad-mode #wsList .ws-actions .btn-sm {
     background: var(--chip-bg) !important; color: var(--text) !important;
     border: 1px solid var(--line) !important; box-shadow: none !important;
+    font-size: 12px !important; padding: 9px 6px !important;
   }
   body.ad-mode #wsList .ws-actions .btn-sm:first-child {
     background: var(--accent) !important; color: var(--accent-text) !important; border-color: transparent !important;
@@ -1564,6 +1565,25 @@
   body.ad-mode #wsList .ws-actions .btn-sm:last-child {
     background: #fdeceb !important; color: var(--danger) !important; border-color: #f1cfcb !important;
   }
+
+  /* 좁은 폭(360px)에서도 금액·상태 배지가 어색하게 줄바꿈되지 않게 */
+  body.ad-mode .calc-site-row { gap: 8px; }
+  body.ad-mode .calc-site-row > div { min-width: 0; }
+  body.ad-mode .calc-site-row > strong { white-space: nowrap; flex: 0 0 auto; }
+  body.ad-mode .calc-site-row > div span { white-space: nowrap; }
+  body.ad-mode .calc-site-row > div > strong { font-size: 14px; letter-spacing: -0.01em; }
+  .csr-name { display: flex; align-items: center; gap: 5px; }
+  .csr-name > strong { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.3; letter-spacing: -0.01em; }
+  .csr-name > span { flex: 0 0 auto; }
+  body.ad-mode .log-item { gap: 8px; align-items: flex-start; }
+  body.ad-mode .log-item > div:first-child { min-width: 0; }
+  body.ad-mode .log-item > div:last-child { flex: 0 0 auto; text-align: right; }
+  body.ad-mode .log-item .tag {
+    display: inline-block; white-space: nowrap; font-size: 10.5px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px; background: var(--chip-bg); color: var(--muted);
+  }
+  body.ad-mode .log-item .tag.tag-in { background: var(--accent-soft); color: var(--accent); }
+  body.ad-mode .log-item .tag.tag-out { background: var(--chip-bg); color: var(--muted); }
 
   /* ── 하단 고정 3탭 ────────────────────────────────────── */
   #adminTabBar {
@@ -7273,8 +7293,10 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
       const spBadge = isSp ? ` <span style="font-size:11px;background:#fef3c7;color:#b45309;padding:2px 6px;border-radius:6px;font-weight:800;">${esc(info.wt)}</span>` : ` <span style="font-size:11px;background:#e2e8f0;color:#475569;padding:2px 6px;border-radius:6px;font-weight:700;">일반직</span>`;
       return `
         <div class="calc-site-row">
-          <div>
-            <strong>${esc(info.site)} · ${esc(info.name)}</strong>${spBadge}
+          <div style="min-width:0;">
+            <div class="csr-name">
+              <strong>${esc(info.site)} · ${esc(info.name)}</strong>${spBadge}
+            </div>
             <div style="font-size:11px;color:#64748b;">${cnt}일 × ${info.pay.toLocaleString()}원</div>
             ${info.skill ? `<div style="font-size:10.5px;color:#1d4ed8;font-weight:800;overflow-wrap:anywhere;">${esc(info.skill)}</div>` : ""}
           </div>
