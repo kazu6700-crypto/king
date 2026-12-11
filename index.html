@@ -3222,6 +3222,7 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     "home2.greet_night": ["편안한 밤 보내세요", "Good night", "", "", "", "", "", "", "", ""],
     "home2.streak": ["🔥 {n}일 연속 출근", "🔥 {n}-day streak", "", "", "", "", "", "", "", ""],
     "home2.streak_zero": ["오늘 출근하면 연속 기록 시작!", "Check in today to start a streak", "", "", "", "", "", "", "", ""],
+    "home2.maxed": ["MAX 달성", "Max tier reached", "", "", "", "", "", "", "", ""],
   });
 
   function getLang() { try { return localStorage.getItem("king_lang") || "ko"; } catch (e) { return "ko"; } }
@@ -8527,14 +8528,12 @@ html[data-theme$="-dark"] .role-pick-worker .role-pick-badge { color: #86e0b4; }
     const gender = u.gender || "M";
     try { paintCharCard("w", cs, gender); } catch (e) { console.warn(e); }
     wtSetText("wLvTier", tierName(cs.tier, gender));
-    wtSetText("wLvNext", cs.maxed
-      ? t("home.max", { tier: getLang() === "ko" ? tierName(cs.tier, gender) : "Lv." + cs.lv })
-      : t("home.next_level", { v: payWonN(cs.rem) }));
+    wtSetText("wLvNext", cs.maxed ? t("home2.maxed") : t("home.next_level", { v: payWonN(cs.rem) }));
     const fill = document.getElementById("wLvFill");
     if (fill) fill.style.width = cs.pct + "%";
     wtSetText("wLvEarned", t("home.earned", { won: payWonN(cs.totalEarned), tier: cs.tier.tier }));
     const rank = document.getElementById("wRankMini");
-    if (rank) rank.innerHTML = buildRankBadge(cs.tier.tier, 18) + '<span>' + esc(tierName(cs.tier, gender)) + '</span>';
+    if (rank) rank.innerHTML = buildRankBadge(cs.tier.tier, 18);
 
     // 연속 출근
     const set = home2AttendedSet();
