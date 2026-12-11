@@ -1781,7 +1781,7 @@
     <div class="home-hero" style="margin-bottom:12px;">
       <div class="home-hero-top">
         <div class="home-hero-avatar">
-          <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=140" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('home')" onkeydown="avatarKeyOpen(event,'home')" role="button" tabindex="0" title="아바타 선택" alt="내 출근온 캐릭터">
+          <img id="homeCharImg" class="home-hero-img" src="chars/m_1.jpg?v=141" data-gender="M" onerror="onCharImgError(this)" onclick="openAvatarPicker('home')" onkeydown="avatarKeyOpen(event,'home')" role="button" tabindex="0" title="아바타 선택" alt="내 출근온 캐릭터">
           <span class="avatar-edit-badge" aria-hidden="true">🎨</span>
         </div>
         <div style="flex:1;min-width:0;">
@@ -2049,7 +2049,7 @@
           <div class="wt-clock" id="wClock">--:--:--</div>
         </div>
         <button type="button" class="wt-avatar" onclick="openAvatarPicker('w')" aria-label="내 캐릭터" data-i18n-title="avatar.title">
-          <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=140" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
+          <img id="wCharImg" class="wt-avatar-img" src="chars/m_1.jpg?v=141" data-gender="M" onerror="onCharImgError(this)" alt="내 캐릭터">
           <span class="wt-avatar-lv" id="wCharLv">Lv.1</span>
         </button>
       </div>
@@ -7363,7 +7363,7 @@
 
   // 남/여 캐릭터 이미지 경로 (chars/m_1.jpg~m_15.jpg, chars/f_1.jpg~f_15.jpg)
   // CHAR_ASSET_VER: 캐릭터 이미지를 새로 갈아끼울 때 올리면 브라우저·앱 캐시가 즉시 갱신된다
-  const CHAR_ASSET_VER = "140";
+  const CHAR_ASSET_VER = "141";
   function charImgSrcTier(gender, tier) {
     const t = (tier && typeof tier === "object") ? tier : tierByNo(tier);
     return `chars/${gender === "F" ? "f" : "m"}_${t.tier}.jpg?v=${CHAR_ASSET_VER}`;
