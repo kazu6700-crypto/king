@@ -804,6 +804,48 @@
     cursor: pointer;
   }
   .pay-fold-btn:active { color: #334155; }
+  /* v1.3.24 — 반경 안 원터치 출퇴근: 큰 출근 버튼 + 퇴근 버튼 한 줄 안내 */
+  .onetap-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .onetap-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    color: #fff;
+    font-family: inherit;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+  }
+  .onetap-in {
+    padding: 19px 14px;
+    font-size: 21px;
+    font-weight: 900;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
+  }
+  .onetap-out {
+    margin-top: 8px;
+    padding: 13px 14px;
+    font-size: 15.5px;
+    font-weight: 800;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+  }
+  .onetap-btn:active { transform: scale(0.985); }
+  .onetap-btn:disabled { opacity: 0.65; cursor: default; transform: none; }
+  .onetap-state {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .onetap-state.on { color: var(--role-worker-desc); }
+  .onetap-state.off { color: var(--warm-text); }
+  .onetap-note { margin-top: 6px; font-size: 11px; color: var(--muted); text-align: center; line-height: 1.4; }
   .gps-pill {
     display: inline-block;
     font-size: 11px;
@@ -1238,7 +1280,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">👑 출근왕 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.3.23</div>
+    <div class="intro-ver">v1.3.24</div>
   </div>
 </div>
 
@@ -1258,7 +1300,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.23 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.3.24 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1455,7 +1497,7 @@
     </div>
 
     <div class="settings-foot">
-      👑 출근왕 v1.3.23
+      👑 출근왕 v1.3.24
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -1811,6 +1853,16 @@
       </div>
     </div>
 
+    <!-- v1.3.24 — 반경 안 원터치 출퇴근: 위치가 캠프 반경 안이면 QR 없이 버튼 한 번 -->
+    <div class="card" id="oneTapCard" style="margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="oneTap.title">📍 한 번에 출퇴근</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.onetap" onclick="openHelp(event,'worker.onetap')" onkeydown="helpKey(event,'worker.onetap')">?</span></div>
+      <p class="onetap-desc" data-i18n="oneTap.desc">현장 반경 안이면 QR 없이 버튼 한 번으로 출퇴근이 기록돼요. 반경 밖이면 QR로 안내해요.</p>
+      <button type="button" class="onetap-btn onetap-in" id="oneTapInBtn" onclick="oneTouchCheck('출근')" data-i18n="oneTap.in">📍 출근</button>
+      <button type="button" class="onetap-btn onetap-out" id="oneTapOutBtn" onclick="oneTouchCheck('퇴근')" data-i18n="oneTap.out">🌙 퇴근</button>
+      <div class="onetap-state" id="oneTapState" role="status" aria-live="polite" data-i18n="oneTap.guide">현장에 도착했으면 눌러 주세요. 위치를 확인하고 바로 기록해요.</div>
+      <p class="onetap-note" data-i18n="oneTap.profile_job">직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.</p>
+    </div>
+
     <div class="card" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="worker.scan_title">📷 QR 카메라 출퇴근</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="worker.scan" onclick="openHelp(event,'worker.scan')" onkeydown="helpKey(event,'worker.scan')">?</span></div>
       <p style="font-size:13px;color:#64748b;margin-bottom:12px;">
@@ -1872,7 +1924,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.23 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">👑 출근왕 v1.3.24 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근왕 인증서 모달 -->
@@ -2293,6 +2345,20 @@
     "worker.calc": ["🧮 이번 달 내 급여 계산기", "🧮 My pay this month", "🧮 Lương tháng này", "🧮 本月工资计算", "🧮 ค่าแรงเดือนนี้", "🧮 Gaji bulan ini", "🧮 ប្រាក់ខែនេះ", "🧮 Bu oylik ish haqi", "🧮 Энэ сарын цалин", "🧮 यो महिनाको ज्याला"],
     "worker.logs": ["📋 내 출퇴근 기록", "📋 My records", "📋 Lịch sử chấm công", "📋 我的打卡记录", "📋 ประวัติลงเวลา", "📋 Riwayat absen", "📋 ប្រវត្តិចុះឈ្មោះ", "📋 Mening yozuvlarim", "📋 Миний бүртгэл", "📋 मेरो अभिलेख"],
     "worker.est_total": ["이번 달 총 예상 급여", "Estimated pay this month", "Lương dự kiến tháng này", "本月预计工资", "ค่าแรงประมาณเดือนนี้", "Perkiraan gaji bulan ini", "ប្រាក់ខែប៉ាន់ស្មាន", "Bu oy taxminiy ish haqi", "Энэ сарын тооцоолсон цалин", "यो महिनाको अनुमानित ज्याला"],
+    // v1.3.24 — 반경 안 원터치 출퇴근 (QR 없이 한 번에)
+    "oneTap.title": ["📍 한 번에 출퇴근", "📍 One-tap check-in", "📍 Chấm công một chạm", "📍 一键打卡", "📍 ลงเวลาคลิกเดียว", "📍 Absen sekali ketuk", "📍 ចុះវត្តមានម្តងចុច", "📍 Bir bosishda davomat", "📍 Нэг товшоор ирц", "📍 एक ट्यापमा हाजिरी"],
+    "oneTap.desc": ["현장 반경 안이면 QR 없이 버튼 한 번으로 출퇴근이 기록돼요. 반경 밖이면 QR로 안내해요.", "Inside the site radius, one tap records your check-in or check-out without a QR. Outside the radius we guide you to the QR.", "Trong bán kính công trường, một lần nhấn là chấm công ngay không cần QR. Ra ngoài bán kính sẽ dẫn bạn sang QR.", "在现圏范围内，按一次即可打卡，无需QR。超出范围会引导你扫码。", "อยู่ในรัศมีสถานที่ กดครั้งเดียวก็ลงเวลาได้โดยไม่ต้องสแกน QR ออกนอกรัศมีระบบจะพาไปที่ QR", "Di dalam radius lokasi, sekali ketuk langsung absen tanpa QR. Di luar radius kami arahkan ke QR.", "នៅក្នុងរង្វង់ទីតាំង ចុចម្តងគឺចុះវត្តមានបានដោយមិនត្រូវការ QR។ ចេញក្រៅរង្វង់ នឹងបង្ហាញផ្លូវទៅ QR។", "Joy radiusi ichida bir bosish bilan QR siz davomat yoziladi. Radiusdan tashqarida QR ga yo'naltiramiz.", "Газарын радиуст дотор нэг товшилтоор QR-гүй ирц бүртгэгдэнэ. Радиусаас гадна QR руу чиглүүлнэ.", "स्थलको दायराभित्र एक ट्यापमै QR बिना हाजिरी हुन्छ। दायरा बाहिर भए QR मा पठाइन्छ।"],
+    "oneTap.in": ["📍 출근", "📍 Check in", "📍 Vào ca", "📍 上班", "📍 เข้างาน", "📍 Masuk", "📍 ចូលធ្វើការ", "📍 Kirish", "📍 Ирэх", "📍 आउने"],
+    "oneTap.out": ["🌙 퇴근", "🌙 Check out", "🌙 Tan ca", "🌙 下班", "🌙 เลิกงาน", "🌙 Pulang", "🌙 ចេញពីធ្វើការ", "🌙 Chiqish", "🌙 Явах", "🌙 जाने"],
+    "oneTap.guide": ["현장에 도착했으면 눌러 주세요. 위치를 확인하고 바로 기록해요.", "Tap when you arrive on site. We check your location and record it right away.", "Đến công trường thì nhấn nhé. Hệ thống kiểm tra vị trí và ghi nhận ngay.", "到了现场就按一下。系统确认位置后立即记录。", "ถึงหน้างานแล้วกดได้เลย ระบบตรวจตำแหน่งแล้วบันทึกทันที", "Sudah sampai lokasi? Ketuk saja. Lokasi dicek lalu langsung dicatat.", "ដល់ទីតាំងហើយ សូមចុច។ ប្រព័ន្ធពិនិត្យទីតាំងហើយកត់ត្រាភ្លាម។", "Joyga yetib kelgan bo'lsangiz bosing. Joy tekshirilib darhol yoziladi.", "Газар дээрээ ирсэн бол дарна уу. Байршлыг шалгаад шууд бүртгэнэ.", "स्थलमा पुग्नुभयो भने थिच्नुहोस्। स्थान जाँचेर तुरुन्तै हाजिरी हुन्छ।"],
+    "oneTap.locating": ["위치 확인 중...", "Checking location...", "Đang kiểm tra vị trí...", "正在确认位置...", "กำลังตรวจตำแหน่ง...", "Memeriksa lokasi...", "កំពុងពិនិត្យទីតាំង...", "Joy tekshirilmoqda...", "Байршил шалгаж байна...", "स्थान जाँच्दै..."],
+    "oneTap.done": ["[{camp}] {mode} 완료 · 📍{d}m", "[{camp}] {mode} done · 📍{d}m", "[{camp}] Đã {mode} · 📍{d}m", "[{camp}] 已{mode} · 📍{d}m", "[{camp}] {mode} แล้ว · 📍{d}m", "[{camp}] {mode} selesai · 📍{d}m", "[{camp}] {mode} រួចរាល់ · 📍{d}m", "[{camp}] {mode} bajarildi · 📍{d}m", "[{camp}] {mode} боллоо · 📍{d}m", "[{camp}] {mode} भयो · 📍{d}m"],
+    "oneTap.no_camp": ["오늘 위치로 확인할 현장이 없어요. QR을 찍어 주세요.", "No site to check by location today. Please scan the QR.", "Hôm nay không có công trường để kiểm tra vị trí. Vui lòng quét QR.", "今天没有可用位置确认的现场，请扫QR。", "วันนี้ไม่มีสถานที่ที่ตรวจด้วยตำแหน่งได้ กรุณาสแกน QR", "Hari ini tidak ada lokasi yang bisa dicek lewat lokasi. Silakan pindai QR.", "ថ្ងៃនេះមិនមានទីតាំងសម្រាប់ពិនិត្យដោយទីតាំងទេ សូមស្កេន QR។", "Bugun joy orqali tekshiriladigan joy yo'q. QR ni skanerlang.", "Өнөөдөр байршлаар шалгах газар байхгүй. QR-г уншуулна уу.", "आज स्थानबाट जाँच्ने स्थल छैन। QR स्क्यान गर्नुहोस्।"],
+    "oneTap.no_gps": ["위치를 확인할 수 없어요. QR을 찍어 주세요.", "Can't read your location. Please scan the QR.", "Không đọc được vị trí. Vui lòng quét QR.", "无法确认位置，请扫QR。", "อ่านตำแหน่งไม่ได้ กรุณาสแกน QR", "Lokasi tidak terbaca. Silakan pindai QR.", "អានទីតាំងមិនបាន សូមស្កេន QR។", "Joyni aniqlab bo'lmadi. QR ni skanerlang.", "Байршил тодорхойгүй байна. QR-г уншуулна уу.", "स्थान पत्ता लागेन। QR स्क्यान गर्नुहोस्।"],
+    "oneTap.outside": ["현장 밖이에요(현재 {d}m · 반경 {r}m). QR을 찍어 주세요.", "You are outside the site (now {d}m · radius {r}m). Please scan the QR.", "Bạn đang ở ngoài công trường (hiện {d}m · bán kính {r}m). Vui lòng quét QR.", "不在现场范围内(现在 {d}m · 范围 {r}m)，请扫QR。", "อยู่นอกรัศมีสถานที่ (ตอนนี้ {d}m · รัศมี {r}m) กรุณาสแกน QR", "Anda di luar radius lokasi (sekarang {d}m · radius {r}m). Silakan pindai QR.", "អ្នកនៅក្រៅរង្វង់ទីតាំង (ឥឡូវ {d}m · រង្វង់ {r}m) សូមស្កេន QR។", "Siz joy radiusidan tashqaridasiz (hozir {d}m · radius {r}m). QR ni skanerlang.", "Та газарын радиусаас гадуур байна (одоо {d}m · радиус {r}m). QR-г уншуулна уу.", "तपाईं स्थलको दायरा बाहिर हुनुहुन्छ (अहिले {d}m · दायरा {r}m)। QR स्क्यान गर्नुहोस्।"],
+    "oneTap.closed": ["마감된 현장이에요. 사업자에게 문의해 주세요.", "This site is closed. Please ask the business owner.", "Công trường đã đóng. Vui lòng liên hệ chủ doanh nghiệp.", "现场已结束，请联绠业主。", "สถานที่นี้ปิดแล้ว กรุณาสอบถามผู้ประกอบการ", "Lokasi ini sudah ditutup. Hubungi pemilik usaha.", "ទីតាំងនេះបានបិទហើយ សូមទាក់ទងម្ចាស់អាជីវកម្ម។", "Bu joy yopilgan. Tadbirkorga murojaat qiling.", "Энэ газар хаагдсан. Ажил олгогчоос асууна уу.", "यो स्थल बन्द भइसक्यो। व्यवसायीलाई सोध्नुहोस्।"],
+    "oneTap.already": ["{mode}은 이미 기록돼 있어요.", "{mode} is already recorded.", "{mode} đã được ghi rồi.", "{mode}已有记录。", "{mode} ถูกบันทึกแล้ว", "{mode} sudah tercatat.", "{mode} បានកត់ត្រារួចហើយ។", "{mode} allaqachon yozilgan.", "{mode} аль хэдийн бүртгэгдсэн.", "{mode} पहिले नै अभिलेख भइसक्यो।"],
+    "oneTap.profile_job": ["직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.", "The job type follows your profile. For another job type, scan the QR.", "Loại việc theo hồ sơ của bạn. Muốn loại khác thì quét QR.", "工种按你的个人资料。其他工种请扫QR。", "ประเภทงานใช้ตามโปรไฟล์ หากต้องการประเภทอื่นให้สแกน QR", "Jenis kerja mengikuti profil Anda. Untuk jenis lain, pindai QR.", "ប្រភេទការងារតាមប្រវត្តិរូបរបស់អ្នក។ ប្រភេទផ្សេង សូមស្កេន QR។", "Ish turi profilingizga mos. Boshqa tur uchun QR ni skanerlang.", "Ажлын төрөл профайлаар тодорхойлогдоно. Өөр төрөл бол QR-г уншуулна уу.", "कामको प्रकार तपाईंको प्रोफाइलअनुसार हुन्छ। अर्को प्रकारका लागि QR स्क्यान गर्नुहोस्।"],
     // ── 설정 ──
     "set.theme": ["🎨 테마", "🎨 Theme", "🎨 Giao diện", "🎨 主题", "🎨 ธีม", "🎨 Tema", "🎨 ផ្ទាំង", "🎨 Mavzu", "🎨 Загвар", "🎨 थिम"],
     "set.lang": ["🌐 언어 (Language)", "🌐 Language", "🌐 Ngôn ngữ", "🌐 语言", "🌐 ภาษา", "🌐 Bahasa", "🌐 ភាសា", "🌐 Til", "🌐 Хэл", "🌐 भाषा"],
@@ -2368,6 +2434,7 @@
     "help.worker.scan": ["1) 현장에 붙은 일일 QR을 카메라로 비춰요.\n2) GPS로 반경 안에 있는지 확인해요.\n3) [출근]·[퇴근] 중 찍을 동작을 고르고 카메라를 켜요.", "1) Point the camera at the daily QR posted on site.\n2) GPS checks that you are inside the radius.\n3) Choose [Check in] or [Check out], then turn the camera on.", "1) Hướng camera vào QR ngày dán tại công trường.\n2) GPS kiểm tra bạn có trong bán kính không.\n3) Chọn [Vào ca] hoặc [Ra ca] rồi bật camera.", "1) 用摄像头对准现场贴的当日QR。\n2) GPS确认是否在范围内。\n3) 先选[上班]或[下班]，再打开摄像头。", "1) ส่องกล้องไปที่ QR รายวันที่ติดอยู่ที่สถานที่\n2) GPS ตรวจว่าอยู่ในรัศมีหรือไม่\n3) เลือก [เข้างาน] หรือ [ออกงาน] แล้วเปิดกล้อง", "1) Arahkan kamera ke QR harian yang tertempel di lokasi.\n2) GPS memeriksa apakah Anda di dalam radius.\n3) Pilih [Masuk] atau [Pulang], lalu nyalakan kamera.", "1) បង្ហាញកាមេរ៉ាទៅ QR ប្រចាំថ្ងៃដែលបិទនៅទីតាំង។\n2) GPS ពិនិត្យថាអ្នកនៅក្នុងរង្វង់។\n3) ជ្រើស [ចូល] ឬ [ចេញ] រួចបើកកាមេរ៉ា។", "1) Kamerani joyga yopishtirilgan kunlik QR ga qarating.\n2) GPS radius ichidaligingizni tekshiradi.\n3) [Kirish] yoki [Chiqish] ni tanlab, kamerani yoqing.", "1) Газрын өдрийн QR руу камерыг чиглүүлнэ.\n2) GPS радиуст дотор байгаа эсэхийг шалгана.\n3) [Ирэх] эсвэл [Гарах]-ыг сонгоод камерыг асаана.", "1) स्थलमा टाँसिएको दैनिक QR मा क्यामेरा देखाउनुहोस्।\n2) GPS ले दायराभित्र छ कि जाँच्छ।\n3) [आएको] वा [गएको] छानेर क्यामेरा खोल्नुहोस्।"],
     "help.worker.prereg": ["1) 초대 링크로 받은 현장이 여기에 떠요.\n2) '출근 등록'을 누르면 그날 대기 명단에 올라가요.\n3) 한 번 더 누르면 등록이 취소돼요.", "1) Sites you received by invite link appear here.\n2) Tap 'Register' to join that day's waiting list.\n3) Tap again to cancel the registration.", "1) Công trường nhận qua link mời sẽ hiện ở đây.\n2) Nhấn 'Đăng ký' để vào danh sách chờ ngày đó.\n3) Nhấn lần nữa để hủy đăng ký.", "1) 通过邀请链接收到的现场会显示在这里。\n2) 点“出勤登记”即加入当天等待名单。\n3) 再点一次即取消登记。", "1) แคมป์ที่ได้รับทางลิงก์เชิญจะแสดงที่นี่\n2) กด 'ลงทะเบียนเข้างาน' เพื่อเข้าทะเบียนรอของวันนั้น\n3) กดอีกครั้งเพื่อยกเลิกการลงทะเบียน", "1) Lokasi dari tautan undangan muncul di sini.\n2) Ketuk 'Daftar masuk' untuk masuk daftar tunggu hari itu.\n3) Ketuk sekali lagi untuk membatalkan.", "1) ទីតាំងដែលទទួលបានតាមតំណអញ្ជើញ នឹងបង្ហាញនៅទីនេះ។\n2) ចុច 'ចុះឈ្មោះចូល' ដើម្បីចូលបញ្ជីរង់ចាំថ្ងៃនោះ។\n3) ចុចម្តងទៀត ដើម្បីបោះបង់ការចុះឈ្មោះ។", "1) Taklif havolasi bilan kelgan joylar shu yerda chiqadi.\n2) 'Roʻyxatdan oʻtish' bosilsa, oʻsha kun kutish roʻyxatiga qoʻshiladi.\n3) Yana bosilsa, roʻyxatdan chiqadi.", "1) Урилгын холбоосоор ирсэн баазууд энд харагдана.\n2) 'Бүртгүүлэх' дарвал тухайн өдрийн хүлээлгийн жагсаалтад орно.\n3) Дахин дарвал бүртгэл цуцлагдана.", "1) निमन्त्रणा लिंकबाट आएको स्थल यहाँ देखिन्छ।\n2) 'दर्ता गर्नुहोस्' थिचे त्यो दिनको पर्खाइ सूचीमा पर्छ।\n3) फेरि थिचे दर्ता रद्द हुन्छ।"],
     "help.worker.calc": ["1) 이번 달 급여 계산기는 처음에 접혀 있어요. 금액은 보이지 않아요.\n2) 🔒 눌러서 보기를 누르고 비밀번호를 넣으면 이 자리에서 금액이 열려요.\n3) 열리면 이번 달 합계·3.3% 공제 후 실수령·현장별 일한 날수를 함께 봐요.\n4) 접기를 누르면 다시 가려지고, 앱을 새로 열어도 접힌 채로 시작해요.", "1) The pay calculator starts folded, so no amounts are shown.\n2) Tap 🔒 Tap to view and enter your password — the amounts open right here.\n3) Once open you see this month's total, the 3.3% take-home and days per site.\n4) Fold it to hide the amounts again; it also starts folded when the app reopens.", "1) Máy tính lương mở ra ở dạng thu gọn, không hiện số tiền.\n2) Nhấn 🔒 Nhấn để xem và nhập mật khẩu — số tiền mở ngay tại đây.\n3) Khi mở, bạn thấy tổng tháng này, thực nhận sau trừ 3,3% và số ngày theo công trường.\n4) Nhấn Thu gọn để ẩn lại; mở lại ứng dụng cũng thu gọn.", "1) 工资计算器默认收起，不显示金额。\n2) 点按 🔒 点按查看 并输入密码，金额就在这里展开。\n3) 展开后可看本月合计、扣除3.3%后的实收和按现场的工作天数。\n4) 点按收起即可再次隐藏，重新打开应用也保持收起。", "1) เครื่องคิดเลขค่าจ้างเริ่มแบบย่อ ไม่แสดงยอดเงิน\n2) แตะ 🔒 แตะเพื่อดู แล้วกรอกรหัส ยอดเงินจะเปิดตรงนี้\n3) เมื่อเปิดจะเห็นยอดรวมเดือนนี้ ยอดรับจริงหลังหัก 3.3% และจำนวนวันแยกตามสถานที่\n4) แตะย่อเพื่อซ่อนอีกครั้ง เปิดแอปใหม่ก็ยังย่ออยู่", "1) Kalkulator upah mulai dalam keadaan terlipat, nominal tidak tampil.\n2) Ketuk 🔒 Ketuk untuk lihat dan masukkan kata sandi — nominal terbuka di sini.\n3) Setelah terbuka terlihat total bulan ini, terima bersih setelah potongan 3,3% dan jumlah hari per lokasi.\n4) Ketuk Tutup untuk menyembunyikan lagi; saat aplikasi dibuka lagi juga terlipat.", "1) ម៉ាស៊ីនគិតប្រាក់ឈ្នួលចាប់ផ្តើមបិទទុក មិនបង្ហាញទឹកប្រាក់។\n2) ចុច 🔒 ចុចដើម្បីមើល ហើយបញ្ចូលពាក្យសម្ងាត់ ទឹកប្រាក់នឹងបើកនៅទីនេះ។\n3) ពេលបើក ឃើញសរុបខែនេះ ប្រាក់ទទួលក្រោយកាត់ 3.3% និងចំនួនថ្ងៃតាមទីតាំង។\n4) ចុចបិទវិញ ដើម្បីលាក់ម្តងទៀត។ បើកកម្មវិធីថ្មីក៏បិទទុកដែរ។", "1) Ish haqi kalkulyatori yigʻilgan holda ochiladi — summalar koʻrinmaydi.\n2) 🔒 Koʻrish uchun bosing ni bosib parolni kiriting — summalar shu yerda ochiladi.\n3) Ochilgach bu oy jami, 3,3% ushlangandan keyingi qoʻlga tegishi va joy boʻyicha kunlar koʻrinadi.\n4) Yigʻish ni bosib yana yashirasiz; ilova qayta ochilsa ham yigʻilgan turadi.", "1) Хөлсийн тооцоолуур эвхэгдсэн байдалтай нээгдэж, дүн харагдахгүй.\n2) 🔒 Харах бол дарна дарж нууц үгээ оруулбал дүн яг энд нээгдэнэ.\n3) Нээгдэхэд энэ сарын нийт, 3.3% суутгасны дараах гарт орох дүн, баазаар өдрийн тоо харагдана.\n4) Хураах дарж дахин нууна; апп дахин нээгдэхэд ч эвхэгдсэн байна.", "1) ज्याला क्याल्कुलेटर सुरुमा बन्द (folded) हुन्छ, रकम देखिँदैन।\n2) 🔒 हेर्न थिच्नुहोस् थिचेर पासवर्ड हाल्नुहोस्, रकम यहीँ खुल्छ।\n3) खुल्दा यो महिनाको जम्मा, ३.३% कटौतीपछिको हातमा आउने र स्थलअनुसार दिन देखिन्छ।\n4) बन्द गर्नुहोस् थिचेर फेरि लुकाउनुहोस्; एप फेरि खोल्दा पनि बन्द रहन्छ।"],
+    "help.worker.onetap": ["1) 근무자 화면에서 [출근]·[퇴근] 큰 버튼을 눌러요.\n2) 위치가 현장 반경 안이면 QR 없이 그대로 기록되고, 현장 안 표시와 거리가 함께 남아요.\n3) 반경 밖이거나 위치를 못 잡으면 이유를 알려 주고 카메라 QR로 넘겨요.\n4) 직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.", "1) On the worker screen, tap the big [Check in] or [Check out] button.\n2) Inside the site radius it records right away without a QR, with the distance noted.\n3) Outside the radius, or if the location fails, it tells you why and opens the QR camera.\n4) The job type follows your profile; scan the QR for another job type.", "1) Ở màn hình lao động, nhấn nút lớn [Vào ca] hoặc [Tan ca].\n2) Trong bán kính công trường, hệ thống ghi ngay không cần QR và lưu khoảng cách.\n3) Ngoài bán kính hoặc không đọc được vị trí, hệ thống báo lý do rồi mở camera QR.\n4) Loại việc theo hồ sơ của bạn; muốn loại khác hãy quét QR.", "1) 在工人画面点按大按钮[上班]或[下班]。\n2) 位置在现场范围内时无需QR，直接记录并保留距离。\n3) 超出范围或无法确认位置时，会告知原因并打开QR相机。\n4) 工种按个人资料；其他工种请扫QR。", "1) ที่หน้าพนักงาน กดปุ่มใหญ่ [เข้างาน] หรือ [ออกงาน]\n2) ถ้าอยู่ในรัศมี จะบันทึกทันทีโดยไม่ต้องสแกน QR พร้อมระยะทาง\n3) ถ้าอยู่นอกรัศมีหรืออ่านตำแหน่งไม่ได้ จะบอกสาเหตุแล้วเปิดกล้อง QR\n4) ประเภทงานใช้ตามโปรไฟล์ หากต้องการประเภทอื่นให้สแกน QR", "1) Di layar pekerja, ketuk tombol besar [Masuk] atau [Pulang].\n2) Di dalam radius lokasi, langsung tercatat tanpa QR beserta jaraknya.\n3) Di luar radius atau lokasi gagal, alasannya diberitahu lalu kamera QR terbuka.\n4) Jenis kerja mengikuti profil; untuk jenis lain pindai QR.", "1) នៅអេក្រង់កម្មករ ចុចប៊ូតុងធំ [ចូល] ឬ [ចេញ]។\n2) បើនៅក្នុងរង្វង់ទីតាំង កត់ត្រាភ្លាមដោយមិនត្រូវការ QR ព្រមទាំងចម្ងាយ។\n3) បើក្រៅរង្វង់ ឬអានទីតាំងមិនបាន នឹងប្រាប់មូលហេតុ ហើយបើកកាមេរ៉ា QR។\n4) ប្រភេទការងារតាមប្រវត្តិរូប។ ប្រភេទផ្សេង សូមស្កេន QR។", "1) Ishchi ekranida katta [Kirish] yoki [Chiqish] tugmasini bosing.\n2) Joy radiusi ichida QR siz darhol yoziladi va masofa saqlanadi.\n3) Radiusdan tashqarida yoki joy aniqlanmasa, sababi aytilib QR kamera ochiladi.\n4) Ish turi profilingizga mos; boshqa tur uchun QR ni skanerlang.", "1) Ажилтны дэлгэц дээр [Ирэх] эсвэл [Явах] том товчийг дарна.\n2) Радиуст дотор байвал QR-гүй шууд бүртгэгдэж, зай нь хамт хадгалагдана.\n3) Радиусаас гадна эсвэл байршил олдохгүй бол шалтгааныг хэлж QR камер нээнэ.\n4) Ажлын төрөл профайлаар; өөр төрөл бол QR-г уншуулна уу.", "1) कामदार स्क्रिनमा ठूलो [आउने] वा [जाने] बटन थिच्नुहोस्।\n2) दायराभित्र भए QR बिना तुरुन्तै हाजिरी हुन्छ र दूरी पनि रहन्छ।\n3) दायरा बाहिर वा स्थान नपाए कारण देखाएर QR क्यामेरा खोल्छ।\n4) कामको प्रकार प्रोफाइलअनुसार; अर्को प्रकारका लागि QR स्क्यान गर्नुहोस्।"],
     "help.worker.logs": ["1) 내가 찍은 출근·퇴근 기록이 날짜순으로 쌓여요.\n2) 날짜·시각·현장과 출근/퇴근 표시를 확인해요.\n3) 이번 달 기록은 위 급여 계산기에 바로 반영돼요.", "1) Your check-in and check-out records stack up by date.\n2) Each row shows date, time, site, and in/out.\n3) This month's records feed the pay calculator above.", "1) Lịch sử vào/ra ca của bạn xếp theo ngày.\n2) Mỗi dòng có ngày, giờ, công trường và vào/ra.\n3) Bản ghi tháng này tính ngay vào máy tính lương ở trên.", "1) 你拍的上下班记录按日期累积。\n2) 每行显示日期、时间、现场和上班/下班。\n3) 本月记录会立即计入上方工资计算器。", "1) ประวัติเข้า-ออกงานของคุณเรียงตามวันที่\n2) แต่ละแถวมีวันที่ เวลา สถานที่ และเข้า/ออก\n3) เดือนนี้ถูกคำนวณในเครื่องคิดเลขค่าจ้างด้านบนทันที", "1) Riwayat masuk-pulang Anda tersusun per tanggal.\n2) Tiap baris memuat tanggal, jam, lokasi, dan masuk/pulang.\n3) Data bulan ini langsung masuk ke kalkulator upah di atas.", "1) កំណត់ត្រាចូល-ចេញរបស់អ្នក តម្រៀបតាមកាលបរិច្ឆេទ។\n2) ជួរនីមួយៗមានកាលបរិច្ឆេទ ម៉ោង ទីតាំង និងចូល/ចេញ។\n3) ខែនេះត្រូវគណនាក្នុងម៉ាស៊ីនគិតលុយខាងលើភ្លាម។", "1) Kirish-chiqish yozuvlaringiz sana boʻyicha yigʻiladi.\n2) Har qatorda sana, vaqt, joy va kirish/chiqish koʻrinadi.\n3) Bu oy yozuvlari yuqoridagi kalkulyatorga darhol qoʻshiladi.", "1) Таны ирц, гаралтын бүртгэл огноогоор хуримтлагдана.\n2) Мөр бүрт огноо, цаг, бааз, ирсэн/гарсан харагдана.\n3) Энэ сарын бүртгэл дээрх хөлсийн тооцоололд шууд орно.", "1) तपाईंका आउने-जाने अभिलेख मितिअनुसार जम्मा हुन्छ।\n2) हरेक पङ्क्तिमा मिति, समय, स्थल र आएको/गएको देखिन्छ।\n3) यो महिनाको अभिलेख माथिको ज्याला क्याल्कुलेटरमा तुरुन्त जोडिन्छ।"],
     "help.set.lang": ["1) 앱 전체 메뉴가 고른 언어로 바뀌어요.\n2) 한국어·영어·베트남어 등 10개 언어를 지원해요.\n3) 언제든 다시 바꿀 수 있어요.", "1) All menus switch to the language you pick.\n2) 10 languages are supported, including Korean, English, and Vietnamese.\n3) You can change it any time.", "1) Toàn bộ menu đổi sang ngôn ngữ bạn chọn.\n2) Hỗ trợ 10 ngôn ngữ, gồm tiếng Hàn, Anh, Việt.\n3) Có thể đổi lại bất cứ lúc nào.", "1) 整个应用菜单切换为所选语言。\n2) 支持韩语、英语、越南语等10种语言。\n3) 随时可以再次更改。", "1) เมนูทั้งหมดเปลี่ยนเป็นภาษาที่เลือก\n2) รองรับ 10 ภาษา เช่น เกาหลี อังกฤษ เวียดนาม\n3) เปลี่ยนใหม่ได้ทุกเมื่อ", "1) Seluruh menu berganti ke bahasa pilihan Anda.\n2) Mendukung 10 bahasa, termasuk Korea, Inggris, Vietnam.\n3) Bisa diubah kapan saja.", "1) ម៉ឺនុយទាំងអស់ប្តូរទៅភាសាដែលអ្នកជ្រើស។\n2) គាំទ្រ 10 ភាសា ដូចជា កូរ៉េ អង់គ្លេស វៀតណាម។\n3) អាចប្តូរវិញបានគ្រប់ពេល។", "1) Barcha menyular tanlagan tilingizga oʻtadi.\n2) Koreys, ingliz, vyetnam kabi 10 til qoʻllanadi.\n3) Istalgan vaqtda oʻzgartirsangiz boʻladi.", "1) Бүх цэс сонгосон хэл рүү шилжинэ.\n2) Солонгос, англи, вьетнам зэрэг 10 хэл дэмжинэ.\n3) Хүссэн үедээ дахин сольж болно.", "1) सबै मेनु छानिएको भाषामा बदलिन्छ।\n2) कोरियन, अंग्रेजी, भियतनामी लगायत १० भाषा समर्थित।\n3) जुनसुकै बेला फेरि बदल्न सकिन्छ।"],
     "help.set.theme": ["1) 화면 색(테마)을 고를 수 있어요.\n2) 블루·그린의 밝은/어두운 4가지를 지원해요.\n3) 고르면 바로 적용되고 기억돼요.", "1) Choose the screen colour (theme).\n2) Four options: blue/green, light/dark.\n3) It applies right away and is remembered.", "1) Chọn màu màn hình (giao diện).\n2) Có 4 lựa chọn: xanh dương/xanh lá, sáng/tối.\n3) Áp dụng ngay và được ghi nhớ.", "1) 可以选择画面颜色(主题)。\n2) 支持蓝/绿的明亮/深色共4种。\n3) 选好立即生效并记住。", "1) เลือกสีหน้าจอ (ธีม)\n2) มี 4 แบบ: ฟ้า/เขียว อย่างละสว่าง-มืด\n3) เลือกแล้วใช้ทันทีและจำไว้", "1) Pilih warna layar (tema).\n2) Empat pilihan: biru/hijau, terang/gelap.\n3) Langsung berlaku dan diingat.", "1) ជ្រើសពណ៌អេក្រង់ (ផ្ទាំង)។\n2) មាន 4 ជម្រើស៖ ខៀវ/បៃតង ភ្លឺ/ងងឹត។\n3) អនុវត្តភ្លាម និងចងចាំ។", "1) Ekran rangini (mavzusini) tanlang.\n2) Toʻrt variant: koʻk/yashil, yorugʻ/qorongʻi.\n3) Darhol qoʻllanadi va eslab qolinadi.", "1) Дэлгэцийн өнгө (загвар) сонгоно.\n2) Хөх/ногоон, гэрэлт/бараан гэсэн 4 хувилбар.\n3) Сонгосон даруй хэрэгжиж, хадгалагдана.", "1) स्क्रिनको रङ (थिम) छान्नुहोस्।\n2) निलो/हरियो, उज्यालो/गाढा गरी ४ विकल्प।\n3) छानेपछि तुरुन्त लागू हुन्छ र सम्झिन्छ।"],
@@ -2709,6 +2776,7 @@
     if (isPayPassOpen()) renderPayPassModal();
     try { updatePayLockBtn(); } catch (e) {}
     try { paintPayCard(); } catch (e) {}
+    try { oneTapSetState(); } catch (e) {}
     try { updateMasterUI(); } catch (e) {}
     if (isApproveOpen()) { apSetText("apDesc", t("ap.desc")); const s = document.getElementById("apSearch"); if (s) s.setAttribute("placeholder", t("ap.search")); paintApproveTabs(); renderApproveList(); }
     const pendM = document.getElementById("pendingModal");
@@ -3293,8 +3361,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.3.23 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.3.23 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.3.24 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.3.24 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
@@ -4740,6 +4808,7 @@
       document.getElementById("myInfoInline").textContent = `${u.name} · ${u.phone}`;
       renderPreRegsWorker();
       renderMyLogs();
+      try { oneTapSetState(); } catch (e) { console.warn(e); }
       updatePayLockBtn();
     }
   }
@@ -6306,7 +6375,7 @@
     showToast("정산 CSV 파일을 다운로드했어요!");
   }
 
-  async function startCamera(mode) {
+  async function startCamera(mode, reason) {
     scanMode = mode;
     try {
       stopCamera();
@@ -6317,7 +6386,11 @@
       document.getElementById("camWrap").style.display = "block";
       document.getElementById("camStopBtn").style.display = "block";
       scanTimer = setInterval(tickScan, 250);
-      showToast(`${mode} QR 스캔 중... 현장 QR을 비춰주세요.`);
+      // v1.3.24 — 원터치에서 반경 밖·위치 실패로 넘어오면 이유를 먼저 보여 주고, 카메라를 화면에 올린다
+      if (reason) {
+        showToast(String(reason), "err");
+        try { document.getElementById("camWrap").scrollIntoView({ block: "center" }); } catch (e2) {}
+      } else showToast(`${mode} QR 스캔 중... 현장 QR을 비춰주세요.`);
     } catch (e) {
       hapticErr();
       showToast("카메라 권한을 허용해 주세요.", "err");
@@ -6366,42 +6439,63 @@
     if (!parsed) {
       hapticErr();
       showToast("출근왕 현장 QR코드가 아닙니다.", "err");
-      return;
+      return "invalid";
     }
     if (wsClosedFor(parsed.date, parsed.name)) {
       hapticErr();
       showToast("마감된 현장이에요. 수정이 필요하면 사업자에게 문의해 주세요.", "err");
-      return;
+      return "closed";
     }
     stopCamera();
+    return await commitAttendance(parsed, scanMode);
+  }
+
+  // ───────────────────────────────────────────────────────────────
+  //  v1.3.24 — 출퇴근 기록 공통 처리
+  //  · QR 스캔과 '반경 안 원터치'가 같은 검증·저장 경로를 쓴다 (경로마다 규칙이 갈라지지 않게)
+  //  · 마감 현장 · 같은 날 같은 처리 중복 · 캠프 GPS 반경(50~300m) · 직종(PIN) · 로컬 기록 · 공용 DB
+  //  · opts.dist    : 이미 잰 현장 거리(m). 없으면 여기서 GPS를 다시 잰다
+  //  · opts.jobType : 프로필 직종으로 바로 처리 (일반직은 묻지 않고, 특수직은 사업자 PIN 확인)
+  //  반환: "ok" | "closed" | "dup" | "nogps" | "outside" | "cancel"
+  // ───────────────────────────────────────────────────────────────
+  async function commitAttendance(parsed, mode, opts) {
+    opts = opts || {};
+    if (wsClosedFor(parsed.date, parsed.name)) {
+      hapticErr();
+      showToast("마감된 현장이에요. 수정이 필요하면 사업자에게 문의해 주세요.", "err");
+      return "closed";
+    }
 
     // v1.3.12 — 같은 캠프·날짜에 같은 사람이 이미 같은 처리를 했으면 중복 저장하지 않는다
     const meNow = getUser();
     const myPhoneNow = meNow ? dg(meNow.phone) : "";
     if (myPhoneNow) {
       const dup = getLogs().find(l => l.wsId === parsed.wsId && l.date === parsed.date &&
-        dg(l.userPhone || l.phone) === myPhoneNow && l.mode === scanMode);
+        dg(l.userPhone || l.phone) === myPhoneNow && l.mode === mode);
       if (dup) {
         hapticErr();
-        showToast(t("scan.already", { mode: scanMode, time: dup.time || "" }), "err");
-        return;
+        showToast(t("scan.already", { mode: mode, time: dup.time || "" }), "err");
+        return "dup";
       }
     }
 
     let distText = "";
     if (parsed.gps) {
-      const myGps = await getCurrentGps();
-      if (!myGps) {
-        hapticErr();
-        showToast("현장 위치 확인을 위해 GPS 권한을 켜주세요.", "err");
-        return;
+      let dist = (typeof opts.dist === "number" && isFinite(opts.dist)) ? Math.round(opts.dist) : null;
+      if (dist === null) {
+        const myGps = await getCurrentGps();
+        if (!myGps) {
+          hapticErr();
+          showToast("현장 위치 확인을 위해 GPS 권한을 켜주세요.", "err");
+          return "nogps";
+        }
+        dist = calcDistMeters(parsed.gps.lat, parsed.gps.lng, myGps.lat, myGps.lng);
       }
-      const dist = calcDistMeters(parsed.gps.lat, parsed.gps.lng, myGps.lat, myGps.lng);
       const maxR = parsed.gps.radius || 150;
       if (dist > maxR) {
         hapticErr();
         showToast(`현장 반경(${maxR}m) 밖이에요! 현재 거리 ${dist}m (대리출석 차단)`, "err");
-        return;
+        return "outside";
       }
       distText = ` · 📍현장 내 (${dist}m)`;
     }
@@ -6409,13 +6503,24 @@
     const user = getUser();
     const now = new Date();
     const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0");
-    // 직종은 스캔 시점에 선택 — 특수직종은 사업자 PIN으로 확인
-    const requested = await askJobType(parsed);
-    if (!requested) { showToast("출퇴근 등록을 취소했어요.", "err"); return; }
-    const jobRes = await resolveJobType(parsed, requested);
-    if (!jobRes) { showToast("출퇴근 등록을 취소했어요.", "err"); return; }
-    const wt = jobRes.wt;
-    const pinVerified = jobRes.pinVerified;
+    // 직종은 원터치면 프로필 기준으로 바로, QR이면 스캔 시점에 선택 — 특수직종은 사업자 PIN으로 확인
+    let wt = "일반직";
+    let pinVerified = false;
+    if (opts.jobType) {
+      if (opts.jobType !== "일반직") {
+        const jobRes = await resolveJobType(parsed, opts.jobType);
+        if (!jobRes) { showToast("출퇴근 등록을 취소했어요.", "err"); return "cancel"; }
+        wt = jobRes.wt;
+        pinVerified = jobRes.pinVerified;
+      }
+    } else {
+      const requested = await askJobType(parsed);
+      if (!requested) { showToast("출퇴근 등록을 취소했어요.", "err"); return "cancel"; }
+      const jobRes = await resolveJobType(parsed, requested);
+      if (!jobRes) { showToast("출퇴근 등록을 취소했어요.", "err"); return "cancel"; }
+      wt = jobRes.wt;
+      pinVerified = jobRes.pinVerified;
+    }
     const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || PAY_DEFAULTS["일반직"]);
     const logs = getLogs();
     logs.unshift({
@@ -6423,7 +6528,7 @@
       time: timeStr,
       wsName: parsed.name,
       wsId: parsed.wsId,
-      mode: scanMode,
+      mode: mode,
       name: user.name,
       phone: user.phone,
       workerType: wt,
@@ -6436,6 +6541,7 @@
       skill1: user.skill1 || "", skill2: user.skill2 || "", skill3: user.skill3 || "",
       dailyPay: appliedPay,
       distText,
+      oneTap: opts.jobType ? true : false,
       userName: user.name,
       userPhone: user.phone,
       pay: appliedPay,
@@ -6451,7 +6557,7 @@
     const exRowDb = await dbAttendanceRowByPhone(parsed.wsId, user.phone);
     const rowId = (exRowDb && exRowDb.id) || `${parsed.wsId}_${myKey}`;
     const ex = exRowDb || {};
-    const isOut = scanMode === "퇴근";
+    const isOut = mode === "퇴근";
     await dbSaveAttendance({
       id: rowId,
       ws_id: parsed.wsId,
@@ -6477,8 +6583,120 @@
       if (leftRegs.length !== before.length) savePreRegs(leftRegs);
     } catch (e) { console.warn(e); }
 
-    showToast(`🎉 [${parsed.name}] ${user.name}님 ${scanMode} 완료! (${timeStr}${distText})`);
+    showToast(`🎉 [${parsed.name}] ${user.name}님 ${mode} 완료! (${timeStr}${distText})`);
     hapticOk();
+    return "ok";
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.3.24 — 반경 안 원터치 출퇴근
+  //  · 오늘 캠프의 GPS 기준점·반경(50~300m) 안이면 QR 없이 한 번에 기록
+  //  · 반경 밖 · 위치 실패 · 오늘 캠프 없음 → 이유를 알려 주고 기존 QR 스캔으로 넘긴다
+  //  · 거리 판정은 기존 캠프 GPS 로직(calcDistMeters + 캠프 gpsRadius)을 그대로 다시 쓴다
+  // ═══════════════════════════════════════════════════════════════
+  function oneTapCamps() {
+    const today = todayStr();
+    return getWorkspaces().filter(w => {
+      if (!w || !w.gps) return false;
+      const la = Number(w.gps.lat), ln = Number(w.gps.lng);
+      if (!isFinite(la) || !isFinite(ln)) return false;
+      if (String(w.date || "") !== today) return false;
+      return !wsClosedFor(w.date, w.name);
+    });
+  }
+
+  function oneTapSetState(msg, kind) {
+    const el = document.getElementById("oneTapState");
+    if (!el) return;
+    el.textContent = msg || t("oneTap.guide");
+    el.className = "onetap-state" + (kind ? " " + kind : "");
+  }
+
+  function oneTapBusy(on) {
+    ["oneTapInBtn", "oneTapOutBtn"].forEach(id => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.disabled = !!on;
+      const key = b.getAttribute("data-i18n");
+      b.textContent = on ? t("oneTap.locating") : (key ? t(key) : b.textContent);
+    });
+  }
+
+  async function oneTouchCheck(mode) {
+    const user = getUser();
+    if (!user) { hapticErr(); showToast("로그인이 필요해요.", "err"); return; }
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      oneTapSetState(t("oneTap.no_gps"), "off");
+      showToast(t("oneTap.no_gps"), "err");
+      startCamera(mode, t("oneTap.no_gps"));
+      return;
+    }
+    const camps = oneTapCamps();
+    if (!camps.length) {
+      oneTapSetState(t("oneTap.no_camp"), "off");
+      hapticErr();
+      startCamera(mode, t("oneTap.no_camp"));
+      return;
+    }
+    oneTapBusy(true);
+    oneTapSetState(t("oneTap.locating"));
+    let myGps = null;
+    try { myGps = await getCurrentGps(); } catch (e) { myGps = null; }
+    oneTapBusy(false);
+    if (!myGps) {
+      oneTapSetState(t("oneTap.no_gps"), "off");
+      hapticErr();
+      startCamera(mode, t("oneTap.no_gps"));
+      return;
+    }
+    // 캠프별 반경 안에서 가장 가까운 곳 — 위치 판정은 기존 캠프 GPS 로직 그대로
+    let best = null;
+    let nearest = null;
+    camps.forEach(w => {
+      const r = Math.max(50, Math.min(300, Number(w.gpsRadius || 150)));
+      const d = calcDistMeters(Number(w.gps.lat), Number(w.gps.lng), myGps.lat, myGps.lng);
+      const hit = { ws: w, dist: d, radius: r };
+      if (!nearest || d < nearest.dist) nearest = hit;
+      if (d <= r && (!best || d < best.dist)) best = hit;
+    });
+    if (!best) {
+      const msg = t("oneTap.outside", { d: nearest.dist, r: nearest.radius });
+      oneTapSetState(msg, "off");
+      hapticErr();
+      startCamera(mode, msg);
+      return;
+    }
+    const ws = best.ws;
+    const p = ws.pays || Object.assign(defaultPayRates(), { "일반직": ws.dailyPay || PAY_DEFAULTS["일반직"] });
+    const parsed = {
+      wsId: ws.id,
+      date: ws.date,
+      name: ws.name,
+      gps: { lat: Number(ws.gps.lat), lng: Number(ws.gps.lng), radius: best.radius },
+      spPinHash: ws.spPinHash || "",
+      pays: {
+        "일반직": Number(p["일반직"] || PAY_DEFAULTS["일반직"]),
+        "특수보직1": Number(p["특수보직1"] || PAY_DEFAULTS["특수보직1"]),
+        "특수보직2": Number(p["특수보직2"] || PAY_DEFAULTS["특수보직2"])
+      }
+    };
+    const want = (["일반직", "특수보직1", "특수보직2"].indexOf(user.workerType) >= 0) ? user.workerType : "일반직";
+    oneTapBusy(true);
+    const code = await commitAttendance(parsed, mode, { dist: best.dist, jobType: want });
+    oneTapBusy(false);
+    if (code === "ok") {
+      oneTapSetState(t("oneTap.done", { camp: ws.name, mode: mode, d: best.dist }), "on");
+    } else if (code === "outside") {
+      oneTapSetState(t("oneTap.outside", { d: best.dist, r: best.radius }), "off");
+    } else if (code === "nogps") {
+      oneTapSetState(t("oneTap.no_gps"), "off");
+    } else if (code === "closed") {
+      oneTapSetState(t("oneTap.closed"), "off");
+    } else if (code === "dup") {
+      oneTapSetState(t("oneTap.already", { mode: mode }), "off");
+    } else {
+      oneTapSetState();
+    }
   }
 
   function stopCamera() {
@@ -7157,6 +7375,7 @@
     "admin.pay": "tab.pay",
     "admin.create": "camps.new_camp",
     "worker.scan": "worker.scan_title",
+    "worker.onetap": "oneTap.title",
     "worker.prereg": "worker.prereg",
     "worker.calc": "worker.calc",
     "worker.logs": "worker.logs",

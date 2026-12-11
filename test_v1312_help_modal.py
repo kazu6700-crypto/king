@@ -136,7 +136,7 @@ async def main():
 
             # ══ A. 홈 — 역할 버튼 `?` : 팝업만 열리고 화면 이동 없음 ══════
             print("[A] 홈 화면 역할 버튼")
-            check("버전 v1.3.20 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.20")
+            check("버전 v1.3.24 표기", (await pg.evaluate("() => document.querySelector('.intro-ver').textContent")) == "v1.3.24")
             check("시작: 홈 화면", (await pg.evaluate("() => document.getElementById('screenHome').style.display")) == "block")
             q_all = await pg.evaluate("() => document.querySelectorAll('.help-q').length")
             check("홈에서 ? 버튼 3개 이상", q_all >= 3, q_all)

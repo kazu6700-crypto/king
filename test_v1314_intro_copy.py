@@ -148,7 +148,7 @@ async def main():
             print("   INTRO", json.dumps({k: d[k] for k in ("ver", "badge", "head", "logo", "sub", "primary", "ghost",
                                                             "footerQ", "footerA", "contDisp")}, ensure_ascii=False))
             check("인트로 화면 표시", d["visible"] == "flex", d["visible"])
-            check("버전 v1.3.21", d["ver"] == "v1.3.21", d["ver"])
+            check("버전 v1.3.24", d["ver"] == "v1.3.24", d["ver"])
             check("뱃지 문구 = 일용직 출퇴근 · 정산 통합 관리", d["badge"] == EXPECT_KO["badge"], d["badge"])
             check("메인 카피 1줄 = 출근은 가볍게,", d["head"] == [EXPECT_KO["head_a"], EXPECT_KO["head_b"]], d["head"])
             check("로고 = 👑 + 출근왕", (d["logoEmoji"] or "").strip() == "👑" and d["logo"] == "출근왕", (d["logoEmoji"], d["logo"]))
