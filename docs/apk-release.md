@@ -1,0 +1,53 @@
+# APK 배포 (출근온)
+
+앱 안쪽은 `server.url`로 GitHub Pages(`https://kazu6700-crypto.github.io/king/`)를 그대로 불러오므로, 화면 수정은 APK를 다시 만들지 않아도 반영된다. APK를 다시 만드는 경우는 **이름·아이콘·권한·플러그인**처럼 껍데기가 바뀔 때다.
+
+## 빌드
+
+`.github/workflows/build-apk.yml`이 `main`에 푸시될 때마다(또는 수동 실행 시) Capacitor로 안드로이드 프로젝트를 새로 만들고 디버그 APK를 artifact로 올린다.
+
+    gh workflow run build-apk.yml -R kazu6700-crypto/king
+    gh run list -R kazu6700-crypto/king --limit 5
+
+## 앱 이름
+
+`capacitor.config.json`의 `appName`(`출근온`)이 `strings.xml`의 `app_name` → `AndroidManifest.xml`의 `android:label`로 들어간다. 설치 화면에 보이는 이름이 여기서 나온다.
+
+## 아이콘
+
+- 원본(브랜드 기준): `brand/logo_master_1024.png`(투명) · `brand/logo_master_1024_cream.png`(크림 배경)
+- **안드로이드 런처용 원본: `assets/icon.png`** — 같은 그림을 크림 캔버스 안에서 **내용 지름 62.4%**로 줄여 놓은 것. 적응형 아이콘(108dp 중 가운데 66.7%만 보장)에서 링과 주황 획이 잘리지 않게 하려는 여백이다.
+- `assets/splash.png`도 같은 계열(크림 바탕 + 가운데 로고).
+- 빌드할 때 `npx @capacitor/assets generate --android`가 `assets/icon.png`에서 `res/mipmap-*/ic_launcher*.png`와 적응형 전경을 만든다. **`index.html`의 웹 로고를 바꿔도 APK 아이콘은 바뀌지 않는다** — 이 파일을 바꿔야 한다.
+- 아이콘을 바꿀 때는 360px·48px에서 링과 주황 획이 모두 읽히는지, 원형 마스크에서 잘리지 않는지 확인한다.
+
+## 배포 파일 이름
+
+저장소 루트에 같은 빌드를 두 이름으로 둔다.
+
+- `chulgeunon.apk` — 새 이름(배포용)
+- `chulgeunwang.apk` — 옛 링크 호환용 복사본(같은 바이트)
+
+## 서명
+
+지금은 **디버그 서명**이다. 러너마다 `~/.android/debug.keystore`를 새로 만들기 때문에 **빌드마다 서명이 달라지고**, 폰에 이미 설치된 앱 위에는 설치되지 않는다(`앱이 설치되지 않음` / 서명 불일치). 그때는 기존 앱을 지우고 다시 설치해야 한다.
+
+서명을 고정하려면 (1) keystore 파일을 base64로 만들어 저장소 비밀값 `ANDROID_DEBUG_KEYSTORE`에 넣고, (2) `build-apk.yml`의 `Build Debug APK` 앞에 아래 단계를 넣는다. keystore는 alias `androiddebugkey`, store/key 비밀번호 `android`.
+
+    - name: Restore pinned debug keystore
+      env:
+        KS_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+      run: |
+        if [ -n "$KS_B64" ]; then
+          mkdir -p "$HOME/.android"
+          printf '%s' "$KS_B64" | base64 -d > "$HOME/.android/debug.keystore"
+        fi
+
+비밀값과 워크플로 편집은 저장소 소유자 계정으로 해야 한다(자동화 계정은 `workflows` 권한이 없어 이 파일을 푸시할 수 없다).
+
+## 빌드별 서명 지문 (SHA-256)
+
+| 날짜 | 파일 | 인증서 지문 |
+| --- | --- | --- |
+| 2026-12-11 (v1.3.24, 공개본) | `chulgeunwang.apk` | `FF:3A:85:7D:63:6F:27:FA:B5:18:13:66:60:86:BE:A2:85:5E:36:88:D3:B6:AC:C4:FC:7C:CB:B2:0C:7F:8B:78` |
+| 2026-12-11 (v1.4.5 예비 빌드) | Actions artifact | `4B:E1:DA:53:D8:60:FE:4E:34:93:C8:14:CA:F4:9F:E8:1C:78:02:D9:08:FC:FC:76:ED:E9:35:36:1E:03:ED:4D` |
