@@ -1628,6 +1628,7 @@
     if (_st.simple) document.documentElement.classList.add("simple-mode");
   } catch (e) {}
 </script>
+<link rel="stylesheet" href="room.css?v=1">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -1854,7 +1855,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.4.9</div>
+    <div class="intro-ver">v1.5.0</div>
   </div>
 </div>
 
@@ -2085,7 +2086,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      출근온 v1.4.9
+      출근온 v1.5.0
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2573,7 +2574,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <div class="foot-logout"><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;">로그아웃</button></div>
     <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
     <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
-    <div id="dbBadge" onclick="syncAll('manual')">v1.4.9 · ☁️ 공용 DB 연결 중...</div>
+    <div id="dbBadge" onclick="syncAll('manual')">v1.5.0 · ☁️ 공용 DB 연결 중...</div>
   </div>
 </div>
 
@@ -9541,5 +9542,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     showToast(`[${pendingInv}] ${t("prereg.invited")}`);
   }
 </script>
+<!-- 🛋️ 내 방 꾸미기 (출근 일수로 열리는 아이템) — 화면·저장·그리기는 room.js 안에서 끝난다 -->
+<!-- 🧊 3D 디오라마: three.js 는 vendor 안에 있어 오프라인에서도 뜬다. 뜨지 못하면 room.js 가 2D 로 그린다. -->
+<script src="vendor/three.min.js?v=1"></script>
+<script src="room3d.js?v=1"></script>
+<script src="room.js?v=2"></script>
+<!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
+<script src="checkdone.js?v=1"></script>
 </body>
 </html>

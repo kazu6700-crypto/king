@@ -190,21 +190,27 @@ async def main():
               days: (document.getElementById('roomDayChip') || {}).innerText,
               cats: [...document.querySelectorAll('#roomCats .room-cat')].map(b => b.innerText.replace(/\\n/g,' ')),
               prog: (document.getElementById('roomProg') || {}).innerText,
-              scene: !!document.querySelector('#roomScene svg'),
-              char: !!document.querySelector('#roomScene .rs-char'),
+              scene: !!(document.querySelector('#roomScene svg') || document.querySelector('#roomScene canvas')),
+              char: !!(document.querySelector('#roomScene .rs-char') || document.querySelector('#roomScene canvas')),
               name: (document.getElementById('roomName') || {}).innerText,
               docW: document.documentElement.scrollWidth })""")
             print("   ", json.dumps(r, ensure_ascii=False))
             check("방 화면 열림", r["open"] is True)
             check("제목 = 내 방", r["title"] == "내 방", r["title"])
             check("출근 12일 표시", "12" in (r["days"] or ""), r["days"])
-            check("카테고리 4종(배경·바닥·소품·착용)", len(r["cats"]) == 4 and r["cats"][0].startswith("배경"), r["cats"])
+            check("카테고리 5종(세트·바닥·벽지·조명·벽장식)",
+                  r["cats"] == ["세트", "바닥", "벽지", "조명", "벽장식"], r["cats"])
             check("다음 아이템 안내(D-2일 · 포근한 러그)", "D-2" in (r["prog"] or "") and "러그" in (r["prog"] or ""), r["prog"])
             check("방 그림(SVG)·캐릭터 렌더", r["scene"] is True and r["char"] is True, (r["scene"], r["char"]))
             check("캐릭터 등급 표시", "Lv." in (r["name"] or ""), r["name"])
             check("360px 넘침 없음(방)", r["docW"] <= 360, r["docW"])
-            first = await pg.evaluate("() => ({ props: document.querySelectorAll('#roomScene .ri').length })")
-            check("처음 여는 방은 열린 아이템으로 채워짐(12일 → 소품 4 + 앞치마)", first["props"] >= 5, first)
+            first = await pg.evaluate("""() => ({
+              props: (window.Room3D && window._room3d) ? window.Room3D.stats().props : document.querySelectorAll('#roomScene .ri').length,
+              wear: (window.Room3D && window._room3d) ? window.Room3D.stats().wear : document.querySelectorAll('#roomWearSlot .ri').length,
+              foot: [...document.querySelectorAll('#roomFoot .room-btn')].map(b => b.innerText.trim()) })""")
+            check("처음 여는 방은 열린 아이템으로 채워짐(12일 → 소품 4 + 앞치마)",
+                  first["props"] >= 4 and first["wear"] >= 1, first)
+            check("아래에 '변경 취소 · 저장' 두 버튼", first["foot"] == ["변경 취소", "저장"], first["foot"])
             await pg.screenshot(path=f"{OUT}/02-room-360.png")
 
             print("[C] 해금 규칙 — 12일 기준 잠금/해금")
@@ -214,22 +220,26 @@ async def main():
                        locked: items.filter(b => b.classList.contains('locked')).length,
                        states: items.map(b => b.querySelector('.ri-state').textContent) };
             }""")
-            check("배경 탭 아이템 4개", g["n"] == 4, g["n"])
-            check("12일 → 기본 벽만 해금(나머지 D-N일)", g["locked"] == 3 and "D-13" in " ".join(g["states"]), g["states"])
+            check("세트 탭 아이템 9개(가구 5 + 착용 4)", g["n"] == 9, g["n"])
+            check("12일 → 앞치마·커피·화분·책상 해금(4), 나머지 잠김(5)",
+                  g["locked"] == 5 and g["states"].count("사용 중") == 4, g["states"])
 
-            await pg.evaluate("() => document.querySelector('[data-cat=\"prop\"]').click()")
+            await pg.evaluate("() => document.querySelector('[data-cat=\"wall\"]').click()")
             await pg.wait_for_timeout(250)
             pg_props = await pg.evaluate("""() => {
               const items = [...document.querySelectorAll('#roomGrid .room-item')];
               return { n: items.length, locked: items.filter(b => b.classList.contains('locked')).length,
+                       states: items.map(b => b.querySelector('.ri-state').textContent),
                        txt: items.map(b => b.querySelector('.ri-name').textContent) };
             }""")
-            check("소품 8종", pg_props["n"] == 8, pg_props["n"])
-            check("12일 → 커피·화분·책상·액자 해금(4), 나머지 잠김(4)",
-                  pg_props["locked"] == 4, pg_props["locked"])
+            check("벽지 4종", pg_props["n"] == 4, pg_props["n"])
+            check("12일 → 기본 벽만 해금(나머지 D-N일)",
+                  pg_props["locked"] == 3 and "D-13" in " ".join(pg_props["states"]), pg_props["states"])
             await pg.screenshot(path=f"{OUT}/03-props-360.png")
 
             print("[D] 잠긴 아이템 클릭 → 적용 안 됨 + 남은 일수 안내")
+            await pg.evaluate("() => document.querySelector('[data-cat=\"set\"]').click()")
+            await pg.wait_for_timeout(200)
             before = await pg.evaluate("() => JSON.stringify((getUser() || {}).room || {})")
             await pg.evaluate("() => document.querySelector('[data-item=\"prop_shelf\"]').click()")
             await pg.wait_for_timeout(400)
@@ -245,14 +255,18 @@ async def main():
               u.room = { wall: "wall_basic", floor: "floor_wood", head: "", body: "", chest: "", props: [] };
               localStorage.setItem('king_user', JSON.stringify(u)); roomOpen(); }""")
             await pg.wait_for_timeout(700)
-            await pg.evaluate("() => document.querySelector('[data-cat=\"prop\"]').click()")
+            await pg.evaluate("() => document.querySelector('[data-cat=\"set\"]').click()")
             await pg.wait_for_timeout(200)
             await pg.evaluate("() => document.querySelector('[data-item=\"prop_desk\"]').click()")
+            await pg.wait_for_timeout(400)
+            preSave = await pg.evaluate("() => JSON.stringify((getUser() || {}).room || {})")
+            check("고른 것만으로는 저장 안 됨(저장 버튼 대기)", "prop_desk" not in preSave, preSave)
+            await pg.click("#roomSave")
             await pg.wait_for_timeout(500)
             e = await pg.evaluate("""() => ({
               room: (getUser() || {}).room,
               onTile: document.querySelector('[data-item=\"prop_desk\"]').classList.contains('on'),
-              inScene: !!document.querySelector('#roomScene .ri svg'),
+              inScene: !!(document.querySelector('#roomScene canvas') || document.querySelector('#roomScene .ri svg')),
               docW: document.documentElement.scrollWidth })""")
             print("   ", json.dumps(e, ensure_ascii=False))
             check("책상 적용 → user.room.props 에 저장", "prop_desk" in (e["room"] or {}).get("props", []), e["room"])
@@ -288,20 +302,26 @@ async def main():
               roomOpen();
             }""")
             await pg.wait_for_timeout(700)
-            await pg.evaluate("() => document.querySelector('[data-cat=\"wear\"]').click()")
+            await pg.evaluate("() => document.querySelector('[data-cat=\"set\"]').click()")
             await pg.wait_for_timeout(200)
             await pg.evaluate("() => document.querySelector('[data-item=\"wear_helmet\"]').click()")
             await pg.wait_for_timeout(300)
             await pg.evaluate("() => document.querySelector('[data-item=\"wear_crown\"]').click()")
-            await pg.wait_for_timeout(300)
+            await pg.wait_for_timeout(250)
+            await pg.click("#roomSave")
+            await pg.wait_for_timeout(400)
             h = await pg.evaluate("""() => ({ room: (getUser() || {}).room,
-              wearCount: document.querySelectorAll('#roomWearSlot .ri').length })""")
+              wearCount: (window.Room3D && window._room3d) ? window.Room3D.stats().wear
+                        : document.querySelectorAll('#roomWearSlot .ri').length })""")
             check("같은 자리(머리)는 하나만 — 왕관이 안전모를 대신함",
                   h["room"]["head"] == "wear_crown", h["room"])
             await pg.evaluate("() => document.querySelector('[data-item=\"wear_apron\"]').click()")
-            await pg.wait_for_timeout(300)
+            await pg.wait_for_timeout(250)
+            await pg.click("#roomSave")
+            await pg.wait_for_timeout(400)
             h2 = await pg.evaluate("""() => ({ room: (getUser() || {}).room,
-              wearCount: document.querySelectorAll('#roomWearSlot .ri').length })""")
+              wearCount: (window.Room3D && window._room3d) ? window.Room3D.stats().wear
+                        : document.querySelectorAll('#roomWearSlot .ri').length })""")
             check("몸(앞치마)은 머리와 함께 착용", h2["room"]["body"] == "wear_apron" and h2["wearCount"] == 2, h2)
             await pg.screenshot(path=f"{OUT}/05-wear-360.png")
 
@@ -332,8 +352,9 @@ async def main():
               names: [...document.querySelectorAll('#roomGrid .ri-name')].map(b => b.textContent),
               docW: document.documentElement.scrollWidth })""")
             print("   ", json.dumps(en, ensure_ascii=False))
-            check("영어 문구(My room·Wall)", en["title"] == "My room" and en["cats"][0].startswith("Wall"), en["cats"][:1])
-            check("영어 아이템 이름", en["names"] and en["names"][0] == "Cream wall", en["names"][:2])
+            check("영어 문구(My room·Set·Floor·Wall·Light·Wall art)",
+                  en["title"] == "My room" and en["cats"] == ["Set", "Floor", "Wall", "Light", "Wall art"], en["cats"])
+            check("영어 아이템 이름", en["names"] and en["names"][0] == "Morning coffee", en["names"][:2])
             check("360px 넘침 없음(영어)", en["docW"] <= 360, en["docW"])
             check("콘솔·페이지 에러 0 (영어)", len(errs2) == 0, errs2[:3])
             await pg2.screenshot(path=f"{OUT}/06-en-dark-360.png")
@@ -345,8 +366,8 @@ async def main():
             await pg3.wait_for_timeout(900)
             z = await pg3.evaluate("""() => ({
               days: (document.getElementById('roomDayChip') || {}).innerText,
-              char: !!document.querySelector('#roomScene .rs-char'),
-              wall: !!document.querySelector('#roomScene .rs-layer'),
+              char: !!(document.querySelector('#roomScene .rs-char') || document.querySelector('#roomScene canvas')),
+              wall: !!(document.querySelector('#roomScene .rs-layer') || document.querySelector('#roomScene canvas')),
               prog: (document.getElementById('roomProg') || {}).innerText })""")
             check("0일 표시", "0" in (z["days"] or ""), z["days"])
             check("0일에도 캐릭터·방 그림 보임", z["char"] is True and z["wall"] is True, z)

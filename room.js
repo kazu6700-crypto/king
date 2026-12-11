@@ -18,10 +18,14 @@
     "room.pill": ["내 방", "My room"],
     "room.days": ["출근 {n}일", "{n} days"],
     "room.days_all": ["전체 해금", "All unlocked"],
-    "room.cat.wall": ["배경", "Wall"],
+    "room.cat.set": ["세트", "Set"],
     "room.cat.floor": ["바닥", "Floor"],
-    "room.cat.prop": ["소품", "Items"],
-    "room.cat.wear": ["착용", "Wear"],
+    "room.cat.wall": ["벽지", "Wall"],
+    "room.cat.light": ["조명", "Light"],
+    "room.cat.deco": ["벽장식", "Wall art"],
+    "room.save": ["저장", "Save"],
+    "room.revert": ["변경 취소", "Undo"],
+    "room.saved": ["방을 저장했어요", "Room saved"],
     "room.on": ["사용 중", "In use"],
     "room.pick": ["눌러서 적용", "Tap to use"],
     "room.locked_d": ["D-{n}일", "D-{n}"],
@@ -354,15 +358,30 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   }
 
   /* ── 2. 상태·저장 ───────────────────────────────────────────────────── */
+  /* 화면 탭 — 세트·바닥·벽지·조명·벽장식.
+     아이템의 동작(slot)은 그대로 두고 보이는 탭만 이렇게 묶는다.
+     세트 = 가구·소품 + 캐릭터가 입는 것(착용), 조명·벽장식은 소품에서 따로 세운다. */
+  const TAB_OF = {
+    wall_basic: "wall", wall_peach: "wall", wall_night: "wall", wall_brick: "wall",
+    floor_wood: "floor", floor_rug: "floor", floor_tile: "floor",
+    prop_lamp: "light",
+    prop_clock: "deco", prop_frame: "deco"
+  };
+  ITEMS.forEach(it => { it.cat = TAB_OF[it.id] || "set"; });
+
   const DEFAULT_ROOM = { wall: "wall_basic", floor: "floor_wood", head: "", body: "", chest: "", props: [] };
   const CATS = [
-    { key: "wall", label: "room.cat.wall" },
+    { key: "set", label: "room.cat.set" },
     { key: "floor", label: "room.cat.floor" },
-    { key: "prop", label: "room.cat.prop" },
-    { key: "wear", label: "room.cat.wear" }
+    { key: "wall", label: "room.cat.wall" },
+    { key: "light", label: "room.cat.light" },
+    { key: "deco", label: "room.cat.deco" }
   ];
-  let roomCat = "wall";
+  let roomCat = "set";
   let roomNewIds = [];
+  // 고른 것은 바로 저장하지 않는다 — 아래 '저장'을 눌렀을 때만 남는다('변경 취소' = 저장했던 상태로)
+  let roomDraft = null;
+  let roomSavedSig = "";
 
   function itemById(id) { return ITEMS.find(i => i.id === id) || null; }
   function itemName(it) {
@@ -533,10 +552,16 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
         <div class="room-cats" id="roomCats"></div>
         <div class="room-grid" id="roomGrid"></div>
         <div class="room-foot-note" id="roomNote"></div>
+        <div class="room-foot" id="roomFoot">
+          <button type="button" class="room-btn ghost" id="roomRevert"></button>
+          <button type="button" class="room-btn primary" id="roomSave"></button>
+        </div>
       </div>`;
     document.body.appendChild(el);
     el.addEventListener("click", e => { if (e.target === el) roomClose(); });
     el.querySelector("#roomClose").addEventListener("click", () => roomClose());
+    el.querySelector("#roomRevert").addEventListener("click", () => roomRevert());
+    el.querySelector("#roomSave").addEventListener("click", () => roomCommit());
     el.querySelector("#roomCats").addEventListener("click", e => {
       const b = e.target.closest("[data-cat]");
       if (!b) return;
@@ -564,7 +589,9 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     // 대표님(마스터)은 처음부터 전부 열려 있으니 '새 아이템' 알림을 띄우지 않는다
     roomNewIds = isM ? [] : ITEMS.filter(it => roomUnlocked(it, days) && Number(it.day) > Number(typeof seen === "number" ? seen : -1) && Number(it.day) > 0).map(it => it.id);
     m.classList.add("open");
-    roomCat = "wall";
+    roomCat = "set";
+    roomDraft = null;
+    roomSavedSig = "";
     renderRoomAll();
     try { m.querySelector(".room-wrap").scrollTop = 0; } catch (e) {}
     // 새 아이템 확인은 방을 연 순간 기록한다 (배지는 다음 출근 뒤 다시 쌓인다)
@@ -579,8 +606,39 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   function roomClose() {
     const m = document.getElementById("roomModal");
     if (m) m.classList.remove("open");
+    if (window.Room3D && window.Room3D.release) { try { window.Room3D.release(); } catch (e) {} }
     roomNewIds = [];
+    roomDraft = null;          // 저장하지 않은 변경은 버린다
     paintRoomPill();
+  }
+
+  /* ── 저장·변경 취소 — 고른 것은 '저장'을 눌렀을 때만 남는다 ─────── */
+  function roomSig(st) {
+    return JSON.stringify({
+      wall: st.wall, floor: st.floor, head: st.head, body: st.body, chest: st.chest,
+      props: (st.props || []).slice().sort()
+    });
+  }
+  function roomEnsureDraft() {
+    if (!roomDraft) { roomDraft = roomGet(); roomSavedSig = roomSig(roomDraft); }
+    return roomDraft;
+  }
+  function roomDirty() { return roomSig(roomEnsureDraft()) !== roomSavedSig; }
+  function roomCommit() {
+    const st = roomEnsureDraft();
+    if (roomSig(st) === roomSavedSig) return;
+    roomSave(st);
+    roomSavedSig = roomSig(st);
+    paintRoomFoot();
+    showToast(t("room.saved"));
+  }
+  function roomRevert() {
+    roomDraft = roomGet();
+    roomSavedSig = roomSig(roomDraft);
+    const days = roomDays();
+    try { paintRoomScene(roomDraft, getUser() || {}, days); } catch (e) {}
+    paintRoomGrid();
+    paintRoomFoot();
   }
   if (typeof window !== "undefined") {
     window.roomOpen = roomOpen;
@@ -592,7 +650,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     const u = getUser();
     if (!u) return;
     const days = roomDays();
-    const st = roomGet();
+    const st = roomEnsureDraft();
     const titleEl = document.getElementById("roomTitle");
     if (titleEl) titleEl.textContent = t("room.title");
     const chip = document.getElementById("roomDayChip");
@@ -604,8 +662,20 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     paintRoomProg(days);
     paintRoomCats();
     paintRoomGrid();
+    paintRoomFoot();
     const note = document.getElementById("roomNote");
     if (note) note.textContent = t("room.note");
+  }
+
+  // 착용 아이템 그림을 3D 스프라이트용 그림(data URL)으로 — id 별로 한 번만 굽는다
+  const wearUrlCache = {};
+  function wearDataURL(it) {
+    if (wearUrlCache[it.id]) return wearUrlCache[it.id];
+    const w = it.vb[0], h = it.vb[1], k = 4;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * k}" height="${h * k}">${it.art(it.id)}</svg>`;
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    wearUrlCache[it.id] = url;
+    return url;
   }
 
   // 방 그림 — 벽 → 바닥 → (뒤)소품 → 캐릭터 → (앞)소품 → 착용
@@ -618,6 +688,31 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     const props = (st.props || []).map(itemById).filter(Boolean).sort((a, b) => (a.z || 2) - (b.z || 2));
     const wear = ["body", "chest", "head"].map(k => itemById(st[k])).filter(Boolean);
     const freshSet = {};
+
+    /* ── 3D 디오라마 (vendor/three.min.js + room3d.js) ──
+       뜨면 아래 2D 는 건너뛰고, 실패(WebGL 없음·로드 실패)하면 2D 로 그린다. */
+    let nameTxt = "";
+    let charSrc = "";
+    let charShown = null;
+    try {
+      const s0 = getCharState(getLogs().filter(l => dg(l.phone) === dg(u.phone)), u);
+      charShown = s0.shownTier || s0.tier;
+      nameTxt = `${tierName(s0.tier, u.gender || "M")} · ${s0.maxed ? "Lv.MAX" : "Lv." + s0.lv}`;
+    } catch (e) {}
+    if (window.Room3D && window.Room3D.ok()) {
+      try {
+        const g2 = u.gender === "F" ? "F" : "M";
+        charSrc = typeof charImgSrcTier === "function" ? charImgSrcTier(g2, charShown || 1)
+          : `chars/${g2 === "F" ? "f" : "m"}_1.jpg`;
+        const ok3d = window.Room3D.paint(sc, {
+          st: st, days: days, user: u, nameText: nameTxt,
+          newText: roomNewIds.length ? t("room.new", { n: roomNewIds.length }) : "",
+          avatarSrc: charSrc, getCut: roomCut,
+          wearItems: wear.map(it => ({ id: it.id, vb: it.vb, wear: it.wear, dataURL: wearDataURL(it) }))
+        });
+        if (ok3d) return;
+      } catch (e) { console.warn("room3d", e); }
+    }
     roomNewIds.forEach(id => { freshSet[id] = 1; });
 
     let html = "";
@@ -742,20 +837,27 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   function paintRoomCats() {
     const box = document.getElementById("roomCats");
     if (!box) return;
-    const days = roomDays();
-    box.innerHTML = CATS.map(c => {
-      const list = ITEMS.filter(it => it.cat === c.key && !it.hidden);
-      const got = list.filter(it => roomUnlocked(it, days)).length;
-      return `<button type="button" class="room-cat${roomCat === c.key ? " on" : ""}" data-cat="${c.key}">
-        ${esc(t(c.label))}<span class="rc-n">${got}/${list.length}</span></button>`;
-    }).join("");
+    box.innerHTML = CATS.map(c => `<button type="button" class="room-cat${roomCat === c.key ? " on" : ""}" data-cat="${c.key}">${esc(t(c.label))}</button>`).join("");
+  }
+
+  function paintRoomFoot() {
+    const save = document.getElementById("roomSave");
+    const rev = document.getElementById("roomRevert");
+    if (!save || !rev) return;
+    save.textContent = t("room.save");
+    rev.textContent = t("room.revert");
+    const dirty = roomDirty();
+    save.disabled = !dirty;
+    rev.disabled = !dirty;
+    save.classList.toggle("on", dirty);
+    rev.classList.toggle("on", dirty);
   }
 
   function paintRoomGrid() {
     const box = document.getElementById("roomGrid");
     if (!box) return;
     const days = roomDays();
-    const st = roomGet();
+    const st = roomEnsureDraft();
     const newSet = {};
     roomNewIds.forEach(id => { newSet[id] = 1; });
     const list = ITEMS.filter(it => it.cat === roomCat && !it.hidden);
@@ -783,23 +885,20 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
       showToast(t("room.locked_toast", { n: Math.max(1, Number(it.day) - days) }), "err");
       return;
     }
-    const st = roomGet();
-    let on;
+    const st = roomEnsureDraft();
     if (it.slot === "prop") {
       const i = st.props.indexOf(it.id);
-      if (i >= 0) { st.props.splice(i, 1); on = false; }
-      else { st.props.push(it.id); on = true; }
+      if (i >= 0) st.props.splice(i, 1);
+      else st.props.push(it.id);
     } else {
       const wasOn = st[it.slot] === it.id && it.slot !== "wall" && it.slot !== "floor";
       st[it.slot] = wasOn ? "" : it.id;
-      on = !wasOn;
     }
-    roomSave(st);
-    // 화면 즉시 반영
+    // 화면 미리보기만 바꾼다 — 저장은 아래 '저장' 버튼
     const u = getUser();
     try { paintRoomScene(st, u || {}, days); } catch (e) { console.warn(e); }
     paintRoomGrid();
-    showToast(on ? t("room.equipped", { name: itemName(it) }) : t("room.off", { name: itemName(it) }));
+    paintRoomFoot();
   }
 
   /* ── 7. 홈 화면 '내 방' 버튼 ───────────────────────────────────────── */
