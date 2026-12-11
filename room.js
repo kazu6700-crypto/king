@@ -205,7 +205,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     },
     {
       id: "prop_bear", cat: "prop", slot: "prop", day: 90, name: ["곰인형", "Teddy bear"],
-      vb: [100, 100], x: 34, base: 91.5, w: 12, y: 0, z: 4,
+      vb: [100, 100], x: 34, base: 91.5, w: 12, z: 4,
       art: () => `
         <ellipse cx="50" cy="94" rx="23" ry="4" fill="#B98D5F" opacity="0.25"/>
         <circle cx="33" cy="31" r="9" fill="#D8A278"/><circle cx="67" cy="31" r="9" fill="#D8A278"/>
@@ -362,7 +362,6 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   ];
   let roomCat = "wall";
   let roomNewIds = [];
-  let roomSeenSnap = 0;
 
   function itemById(id) { return ITEMS.find(i => i.id === id) || null; }
   function itemName(it) {
@@ -550,7 +549,7 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
   function roomOpen() {
     const m = roomRoot();
     const days = roomDays();
-    const seen = roomSeenSnap = (getUser() || {}).roomSeenDays;
+    const seen = (getUser() || {}).roomSeenDays;
     roomNewIds = ITEMS.filter(it => roomUnlocked(it, days) && Number(it.day) > Number(typeof seen === "number" ? seen : -1) && Number(it.day) > 0).map(it => it.id);
     m.classList.add("open");
     roomCat = "wall";
