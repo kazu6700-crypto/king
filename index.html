@@ -1676,6 +1676,10 @@
 .role-pick-worker .role-pick-name { color: #1f5d47; }
 /* 다크 테마에서도 카드는 '종이' 그대로 — 캐릭터 그림이 흰 바탕 기준이라 */
 html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+/* v1.4.10 — 홈 머리 문구: 어떻게 시작할까요? / 내 역할을 선택해 주세요 */
+.role-pick-head { text-align: center; margin: 0 0 4px; }
+.role-pick-head h2 { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; margin: 0; color: var(--text); word-break: keep-all; }
+.role-pick-head p { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; margin: 5px 0 0; color: var(--muted); word-break: keep-all; }
 
 /* ── ② 근무자 홈 히어로 ───────────────────────────────────── */
 #wtabHome .home2-hero {
@@ -1862,7 +1866,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <h1 id="heroTitle">출근온</h1>
       <!-- v1.4.7 — 기존 버튼은 왼쪽으로, 맨 오른쪽 끝에 👑 마스터(대표님 계정에만 보인다) -->
       <div class="hero-btns">
-        <button class="logout-btn pay-lock-btn" id="payLockBtn" style="display:none;" onclick="togglePayHide()" title="금액 숨기기" aria-label="금액 숨기기">🔒 숨김</button>
+        <button class="logout-btn pay-lock-btn" id="payLockBtn" style="display:none;" onclick="togglePayHide()" title="금액 숨기기" aria-label="금액 숨기기">화면 잠금</button>
         <button class="logout-btn save-btn" id="saveInfoBtn" onclick="saveCurrentInfo()" data-i18n="btn.save_info">💾 저장</button>
         <button class="logout-btn" id="settingsBtn" onclick="openSettings()" data-i18n="btn.settings">⚙ 설정</button>
         <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()" data-i18n="btn.logout">로그아웃</button>
@@ -1958,7 +1962,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <div class="nav-duo" id="settingsNavDuo">
       <button type="button" class="btn btn-outline" onclick="closeSettings()" data-i18n="btn.back">← 뒤로</button>
       <button type="button" class="btn btn-outline" id="settingsHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
-      <button type="button" class="btn btn-outline nav-wide" id="settingsIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+      <button type="button" class="btn btn-outline nav-wide" id="settingsIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
@@ -2143,19 +2147,23 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <div id="screenHome" style="display:none;">
     <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
     <div class="role-pick-wrap">
+      <div class="role-pick-head">
+        <h2 data-i18n="home.pick_hi">어떻게 시작할까요?</h2>
+        <p data-i18n="home.pick_sub">내 역할을 선택해 주세요</p>
+      </div>
       <button type="button" class="role-pick role-pick-admin" onclick="enterAdmin()">
         <img class="role-char" src="brand/role_boss_640.png?v=151" alt="" aria-hidden="true">
         <span class="role-pick-txt">
-          <span class="role-pick-name" data-i18n="home.admin_title">사업자용</span>
-          <span class="role-pick-sub" data-i18n="home.role_admin_sub">현장 사장님 · 출근부 관리</span>
+          <span class="role-pick-name" data-i18n="home.admin_title">사장님</span>
+          <span class="role-pick-sub" data-i18n="home.role_admin_sub">매장·직원 관리</span>
         </span>
       </button>
 
       <button type="button" class="role-pick role-pick-worker" onclick="openRole('worker')">
         <img class="role-char" src="brand/role_worker_640.png?v=151" alt="" aria-hidden="true">
         <span class="role-pick-txt">
-          <span class="role-pick-name" data-i18n="home.worker_title">근무자용</span>
-          <span class="role-pick-sub" data-i18n="home.role_worker_sub">일용 근로자 · QR 출근</span>
+          <span class="role-pick-name" data-i18n="home.worker_title">직원</span>
+          <span class="role-pick-sub" data-i18n="home.role_worker_sub">내 근무 확인</span>
         </span>
       </button>
     </div>
@@ -2165,7 +2173,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <div id="screenAdmin" style="display:none;">
     <div class="ad-bar" id="adminNavDuo">
       <button type="button" class="ad-bar-btn" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
-      <button type="button" class="ad-bar-btn" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+      <button type="button" class="ad-bar-btn" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
     </div>
 
     <!-- ── 홈 ─────────────────────────────────────────────── -->
@@ -2565,7 +2573,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">
     <div class="foot-logout"><button type="button" onclick="logout()" id="footLogout" data-i18n="btn.logout" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;padding:5px 12px;cursor:pointer;">로그아웃</button></div>
     <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
-    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 초기화면으로</button>
+    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:14px auto 0;padding:12px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
     <div id="dbBadge" onclick="syncAll('manual')">v1.4.9 · ☁️ 공용 DB 연결 중...</div>
   </div>
 </div>
@@ -2880,7 +2888,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "btn.back_role": ["🏠 홈 화면으로", "🏠 Home screen", "🏠 Về trang chủ", "🏠 返回首页", "🏠 กลับหน้าแรก", "🏠 Ke beranda", "🏠 ទៅទំព័រដើម", "🏠 Bosh sahifa", "🏠 Нүүр хуудас", "🏠 गृह स्क्रिन"],
     // v1.3.10 — 하위 화면 공통: 홈 화면 · 첫 화면(초기화면)으로
     "btn.home": ["🏠 홈 화면으로", "🏠 Home screen", "🏠 Về trang chủ", "🏠 返回首页", "🏠 กลับหน้าแรก", "🏠 Ke beranda", "🏠 ទៅទំព័រដើម", "🏠 Bosh sahifa", "🏠 Нүүр хуудас", "🏠 गृह स्क्रिन"],
-    "btn.intro": ["⏮ 초기화면으로", "⏮ Start screen", "⏮ Về màn hình đầu", "⏮ 返回初始界面", "⏮ กลับหน้าเริ่มต้น", "⏮ Ke layar awal", "⏮ ទៅអេក្រង់ចាប់ផ្តើម", "⏮ Boshlangʻich ekran", "⏮ Эхлэх дэлгэц", "⏮ सुरु स्क्रिन"],
+    "btn.intro": ["⏮ 처음으로", "⏮ Start screen", "⏮ Về màn hình đầu", "⏮ 返回初始界面", "⏮ กลับหน้าเริ่มต้น", "⏮ Ke layar awal", "⏮ ទៅអេក្រង់ចាប់ផ្តើម", "⏮ Boshlangʻich ekran", "⏮ Эхлэх дэлгэц", "⏮ सुरु स्क्रिन"],
     "intro.continue": ["출근온 계속하기", "Continue", "Tiếp tục", "继续使用", "ดำเนินการต่อ", "Lanjutkan", "បន្ត", "Davom etish", "Үргэлжлүүлэх", "जारी राख्नुहोस्"],
     // v1.3.14 — 인트로 2안(명쾌·직관) 문구
     "intro.badge": ["일일 근로자 출퇴근 · 간편 관리", "Daily worker attendance & payroll, made simple", "Chấm công & thanh toán lao động theo ngày", "日结工人考勤 · 结算管理", "ลงเวลา-ค่าจ้างแรงงานรายวัน", "Absen & upah pekerja harian", "វត្តមាន និងប្រាក់ឈ្នួលពលករប្រចាំថ្ងៃ", "Kunlik ishchi davomati va hisob — bir joyda", "Өдрийн ажилчны ирц, цалингийн тооцоо", "दैनिक श्रमिक हाजिरी और भुगतान"],
@@ -2927,13 +2935,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "avatar.reverted": ["🎨 이미지를 현재 등급(자동)으로 되돌렸어요.", "🎨 Reset the image to your current tier (auto).", "🎨 Đã trả ảnh về cấp hiện tại (tự động).", "🎨 已恢复为当前等级形象(自动)。", "🎨 กลับไปรูปตามระดับปัจจุบัน (อัตโนมัติ) แล้ว", "🎨 Gambar dikembalikan ke tingkat ini (otomatis).", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន (ស្វ័យប្រវត្តិ) ហើយ។", "🎨 Rasm joriy daraja (avtomatik) ga qaytarildi.", "🎨 Зургийг одоогийн шат (авто) руу буцаалаа.", "🎨 तस्बिर हालको स्तर (स्वतः) मा फर्कियो।"],
     "avatar.locked": ["🔒 {name} 이미지는 누적 {need} 달성 시 해금됩니다. (지금 {now})", "🔒 The {name} image unlocks at {need} total. (now {now})", "🔒 Ảnh {name} mở khi tích lũy {need}. (hiện {now})", "🔒 {name}形象需累计{need}解锁。(当前{now})", "🔒 รูป {name} ปลดล็อกที่ {need} (ตอนนี้ {now})", "🔒 Gambar {name} terbuka di {need}. (kini {now})", "🔒 រូប {name} បើកនៅ {need} (ឥឡូវ {now})", "🔒 {name} rasmi {need} da ochiladi. (hozir {now})", "🔒 {name} зураг {need} үед нээгдэнэ. (одоо {now})", "🔒 {name} तस्बिर {need} मा खुल्छ। (अहिले {now})"],
     // v1.3.19 — 첫 화면 카드 워딩: 라벨이 아니라 '무엇을 하는 곳인지'를 한 줄로
-    "home.admin_title": ["사업자용", "For business", "Dành cho doanh nghiệp", "企业用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
-    "home.admin_desc": ["관리자만 클릭하세요", "Managers only — tap here", "Chỉ quản lý bấm vào đây", "仅管理员点击", "เฉพาะผู้จัดการกดที่นี่", "Hanya pengelola yang menekan", "មានតែអ្នកគ្រប់គ្រងទេដែលចុច", "Faqat menejer bosadi", "Зөвхөн менежер дарна", "प्रबन्धकले मात्र थिच्नुहोस्"],
-    "home.worker_title": ["근무자용", "For workers", "Dành cho lao động", "工人用", "สำหรับพนักงาน", "Untuk pekerja", "សម្រាប់កម្មករ", "Ishchilar uchun", "Ажилчдад", "कामदारका लागि"],
+    "home.admin_title": ["사장님", "Owner", "Dành cho doanh nghiệp", "企业用", "สำหรับผู้ประกอบการ", "Untuk pengusaha", "សម្រាប់អាជីវករ", "Tadbirkor uchun", "Бизнес эрхлэгчид", "व्यवसायीका लागि"],
+    "home.admin_desc": ["점주만 눌러 주세요", "Store owners only", "Chỉ quản lý bấm vào đây", "仅管理员点击", "เฉพาะผู้จัดการกดที่นี่", "Hanya pengelola yang menekan", "មានតែអ្នកគ្រប់គ្រងទេដែលចុច", "Faqat menejer bosadi", "Зөвхөн менежер дарна", "प्रबन्धकले मात्र थिच्नुहोस्"],
+    "home.worker_title": ["직원", "Staff", "Dành cho lao động", "工人用", "สำหรับพนักงาน", "Untuk pekerja", "សម្រាប់កម្មករ", "Ishchilar uchun", "Ажилчдад", "कामदारका लागि"],
     // v1.4.9 — 역할 카드 라벨 밑 한 줄 설명. 바꿀 때는 이 두 줄만 고치면 된다.
-    "home.role_admin_sub": ["현장 사장님 · 출근부 관리", "Site owner · Attendance book", "", "", "", "", "", "", "", ""],
-    "home.role_worker_sub": ["일용 근로자 · QR 출근", "Daily worker · QR check-in", "", "", "", "", "", "", "", ""],
-    "home.worker_desc": ["출퇴근 시 클릭하세요", "Tap when checking in or out", "Bấm khi chấm công vào/ra", "上下班时点击", "กดเมื่อเข้า-ออกงาน", "Tekan saat absen masuk/pulang", "ចុចពេលចុះវត្តមានចូល-ចេញ", "Kirish-chiqishda bosing", "Ирц, гаралтын үед дарна", "आउँदा-जाँदा थिच्नुहोस्"],
+    "home.role_admin_sub": ["매장·직원 관리", "Store & staff", "", "", "", "", "", "", "", ""],
+    "home.role_worker_sub": ["내 근무 확인", "My work", "", "", "", "", "", "", "", ""],
+    "home.worker_desc": ["출퇴근할 때 눌러 주세요", "Tap when checking in or out", "Bấm khi chấm công vào/ra", "上下班时点击", "กดเมื่อเข้า-ออกงาน", "Tekan saat absen masuk/pulang", "ចុចពេលចុះវត្តមានចូល-ចេញ", "Kirish-chiqishda bosing", "Ирц, гаралтын үед дарна", "आउँदा-जाँदा थिच्नुहोस्"],
     "tab.daily": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.title": ["📋 일일 출근현황", "📋 Daily attendance", "📋 Chấm công ngày", "📋 每日考勤", "📋 การเข้างานรายวัน", "📋 Absensi harian", "📋 វត្តមានប្រចាំថ្ងៃ", "📋 Kunlik davomat", "📋 Өдрийн ирц", "📋 दैनिक हाजिरी"],
     "daily.date": ["날짜", "Date", "Ngày", "日期", "วันที่", "Tanggal", "កាលបរិច្ឆេទ", "Sana", "Огноо", "मिति"],
@@ -3110,14 +3118,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "share.fail": ["화면 공유에 실패했어요. 잠시 후 다시 시도해 주세요.", "Sharing the screen failed. Please try again.", "Chia sẻ màn hình thất bại. Vui lòng thử lại.", "分享屏幕失败，请重试。", "แชร์หน้าจอไม่สำเร็จ กรุณาลองอีกครั้ง", "Gagal membagikan layar. Coba lagi.", "ការចែករំលែកអេក្រង់បរាជ័យ។ សូមព្យាយាមម្តងទៀត។", "Ekranni ulashish amalga oshmadi. Qayta urinib koʻring.", "Дэлгэц хуваалцаж чадсангүй. Дахин оролдоно уу.", "स्क्रिन साझा गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"],
     "home.pick_avatar": ["🎨 아바타 선택", "🎨 Choose avatar", "🎨 Chọn ảnh đại diện", "🎨 选择形象", "🎨 เลือกรูปตัวละคร", "🎨 Pilih avatar", "🎨 ជ្រើសរូបតំណាង", "🎨 Avatar tanlash", "🎨 Аватар сонгох", "🎨 अवतार छान्नुहोस्"],
     "home.avatar_now": ["지금 이미지: {v}", "Current image: {v}", "Ảnh hiện tại: {v}", "当前形象：{v}", "รูปปัจจุบัน: {v}", "Gambar saat ini: {v}", "រូបបច្ចុប្បន្ន៖ {v}", "Hozirgi rasm: {v}", "Одоогийн зураг: {v}", "हालको तस्बिर: {v}"],
-    "title.home": ["홈 화면", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
+    "title.home": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
     "title.camps": ["캠프 현황", "Camps", "Danh sách camp", "营地现状", "แคมป์", "Daftar camp", "ជំរុំ", "Lagerlar", "Баазууд", "क्याम्पहरू"],
     "title.daily": ["일일 출근현황", "Daily attendance", "Chấm công hôm nay", "每日出勤", "การเข้างานรายวัน", "Kehadiran harian", "វត្តមានប្រចាំថ្ងៃ", "Kunlik davomat", "Өдрийн ирц", "दैनिक उपस्थिति"],
     "title.stats": ["데이터 누적", "Data totals", "Tổng hợp dữ liệu", "数据累计", "ข้อมูลสะสม", "Total data", "ទិន្នន័យសរុប", "Maʼlumotlar", "Өгөгдлийн нийлбэр", "तथ्याङ्क जम्मा"],
     "title.pay": ["일당 정산", "Pay settlement", "Quyết toán ngày công", "工资结算", "สรุปค่าจ้าง", "Settlement upah", "ទូទាត់ប្រាក់ឈ្នួល", "Ish haqi hisobi", "Хөлс тооцоо", "ज्याला हिसाब"],
     "title.create": ["새 캠프 생성", "Create a camp", "Tạo camp mới", "创建新营地", "สร้างแคมป์ใหม่", "Buat camp baru", "បង្កើតជំរុំថ្មី", "Yangi lager", "Шинэ бааз", "नयाँ क्याम्प"],
     "title.settings": ["옵션", "Options", "Tùy chọn", "选项", "ตัวเลือก", "Opsi", "ជម្រើស", "Variantlar", "Сонголт", "विकल्प"],
-    "title.worker": ["홈 화면", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
+    "title.worker": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр хуудас", "गृह स्क्रिन"],
     "theme.blue_light.name": ["블루 라이트", "Blue Light", "Xanh sáng", "蓝色浅色", "บลูไลต์", "Biru Terang", "ខៀវភ្លឺ", "Moviy yorqin", "Цэнхэр гэрэлт", "निलो उज्यालो"],
     "theme.blue_light.desc": ["밝은 파란색 화면", "Bright blue screen", "Màn hình xanh sáng", "明亮的蓝色界面", "หน้าจอสีฟ้าสว่าง", "Layar biru terang", "អេក្រង់ខៀវភ្លឺ", "Yorqin moviy ekran", "Гэрэлт цэнхэр дэлгэц", "उज्यालो निलो स्क्रिन"],
     "theme.green_light.name": ["그린 라이트", "Green Light", "Xanh lá sáng", "绿色浅色", "กรีนไลต์", "Hijau Terang", "បៃតងភ្លឺ", "Yashil yorqin", "Ногоон гэрэлт", "हरियो उज्यालो"],
@@ -3182,7 +3190,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "help.set.delpass": ["1) 캠프를 지울 때 물어보는 비밀번호를 정해요.\n2) 맞아야만 삭제할 수 있어 실수로 지우는 일을 막아요.\n3) 잊었다면 여기서 새로 정하면 돼요.", "1) Set the password asked when you delete a camp.\n2) Deleting works only with the right password, so a slip cannot erase a camp.\n3) If you forget it, set a new one here.", "1) Đặt mật khẩu được hỏi khi xóa camp.\n2) Chỉ đúng mật khẩu mới xóa được nên không sợ xóa nhầm.\n3) Nếu quên, hãy đặt lại tại đây.", "1) 设置删除营地时询问的密码。\n2) 只有密码正确才能删除，避免误删。\n3) 忘记可在这里重新设置。", "1) ตั้งรหัสที่ถามเมื่อลบแคมป์\n2) ต้องถูกต้องจึงจะลบได้ ป้องกันการลบพลาด\n3) ถ้าลืม ตั้งใหม่ได้ที่นี่", "1) Atur kata sandi yang ditanyakan saat menghapus camp.\n2) Hanya kata sandi yang benar bisa menghapus, jadi tidak terhapus tanpa sengaja.\n3) Jika lupa, atur ulang di sini.", "1) កំណត់ពាក្យសម្ងាត់ដែលសួរពេលលុបជំរុំ។\n2) ត្រូវតែត្រូវទើបលុបបាន ការពារការលុបដោយអចេតនា។\n3) បើភ្លេច កំណត់ថ្មីនៅទីនេះ។", "1) Lager oʻchirishda soʻraladigan parolni belgilang.\n2) Toʻgʻri parol bilangina oʻchiriladi, bexosdan oʻchirib yuborishdan saqlaydi.\n3) Esdan chiqsa, shu yerda yangilang.", "1) Бааз устгахад асуух нууц үгээ тогтооно.\n2) Зөв нууц үгээр л устгагдах тул санамсаргүй устгалаас хамгаална.\n3) Мартвал энд шинээр тогтооно.", "1) क्याम्प मेट्दा सोधिने पासवर्ड सेट गर्नुहोस्।\n2) सही पासवर्डले मात्र मेटिन्छ, बेवास्ताले मेटिनबाट जोगाउँछ।\n3) बिर्सिए यहीँ नयाँ सेट गर्नुहोस्।"],
     "help.set.danger": ["1) 회원 탈퇴는 계정과 기록을 지워요.\n2) 한 번 지우면 되돌릴 수 없어요.\n3) 탈퇴 전에 월 정산서를 먼저 내려받아 두세요.", "1) Withdrawal deletes your account and records.\n2) Once deleted, it cannot be undone.\n3) Download your monthly report before you leave.", "1) Xóa tài khoản sẽ xóa tài khoản và dữ liệu.\n2) Đã xóa thì không thể hoàn tác.\n3) Hãy tải báo cáo tháng trước khi rời đi.", "1) 注销会删除账号和记录。\n2) 一旦删除无法恢复。\n3) 注销前请先下载月度结算书。", "1) การลบบัญชีจะลบบัญชีและข้อมูล\n2) ลบแล้วกู้คืนไม่ได้\n3) ดาวน์โหลดใบสรุปรายเดือนก่อนออก", "1) Menghapus akun menghapus akun dan data.\n2) Sekali dihapus tidak bisa dikembalikan.\n3) Unduh laporan bulanan sebelum keluar.", "1) លុបគណនី នឹងលុបគណនី និងទិន្នន័យ។\n2) លុបហើយ មិនអាចត្រឡប់វិញ។\n3) ទាញយករបាយការណ៍ខែ មុនពេលចាកចេញ។", "1) Hisobni oʻchirish hisob va yozuvlarni oʻchiradi.\n2) Bir marta oʻchirilsa, qaytarib boʻlmaydi.\n3) Ketishdan oldin oylik hisobotni yuklab oling.", "1) Бүртгэл устгах нь бүртгэл, бичлэгийг устгана.\n2) Нэг удаа устгавал буцаах боломжгүй.\n3) Явахаасаа өмнө сарын тайлангаа татаж авна уу.", "1) खाता हटाउँदा खाता र अभिलेख मेटिन्छ।\n2) एकचोटि मेटिए फर्काउन सकिँदैन।\n3) जानुअघि मासिक प्रतिवेदन डाउनलोड गर्नुहोस्।"],
     // ══ v1.3.16 — 금액 숨기기(기본 잠금 · 비밀번호 해제) ══
-    "pay.hide": ["🔒 숨김", "🔒 Hide", "🔒 Ẩn", "🔒 隐藏", "🔒 ซ่อน", "🔒 Sembunyi", "🔒 លាក់", "🔒 Yashirish", "🔒 Нуух", "🔒 लुकाउ"],
+    "pay.hide": ["화면 잠금", "Lock screen", "🔒 Ẩn", "🔒 隐藏", "🔒 ซ่อน", "🔒 Sembunyi", "🔒 លាក់", "🔒 Yashirish", "🔒 Нуух", "🔒 लुकाउ"],
     "pay.show": ["🔓 표시", "🔓 Show", "🔓 Hiện", "🔓 显示", "🔓 แสดง", "🔓 Tampil", "🔓 បង្ហាញ", "🔓 Koʻrsatish", "🔓 Харуулах", "🔓 देखाउ"],
     "pay.unlock_title": ["금액 숨김 · 눌러서 금액 보기", "Amounts hidden · tap to show", "Đang ẩn tiền · nhấn để xem", "金额已隐藏 · 点按查看", "ซ่อนยอดเงิน · แตะเพื่อดู", "Nominal disembunyikan · ketuk untuk lihat", "បានលាក់ទឹកប្រាក់ · ចុចដើម្បីមើល", "Summalar yashirilgan · koʻrish uchun bosing", "Дүн нуугдсан · харах бол дарна", "रकम लुकेको · हेर्न थिच्नुहोस्"],
     "pay.relock_title": ["금액 보임 · 눌러서 다시 숨기기", "Amounts shown · tap to hide again", "Đang hiện tiền · nhấn để ẩn lại", "金额显示中 · 点按重新隐藏", "แสดงยอดเงิน · แตะเพื่อซ่อนอีกครั้ง", "Nominal tampil · ketuk untuk sembunyikan lagi", "បង្ហាញទឹកប្រាក់ · ចុចដើម្បីលាក់វិញ", "Summalar koʻrinadi · yana yashirish uchun bosing", "Дүн харагдаж байна · дахин нуух бол дарна", "रकम देखिएको · फेरि लुकाउन थिच्नुहोस्"],
@@ -4200,8 +4208,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (!el) return;
     el.style.color = ok ? "#9aa6b5" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.4.9 · ${t("db.ok")} · Supabase · Seoul<span style="display:block;color:#b6c0cb;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.4.9 · ${t("db.fail")} · Supabase · Seoul<span style="display:block;color:#b6c0cb;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `☁️ ${t("db.ok_short")}${msg ? " · " + esc(msg) : ""}`
+      : `⚠️ ${t("db.fail_short")} · ${t("db.retry")}`;
   }
 
   async function dbReq(path, opt) {
@@ -4564,7 +4572,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           saveWorkspaces(Object.values(map));
         }
       }
-      setDbHealth(true, "동기화 완료 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }));
+      setDbHealth(true, new Date().toLocaleTimeString("ko-KR", { hour12: false, hour: "2-digit", minute: "2-digit" }));
     } catch (e) {
       console.warn(e);
       setDbHealth(false, "동기화 실패 (" + (e.message || "네트워크") + ")");
