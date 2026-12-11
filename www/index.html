@@ -52,7 +52,8 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 22px 20px;
+    padding: 18px 20px 16px;
+    gap: 8px;
     text-align: center;
   }
   .intro-header { width: 100%; max-width: 420px; }
@@ -84,31 +85,40 @@
     word-break: keep-all;
   }
   .intro-headline > span { display: block; }
-  .intro-logo-row {
-    display: inline-flex;
+  /* v1.4.2 — 인트로 아트(대표님 제작 로고 락업) + 남녀 캐릭터(폰 QR) */
+  .intro-hero {
+    width: 100%;
+    max-width: 380px;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-top: 12px;
+    gap: 2px;
   }
-  /* 공식 로고: 크림 타일 위 마크 (어두운 인트로 배경에서도 형태가 살아남게) */
-  .intro-logo-tile {
-    width: 56px; height: 56px; flex: 0 0 auto;
-    border-radius: 16px; background: #E6E3DE;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  /* 아트는 흰 배경으로 그려진 락업이라, 어두운 인트로 위에서는 흰 카드에 얹는다 */
+  .intro-logo-card {
+    height: clamp(118px, 25.5vh, 196px);
+    width: auto;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
+    border-radius: 26px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(5, 17, 45, 0.38);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .intro-logo-tile img { width: 82%; height: 82%; object-fit: contain; display: block; }
-  .intro-logo-text {
-    font-size: 40px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: #F7F3EC;
-    background: linear-gradient(180deg, #FDF8F0 0%, #F3D2BC 58%, #EC9665 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+  .intro-logo-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .intro-pair {
+    height: clamp(158px, 31vh, 292px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin-top: -6px;
   }
   .intro-sub {
     font-size: 13.5px;
@@ -117,19 +127,6 @@
     font-weight: 600;
     line-height: 1.5;
     word-break: keep-all;
-  }
-  .intro-art-wrap {
-    width: 100%;
-    max-width: 300px;
-    margin: 8px auto 4px;
-    position: relative;
-  }
-  .intro-art {
-    width: 100%;
-    border-radius: 28px;
-    display: block;
-    -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 66%, transparent 100%);
-    mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 66%, transparent 100%);
   }
   .intro-cta {
     width: 100%;
@@ -1489,16 +1486,13 @@
 <div id="screenIntro" class="intro-screen" style="display:none;">
   <div class="intro-header">
     <div class="intro-badge" data-i18n="intro.badge">일용직 출퇴근 · 정산 통합 관리</div>
-    <div class="intro-headline"><span data-i18n="intro.head_a">출근은 가볍게,</span><span data-i18n="intro.head_b">정산은 정확하게</span></div>
-    <div class="intro-logo-row">
-      <span class="intro-logo-tile"><img src="brand/logo_mark_512.png" alt="출근온 로고"></span>
-      <span class="intro-logo-text">출근온</span>
-    </div>
-    <div class="intro-sub" data-i18n="intro.sub">현장 출퇴근 확인부터 일당 계산·정산까지 한곳에서</div>
   </div>
 
-  <div class="intro-art-wrap">
-    <img src="intro_hero.jpg" alt="출근온 캐릭터" class="intro-art">
+  <div class="intro-hero">
+    <div class="intro-logo-card">
+      <img src="brand/intro_art_card_384.png" alt="출근온" class="intro-logo-art">
+    </div>
+    <img src="brand/intro_pair_hero_640.png" alt="출근온 캐릭터 남녀가 폰 화면의 QR을 보여 주는 모습" class="intro-pair">
   </div>
 
   <div class="intro-cta">
@@ -1506,7 +1500,7 @@
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:rgba(255,255,255,0.92);color:#0f172a;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.4.1</div>
+    <div class="intro-ver">v1.4.2</div>
   </div>
 </div>
 
@@ -1526,7 +1520,7 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.4.1 · ☁️ 공용 DB 연결 중...</div>
+  <div id="dbBadge" onclick="syncAll('manual')" style="font-size:11px;font-weight:700;text-align:center;color:#059669;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;cursor:pointer;">v1.4.2 · ☁️ 공용 DB 연결 중...</div>
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
@@ -1723,7 +1717,7 @@
     </div>
 
     <div class="settings-foot">
-      출근온 v1.4.1
+      출근온 v1.4.2
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2181,7 +2175,7 @@
     </div>
   </div>
 
-  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.1 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
+  <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;"><span id="appFootTop">출근온 v1.4.2 · 공용 DB(Supabase · Seoul) 연동됨</span><br><button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button></div>
 </div>
 
 <!-- Lv.99 출근온 인증서 모달 -->
@@ -3767,8 +3761,8 @@
     if (!el) return;
     el.style.color = ok ? "#059669" : "#dc2626";
     el.innerHTML = ok
-      ? `v1.4.1 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
-      : `v1.4.1 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
+      ? `v1.4.2 · ${t("db.ok")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`
+      : `v1.4.2 · ${t("db.fail")} <span style="color:#94a3b8;font-weight:600;">${esc(msg || "")}</span>`;
   }
 
   async function dbReq(path, opt) {
