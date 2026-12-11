@@ -1652,14 +1652,15 @@
   transition: transform .14s ease, box-shadow .14s ease;
 }
 .role-pick:active { transform: scale(.98); box-shadow: 0 4px 10px var(--shadow); }
-/* 캐릭터: 그림 속 카드 테두리가 실제 카드 테두리(바깥선 -2px)에 오도록 맞춘 값.
-   숫자는 원본 PNG 실측 비율 — 남자 360/929·191/929·1223 높이, 여자 496/1107·118/1107·1336 높이 */
+/* 캐릭터: 그림 속 카드 테두리(바깥선)가 실제 카드 테두리 바깥선에 오도록 맞춘 값.
+   숫자는 원본 PNG 실측 비율 — 남자 360/929·191/929·1223 높이, 여자 496/1107·118/1107·1336 높이
+   (이미지에 카드 흰 면이 없으므로 오프셋 없이 카드 테두리 바깥선에 그대로 맞춘다) */
 .role-pick .role-char {
   position: absolute; z-index: 2; display: block; width: auto;
   pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
-.role-pick-admin .role-char { height: calc(var(--role-h) * 1.3165); left: calc(-2px - var(--role-h) * 0.38751); top: calc(-2px - var(--role-h) * 0.20560); }
-.role-pick-worker .role-char { height: calc(var(--role-h) * 1.2069); right: calc(-2px - var(--role-h) * 0.44806); top: calc(-2px - var(--role-h) * 0.10659); }
+.role-pick-admin .role-char { height: calc(var(--role-h) * 1.3165); left: calc(var(--role-h) * -0.38751); top: calc(var(--role-h) * -0.20560); }
+.role-pick-worker .role-char { height: calc(var(--role-h) * 1.2069); right: calc(var(--role-h) * -0.44806); top: calc(var(--role-h) * -0.10659); }
 /* v1.4.9 — 라벨 + 한 줄 설명을 한 덩어리로 묶어 카드 정중앙에 (좌우 패딩을 같게 두어 flex 중앙이 정확히 맞는다) */
 .role-pick-txt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
 .role-pick-name { display: block; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; word-break: keep-all; text-align: center; }
@@ -2140,7 +2141,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
     <div class="role-pick-wrap">
       <button type="button" class="role-pick role-pick-admin" onclick="enterAdmin()">
-        <img class="role-char" src="brand/role_boss_640.png?v=150" alt="" aria-hidden="true">
+        <img class="role-char" src="brand/role_boss_640.png?v=151" alt="" aria-hidden="true">
         <span class="role-pick-txt">
           <span class="role-pick-name" data-i18n="home.admin_title">사업자용</span>
           <span class="role-pick-sub" data-i18n="home.role_admin_sub">현장 사장님 · 출근부 관리</span>
@@ -2148,7 +2149,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </button>
 
       <button type="button" class="role-pick role-pick-worker" onclick="openRole('worker')">
-        <img class="role-char" src="brand/role_worker_640.png?v=150" alt="" aria-hidden="true">
+        <img class="role-char" src="brand/role_worker_640.png?v=151" alt="" aria-hidden="true">
         <span class="role-pick-txt">
           <span class="role-pick-name" data-i18n="home.worker_title">근무자용</span>
           <span class="role-pick-sub" data-i18n="home.role_worker_sub">일용 근로자 · QR 출근</span>
