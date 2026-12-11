@@ -1934,8 +1934,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </div>
       <div id="workerTypeGroup">
         <div class="field">
-          <label for="authBirth" data-i18n="auth.birth">생년월일 (앞 6자리, 선택)</label>
-          <input id="authBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918 (선택)">
+          <label for="authBirth" data-i18n="auth.birth">생년월일 (필수, 주민번호 앞 6자리)</label>
+          <input id="authBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918">
           <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
         </div>
         <div class="field">
@@ -2970,7 +2970,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "auth.role_admin": ["🏢 사업자 가입", "🏢 Business sign-up", "🏢 Đăng ký doanh nghiệp", "🏢 企业注册", "🏢 สมัครผู้ประกอบการ", "🏢 Daftar pengusaha", "🏢 ចុះឈ្មោះអាជីវករ", "🏢 Tadbirkor roʻyxati", "🏢 Бизнес бүртгэл", "🏢 व्यवसायी दर्ता"],
     "auth.bizno": ["사업자등록번호", "Business number", "Mã số doanh nghiệp", "营业执照号", "เลขทะเบียนธุรกิจ", "Nomor usaha", "លេខអាជីវកម្ម", "Biznes raqami", "Бизнес дугаар", "व्यवसाय नम्बर"],
     "auth.bizstart": ["개업일자 (8자리)", "Opening date (8 digits)", "Ngày mở (8 số)", "开业日期(8位)", "วันที่เปิด (8 หลัก)", "Tanggal buka (8 digit)", "ថ្ងៃបើក (8 ខ្ទង់)", "Ochilgan sana (8)", "Нээсэн огноо (8)", "खुलेको मिति (८ अंक)"],
-    "auth.birth": ["생년월일 (앞 6자리, 선택)", "Birth date (6 digits, optional)", "Ngày sinh (6 số, không bắt buộc)", "出生日期(前6位, 可选)", "วันเกิด (6 หลัก, ไม่บังคับ)", "Tanggal lahir (6 digit, opsional)", "ថ្ងៃកំណើត (6 ខ្ទង់)", "Tugʻilgan sana (6, ixtiyoriy)", "Төрсөн огноо (6, сонголт)", "जन्म मिति (६ अंक, ऐच्छिक)"],
+    "auth.birth": ["생년월일 (필수, 주민번호 앞 6자리)", "Birth date (6 digits, optional)", "Ngày sinh (6 số, không bắt buộc)", "出生日期(前6位, 可选)", "วันเกิด (6 หลัก, ไม่บังคับ)", "Tanggal lahir (6 digit, opsional)", "ថ្ងៃកំណើត (6 ខ្ទង់)", "Tugʻilgan sana (6, ixtiyoriy)", "Төрсөн огноо (6, сонголт)", "जन्म मिति (६ अंक, ऐच्छिक)"],
     "auth.name": ["이름", "Name", "Họ tên", "姓名", "ชื่อ", "Nama", "ឈ្មោះ", "Ism", "Нэр", "नाम"],
     "auth.phone": ["연락처 (휴대폰 번호)", "Phone number", "Số điện thoại", "手机号码", "เบอร์โทร", "Nomor HP", "លេខទូរស័ព្ទ", "Telefon raqami", "Утасны дугаар", "फोन नम्बर"],
     "auth.nat": ["국가 (국적)", "Country (nationality)", "Quốc gia (quốc tịch)", "国家(国籍)", "ประเทศ (สัญชาติ)", "Negara (kewarganegaraan)", "ប្រទេស (សញ្ជាតិ)", "Davlat (fuqarolik)", "Улс (иргэншил)", "देश (राष्ट्रियता)"],
@@ -5047,7 +5047,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (signupRole === "worker") {
       const birthEl = document.getElementById("authBirth");
       const birth = String((birthEl && birthEl.value) || "").replace(/[^0-9]/g, "");
-      if (birth) {
+      // v1.6.0 — 나이 확인을 위해 생년월일 필수
+      if (!birth) { showToast("생년월일 6자리를 적어 주세요. 나이 확인에 필요해요.", "err"); if (birthEl) birthEl.focus(); return; }
+      {
         if (birth.length !== 6) { showToast("생년월일은 주민번호 앞 6자리(예: 830918)로 입력해 주세요.", "err"); return; }
         const mm = Number(birth.slice(2, 4));
         const dd = Number(birth.slice(4, 6));
@@ -9706,7 +9708,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.5.9-20261211-2330";
+  var BUILD = "1.6.0-20261211-2350";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
