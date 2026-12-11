@@ -1628,7 +1628,7 @@
     if (_st.simple) document.documentElement.classList.add("simple-mode");
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="room.css?v=2">
+<link rel="stylesheet" href="room.css?v=3">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -9557,14 +9557,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <!-- 🛋️ 내 방 꾸미기 (출근 일수로 열리는 아이템) — 화면·저장·그리기는 room.js 안에서 끝난다 -->
 <!-- 🧊 3D 디오라마: three.js 는 vendor 안에 있어 오프라인에서도 뜬다. 뜨지 못하면 room.js 가 2D 로 그린다. -->
 <script src="vendor/three.min.js?v=1"></script>
-<script src="room3d.js?v=1"></script>
-<script src="room.js?v=2"></script>
+<script src="room3d.js?v=3"></script>
+<script src="room.js?v=3"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
-<script src="checkdone.js?v=1"></script>
+<script src="checkdone.js?v=3"></script>
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.5.2-20261211-2045";
+  var BUILD = "1.5.3-20261211-2050";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
