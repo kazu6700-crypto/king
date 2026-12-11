@@ -1291,8 +1291,9 @@
     --wt-text: var(--text); --wt-muted: var(--muted);
     --wt-accent: var(--accent); --wt-accent-soft: var(--accent-soft);
   }
-  body.wt-mode .app-foot,
   body.wt-mode #dbBadge { display: none !important; }
+  /* 근로자 화면에서도 맨 아래 로그아웃이 보이게 (하단 탭 높이만큼 띄움) */
+  body.wt-mode .app-foot { display: block !important; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
 
   /* ── 공통 ─────────────────────────────────────────────── */
   .wt-panel { display: block; }
@@ -1442,7 +1443,7 @@
   /* ── 하단 탭 ──────────────────────────────────────────── */
   #wTabBar {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 460px;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
     background: var(--wt-surface); border-top: 1px solid var(--wt-line); z-index: 45;
   }
