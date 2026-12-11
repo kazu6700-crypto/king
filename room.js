@@ -17,6 +17,7 @@
     "room.title": ["내 방", "My room"],
     "room.pill": ["내 방", "My room"],
     "room.days": ["출근 {n}일", "{n} days"],
+    "room.days_all": ["전체 해금", "All unlocked"],
     "room.cat.wall": ["배경", "Wall"],
     "room.cat.floor": ["바닥", "Floor"],
     "room.cat.prop": ["소품", "Items"],
@@ -584,7 +585,10 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     const titleEl = document.getElementById("roomTitle");
     if (titleEl) titleEl.textContent = t("room.title");
     const chip = document.getElementById("roomDayChip");
-    if (chip) chip.innerHTML = `🗓 ${t("room.days", { n: (typeof isMasterUser === "function" && isMasterUser(u)) ? "MAX" : days })}`;
+    if (chip) {
+      const isM = (typeof isMasterUser === "function" && isMasterUser(u));
+      chip.innerHTML = isM ? `🗓 ${esc(t("room.days_all"))}` : `🗓 ${esc(t("room.days", { n: days }))}`;
+    }
     paintRoomScene(st, u, days);
     paintRoomProg(days);
     paintRoomCats();
