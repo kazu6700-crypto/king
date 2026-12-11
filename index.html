@@ -1541,8 +1541,8 @@
   body.home-mode .hero-btns .pay-lock-btn { background: #fff; border: 1px solid var(--line); color: var(--muted); }
   body.home-mode .hero-btns .pay-lock-btn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
   body.home-mode .hero-btns .save-btn { display: none !important; }
-  /* v1.7.6 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
-  /* v1.7.6 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
+  /* v1.7.7 — 첫 화면(역할 선택)은 한 화면에 다 담는다: 내용은 세로 가운데, 하단은 바닥에 붙인다 */
+  /* v1.7.7 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
   body.home-mode #appShell { min-height: 100vh; min-height: 100dvh; }
   body.home-mode #screenHome { flex: 1 1 auto; display: flex !important; flex-direction: column; }
   body.home-mode #screenHome .role-pick-wrap { flex: 1 1 auto; justify-content: center; }
@@ -2637,9 +2637,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   <!-- v1.4.9 — 맨 아래 순서: 로그아웃 → 캐시 비우기 → 초기화면으로(홈에서만) → 회색 상태 한 줄 -->
   <div class="app-foot" style="text-align:center;font-size:11px;color:var(--muted);padding:2px 0 0;line-height:1.8;">
+    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:0 auto 10px;padding:9px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
     <button type="button" onclick="wipeLocalCache()" data-i18n="btn.wipe_cache" style="margin-top:8px;background:none;border:1px solid var(--soft-line);border-radius:8px;color:var(--muted);font-size:10px;padding:3px 8px;cursor:pointer;">이 기기 캐시를 비우고 DB에서 불러오기</button>
     <div class="brand-mark" aria-hidden="true">made by <b>LINTRIO</b></div>
-    <button type="button" class="btn btn-outline" id="footIntroBtn" style="display:none;align-items:center;justify-content:center;word-spacing:2px;width:calc(100% - 100px);margin:8px auto 0;padding:9px 14px;font-size:13.5px;font-weight:800;border:1.5px solid var(--accent);color:var(--accent);background:var(--card);" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
   </div>
 </div>
 
@@ -5077,7 +5077,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     const natCode = (natSel && natSel.value) || "KR";
-    // v1.7.6 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
+    // v1.7.7 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
     if (!natCode) { showToast("국가를 골라 주세요.", "err"); return; }
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
