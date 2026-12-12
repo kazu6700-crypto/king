@@ -1,7 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 전투 배너 (v1.8.5)
+   출근온 — 홈 전투 배너 (v1.8.10)
    흰 바탕 한 칸. SD 황금 기사(용사 1장 고정)가 쉬고 있다가,
-   출근(QR 체크)이면 마물에게 돌진해 베고, 퇴근이면 깜짝 놀라 달아난다.
+   출근(QR 체크)이면 마물에게 돌진해 베고, 근무 중에는 계속 대치하며 3.4초마다 벤다.
+   퇴근이면 깜짝 놀라 달아나고 마물이 사라진다.
    · 배경 그림 없음 — #ffffff 위에 캐릭터와 발밑 옅은 그림자만.
    · 대기(아이들)는 CSS 애니메이션만 돈다 — 숨쉬기(scaleY 1.018 · 3.1초)와
      아주 가끔 꾸벅 졸다 깜짝 놀라는 9초 주기.
@@ -94,6 +95,26 @@
 .bt-banner[data-act="1"] .bt-mob { animation: none; }
 .bt-banner[data-act="1"] .bt-zzz,
 .bt-banner[data-act="1"] .bt-alert { opacity: 0; }
+
+/* ── 근무 중(work) — v1.8.10 ───────────────────────────────────────
+   마물과 계속 대치한다. 용사는 검을 든 자세로 앞뒤로 살짝 흔들리고(3.4초),
+   마물도 몸을 옮기며 이쪽을 노려본다. 3.4초마다 battle.js가 짧게 전진 베기를 그린다. */
+.bt-hero.bt-working { animation: btWorkSway 3.4s ease-in-out infinite; }
+@keyframes btWorkSway {
+  0%, 100% { transform: translate(-50%, 0) rotate(-2deg) scale(1); }
+  28%      { transform: translate(-50%, -1.5px) translateX(3px) rotate(1.6deg) scale(1.014); }
+  55%      { transform: translate(-50%, 0) rotate(-0.8deg) scale(1); }
+  78%      { transform: translate(-50%, -1px) translateX(-2px) rotate(-3deg) scale(0.998); }
+}
+.bt-banner[data-act="work"] .bt-mob { animation: btMobBrace 2.6s ease-in-out infinite; }
+@keyframes btMobBrace {
+  0%, 100% { transform: translate(-50%, 0) rotate(0deg) scale(1); }
+  30%      { transform: translate(-50%, -1.5px) translateX(-2px) rotate(1.4deg) scale(1.022); }
+  62%      { transform: translate(-50%, 0) rotate(-1deg) scale(0.994); }
+}
+/* 근무 중에는 졸음(Zzz)·깜짝(!) 표시가 뜨지 않는다 */
+.bt-banner[data-act="work"] .bt-zzz,
+.bt-banner[data-act="work"] .bt-alert { animation: none; opacity: 0; }
 
 /* ── 졸음(Zzz) ───────────────────────────────────────────────── */
 .bt-zzz {
@@ -296,6 +317,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bt-hero-img, .bt-hero.bt-resting, .bt-hero::after, .bt-mob, .bt-zzz, .bt-zzz i, .bt-alert { animation: none; }
+  .bt-hero.bt-working, .bt-banner[data-act="work"] .bt-mob { animation: none; }
 }
 
 /* 어두운 테마 — 배너 바탕은 흰색 그대로, 테두리·그림자 톤만 맞춘다 */

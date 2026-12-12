@@ -1,16 +1,18 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 전투 배너 (v1.8.9)
+   출근온 — 홈 전투 배너 (v1.8.10)
    흰 바탕 한 칸에서 SD 황금 기사가 쉬고 있다가,
-     · 출근(QR 체크) 성공 → 일어나 마물에게 돌진해 벤다 → 다시 쉰다
-     · 퇴근 성공         → 깜짝 놀라 땀을 튀기며 왼쪽으로 달아난다 → 다시 쉰다
+     · 출근(QR 체크) 성공 → 일어나 마물에게 돌진해 벤다 → 근무 중에는 계속 대치·베기를 돈다
+     · 퇴근 성공         → 깜짝 놀라 땀을 튀기며 왼쪽으로 달아난다 → 마물이 사라지고 다시 쉰다
    · 용사는 성별에 따라 한 장 — hero.png(남) / hero-f.png(여) · 검을 이미 들고 있다
      (getUser().gender === "F" 면 hero-f.png, 계정·성별이 바뀌면 그 자리에서 다시 마운트,
       그림이 없거나 로드에 실패하면 hero.png 로 폴백)
    · 마물 9종은 brand/battle/mob-*.png 이미지 (같은 SD 톤 · 배경 투명)
-   · 쉬는 중에는 마물이 아예 없다(숨김). 전투·도주가 시작될 때만 왼쪽에서 스압하며 나타난다.
-   · 대기 상태는 CSS 애니메이션만 돈다(스크립트 부담 0). 전투·도주 때만 짧게 rAF.
+   · 쉬는 중 · 퇴근 완료에는 마물이 아예 없다(숨김). 전투·도주·근무가 시작될 때만 나타난다.
+   · v1.8.10 — '근무 중'(오늘 출근만 있고 아직 퇴근이 없는 상태)에는 마물과 계속 대치하며
+     3.4초마다 한 번 가볍게 전진 베기(슬래시 + 피격)를 돈다. 그 사이에는 CSS 호흡만 돈다.
+   · 전투·도주 때만 짧게 rAF. 대기·근무의 쉬는 구간은 CSS 애니메이션만 (스크립트 부담 최소).
    · 배경 그림 없음 — 흰 바탕에 발밑 옅은 그림자만.
-   · 완료 알림(가운데 보라 체크)이 떠 있으면 사라진 뒤에 시작한다 — 두 개가 겹치지 않게.
+   · 완료 알림(가운데 보라 체크)이 떠 있으면 0.6초까지만 기다리고 시작한다 — 오래 비우지 않는다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -24,6 +26,7 @@
   /* ── 0. 문구 ─────────────────────────────────────────────────────────── */
   Object.assign(I18N_ROWS, {
     "bt.rest": ["쉬는 중", "Resting"],
+    "bt.work": ["근무 중", "On the clock"],
     "bt.win": ["승리!", "Victory!"],
     "bt.flee": ["도망 중!", "Running away!"],
     "bt.in": ["출근 완료", "Checked in"],
@@ -192,14 +195,31 @@
     [0, "idle"], [520, "idle"], [720, "roar", "out"], [980, "idle", "io"]
   ];
 
+  /* ── 근무 중 전투 루프 (v1.8.10) ───────────────────────────────────────
+     한 번 베기 ≈ 1.1초, 3.4초마다 반복. 베기 사이에는 CSS 호흡·흔들림만 돈다. */
+  const SWING_MS = 1080;
+  const WORK_CYCLE_MS = 3400;
+  const WORK_HERO = [
+    [0,         "guard", "io"],
+    [150,       "wind",  "in"],
+    [330,       "strike","out"],
+    [520,       "guard", "out"],
+    [820,       "stand", "io"],
+    [SWING_MS,  "stand", "io"]
+  ];
+  const WORK_MOB = [
+    [0, "idle"], [300, "hit", "out"], [520, "idle", "io"], [SWING_MS, "idle", "io"]
+  ];
+
   /* ── 4. 상태 ─────────────────────────────────────────────────────────── */
   const st = {
     host: null, stage: null, hero: null, heroImg: null, mobEl: null, mobImg: null,
     fx: null, chip: null, note: null, hit: null,
     sig: "", lv: 1, mobKey: "", power: 0,
     heroFile: "", userSig: "", heroFail: {},
-    mode: "idle",                 // idle | fight | flee
+    mode: "idle",                 // idle | work | fight | flee | starting
     t0: 0, raf: 0, last: 0, msg: "",
+    workTimer: 0, swingRaf: 0,
     timers: []
   };
 
@@ -255,7 +275,7 @@
         .observe(sw, { attributes: true, attributeFilter: ["style"] });
     } catch (e) { /* 관찰 실패해도 배너는 그대로 돈다 */ }
     setInterval(() => {
-      if (document.visibilityState === "visible" && st.mode === "idle") syncState();
+      if (document.visibilityState === "visible" && (st.mode === "idle" || st.mode === "work")) syncState();
     }, 6000);
     return true;
   }
@@ -327,6 +347,30 @@
     st.timers = [];
   }
 
+  // ── 근무 중 판정 (v1.8.10) ─────────────────────────────────────────────
+  //  오늘 내 기록에 '출근'이 있고 아직 '퇴근'이 없는 현장(캠프)이 하나라도 있으면 근무 중.
+  //  현장이 여럿이면 캠프별로 본다 (A 현장 퇴근·B 현장 근무 중이면 근무 중).
+  function workingNow() {
+    try {
+      const u = (typeof getUser === "function") ? getUser() : null;
+      if (!u) return false;
+      const ph = (typeof dg === "function") ? dg(u.phone) : String(u.phone || "").replace(/[^0-9]/g, "");
+      const today = (typeof todayStr === "function") ? todayStr() : new Date().toISOString().slice(0, 10);
+      const logs = (typeof getLogs === "function") ? getLogs() : [];
+      const camps = {};
+      logs.forEach(l => {
+        if (!l || l.date !== today) return;
+        const lph = (typeof dg === "function") ? dg(l.userPhone || l.phone) : String(l.userPhone || l.phone || "").replace(/[^0-9]/g, "");
+        if (ph && lph !== ph) return;
+        const k = String(l.wsId || l.wsName || "ws");
+        if (!camps[k]) camps[k] = { in: false, out: false };
+        if (l.mode === "출근") camps[k].in = true;
+        if (l.mode === "퇴근") camps[k].out = true;
+      });
+      return Object.keys(camps).some(k => camps[k].in && !camps[k].out);
+    } catch (e) { return false; }
+  }
+
   function syncState() {
     if (!mount()) return;
     const me = myState();
@@ -338,14 +382,17 @@
       syncHero(true);
     }
     const mob = mobFor(me.s.lv);
-    const sig = me.s.lv + "|" + mob.key;
+    const working = workingNow();
+    const want = working ? "work" : "idle";
+    const sig = me.s.lv + "|" + mob.key + "|" + want;
     if (sig === st.sig) return;
     st.sig = sig;
     st.lv = me.s.lv;
     paintMob(mob.key, mob.power);
-    if (st.mode === "idle") {
-      applyRest();
-      chip("😴 " + t("bt.rest"));
+    // 연출(전투·도주) 중에는 건드리지 않는다 — 끝날 때 상태로 다시 판단한다
+    if (st.mode === "idle" || st.mode === "work") {
+      if (working) beginWork({ quiet: true });
+      else idleState();
     }
   }
 
@@ -381,9 +428,88 @@
   }
   function idleState() {
     st.mode = "idle";
-    st.host.removeAttribute("data-act");
+    stopWorkLoop();
+    if (st.host) st.host.removeAttribute("data-act");
+    if (st.hero) { st.hero.classList.remove("bt-working"); st.hero.style.transform = ""; }
+    if (st.mobEl) { st.mobEl.style.transform = ""; st.mobEl.style.opacity = "0"; }
     applyRest();
     chip("😴 " + t("bt.rest"));
+  }
+
+  /* ── 근무 중(work) — 마물과 계속 대치하며 주기적으로 벤다 (v1.8.10) ────── */
+  function beginWork(opts) {
+    if (!mount()) return false;
+    const me = myState();
+    const lv = me ? me.s.lv : st.lv;
+    const mob = mobFor(lv);
+    st.mode = "work";
+    st.lv = lv;
+    st.sig = lv + "|" + mob.key + "|work";
+    paintMob(mob.key, mob.power);
+    if (st.host) st.host.setAttribute("data-act", "work");
+    st.hero.classList.remove("bt-resting");
+    st.hero.classList.add("bt-working");
+    st.hero.style.opacity = "1";
+    st.hero.style.transform = "";
+    showMob();
+    // 마물은 짧게 다시 나타난다 (전투 뒤 사라졌다가 다시 대치)
+    st.mobEl.style.transition = "opacity .32s ease";
+    st.mobEl.style.opacity = "0";
+    void st.mobEl.offsetWidth;
+    st.mobEl.style.opacity = "1";
+    st.mobEl.style.transform = "";
+    timer(function () { if (st.mobEl) st.mobEl.style.transition = ""; }, 460);
+    chip(battleChip());
+    if (opts && opts.from === "fight") note(t("bt.work"), 2600);
+    startWorkLoop();
+    return true;
+  }
+
+  function stopWorkLoop() {
+    if (st.workTimer) { clearInterval(st.workTimer); st.workTimer = 0; }
+    if (st.swingRaf) { cancelAnimationFrame(st.swingRaf); st.swingRaf = 0; }
+    if (st.mobEl) { st.mobEl.style.transition = ""; st.mobEl.style.animation = ""; }
+    if (st.hero) st.hero.classList.remove("bt-working");
+  }
+
+  function startWorkLoop() {
+    if (st.workTimer) clearInterval(st.workTimer);
+    st.workTimer = setInterval(swingOnce, WORK_CYCLE_MS);   // 3.4초마다 한 번 베기
+  }
+
+  // 한 번 베기 — 짧게 rAF로 그리고, 끝나면 CSS 호흡 자세로 돌아간다
+  function swingOnce() {
+    if (st.mode !== "work") { if (st.workTimer) { clearInterval(st.workTimer); st.workTimer = 0; } return; }
+    if (document.visibilityState !== "visible") return;   // 화면이 꺼져 있으면 베지 않는다
+    if (st.swingRaf) return;
+    st.hero.classList.remove("bt-working");
+    st.hero.style.transform = "";
+    st.mobEl.style.animation = "none";   // 피격 흔들림이 CSS 대기 애니메이션에 가리지 않게
+    let t0 = 0, hit = 0;
+    function step(now) {
+      st.swingRaf = 0;
+      if (st.mode !== "work") return;
+      if (!t0) t0 = now;
+      const e = now - t0;
+      applyHero(trackAt(WORK_HERO, e, restFrame));
+      applyMob(trackAtMob(WORK_MOB, e));
+      if (e > 300 && !hit) {
+        hit = 1;
+        const s1 = mobPoint(-16, -6);
+        slash(s1.x - 2, s1.y);
+        const s2 = mobPoint(-2, 0);
+        sparks(s2.x, s2.y, 5);
+      }
+      if (e < SWING_MS) { st.swingRaf = requestAnimationFrame(step); return; }
+      if (st.mode !== "work") return;
+      // 베기 끝 → 다시 CSS 호흡 자세
+      st.hero.style.transform = "";
+      st.hero.classList.add("bt-working");
+      st.mobEl.style.transform = "";
+      st.mobEl.style.opacity = "1";
+      st.mobEl.style.animation = "";
+    }
+    st.swingRaf = requestAnimationFrame(step);
   }
 
   /* ── 8. 효과 ─────────────────────────────────────────────────────────── */
@@ -473,7 +599,8 @@
     if (pendTimer) return true;
     const t0 = Date.now();
     pendTimer = setInterval(function () {
-      if (document.getElementById("cdBg") && Date.now() - t0 < 4200) return;
+      // v1.8.10 — 완료 알림(2.5초)을 끝까지 기다리지 않는다. 0.6초만 엇갈리면 바로 시작.
+      if (document.getElementById("cdBg") && Date.now() - t0 < 600) return;
       clearInterval(pendTimer); pendTimer = 0;
       const p = pendPlay; pendPlay = null;
       if (p) playNow(p.parsed, p.mode, p.msg);
@@ -494,7 +621,9 @@
 
   function playNow(parsed, mode, msg) {
     if (!mount()) return false;
+    st.mode = "starting";        // 동기화가 진행 중인 연출을 덮지 않게
     syncState();
+    stopWorkLoop();
     clearTimers();
     done = {};
     st.msg = msg || "";
@@ -531,7 +660,7 @@
       applyHero(trackAt(FIGHT_HERO, e, restFrame));
       applyMob(mobAppear(e, trackAtMob(FIGHT_MOB, e)));
       fightCues(e);
-      if (e >= FIGHT_MS) { idleState(); return; }
+      if (e >= FIGHT_MS) { finishFight(); return; }
     } else {
       applyHero(trackAt(FLEE_HERO, e, restFrame));
       applyMob(mobAppear(e, trackAtMob(FLEE_MOB, e)));
@@ -542,6 +671,12 @@
   }
 
   function restFrame() { return Object.assign({}, HERO_FRAMES.rest); }
+
+  // 첫 타격이 끝난 뒤 — 근무 중이면 전투 루프로, 아니면 쉬는 중으로
+  function finishFight() {
+    if (workingNow()) beginWork({ from: "fight" });
+    else idleState();
+  }
 
   // 마물 등장 — 왼쪽에서 스압·살짝 올라오며 나타난다 (약 0.42초)
   const MOB_IN_MS = 420;
@@ -615,24 +750,33 @@
 
   function boot() {
     if (!mount()) return;
-    idleState();
     done = {};
+    syncState();      // 근무 중이면 쉬는 중 대신 근무 전투로 시작한다
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 
   // 확인용: 연출을 원하는 시각으로 바로 그린다 (검사·스크린샷용)
+  // 확인용: 연출을 원하는 시각으로 바로 그린다 (검사·스크린샷용) — "근무"는 근무 중 베기
   function seek(t, mode, heroFile) {
     if (!mount()) return false;
     if (heroFile) { st.heroFail[heroFile] = 0; }
-    st.mode = (mode === "퇴근") ? "flee" : "fight";
-    st.host.setAttribute("data-act", "1");
+    const isWork = (mode === "근무" || mode === "work");
+    st.mode = isWork ? "work" : ((mode === "퇴근") ? "flee" : "fight");
+    st.host.setAttribute("data-act", isWork ? "work" : "1");
     st.hero.classList.remove("bt-resting");
+    st.hero.classList.remove("bt-working");
     st.hero.style.opacity = "1";
+    st.mobEl.style.opacity = "1";
+    st.mobEl.style.transform = "";
+    st.mobEl.style.animation = "none";   // 피격 프레임을 직접 그리므로 CSS 대기 애니메이션을 끈다
     showMob();
     chip(battleChip());
-    if (st.mode === "fight") {
+    if (isWork) {
+      applyHero(trackAt(WORK_HERO, t, restFrame));
+      applyMob(trackAtMob(WORK_MOB, t));
+    } else if (st.mode === "fight") {
       applyHero(trackAt(FIGHT_HERO, t, restFrame));
       applyMob(mobAppear(t, trackAtMob(FIGHT_MOB, t)));
     } else {
@@ -656,6 +800,9 @@
     mobFor: mobFor,
     state: st,
     idle: idleState,
+    work: beginWork,
+    working: workingNow,
+    swing: swingOnce,
     hideMob: hideMob,
     mobInMs: MOB_IN_MS
   };
