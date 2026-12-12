@@ -1244,6 +1244,13 @@
   .master-banner .role-icon { flex: 0 0 auto; font-size: 13px; color: #a47c11;}
   #approveModal { z-index: 1160; }
   #pendingModal { z-index: 1170; }
+  /* v1.8.8 — 프로필 완성 게이트: 닫기 없이 두 항목을 다 채워야 홈으로 간다 */
+  #profileGateModal { z-index: 1180; background: rgba(15, 23, 42, 0.93); }
+  #profileGateModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
+  #profileGateModal .pg-lock { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--chip-bg, #f1f5f9); border: 1px solid var(--soft-line, #e2e8f0); font-size: 13px; line-height: 1; }
+  #profileGateModal .field { margin-top: 10px; }
+  #profileGateModal .btn { margin-top: 6px; }
+  body.pg-lock { overflow: hidden; }
   #approveModal .modal-card, #pendingModal .modal-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; }
   .ap-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
   .ap-tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-radius: 10px; border: 1.5px solid var(--soft-line); background: var(--bg-soft); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -1981,7 +1988,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.7</div>
+    <div class="intro-ver">v1.8.8</div>
   </div>
 </div>
 
@@ -2037,6 +2044,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="field">
           <label for="authBirth" data-i18n="auth.birth">생년월일 (필수, 주민번호 앞 6자리)</label>
           <input id="authBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918">
+          <!-- v1.8.8 — 카카오가 준 생년월일은 숨기지 않고 이 줄로 보여 준다 -->
+          <p id="authBirthKakaoNote" style="display:none;font-size:11.5px;font-weight:800;color:#166534;margin-top:4px;line-height:1.5;word-break:keep-all;"></p>
           <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
         </div>
         <div class="field">
@@ -2256,8 +2265,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.7 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.7
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.8 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.8
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -3039,6 +3048,33 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 </div>
 
 <!-- ⏳ 사업자 권한 승인 대기 안내 (v1.3.17) -->
+<!-- 🔐 v1.8.8 — 카카오로 들어온 근무자도 나이(생년월일)·국적을 채워야 앱에 들어간다 (닫기·뒤로가기로 통과 불가) -->
+<div class="modal-bg" id="profileGateModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pgTitle" style="text-align:left;">
+    <div class="dws-head">
+      <h2 class="dws-title" id="pgTitle" data-i18n="pg.title">🔐 프로필 완성</h2>
+      <span class="pg-lock" aria-hidden="true">🔒</span>
+    </div>
+    <p class="set-desc" id="pgBody" data-i18n="pg.desc" style="font-size:12.5px;line-height:1.65;word-break:keep-all;margin-top:6px;">출근 명단에 나이와 국적이 보이도록 두 가지만 채워 주세요. 채우기 전에는 앱에 들어갈 수 없어요.</p>
+    <div class="field">
+      <label for="pgNat" data-i18n="auth.nat">국가 (국적)</label>
+      <select id="pgNat" onchange="toggleNatOther('pg')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
+      <input id="pgNatOther" type="text" placeholder="국가명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+      <div id="pgVisaWrap" style="display:none;">
+        <select id="pgVisa" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;margin-top:8px;"><option value="">체류자격 (선택)</option><option value="E-9">E-9 비전문취업</option><option value="H-2">H-2 방문취업</option><option value="F-4">F-4 재외동포</option><option value="F-6">F-6 결혼이민</option><option value="D-2">D-2 유학</option><option value="G-1">G-1 기타</option><option value="ETC">기타</option></select>
+        <input id="pgVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;margin-top:8px;">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pgBirth" data-i18n="auth.birth">생년월일 (필수, 주민번호 앞 6자리)</label>
+      <input id="pgBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918">
+      <p id="pgBirthNote" style="display:none;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;"></p>
+    </div>
+    <p id="pgErr" style="display:none;margin:2px 0 10px;padding:9px 11px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;font-weight:800;line-height:1.5;word-break:keep-all;"></p>
+    <button class="btn" id="pgSaveBtn" onclick="saveProfileGate()" data-i18n="pg.save">저장하고 들어가기</button>
+  </div>
+</div>
+
 <div class="modal-bg" id="pendingModal" onclick="pendingBackdrop(event)">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pendTitle" style="text-align:left;">
     <div class="dws-head">
@@ -3111,12 +3147,27 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "auth.role_admin": ["🏢 사업자 가입", "🏢 Business sign-up", "🏢 Đăng ký doanh nghiệp", "🏢 企业注册", "🏢 สมัครผู้ประกอบการ", "🏢 Daftar pengusaha", "🏢 ចុះឈ្មោះអាជីវករ", "🏢 Tadbirkor roʻyxati", "🏢 Бизнес бүртгэл", "🏢 व्यवसायी दर्ता"],
     "auth.bizno": ["사업자등록번호", "Business number", "Mã số doanh nghiệp", "营业执照号", "เลขทะเบียนธุรกิจ", "Nomor usaha", "លេខអាជីវកម្ម", "Biznes raqami", "Бизнес дугаар", "व्यवसाय नम्बर"],
     "auth.bizstart": ["개업일자 (8자리)", "Opening date (8 digits)", "Ngày mở (8 số)", "开业日期(8位)", "วันที่เปิด (8 หลัก)", "Tanggal buka (8 digit)", "ថ្ងៃបើក (8 ខ្ទង់)", "Ochilgan sana (8)", "Нээсэн огноо (8)", "खुलेको मिति (८ अंक)"],
-    "auth.birth": ["생년월일 (필수, 주민번호 앞 6자리)", "Birth date (6 digits, optional)", "Ngày sinh (6 số, không bắt buộc)", "出生日期(前6位, 可选)", "วันเกิด (6 หลัก, ไม่บังคับ)", "Tanggal lahir (6 digit, opsional)", "ថ្ងៃកំណើត (6 ខ្ទង់)", "Tugʻilgan sana (6, ixtiyoriy)", "Төрсөн огноо (6, сонголт)", "जन्म मिति (६ अंक, ऐच्छिक)"],
+    "auth.birth": ["생년월일 (필수, 주민번호 앞 6자리)", "Birth date (required, 6 digits)", "Ngày sinh (bắt buộc, 6 số)", "出生日期（必填，前6位）", "วันเกิด (จำเป็น, 6 หลัก)", "Tanggal lahir (wajib, 6 digit)", "ថ្ងៃកំណើត (ចាំបាច់ ៦ ខ្ទង់)", "Tugʻilgan sana (majburiy, 6 raqam)", "Төрсөн огноо (заавал, 6 орон)", "जन्म मिति (अनिवार्य, ६ अंक)"],
     "auth.name": ["이름", "Name", "Họ tên", "姓名", "ชื่อ", "Nama", "ឈ្មោះ", "Ism", "Нэр", "नाम"],
     "auth.phone": ["연락처 (휴대폰 번호)", "Phone number", "Số điện thoại", "手机号码", "เบอร์โทร", "Nomor HP", "លេខទូរស័ព្ទ", "Telefon raqami", "Утасны дугаар", "फोन नम्बर"],
     "auth.nat": ["국가 (국적)", "Country (nationality)", "Quốc gia (quốc tịch)", "国家(国籍)", "ประเทศ (สัญชาติ)", "Negara (kewarganegaraan)", "ប្រទេស (សញ្ជាតិ)", "Davlat (fuqarolik)", "Улс (иргэншил)", "देश (राष्ट्रियता)"],
     "auth.nat_note": ["비자·외국인등록번호는 받지 않아요. 나라만 골라 주세요.", "We do not ask for visa or ID numbers. Just pick your country.", "Chúng tôi không hỏi về visa hay số ID. Chỉ chọn quốc gia.", "不会询问签证或外国人登录号，只需选择国家。", "ไม่ถามเรื่องวีซ่าหรือเลขบัตร เพียงเลือกประเทศ", "Kami tidak meminta visa atau nomor ID. Pilih negara saja.", "យើងមិនសួរវីសា ឬលេខសម្គាល់ទេ គ្រាន់តែជ្រើសប្រទេស", "Viza yoki ID soʻralmaydi. Faqat davlatni tanlang.", "Виз, ID дугаар асуухгүй. Зөвхөн улсаа сонгоно.", "भिसा वा परिचयपत्र नम्बर सोध्दैनौं। देश मात्र छान्नुहोस्।"],
     "auth.submit": ["가입 완료 및 입장하기", "Finish and enter", "Hoàn tất và vào", "完成并进入", "เสร็จสิ้นและเข้าใช้", "Selesai dan masuk", "បញ្ចប់ និងចូល", "Tugatish va kirish", "Дуусгаж орох", "समाप्त गरी प्रवेश"],
+    // ══ v1.8.8 — 가입·로그인 나이·국적 필수 게이트 ══
+    "auth.nat_ph": ["국가를 골라 주세요", "Choose your country", "Chọn quốc gia", "请选择国家", "เลือกประเทศ", "Pilih negara", "ជ្រើសប្រទេស", "Davlatni tanlang", "Улсаа сонгоно уу", "देश छान्नुहोस्"],
+    "auth.birth_from_kakao": ["카카오에서 받은 생년월일 {v} — 맞으면 그대로, 다르면 고쳐 주세요.", "Birth date from Kakao: {v} — keep it or correct it.", "Ngày sinh từ Kakao: {v} — giữ nguyên hoặc sửa.", "从Kakao获取的出生日期 {v} — 正确就保留，不对就修改。", "วันเกิดจาก Kakao: {v} — ถูกแล้วเก็บไว้ ไม่ถูกแก้ได้", "Tanggal lahir dari Kakao: {v} — biarkan atau perbaiki.", "ថ្ងៃកំណើតពី Kakao៖ {v} — ត្រូវទុកដើម ខុសកែបាន។", "Kakaodan olingan tugʻilgan sana: {v} — toʻgʻri boʻlsa qoldiring, boʻlmasa tuzating.", "Kakao-оос авсан төрсөн огноо: {v} — зөв бол хэвээр, буруу бол засаарай.", "Kakao बाट प्राप्त जन्म मिति: {v} — ठीक भए यथावत्, फरक भए सच्याउनुहोस्।"],
+    "auth.birth_none_kakao": ["카카오에서 생년월일을 받지 못했어요. 직접 적어 주세요.", "Kakao did not share a birth date. Please enter it.", "Kakao không cung cấp ngày sinh. Vui lòng nhập.", "Kakao未提供出生日期，请直接填写。", "Kakao ไม่ได้ให้วันเกิด กรุณากรอกเอง", "Kakao tidak memberi tanggal lahir. Isi sendiri.", "Kakao មិនបានផ្តល់ថ្ងៃកំណើត។ សូមបញ្ចូលដោយខ្លួនឯង។", "Kakao tugʻilgan sana bermadi. Oʻzingiz kiriting.", "Kakao төрсөн огноо өгсөнгүй. Өөрөө оруулна уу.", "Kakao ले जन्म मिति दिएन। आफैं हाल्नुहोस्।"],
+    "pg.title": ["🔐 프로필 완성", "🔐 Finish your profile", "🔐 Hoàn tất hồ sơ", "🔐 完善资料", "🔐 กรอกโปรไฟล์ให้ครบ", "🔐 Lengkapi profil", "🔐 បំពេញប្រវត្តិរូប", "🔐 Profilni toʻldirish", "🔐 Профайл бөглөх", "🔐 प्रोफाइल पूरा गर्नुहोस्"],
+    "pg.desc": ["카카오로 들어왔어요. 출근 명단에 나이와 국적이 보이도록 두 가지만 채워 주세요. 채우기 전에는 앱에 들어갈 수 없어요.", "You signed in with Kakao. Fill these two so your age and nationality show on the work list. You cannot enter until then.", "Bạn đã vào bằng Kakao. Hãy điền hai mục để tuổi và quốc tịch hiện trong danh sách. Chưa điền thì chưa vào được.", "你用Kakao登录了。请填写这两项，让年龄和国籍显示在出勤名单上。填写前无法进入。", "คุณเข้าด้วย Kakao กรอกสองอย่างนี้เพื่อให้อายุและสัญชาติแสดงในรายชื่อ ถ้ายังไม่กรอกจะเข้าแอปไม่ได้", "Anda masuk dengan Kakao. Isi dua hal ini agar usia dan kewarganegaraan tampil di daftar. Belum bisa masuk sebelum diisi.", "អ្នកចូលដោយ Kakao។ បំពេញពីរចំណុចនេះ ដើម្បីឱ្យអាយុ និងសញ្ជាតិបង្ហាញក្នុងបញ្ជី។ មិនទាន់បំពេញមិនអាចចូលបានទេ។", "Kakao bilan kirdingiz. Ikkita maydonni toʻldiring — yosh va fuqarolik roʻyxatda koʻrinadi. Toʻldirmasangiz kira olmaysiz.", "Kakao-оор кірдіңіз. Насаа, иргэншлээ жагсаалтад харуулахын тулд энэ хоёрыг бөглөнө үү. Бөглөхгүй бол орохгүй.", "तपाईं Kakao बाट पस्नुभयो। उमेर र राष्ट्रियता सूचीमा देखाउन यी दुई भर्नुहोस्। नभरेसम्म भित्र पस्न पाइँदैन।"],
+    "pg.save": ["저장하고 들어가기", "Save and enter", "Lưu và vào", "保存并进入", "บันทึกและเข้า", "Simpan dan masuk", "រក្សាទុក ហើយចូល", "Saqlash va kirish", "Хадгалаад орох", "सुरक्षित गरी प्रवेश"],
+    "pg.need_nat": ["국가를 골라 주세요. 국적은 출근 명단에 표시돼요.", "Please choose your country. It shows on the work list.", "Hãy chọn quốc gia. Quốc tịch hiện trong danh sách.", "请选择国家。国籍会显示在出勤名单上。", "กรุณาเลือกประเทศ สัญชาติจะแสดงในรายชื่อ", "Pilih negara. Kewarganegaraan tampil di daftar.", "សូមជ្រើសប្រទេស។ សញ្ជាតិបង្ហាញក្នុងបញ្ជី។", "Davlatni tanlang. Fuqarolik roʻyxatda koʻrinadi.", "Улсаа сонгоно уу. Иргэншил жагсаалтад харагдана.", "देश छान्नुहोस्। राष्ट्रियता सूचीमा देखिन्छ।"],
+    "pg.need_birth": ["생년월일 6자리를 적어 주세요. 나이 확인에 필요해요.", "Enter your birth date (6 digits). Needed to show your age.", "Nhập ngày sinh 6 số. Cần để hiện tuổi.", "请输入出生日期6位。用于显示年龄。", "กรอกวันเกิด 6 หลัก จำเป็นสำหรับแสดงอายุ", "Masukkan tanggal lahir 6 digit. Untuk menampilkan usia.", "បញ្ចូលថ្ងៃកំណើត ៦ ខ្ទង់ សម្រាប់បង្ហាញអាយុ។", "Tugʻilgan sana 6 raqamini kiriting. Yosh koʻrsatish uchun.", "Төрсөн огноо 6 орон оруулна уу. Нас харуулахад хэрэгтэй.", "जन्म मिति ६ अंक हाल्नुहोस्। उमेर देखाउन आवश्यक।"],
+    "pg.bad_birth": ["생년월일을 다시 확인해 주세요.", "Please check the birth date.", "Vui lòng kiểm tra lại ngày sinh.", "请重新确认出生日期。", "กรุณาตรวจวันเกิดอีกครั้ง", "Periksa lagi tanggal lahir.", "សូមពិនិត្យថ្ងៃកំណើតម្តងទៀត។", "Tugʻilgan sanani qayta tekshiring.", "Төрсөн огноогоо дахин шалгана уу.", "जन्म मिति फेरि जाँच्नुहोस्।"],
+    "pg.need_nat_name": ["국가명을 직접 적어 주세요.", "Please type the country name.", "Hãy nhập tên quốc gia.", "请直接填写国家名。", "กรุณาพิมพ์ชื่อประเทศ", "Ketik nama negara.", "សូមវាយឈ្មោះប្រទេស។", "Davlat nomini yozing.", "Улсын нэрийг бичнэ үү.", "देशको नाम लेख्नुहोस्।"],
+    "pg.saved": ["프로필을 저장했어요. 이제 들어갈 수 있어요.", "Profile saved. You can go in now.", "Đã lưu hồ sơ. Bạn vào được rồi.", "资料已保存，可以进入了。", "บันทึกโปรไฟล์แล้ว เข้าใช้งานได้เลย", "Profil tersimpan. Sekarang bisa masuk.", "បានរក្សាទុកប្រវត្តិរូប។ ចូលបានហើយ។", "Profil saqlandi. Endi kirishingiz mumkin.", "Профайл хадгалагдлаа. Одоо орж болно.", "प्रोफाइल सुरक्षित भयो। अब भित्र पस्न सकिन्छ।"],
+    "pg.save_fail": ["저장하지 못했어요. 연결을 확인하고 다시 눌러 주세요.", "Could not save. Check your connection and try again.", "Không lưu được. Kiểm tra kết nối và thử lại.", "未能保存，请检查网络后重试。", "บันทึกไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่", "Gagal menyimpan. Periksa koneksi lalu coba lagi.", "រក្សាទុកមិនបាន។ ពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។", "Saqlab boʻlmadi. Ulanishni tekshirib, qayta bosing.", "Хадгалж чадсангүй. Холболтоо шалгаад дахин дарна уу.", "सुरक्षित गर्न सकिएन। जडान जाँचेर फेरि थिच्नुहोस्।"],
+    "pg.need_both": ["프로필을 먼저 채워야 앱에 들어갈 수 있어요.", "Finish your profile to enter the app.", "Hoàn tất hồ sơ để vào ứng dụng.", "请先完善资料再进入应用。", "กรอกโปรไฟล์ให้ครบก่อนเข้าแอป", "Lengkapi profil dulu untuk masuk.", "បំពេញប្រវត្តិរូបសិន ទើបចូលបាន។", "Avval profilni toʻldiring, keyin kiring.", "Эхлээд профайлаа бөглөж, дараа нь орно уу.", "पहिले प्रोफाइल पूरा गर्नुहोस्, त्यसपछि प्रवेश।"],
+    "pg.birth_from_kakao": ["카카오에서 받은 생년월일 {v}", "Birth date from Kakao: {v}", "Ngày sinh từ Kakao: {v}", "从Kakao获取的出生日期 {v}", "วันเกิดจาก Kakao: {v}", "Tanggal lahir dari Kakao: {v}", "ថ្ងៃកំណើតពី Kakao៖ {v}", "Kakaodan olingan tugʻilgan sana: {v}", "Kakao-оос авсан төрсөн огноо: {v}", "Kakao बाट प्राप्त जन्म मिति: {v}"],
     "auth.biz_upgrade": ["🏢 사업자 가입 신청", "🏢 Apply as business", "🏢 Đăng ký doanh nghiệp", "🏢 申请企业账号", "🏢 สมัครผู้ประกอบการ", "🏢 Ajukan akun usaha", "🏢 ស្នើចុះឈ្មោះអាជីវករ", "🏢 Tadbirkor hisobi", "🏢 Бизнес хүсэлт", "🏢 व्यवसायी खाता"],
     // ── 홈 / 역할 선택 ──
     "home.my_char": ["내 출근온 캐릭터 성장", "My attendance hero", "Nhân vật của tôi", "我的出勤英雄", "ตัวละครของฉัน", "Karakter saya", "តួអង្គរបស់ខ្ញុំ", "Mening qahramonim", "Миний баатар", "मेरो पात्र"],
@@ -5044,48 +5095,65 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const keys = [];
     if (rec && (rec.phone || rec.userPhone)) keys.push(userKeyOf({ phone: rec.phone || rec.userPhone }));
     if (rec && rec.kakaoId) keys.push("kakao:" + rec.kakaoId);
+    // v1.8.8 — 기록에 실린 계정 키(worker_key)로도 찾는다 (카카오 계정은 휴대폰 키와 다르다)
+    if (rec && (rec.worker_key || rec.userKey)) keys.push(rec.worker_key || rec.userKey);
     const cache = getWorkerNatCache();
     for (const k of keys) {
       if (k && cache[k]) return natLabel(cache[k].code, cache[k].name);
     }
     return "";
   }
-  function natOptionsHtml(selected) {
-    const sel = selected || "KR";
+  // v1.8.8 — 미선택(placeholder)을 맨 앞에 두면 selectedIndex 0 = 아직 안 골랐다.
+  function natOptionsHtml(selected, withPlaceholder) {
+    const sel = String(selected || "");
     const ko = getLang() === "ko";
-    return NATIONALITIES.map(n => `<option value="${n.code}"${n.code === sel ? " selected" : ""}>${n.flag} ${ko ? n.name : (n.en || n.name)}</option>`).join("");
+    const ph = withPlaceholder ? `<option value="">${escapeHtml(t("auth.nat_ph"))}</option>` : "";
+    return ph + NATIONALITIES.map(n => `<option value="${n.code}"${n.code === sel ? " selected" : ""}>${n.flag} ${ko ? n.name : (n.en || n.name)}</option>`).join("");
   }
   function paintNatForm() {
     const u = getUser() || {};
-    const code = u.nationality || "KR";
+    const userCode = String(u.nationality || "");
     const cs = document.getElementById("authNat");
-    if (cs) { cs.innerHTML = natOptionsHtml(code); cs.value = code; }
+    if (cs) {
+      const keep = String(cs.value || "") || userCode; // 화면에서 이미 고른 값은 지우지 않는다
+      cs.innerHTML = natOptionsHtml(keep, true);
+      cs.value = keep;
+    }
     const co = document.getElementById("authNatOther");
     if (co) {
-      co.style.display = code === "ETC" ? "block" : "none";
+      co.style.display = String((cs && cs.value) || "") === "ETC" ? "block" : "none";
       if (document.activeElement !== co) co.value = u.nationalityName || "";
     }
     const ss = document.getElementById("setNat");
-    if (ss) { ss.innerHTML = natOptionsHtml(code); ss.value = code; }
+    const setCode = userCode || "KR";
+    if (ss) { ss.innerHTML = natOptionsHtml(setCode, false); ss.value = setCode; }
     const so = document.getElementById("setNatOther");
     if (so) {
-      so.style.display = code === "ETC" ? "block" : "none";
+      so.style.display = setCode === "ETC" ? "block" : "none";
       if (document.activeElement !== so) so.value = u.nationalityName || "";
     }
-    ["auth", "set"].forEach(pre => {
+    [{ pre: "auth", code: String((cs && cs.value) || "") }, { pre: "set", code: setCode }].forEach(({ pre, code }) => {
+      const foreign = !!code && code !== "KR";
       const vw = document.getElementById(pre + "VisaWrap");
-      if (vw) vw.style.display = code === "KR" ? "none" : "block";
+      if (vw) vw.style.display = foreign ? "block" : "none";
       const vs = document.getElementById(pre + "Visa");
       if (vs && document.activeElement !== vs) vs.value = String(u.visaType || "");
       const vu = document.getElementById(pre + "VisaUntil");
       if (vu && document.activeElement !== vu) vu.value = String(u.visaUntil || "");
       const nk = document.getElementById(pre === "auth" ? "authNameKoGroup" : "setNameKoWrap");
-      if (nk) nk.style.display = code === "KR" ? "none" : "block";
+      if (nk) nk.style.display = foreign ? "block" : "none";
       const nki = document.getElementById(pre === "auth" ? "authNameKo" : "setNameKo");
       if (nki && document.activeElement !== nki) nki.value = String(u.nameKo || "");
     });
     const now = document.getElementById("setNatNow");
     if (now) now.textContent = t("home.profile_now", { v: userNatLabel(u) || natLabel("KR") });
+    // 완성 화면이 떠 있으면 나라 이름도 고른 언어로 다시 그린다 (고른 값은 유지)
+    const gs = document.getElementById("pgNat");
+    if (gs && isProfileGateOpen()) {
+      const keep = String(gs.value || "");
+      gs.innerHTML = natOptionsHtml(keep, true);
+      gs.value = keep;
+    }
   }
   // v1.8.1 — 한글 이름만 남긴다 (출근 체크·엑셀 명단이 한국어 이름으로 돌아가게)
   function normalizeHangulName(v) {
@@ -5097,13 +5165,17 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     return String(u.nameKo || "").trim() || String(u.name || "").trim();
   }
   function toggleNatOther(which) {
-    const code = ((document.getElementById(which === "auth" ? "authNat" : "setNat") || {}).value) || "KR";
-    const el = document.getElementById(which === "auth" ? "authNatOther" : "setNatOther");
+    const pre = which === "auth" ? "auth" : (which === "set" ? "set" : "pg");
+    const code = String(((document.getElementById(pre + "Nat") || {}).value) || "");
+    const foreign = !!code && code !== "KR";
+    const el = document.getElementById(pre + "NatOther");
     if (el) el.style.display = code === "ETC" ? "block" : "none";
-    const vw = document.getElementById(which === "auth" ? "authVisaWrap" : "setVisaWrap");
-    if (vw) vw.style.display = code === "KR" ? "none" : "block";
-    const nk = document.getElementById(which === "auth" ? "authNameKoGroup" : "setNameKoWrap");
-    if (nk) nk.style.display = code === "KR" ? "none" : "block";
+    const vw = document.getElementById(pre + "VisaWrap");
+    if (vw) vw.style.display = foreign ? "block" : "none";
+    if (pre !== "pg") {
+      const nk = document.getElementById(pre === "auth" ? "authNameKoGroup" : "setNameKoWrap");
+      if (nk) nk.style.display = foreign ? "block" : "none";
+    }
   }
   // 체류 만료일 D-day (외국인 근로자에게만 표시)
   function visaDday(until) {
@@ -5205,22 +5277,29 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const cleanUrl = window.location.origin + window.location.pathname;
       window.history.replaceState({}, "", cleanUrl);
 
+      // v1.8.8 — 카카오가 준 생년월일은 기존 계정에도 완성 화면에 그대로 보여 주려고 먼저 담아 둔다
+      const acct = me.kakao_account || {};
+      const kPhone = acct.phone_number || "";
+      const kBirth = (acct.birthyear && acct.birthday) ? (String(acct.birthyear).slice(-2) + String(acct.birthday)) : "";
+      window._kakaoBirth6 = kBirth;
+      window._kakaoBirthDate = (acct.birthyear && acct.birthday) ? (String(acct.birthyear) + "-" + String(acct.birthday).slice(0, 2) + "-" + String(acct.birthday).slice(2)) : "";
+
       let saved = await dbLoadUser("kakao:" + kakaoId);
       if (!saved) saved = getKakaoProfiles()[kakaoId];
       if (saved) {
         localStorage.setItem("king_user", JSON.stringify(saved));
         sessionStorage.setItem("king_intro_seen", "1");
+        // v1.8.8 — 나이(생년월일)·국적이 빈 계정은 홈으로 보내지 않고 완성 화면부터 받는다
+        if (profileGateMissing(saved)) {
+          openProfileGate(async () => { initScreen(); await syncAll("kakao-login"); });
+          return;
+        }
         showToast(`${saved.name}님, 카카오 로그인 완료!`, "ok", saved.role === "admin" ? "boss" : "");
         initScreen();
         await dbSaveUser(saved);
         await syncAll("kakao-login");
         return;
       }
-
-      const acct = me.kakao_account || {};
-      const kPhone = acct.phone_number || "";
-      const kBirth = (acct.birthyear && acct.birthday) ? (String(acct.birthyear).slice(-2) + String(acct.birthday)) : "";
-      window._kakaoBirthDate = (acct.birthyear && acct.birthday) ? (String(acct.birthyear) + "-" + String(acct.birthday).slice(0, 2) + "-" + String(acct.birthday).slice(2)) : "";
 
       kakaoSession = { kakaoId, nickname };
       sessionStorage.setItem("king_intro_seen", "1");
@@ -5233,17 +5312,160 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       fill("authPhone", kPhone ? formatKakaoPhone(kPhone) : "");
       if (kBirth) {
         fill("authBirth", kBirth);
-        const bEl = document.getElementById("authBirth");
-        const bWrap = bEl && bEl.closest(".field");
-        if (bWrap) bWrap.style.display = "none";
+        window._kakaoBirth6 = kBirth;
+        const bNote = document.getElementById("authBirthKakaoNote");
+        if (bNote) { bNote.textContent = t("auth.birth_from_kakao", { v: kBirth }); bNote.style.display = "block"; }
+      } else {
+        const bNote = document.getElementById("authBirthKakaoNote");
+        if (bNote) { bNote.textContent = t("auth.birth_none_kakao"); bNote.style.display = "block"; }
       }
+      // v1.8.8 — 생년월일·국적은 카카오 여부와 상관없이 화면에 보이는 필수 항목이다. 숨기지 않는다.
       // v1.5.9 — 카카오는 이름·생년월일만 채워 준다. 연락처는 본인이 직접 찍고, 근무 이력·주 업무는 필수.
       const phEl = document.getElementById("authPhone");
       if (phEl && !phEl.value) setTimeout(() => { try { phEl.focus(); } catch (e) {} }, 350);
-      showToast("카카오 인증 완료! 연락처·근무 이력·주 업무를 채우면 가입됩니다.");
+      showToast("카카오 인증 완료! 나이·국적을 확인하고 연락처를 채우면 가입됩니다.");
     } catch (e) {
       showToast("카카오 인증 처리 중 오류: " + (e.message || e), "err");
     }
+  }
+
+  // ── v1.8.8 — 프로필 완성 게이트 : 카카오로 들어온 근무자도 나이(생년월일)·국적 없이는 앱에 못 들어간다 ──
+  let _gateAfter = null;
+  function birth6Of(u) {
+    const b6 = String((u && u.birth6) || "").replace(/[^0-9]/g, "");
+    if (b6.length === 6) return b6;
+    const bd = String((u && u.birthDate) || "").replace(/[^0-9]/g, "");
+    if (bd.length === 8) return bd.slice(2); // YYYY-MM-DD → YYMMDD
+    return "";
+  }
+  function validBirth6(v) {
+    const s = String(v || "").replace(/[^0-9]/g, "");
+    if (s.length !== 6) return false;
+    const mm = Number(s.slice(2, 4)), dd = Number(s.slice(4, 6));
+    return mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31;
+  }
+  // 카카오가 준 생년월일(YYYY-MM-DD)이 화면의 6자리와 같을 때만 정확한 날짜로 쓴다
+  function kakaoBirthDateFor6(b6) {
+    const kd = String(window._kakaoBirthDate || "");
+    const s = String(b6 || "").replace(/[^0-9]/g, "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(kd) || s.length !== 6) return "";
+    return (kd.slice(2, 4) + kd.slice(5, 7) + kd.slice(8, 10)) === s ? kd : "";
+  }
+  function natMissing(u) {
+    const code = String((u && u.nationality) || "").trim();
+    if (!code) return true;
+    if (code === "ETC") return !String((u && u.nationalityName) || "").trim();
+    return false;
+  }
+  // 근무자 계정에 나이(생년월일)나 국적이 비었으면 true (사업자·마스터는 명단에 안 서므로 제외)
+  function profileGateMissing(u) {
+    if (!u || u.role === "admin" || isMasterUser(u)) return false;
+    return natMissing(u) || !validBirth6(birth6Of(u));
+  }
+  function isProfileGateOpen() {
+    const m = document.getElementById("profileGateModal");
+    return !!(m && m.classList.contains("open"));
+  }
+  function profileGateErr(msg) {
+    const el = document.getElementById("pgErr");
+    if (!el) { showToast(msg, "err"); return; }
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+  function openProfileGate(after) {
+    const u = getUser();
+    const m = document.getElementById("profileGateModal");
+    if (!u || !m) return false;
+    _gateAfter = typeof after === "function" ? after : null;
+    const code = String(u.nationality || "");
+    const natSel = document.getElementById("pgNat");
+    if (natSel) { natSel.innerHTML = natOptionsHtml(code, true); natSel.value = code; }
+    toggleNatOther("pg");
+    const other = document.getElementById("pgNatOther"); if (other) other.value = u.nationalityName || "";
+    const b6 = birth6Of(u) || String(window._kakaoBirth6 || "");
+    const bEl = document.getElementById("pgBirth"); if (bEl) bEl.value = b6;
+    const vs = document.getElementById("pgVisa"); if (vs) vs.value = String(u.visaType || "");
+    const vu = document.getElementById("pgVisaUntil"); if (vu) vu.value = String(u.visaUntil || "");
+    const note = document.getElementById("pgBirthNote");
+    if (note) {
+      if (b6 && (String(u.birthDate || "").trim() || String(window._kakaoBirth6 || ""))) { note.textContent = t("pg.birth_from_kakao", { v: b6 }); note.style.display = "block"; }
+      else { note.style.display = "none"; note.textContent = ""; }
+    }
+    const err = document.getElementById("pgErr");
+    if (err) { err.style.display = "none"; err.textContent = ""; }
+    if (!m.classList.contains("open")) {
+      m.classList.add("open");
+      try { document.body.classList.add("pg-lock"); } catch (e) {}
+    }
+    setTimeout(() => {
+      try { (!natSel || String(natSel.value || "")) ? document.getElementById("pgBirth").focus() : natSel.focus(); } catch (e) {}
+    }, 150);
+    return true;
+  }
+  function closeProfileGate() {
+    const m = document.getElementById("profileGateModal");
+    if (m) m.classList.remove("open");
+    try { document.body.classList.remove("pg-lock"); } catch (e) {}
+  }
+  // 게이트에서 저장 → 로컬·공용 DB·명단 캐시(나이·국적)까지 채우고 나서야 홈으로 간다
+  async function saveProfileGate() {
+    const u = getUser();
+    if (!u) return;
+    const natSel = document.getElementById("pgNat");
+    const natVal = natSel ? String(natSel.value || "") : "";
+    if (!natSel || natSel.selectedIndex <= 0 || !natVal) {
+      profileGateErr(t("pg.need_nat"));
+      try { natSel.focus(); } catch (e) {}
+      return;
+    }
+    const bEl = document.getElementById("pgBirth");
+    const b6 = String((bEl && bEl.value) || "").replace(/[^0-9]/g, "");
+    if (!validBirth6(b6)) {
+      profileGateErr(b6.length === 6 ? t("pg.bad_birth") : t("pg.need_birth"));
+      if (bEl) bEl.focus();
+      return;
+    }
+    const custom = natVal === "ETC" ? String((document.getElementById("pgNatOther") || {}).value || "").trim() : "";
+    if (natVal === "ETC" && !custom) { profileGateErr(t("pg.need_nat_name")); return; }
+    u.nationality = natVal;
+    u.nationalityName = custom;
+    u.birth6 = b6;
+    // 기존 생년월일(카카오)과 다른 6자리를 적었으면 그 날짜는 버리고 새 값으로 나이를 계산한다
+    const kd = String(u.birthDate || "");
+    const kd6 = /^\d{4}-\d{2}-\d{2}$/.test(kd) ? (kd.slice(2, 4) + kd.slice(5, 7) + kd.slice(8, 10)) : "";
+    if (kd6 && kd6 !== b6) u.birthDate = "";
+    if (!String(u.birthDate || "").trim()) { const kk = kakaoBirthDateFor6(b6); if (kk) u.birthDate = kk; }
+    u.idMasked = b6.slice(0, 4) + "**";
+    try { u.idHash = await encryptIdNumber("birth6:" + b6); } catch (e) { console.warn(e); }
+    u.visaType = natVal === "KR" ? "" : String((document.getElementById("pgVisa") || {}).value || "").trim();
+    u.visaUntil = natVal === "KR" ? "" : String((document.getElementById("pgVisaUntil") || {}).value || "").trim();
+    u.profileCompletedAt = new Date().toISOString();
+    localStorage.setItem("king_user", JSON.stringify(u));
+    // 사업자 명단·엑셀은 이 캐시로 나이·국적을 읽는다 (king_worker_ages / king_worker_nats)
+    const key = userKeyOf(u);
+    const ph = dg(u.phone || "");
+    try {
+      const nc = getWorkerNatCache();
+      if (key) nc[key] = { code: natVal, name: custom };
+      if (ph) nc[ph] = { code: natVal, name: custom };
+      saveWorkerNatCache(nc);
+      const age = ageOf(u);
+      if (age !== null) {
+        const ac = getWorkerAgeCache();
+        if (key) ac[key] = age;
+        if (ph) ac[ph] = age;
+        saveWorkerAgeCache(ac);
+      }
+    } catch (e) { console.warn(e); }
+    try { if (u.kakaoId) saveKakaoProfile(u.kakaoId, u); } catch (e) {}
+    const ok = await dbSaveUser(u);
+    if (!ok) { profileGateErr(t("pg.save_fail")); return; }
+    const after = _gateAfter; _gateAfter = null;
+    closeProfileGate();
+    showToast(t("pg.saved"), "ok");
+    if (after) { await after(); return; }
+    initScreen();
+    try { await syncAll("profile-gate"); } catch (e) { console.warn(e); }
   }
 
   async function verifyLogin() {
@@ -5297,9 +5519,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     }
 
-    const natCode = (natSel && natSel.value) || "KR";
-    // v1.7.9 — 나라를 고르면 국가는 필수, 외국인이면 체류자격(비자 종류)까지 필수
-    if (!natCode) { showToast("국가를 골라 주세요.", "err"); return; }
+    // v1.8.8 — 국적은 '진짜 골랐는지'를 본다. 비어 있으면 KR 로 몰래 채우지 않고 가입을 막는다.
+    const natCode = natSel ? String(natSel.value || "") : "";
+    if (!natSel || natSel.selectedIndex <= 0 || !natCode) {
+      showToast(t("pg.need_nat"), "err");
+      try { if (natSel) natSel.focus(); } catch (e) {}
+      return;
+    }
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
     if (signupRole === "worker" && natCode !== "KR" && !visaTypeVal) {
@@ -5325,7 +5551,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       visaUntil: visaUntilVal,
       name, phone, role: signupRole, bizNo: formattedBizNo || bizNo,
       gender, idMasked, idHash,
-      birthDate: window._kakaoBirthDate || "",
+      birthDate: kakaoBirthDateFor6(birth6),
       birth6: birth6 || "",
       career, skill1: skillVals.skill1, skill2: skillVals.skill2, skill3: skillVals.skill3,
       kakaoId: kakaoSession ? kakaoSession.kakaoId : "",
@@ -9986,6 +10212,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   function backCloseModal(id) {
     try {
+      // v1.8.8 — 프로필 완성 게이트는 닫기·뒤로가기로 통과할 수 없다
+      if (id === "profileGateModal") { showToast(t("pg.need_both")); return; }
       // 질문 모달은 취소 버튼을 눌러 약속(Promise)까지 정상 종료시킨다
       if (id === "askModal") {
         const b = document.getElementById("askCancel");
@@ -10034,6 +10262,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // 뒤로가기 한 번 = 아래 세 가지 중 하나
   function kingBackAction() {
     try {
+      // v1.8.8 — 프로필 완성 게이트는 뒤로가기로 닫히지 않는다
+      if (isProfileGateOpen()) { showToast(t("pg.need_both")); return "gate"; }
       const modalId = backTopModal();
       if (modalId) { backCloseModal(modalId); return "modal"; }
 
@@ -10097,6 +10327,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   paintNatForm();
   applyLang();
   initScreen();
+  // v1.8.8 — 이미 로그인된 근무자도 나이·국적이 비었으면 완성 화면부터 (닫기 없음)
+  try { if (profileGateMissing(getUser())) openProfileGate(); } catch (e) { console.warn(e); }
   backInstall();
   handleKakaoCallback();
   const pendingInv = sessionStorage.getItem("king_pending_invite");
@@ -10120,7 +10352,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.7-20261212-1659";
+  var BUILD = "1.8.8-20261212-1710";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
