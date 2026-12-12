@@ -411,9 +411,10 @@
 
   /* 📋 일일 출근현황 요약 (관리자 첫 화면 최상단) */
   .camp-daily { border-radius: 14px; padding: 11px 12px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
-  .camp-daily-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; }
-  .camp-daily-top strong { font-size: 15px; color: var(--text); letter-spacing: -0.2px; }
-  .camp-daily-top span { font-size: 11px; color: var(--muted); font-weight: 800; white-space: nowrap; }
+  /* v1.8.13 — 제목이 '일일 출근현 / 황'으로 쪼개지지 않게 한 줄 고정 (날짜·건수는 오른쪽에서 줄임) */
+  .camp-daily-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 9px; flex-wrap: nowrap; }
+  .camp-daily-top strong { font-size: 13.5px; color: var(--text); letter-spacing: -0.3px; white-space: nowrap; flex: 0 0 auto; }
+  .camp-daily-top span { font-size: 10.5px; color: var(--muted); font-weight: 800; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
   .camp-daily-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .cdn { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 7px 2px; text-align: center; }
   .cdn b { display: block; font-size: 20px; font-weight: 900; line-height: 1.12; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -421,10 +422,20 @@
   .cdn.in b { color: var(--accent); }
   .cdn.done b { color: var(--muted); }
   .cdn.wait b { color: var(--warm-text); }
-  .camp-daily-camps { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
-  .camp-daily-row { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; }
-  .camp-daily-row .cdr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .camp-daily-row .cdr-nums { color: var(--accent); font-weight: 900; white-space: nowrap; }
+  /* v1.8.13 — 일일 출근현황 안의 '캠프별 목록' (캠프명 · 출근/퇴근/대기 · QR) */
+  .camp-daily-camps { margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+  .camp-daily-row { display: flex; align-items: stretch; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .camp-daily-row.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .camp-daily-row .cdr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 7px 8px 7px 10px; background: transparent; border: none; font-family: inherit; text-align: left; color: var(--text); cursor: pointer; }
+  .camp-daily-row .cdr-main:active { background: var(--accent-soft); }
+  .camp-daily-row .cdr-top { display: flex; align-items: baseline; gap: 5px; max-width: 100%; }
+  .camp-daily-row .cdr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .camp-daily-row .cdr-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; min-width: 0; }
+  .camp-daily-row .cdr-addr { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .camp-daily-row .cdr-nums { flex: 0 0 auto; font-size: 9.5px; font-weight: 900; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .camp-daily-row .cdr-qr { flex: 0 0 auto; display: inline-flex; align-items: center; border: none; background: var(--accent); color: var(--accent-text); font-family: inherit; font-size: 10.5px; font-weight: 900; letter-spacing: 0; padding: 0 9px; cursor: pointer; white-space: nowrap; }
+  .camp-daily-row .cdr-qr:active { filter: brightness(0.94); }
+  .camp-daily-row.is-on .cdr-name { color: var(--accent); }
 
   /* 📋 일일 출근현황 리스트 (No · 성함 · 나이 · 국적 · 특수직 · 상태) */
   .daily-list { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
@@ -1667,6 +1678,18 @@
   .ad-qr-main b { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; }
   .ad-qr-main small { font-size: 11.5px; font-weight: 700; opacity: .85; line-height: 1.3; }
   .ad-qr-go { font-size: 15px; font-weight: 900; opacity: .7; flex: 0 0 auto; }
+  /* v1.8.13 — 사업자 홈 '오늘 캠프'를 캠프별로 쭉 (캠프명 · 출근 인원 · QR) */
+  .ad-camp-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .ad-camp-row {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 9px 9px 13px;
+    border-radius: 15px; border: 1.5px solid var(--line); background: var(--chip-bg);
+    font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .ad-camp-row:active { transform: translateY(1px); }
+  .acr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .acr-name { font-size: 13.5px; font-weight: 900; color: var(--text); letter-spacing: -0.02em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acr-meta { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acr-qr { flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
   /* v1.8.12 — 오늘 캠프 QR 고르기 팝업 */
   .hqr-card { text-align: left; max-width: 366px; max-height: 88vh; overflow-y: auto; padding: 18px; }
   .hqr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
@@ -2062,7 +2085,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.12</div>
+    <div class="intro-ver">v1.8.13</div>
   </div>
 </div>
 
@@ -2358,8 +2381,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.12 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.12
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.13 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.13
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2481,6 +2504,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </div>
 
       <!-- 자주 쓰는 기능 — v1.8.12: 캠프 탭까지 가지 않고 홈에서 오늘 캠프 QR을 바로 띄운다 -->
+      <!-- v1.8.13: 사업자 한 계정으로 여러 현장을 돌려도, 오늘 캠프가 홈에 캠프별로 쭉 보인다 -->
       <div class="ad-card">
         <button type="button" class="ad-btn-qr" id="adHomeQrBtn" onclick="openHomeQr()">
           <span class="ad-qr-main">
@@ -2489,6 +2513,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           </span>
           <span class="ad-qr-go" aria-hidden="true">〉</span>
         </button>
+        <div id="adHomeCampRows" class="ad-camp-rows" style="display:none;"></div>
         <div class="ad-actions2" style="margin-top:8px;">
           <button type="button" class="ad-btn-primary" onclick="switchAdminTab('create')">➕ <span data-i18n="camps.new_camp">새 캠프 생성</span></button>
           <button type="button" class="ad-btn-line" onclick="openExport()"><span data-i18n="stats.export">📤 월 정산서</span></button>
@@ -3381,6 +3406,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "adhome.no_camp": ["아직 캠프가 없어요. 먼저 캠프를 만들어 주세요.", "No camps yet. Create a camp first.", "Chưa có camp. Hãy tạo camp trước.", "还没有营地，请先创建营地。", "ยังไม่มีแคมป์ สร้างแคมป์ก่อน", "Belum ada camp. Buat camp dulu.", "មិនទាន់មានជំរុំ។ សូមបង្កើតជំរុំមុន។", "Hali lager yoʻq. Avval lager yarating.", "Бааз байхгүй байна. Эхлээд бааз үүсгэнэ үү.", "अझै क्याम्प छैन। पहिले क्याम्प बनाउनुहोस्।"],
     "adhome.qr_hint": ["오늘 {n}곳 · 눌러서 바로 띄우기", "{n} today · tap to show", "Hôm nay {n} · nhấn để hiện", "今日 {n} 个 · 点击显示", "วันนี้ {n} · แตะเพื่อแสดง", "{n} hari ini · ketuk untuk tampil", "ថ្ងៃនេះ {n} · ចុចដើម្បីបង្ហាញ", "Bugun {n} ta · bosib koʻrsatish", "Өнөөдөр {n} · дарж харуулах", "आज {n} · थिच्नुहोस्"],
     "adhome.no_camp_short": ["오늘 캠프 없음 · 눌러서 열기", "No camp today · tap to open", "Hôm nay không có camp · nhấn để mở", "今日无营地 · 点击打开", "วันนี้ไม่มีแคมป์ · แตะเพื่อเปิด", "Tidak ada camp hari ini · ketuk untuk buka", "ថ្ងៃនេះគ្មានជំរុំ · ចុចដើម្បីបើក", "Bugun lager yoʻq · bosib ochish", "Өнөөдөр баазгүй · дарж нээх", "आज क्याम्प छैन · थिच्नुहोस्"],
+    // v1.8.13 — 사업자 홈·일일 출근현황의 캠프별 줄(출근/퇴근/대기 · QR)
+    "camp.count_in": ["출근 {n}", "In {n}", "Vào {n}", "上班 {n}", "เข้า {n}", "Masuk {n}", "ចូល {n}", "Kirish {n}", "Ирсэн {n}", "आएको {n}"],
+    "camp.count_out": ["퇴근 {n}", "Out {n}", "Về {n}", "下班 {n}", "ออก {n}", "Pulang {n}", "ចេញ {n}", "Chiqish {n}", "Явсан {n}", "गएको {n}"],
+    "camp.count_wait": ["대기 {n}", "Wait {n}", "Chờ {n}", "待机 {n}", "รอ {n}", "Tunggu {n}", "រង់ចាំ {n}", "Kutish {n}", "Хүлээж {n}", "पर्खाइ {n}"],
+    "camp.qr_btn": ["📱 QR", "📱 QR", "📱 QR", "📱 QR", "📱 QR", "📱 QR", "📱 QR", "📱 QR", "📱 QR", "📱 QR"],
     // ── 캠프 현황 ──
     "camps.title": ["📁 캠프 현황", "📁 Camps", "📁 Danh sách camp", "📁 营地现况", "📁 แคมป์", "📁 Camp", "📁 ជំរុំ", "📁 Lagerlar", "📁 Баазууд", "📁 क्याम्प"],
     "camps.daily": ["📋 일일 출근현황", "📋 Today's attendance", "📋 Chấm công hôm nay", "📋 今日出勤现况", "📋 การมาทำงานวันนี้", "📋 Absensi hari ini", "📋 វត្តមានថ្ងៃនេះ", "📋 Bugungi davomat", "📋 Өнөөдрийн ирц", "📋 आजको हाजिरी"],
@@ -6582,6 +6612,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     set("adHomeCamps", ko ? campsN + "곳" : String(campsN));
     set("adHomePay", monthPay ? monthPay.toLocaleString() + (ko ? "원" : " KRW") : (ko ? "0원" : "0 KRW"));
     try { paintHomeQrHint(); } catch (e) { console.warn(e); }
+    try { paintHomeCampRows(); } catch (e) { console.warn(e); }
   }
   async function refreshAdminHome() {
     const btn = document.getElementById("adminHomeSync");
@@ -7760,7 +7791,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const rM = ws.gpsRadius || 150;
     const gpsPart = ws.gps ? `${ws.gps.lat},${ws.gps.lng},${rM}` : "";
     const p = ws.pays || Object.assign(defaultPayRates(), { "일반직": ws.dailyPay || PAY_DEFAULTS["일반직"] });
-    const payPart = `${p["일반직"]},${p["특수보직1"]},${p["특수보직2"]}`;
+    // v1.8.13 — 요율이 비어 있는 캠프에서도 QR 안내문에 NaN이 찍히지 않게
+    const payNum = k => { const v = Number(p[k]); return isFinite(v) ? v : 0; };
+    const payPart = `${payNum("일반직")},${payNum("특수보직1")},${payNum("특수보직2")}`;
     const payload = `KING|${ws.id}|${ws.date}|${encodeURIComponent(ws.name)}|${gpsPart}|${payPart}|${ws.spPinHash || ""}`;
     const box = document.getElementById("qrBox");
     box.innerHTML = "";
@@ -7774,7 +7807,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (svg) { svg.style.width = "220px"; svg.style.height = "220px"; svg.style.display = "block"; }
     } catch (e) { showToast("QR 생성 오류: " + e.message, "err"); return; }
     document.getElementById("qrTitle").textContent = `[${ws.date}] ${campNameLabel(ws.name)}`;
-    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 ${rM}m` : `일일 QR`) + ` · 일반 ${(p["일반직"]/10000)}만 / 특1 ${(p["특수보직1"]/10000)}만 / 특2 ${(p["특수보직2"]/10000)}만` + (ws.spPinHash ? " · 🔒 특수 PIN" : " · 특수 PIN 없음");
+    document.getElementById("qrCodeText").textContent = (ws.gps ? `일일 QR · 📍 GPS 반경 ${rM}m` : `일일 QR`) + ` · 일반 ${(payNum("일반직")/10000)}만 / 특1 ${(payNum("특수보직1")/10000)}만 / 특2 ${(payNum("특수보직2")/10000)}만` + (ws.spPinHash ? " · 🔒 특수 PIN" : " · 특수 PIN 없음");
     document.getElementById("qrModal").classList.add("open");
   }
 
@@ -7800,6 +7833,28 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (!el) return;
     const n = homeQrToday().length;
     el.textContent = n > 0 ? t("adhome.qr_hint", { n: n }) : t("adhome.no_camp_short");
+  }
+  // v1.8.13 — 사업자 홈에 오늘 캠프를 캠프별로 쭉 보여준다 (캠프명 · 출근 인원 · QR)
+  //   사업자는 같은 계정으로 여러 현장을 돌리므로, 캠프 탭까지 가지 않고도 현장별 QR을 바로 띄워야 한다.
+  function paintHomeCampRows() {
+    const box = document.getElementById("adHomeCampRows");
+    if (!box) return;
+    const today = homeQrToday();
+    if (!today.length) { box.innerHTML = ""; box.style.display = "none"; return; }
+    box.style.display = "";
+    box.innerHTML = today.map(w => {
+      const c = campCounts(w);
+      const meta = [t("camp.count_in", { n: c.in }),
+        shortAddrOfCamp(w) ? "📍 " + shortAddrOfCamp(w) : "",
+        wsClosingOf(w) ? t("status.closed") : ""].filter(Boolean).join(" · ");
+      return `<div class="ad-camp-row" role="button" tabindex="0" onclick="showQr('${esc(String(w.id))}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showQr('${esc(String(w.id))}');}">
+        <span class="acr-main">
+          <b class="acr-name">${esc(w.name || "-")}</b>
+          <span class="acr-meta">${esc(meta)}</span>
+        </span>
+        <span class="acr-qr">${esc(t("camp.qr_btn"))}</span>
+      </div>`;
+    }).join("");
   }
   async function openHomeQr() {
     // 이 기기에 캠프가 하나도 없으면(새 기기·로그인 직후) 공용 DB에서 한 번 받아 온 뒤 판단한다.
@@ -7910,6 +7965,56 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     dailyCampFilter = (document.getElementById("dailyCampFilter") || {}).value || "ALL";
     renderDailyAttendance();
   }
+  // v1.8.13 — 캠프별 줄에서 캠프를 누르면 그 현장만 보기 / 다시 누르면 전체 현장
+  function setDailyCampFilter(name) {
+    const next = String(name || "");
+    dailyCampFilter = (next && next !== dailyCampFilter) ? next : "ALL";
+    const sel = document.getElementById("dailyCampFilter");
+    if (sel) sel.value = dailyCampFilter;
+    renderDailyAttendance();
+  }
+
+  // v1.8.13 — 좁은 캠프별 줄에 쓰는 짧은 주소: '이천시 호법면 동산리' → '호법면 동산리'
+  function compactAddr(addr) {
+    const s = String(addr || "").trim();
+    if (!s) return "";
+    const parts = s.split(/\s+/);
+    return parts.length > 1 ? parts.slice(1).join(" ") : s;
+  }
+
+  // v1.8.13 — 선택한 날짜의 캠프를 쭉 (캠프명 · 주소 · 출근/퇴근/대기 · QR용 wsId)
+  //   출근자가 0명인 캠프도 목록에 남긴다 (현장 QR은 언제든 띄워야 하므로)
+  function dailyCampRows(dateStr, preRows) {
+    const camps = [];
+    const byName = {};
+    const add = (name, ws, addr) => {
+      const key = String(name || "-");
+      if (!byName[key]) {
+        byName[key] = { name: key, wsId: ws ? String(ws.id) : "", addr: addr || "", active: 0, done: 0, wait: 0, total: 0 };
+        camps.push(byName[key]);
+      } else {
+        if (!byName[key].wsId && ws) byName[key].wsId = String(ws.id);
+        if (!byName[key].addr && addr) byName[key].addr = addr;
+      }
+      return byName[key];
+    };
+    getWorkspaces().filter(w => w && w.date === dateStr).forEach(w => add(w.name, w, shortAddrOfCamp(w)));
+    const wsById = {};
+    getWorkspaces().forEach(w => { if (w && w.id) wsById[w.id] = w; });
+    getLogs().filter(l => l && l.date === dateStr).forEach(l => {
+      const known = byName[String(l.wsName || "-")];
+      if (known) { if (!known.wsId && l.wsId) known.wsId = String(l.wsId); return; }
+      add(l.wsName || "-", wsById[l.wsId] || null, shortAddrByCampName(l.wsName, dateStr));
+    });
+    (preRows || dailyRows(dateStr, "ALL")).forEach(r => {
+      const c = add(r.camp, null, r.addr);
+      c.total += 1;
+      if (r.status === "done") { c.active += 1; c.done += 1; }
+      else if (r.status === "wait") c.wait += 1;
+      else c.active += 1;
+    });
+    return camps;
+  }
 
   // 선택한 날짜·현장의 출근 인원 행 (출근 기록 + 출근 등록)
   function dailyRows(dateStr, campName) {
@@ -7932,7 +8037,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         if (seen.has(w.id + "|" + k)) return;
         seen.add(w.id + "|" + k);
         push({ camp: w.name, name: l.userName || l.name || "-", age: ageBandOfRecord(l),
-               nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
+               nat: natLabelForRecord(l), job: l.workerType || "일반직", pin: !!l.pinVerified,
                skill: skillLineOf(skillSrcOf(l)),
                inAt: l.time || "", outAt: outMap[k] || "", pay: Number(l.pay || l.dailyPay || 0),
                addr: shortAddrOfCamp(w), status: outMap[k] ? "done" : "in", sortKey: l.time || "" });
@@ -7942,7 +8047,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         if (seen.has(w.id + "|" + k)) return;
         seen.add(w.id + "|" + k);
         push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOfRecord(r),
-               nat: natLabelForRecord(r) || "-", job: r.workerType || "일반직", pin: false,
+               nat: natLabelForRecord(r), job: r.workerType || "일반직", pin: false,
                skill: skillLineOf(skillSrcOf(r)),
                inAt: "", outAt: "", pay: 0, addr: shortAddrOfCamp(w), status: r.confirmed ? "confirmed" : "wait", sortKey: "99:99" });
       });
@@ -7954,7 +8059,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (seen.has((l.wsId || l.wsName) + "|" + k)) return;
       seen.add((l.wsId || l.wsName) + "|" + k);
       push({ camp: l.wsName || "-", name: l.userName || l.name || "-", age: ageBandOfRecord(l),
-             nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
+             nat: natLabelForRecord(l), job: l.workerType || "일반직", pin: !!l.pinVerified,
              skill: skillLineOf(skillSrcOf(l)),
              inAt: l.time || "", outAt: "", pay: Number(l.pay || l.dailyPay || 0),
              addr: shortAddrByCampName(l.wsName, dateStr), status: "in", sortKey: l.time || "" });
@@ -7987,6 +8092,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const wd = (() => { try { return new Date(dateStr + "T00:00:00").toLocaleDateString(localeOfLang(), { weekday: "short" }); } catch (e) { return ""; } })();
 
     if (sumBox) {
+      const campListHtml = (() => {
+        const camps = dailyCampRows(dateStr, dailyCampFilter === "ALL" ? rows : null);
+        if (!camps.length) return "";
+        return `<div class="camp-daily-camps">` + camps.map(c => {
+          const on = dailyCampFilter === c.name;
+          const nums = [t("camp.count_in", { n: c.active }), t("camp.count_out", { n: c.done }), t("camp.count_wait", { n: c.wait })].join(" · ");
+          return `<div class="camp-daily-row${on ? " is-on" : ""}">
+            <button type="button" class="cdr-main" data-camp="${escapeHtml(c.name)}" onclick="setDailyCampFilter(this.getAttribute('data-camp'))">
+              <span class="cdr-top"><b class="cdr-name">${escapeHtml(c.name)}</b></span>
+              <span class="cdr-sub">
+                ${c.addr ? `<span class="cdr-addr">📍 ${escapeHtml(compactAddr(c.addr))}</span>` : `<span class="cdr-addr"></span>`}
+                <span class="cdr-nums">${escapeHtml(nums)}</span>
+              </span>
+            </button>
+            ${c.wsId ? `<button type="button" class="cdr-qr" onclick="showQr('${escapeHtml(c.wsId)}')" aria-label="QR">QR</button>` : ""}
+          </div>`;
+        }).join("") + `</div>`;
+      })();
       sumBox.innerHTML = `
         <div class="camp-daily">
           <div class="camp-daily-top">
@@ -7999,6 +8122,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
             <div class="cdn wait"><b>${waitN}</b><span>${t("camps.waiting")}</span></div>
             <div class="cdn all"><b>${inN}</b><span>${t("camps.in_today")}</span></div>
           </div>
+          ${campListHtml}
         </div>`;
     }
 
@@ -8021,7 +8145,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <div class="dr-main">
             <div class="dr-top">
               <b>${escapeHtml(r.name)}</b>
-              <span class="dr-meta">${escapeHtml(r.age || "-")} · ${escapeHtml(r.nat)} · ${escapeHtml(tJob(r.job))}${r.pin ? " 🔒" : ""}</span>
+              <span class="dr-meta">${(() => {
+                // v1.8.13 — 비어 있는 항목(국적 등)은 구분점을 남기지 않는다 (`89년생 · · 일반직` 금지)
+                const bits = [r.age, r.nat, tJob(r.job)].map(v => String(v == null ? "" : v).trim()).filter(v => v && v !== "-");
+                return (bits.length ? bits.map(escapeHtml).join(" · ") : "-") + (r.pin ? " · 🔒" : "");
+              })()}</span>
             </div>
             <div class="dr-camp">${escapeHtml(campNameLabel(r.camp))}${r.addr ? " · 📍 " + escapeHtml(r.addr) : ""}</div>
             ${r.skill ? `<div class="dr-skill">${escapeHtml(r.skill)}</div>` : ""}
@@ -8263,6 +8391,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // v1.3.13 — 좌표는 있는데 주소가 빈 캠프는 백그라운드에서 한 번씩 채운다
     try { backfillCampAddresses(); } catch (e) { console.warn(e); }
     try { paintHomeQrHint(); } catch (e) { console.warn(e); }
+    try { paintHomeCampRows(); } catch (e) { console.warn(e); }
   }
 
   function renderAdminPaySummary() {
@@ -10729,7 +10858,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.12-20261212-2115";
+  var BUILD = "1.8.13-20261212-2131";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
