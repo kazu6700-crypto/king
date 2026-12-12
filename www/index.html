@@ -1648,7 +1648,7 @@
   /* ── 하단 고정 3탭 ────────────────────────────────────── */
   #adminTabBar {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 460px;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
     background: var(--card); border-top: 1px solid var(--line); z-index: 45;
   }
@@ -1661,6 +1661,86 @@
   .ad-tab-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .ad-tab.on { color: var(--accent); }
   .ad-tab.on .ad-tab-ico { background: var(--accent-soft); }
+
+  /* ══ v1.8.7 — 사업자 '오늘 출근' 전용 화면 (오늘 명단만) ═══════════
+     색은 테마 토큰만 쓴다: 출근 중 = 엠버(--warm-*), 퇴근 완료 = 청록(--accent).
+     숫자는 크게, 명단은 이름부터 읽히게. */
+  .td-hero {
+    position: relative; overflow: hidden; background: var(--card);
+    border: 1px solid var(--line); border-radius: 20px; padding: 15px 16px 14px;
+  }
+  .td-hero::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #e9a95c 0%, #d8b76d 45%, var(--accent) 100%);
+  }
+  .td-hero-top { display: block; }
+  .td-big { display: flex; align-items: baseline; gap: 3px; min-width: 0; }
+  .td-big b {
+    font-size: 42px; line-height: 0.98; font-weight: 900; letter-spacing: -0.04em;
+    color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .td-big > span { font-size: 12.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .td-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 11px; }
+  .td-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; white-space: nowrap; border: 1px solid transparent;
+  }
+  .td-pill > b { font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .td-pill-in { background: var(--warm-bg); color: var(--warm-text); border-color: var(--warm-line); }
+  .td-pill-done { background: var(--accent-soft); color: var(--accent); }
+  .td-pill-wait { background: var(--chip-bg); color: var(--muted); border-color: var(--line); }
+  .td-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+  .td-pill-in .td-dot { animation: tdBreath 1.9s ease-in-out infinite; }
+  @keyframes tdBreath { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.75); } }
+
+  .td-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .td-row {
+    display: flex; align-items: flex-start; gap: 9px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px; padding: 11px 12px;
+  }
+  .td-no {
+    flex: 0 0 auto; width: 18px; padding-top: 3px; text-align: center; font-size: 11.5px;
+    font-weight: 900; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .td-main { flex: 1 1 auto; min-width: 0; }
+  .td-top { display: flex; align-items: center; gap: 6px; }
+  .td-name {
+    flex: 1 1 auto; min-width: 0; font-size: 15.5px; font-weight: 900; color: var(--text);
+    letter-spacing: -0.02em; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .td-st {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+    border-radius: 999px; font-size: 10.5px; font-weight: 900; white-space: nowrap; border: 1px solid transparent;
+  }
+  .td-st-in { background: var(--warm-bg); color: var(--warm-text); border-color: var(--warm-line); }
+  .td-st-done { background: var(--chip-bg); color: var(--muted); border-color: var(--line); }
+  .td-chips { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .td-chip {
+    display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 8px;
+    font-size: 10.5px; font-weight: 800; background: var(--chip-bg); color: var(--muted); white-space: nowrap;
+  }
+  .td-chip.nat { background: var(--warm-bg); color: var(--warm-text); }
+  .td-chip.job { background: var(--accent-soft); color: var(--accent); }
+  .td-time {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 6px;
+    font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .td-time b { font-size: 12px; font-weight: 900; color: var(--text); }
+  .td-time .td-arrow { color: var(--soft-line); font-weight: 900; }
+  .td-hint {
+    margin-top: 2px; padding: 9px 11px; border-radius: 12px; background: var(--bg-soft);
+    border: 1px dashed var(--line); font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.55;
+  }
+  .td-empty {
+    background: var(--card); border: 1px dashed var(--line); border-radius: 18px;
+    padding: 30px 18px; text-align: center;
+  }
+  .td-empty-ico {
+    width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 23px; line-height: 1;
+  }
+  .td-empty b { display: block; font-size: 13.5px; font-weight: 900; color: var(--text); }
+  .td-empty p { margin: 6px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.55; }
 </style>
 <script>
   // 테마·간단 모드를 첫 그리기 전에 적용 (깜박임 방지)
@@ -1901,7 +1981,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.6</div>
+    <div class="intro-ver">v1.8.7</div>
   </div>
 </div>
 
@@ -2176,8 +2256,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.6 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.6
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.7 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.7
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2326,6 +2406,30 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div id="campDailySummary" style="margin-bottom:10px;"></div>
       <div id="dailyListBox"></div>
     </div>
+    </div>
+
+    <!-- ── 오늘 출근 (v1.8.7) — 오늘 명단만 보는 전용 화면 ──────── -->
+    <div class="ad-panel" id="adTabToday" style="display:none;">
+      <div class="ad-head">
+        <div>
+          <div class="ad-date" id="tdDate">-</div>
+          <div class="ad-hello" data-i18n="atab.today">오늘 출근</div>
+        </div>
+        <button type="button" class="ad-sync" id="tdSync" onclick="refreshTodayRoster()" aria-label="새로고침" data-i18n-title="btn.refresh">↻</button>
+      </div>
+
+      <div class="td-hero">
+        <div class="td-hero-top">
+          <div class="td-big"><b id="tdCount">0</b><span data-i18n="today.unit">명</span></div>
+          <div class="td-pills">
+            <span class="td-pill td-pill-in"><i class="td-dot"></i><span data-i18n="camps.in_now">출근 중</span><b id="tdWorking">0</b></span>
+            <span class="td-pill td-pill-done"><i class="td-dot"></i><span data-i18n="camps.done">퇴근 완료</span><b id="tdDone">0</b></span>
+            <span class="td-pill td-pill-wait" id="tdWaitPill" style="display:none;"><span data-i18n="status.wait">대기</span><b id="tdWait">0</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="td-list" id="tdList"></div>
     </div>
 
     <!-- ── 캠프 ───────────────────────────────────────────── -->
@@ -2498,6 +2602,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <button type="button" class="ad-tab on" data-tab="home" role="tab" aria-selected="true" onclick="switchAdminTab('home')">
         <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.6 9.6V20.5h12.8V9.6"/></svg></span>
         <span data-i18n="atab.home">홈</span>
+      </button>
+      <button type="button" class="ad-tab" data-tab="today" role="tab" aria-selected="false" onclick="switchAdminTab('today')">
+        <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="8.2" r="3.5"/><path d="M3.8 20.2c0-3.3 2.9-5.5 6.6-5.5"/><path d="M14.2 18.3l2 2 4.1-4.6"/></svg></span>
+        <span data-i18n="atab.today">오늘 출근</span>
       </button>
       <button type="button" class="ad-tab" data-tab="camps" role="tab" aria-selected="false" onclick="switchAdminTab('camps')">
         <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4 12 4.2l8 4.2-8 4.2z"/><path d="M4 12.4 12 16.6l8-4.2"/><path d="M4 16.4 12 20.6l8-4.2"/></svg></span>
@@ -3076,6 +3184,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "atab.home": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр", "गृह"],
     "atab.camps": ["캠프", "Camps", "Camp", "营地", "แคมป์", "Camp", "ជំរុំ", "Lagerlar", "Баазууд", "क्याम्प"],
     "atab.pay": ["정산", "Pay", "Quyết toán", "结算", "สรุปค่าจ้าง", "Gaji", "ការទូទាត់", "Hisob", "Тооцоо", "हिसाब"],
+    // v1.8.7 — '오늘 출근' 전용 탭
+    "atab.today": ["오늘 출근", "Today", "Hôm nay", "今日出勤", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
+    "title.today": ["오늘 출근", "Today's attendance", "Chấm công hôm nay", "今日出勤", "การเข้างานวันนี้", "Absensi hari ini", "វត្តមានថ្ងៃនេះ", "Bugungi davomat", "Өнөөдрийн ирц", "आजको हाजिरी"],
+    "today.unit": ["명", "people", "người", "人", "คน", "orang", "នាក់", "kishi", "хүн", "जना"],
+    "today.in": ["출근", "In", "Vào", "上班", "เข้า", "Masuk", "ចូល", "Kirish", "Ирсэн", "आएको"],
+    "today.out": ["퇴근", "Out", "Ra", "下班", "ออก", "Pulang", "ចេញ", "Chiqish", "Явсан", "गएको"],
+    "today.empty": ["오늘 아직 출근한 사람이 없어요.", "No one has checked in today yet.", "Hôm nay chưa có ai chấm công.", "今天还没有人出勤。", "วันนี้ยังไม่มีคนเข้างาน", "Belum ada yang absen hari ini.", "ថ្ងៃនេះមិនទាន់មានអ្នកចូលទេ", "Bugun hali hech kim kirmadi.", "Өнөөдөр хэн ч ирээгүй байна.", "आज अझै कोही आएको छैन।"],
+    "today.empty_sub": ["근무자가 QR을 찍으면 이 명단에 바로 올라와요.", "When a worker scans the QR, they show up here.", "Khi nhân viên quét QR, tên sẽ hiện ở đây.", "工人扫码后会立即显示在这里。", "เมื่อพนักงานสแกน QR จะแสดงที่นี่ทันที", "Saat pekerja memindai QR, nama muncul di sini.", "ពេលកម្មករស្កេន QR នឹងបង្ហាញនៅទីនេះ", "Ishchi QR skanerlasa, shu yerda chiqadi.", "Ажилтан QR уншвал энд гарна.", "कामदारले QR स्क्यान गर्दा यहाँ देखिन्छ।"],
+    "today.hint": ["국적·나이가 빈칸이면 근무자가 가입할 때 입력한 값이 자동으로 채워져요.", "Blank country or age fills in from what the worker entered at sign-up.", "Quốc tịch/tuổi trống sẽ tự điền từ lúc nhân viên đăng ký.", "国籍或年龄为空时，会自动用工人注册时填写的信息补上。", "สัญชาติ/อายุที่ว่างจะเติมจากข้อมูลตอนพนักงานสมัคร", "Kewarganegaraan/usia kosong terisi dari data saat pekerja mendaftar.", "សញ្ជាតិ/អាយុទំនេរ នឹងបំពេញពីព័ត៌មានពេលកម្មករចុះឈ្មោះ", "Fuqarolik/yosh boʻsh boʻlsa, ishchi roʻyxatdan oʻtgandagi maʼlumot bilan toʻladi.", "Иргэншил/нас хоосон бол ажилтан бүртгүүлэхдээ өгсөн мэдээлэлээр дүүрнэ.", "राष्ट्रियता/उमेर खाली भए कामदार दर्ता गर्दा हालेको विवरणले भरिन्छ।"],
     "adhome.today_ops": ["오늘의 운영", "Today at a glance", "Tổng quan hôm nay", "今日运营", "ภาพรวมวันนี้", "Ringkasan hari ini", "សង្ខេបថ្ងៃនេះ", "Bugungi holat", "Өнөөдрийн байдал", "आजको अवस्था"],
     "adhome.camps_today": ["오늘 캠프", "Camps today", "Camp hôm nay", "今日营地", "แคมป์วันนี้", "Camp hari ini", "ជំរុំថ្ងៃនេះ", "Bugungi lagerlar", "Өнөөдрийн бааз", "आजका क्याम्प"],
     "adhome.month_pay": ["이번 달 누적 인건비", "Pay total this month", "Tổng lương tháng này", "本月累计人工费", "ค่าแรงรวมเดือนนี้", "Total upah bulan ini", "ប្រាក់ឈ្នួលសរុបខែនេះ", "Bu oy jami ish haqi", "Энэ сарын нийт хөлс", "यो महिनाको कुल ज्याला"],
@@ -4750,7 +4867,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const admin = document.getElementById("screenAdmin");
       const worker = document.getElementById("screenWorker");
       const home = document.getElementById("screenHome");
-      if (admin && admin.style.display === "block") { renderAdminHome(); renderWorkspaces(); if ((document.getElementById("adminPanelDaily") || {}).style.display === "block") renderDailyAttendance(); renderAdminStats(); renderAdminPaySummary(); }
+      if (admin && admin.style.display === "block") { renderAdminHome(); renderWorkspaces(); if ((document.getElementById("adminPanelDaily") || {}).style.display === "block") renderDailyAttendance(); renderTodayRoster(); renderAdminStats(); renderAdminPaySummary(); }
       if (worker && worker.style.display === "block") { renderPreRegsWorker(); renderMyLogs(); }
       if (home && home.style.display === "block") renderHomeCharacter();
     } catch (e) { console.warn(e); }
@@ -5964,9 +6081,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   // ══ v1.4.7 — 사업자 화면 3탭 (홈 · 캠프 · 정산) ══
   //   예전 탭 이름(list·create·daily·stats·pay)도 그대로 받아 알맞은 탭으로 보낸다.
-  const AD_TAB_PANELS = { home: "adTabHome", camps: "adTabCamps", pay: "adTabPay" };
+  const AD_TAB_PANELS = { home: "adTabHome", today: "adTabToday", camps: "adTabCamps", pay: "adTabPay" };
   function switchAdminTab(tab) {
-    const where = { home: "home", daily: "home", list: "camps", create: "camps", camps: "camps", pay: "pay", stats: "pay" };
+    const where = { home: "home", daily: "home", today: "today", list: "camps", create: "camps", camps: "camps", pay: "pay", stats: "pay" };
     const key = where[tab] || "home";
     try { window.scrollTo(0, 0); } catch (e) {}
     Object.keys(AD_TAB_PANELS).forEach(k => {
@@ -5987,13 +6104,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (listP) listP.style.display = (key === "camps" && tab !== "create") ? "block" : "none";
     if (createP) createP.style.display = (key === "camps" && tab === "create") ? "block" : "none";
 
-    const titles = { home: "common.member", camps: "title.camps", pay: "title.pay" };
+    const titles = { home: "common.member", today: "title.today", camps: "title.camps", pay: "title.pay" };
     if (tab === "create") applyHeroTitle("title.create");
     else if (tab === "daily") applyHeroTitle("title.daily");
     else if (tab === "stats") applyHeroTitle("title.stats");
     else applyHeroTitle(titles[key]);
 
     if (key === "home") { renderAdminHome(); renderDailyAttendance(); }
+    if (key === "today") { renderTodayRoster(); }
     if (key === "camps") { if (tab === "create") hydratePayInputsFromAccount(); else renderWorkspaces(); }
     if (key === "pay") {
       renderAdminPaySummary();
@@ -7408,6 +7526,83 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       showToast(String(e.message || e), "err");
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = t("btn.refresh"); }
+    }
+    if (ok) showToast(dbOn() ? t("camps.refreshed") : t("camps.refreshed_local"));
+  }
+
+  // ══ v1.8.7 — 사업자 '오늘 출근' 전용 화면 ════════════════════════
+  //   오늘 출근한 사람만: 이름 · 국적 · 나이(연령대) · 직종 · 출근~퇴근 · 상태
+  //   데이터는 기존 dailyRows(todayStr(), 'ALL') 하나만 쓴다 (홈 일일현황·엑셀과 같은 기준)
+  function renderTodayRoster() {
+    // 07:52:10 → 07:52 (명단은 시·분만)
+    const hhmm = v => { const s = String(v || ""); return /^\d{1,2}:\d{2}(:\d{2})?$/.test(s) ? s.slice(0, 5) : s; };
+    const dateEl = document.getElementById("tdDate");
+    if (dateEl) {
+      try { dateEl.textContent = new Date().toLocaleDateString(localeOfLang(), { month: "long", day: "numeric", weekday: "short" }); }
+      catch (e) { dateEl.textContent = todayStr(); }
+    }
+    const all = dailyRows(todayStr(), "ALL");
+    // 출근 기록(in) + 퇴근완료(done) + 출근 확장(confirmed) 만. 미확정 '대기'는 수에만 따로 센다.
+    const rows = all.filter(r => r.status === "in" || r.status === "done" || r.status === "confirmed");
+    const waitN = all.length - rows.length;
+    const doneN = rows.filter(r => r.status === "done").length;
+    const workingN = rows.length - doneN;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+    set("tdCount", rows.length);
+    set("tdWorking", workingN);
+    set("tdDone", doneN);
+    set("tdWait", waitN);
+    const waitPill = document.getElementById("tdWaitPill");
+    if (waitPill) waitPill.style.display = waitN > 0 ? "" : "none";
+
+    const box = document.getElementById("tdList");
+    if (!box) return;
+    if (!rows.length) {
+      box.innerHTML = `<div class="td-empty">
+        <div class="td-empty-ico">👥</div>
+        <b>${escapeHtml(t("today.empty"))}</b>
+        <p>${escapeHtml(t("today.empty_sub"))}</p>
+      </div>`;
+      return;
+    }
+    const badgeOf = r => r.status === "done"
+      ? `<span class="td-st td-st-done"><i class="td-dot"></i>${escapeHtml(t("status.done"))}</span>`
+      : `<span class="td-st td-st-in"><i class="td-dot"></i>${escapeHtml(t(r.status === "confirmed" ? "status.confirmed" : "status.in"))}</span>`;
+    let missing = 0;
+    box.innerHTML = rows.map((r, i) => {
+      const hasNat = !!(r.nat && r.nat !== "-");
+      const hasAge = !!r.age;
+      if (!hasNat || !hasAge) missing += 1;
+      const chips = `${hasNat ? `<span class="td-chip nat">${escapeHtml(r.nat)}</span>` : ""}
+        ${hasAge ? `<span class="td-chip">${escapeHtml(r.age)}</span>` : ""}
+        ${r.job ? `<span class="td-chip job">${escapeHtml(tJob(r.job))}</span>` : ""}
+        ${r.pin ? `<span class="td-chip">🔒 PIN</span>` : ""}`;
+      const time = r.inAt
+        ? `<div class="td-time"><span>${escapeHtml(t("today.in"))} <b>${escapeHtml(hhmm(r.inAt))}</b></span>${r.outAt ? `<span class="td-arrow">→</span><span>${escapeHtml(t("today.out"))} <b>${escapeHtml(hhmm(r.outAt))}</b></span>` : ""}</div>`
+        : "";
+      return `<div class="td-row">
+        <div class="td-no">${i + 1}</div>
+        <div class="td-main">
+          <div class="td-top"><span class="td-name">${escapeHtml(r.name)}</span>${badgeOf(r)}</div>
+          <div class="td-chips">${chips}</div>
+          ${time}
+        </div>
+      </div>`;
+    }).join("") + (missing ? `<div class="td-hint">ℹ️ ${escapeHtml(t("today.hint"))}</div>` : "");
+  }
+
+  async function refreshTodayRoster() {
+    const btn = document.getElementById("tdSync");
+    if (btn) btn.disabled = true;
+    let ok = true;
+    try {
+      if (dbOn()) await syncAll("today-refresh");
+      renderTodayRoster();
+    } catch (e) {
+      ok = false; console.warn(e);
+      showToast(String(e.message || e), "err");
+    } finally {
+      if (btn) btn.disabled = false;
     }
     if (ok) showToast(dbOn() ? t("camps.refreshed") : t("camps.refreshed_local"));
   }
@@ -9926,7 +10121,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.6-20261212-1543";
+  var BUILD = "1.8.7-20261212-1659";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
