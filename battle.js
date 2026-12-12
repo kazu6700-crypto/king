@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 마스코트 배너 (v1.9.2)
+   출근온 — 홈 마스코트 배너 (v1.9.3)
    흰 바탕 한 칸에서 우리 마스코트(남색 머리 + 주황 브릿지 + 민트 맨투맨)가
      · 출근 전(쉬는 중)  → 서서 편하게 쉬는 애니메이션(rest-*.webp) 반복 · 배지 😴 쉬는 중
      · 출근 직후/근무 중 → 오른쪽을 향해 달리는 애니메이션(run-*.webp) 반복 · 배지 🏃 근무 중 · Lv.X
@@ -17,7 +17,7 @@
 
   if (typeof t !== "function" || typeof getCharState !== "function" || typeof I18N_ROWS !== "object") return;
 
-  var ART_VER = 192;
+  var ART_VER = 193;
   var ART_BASE = "brand/run/";
   function artUrl(file) { return ART_BASE + file + "?v=" + ART_VER; }
 
