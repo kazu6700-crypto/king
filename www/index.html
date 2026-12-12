@@ -1900,7 +1900,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.1</div>
+    <div class="intro-ver">v1.8.2</div>
   </div>
 </div>
 
@@ -2175,8 +2175,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.1 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.1
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.2 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.2
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -9657,7 +9657,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         helpModal: "closeHelp", avatarPickerModal: "closeAvatarPicker", deleteWsModal: "closeDeleteWs",
         delPassModal: "closeDelPass", payPassModal: "closePayPass", approveModal: "closeApprove",
         opsStatsModal: "closeOps", pendingModal: "closePending", bizUpgradeModal: "closeBizUpgradeModal",
-        withdrawModal: "closeWithdraw", qrModal: "closeQrModal", exportModal: "closeExport"
+        withdrawModal: "closeWithdraw", qrModal: "closeQrModal", exportModal: "closeExport",
+        roomModal: "roomClose"
       }[id];
       if (fnName && typeof window[fnName] === "function") { window[fnName](); return; }
       const el = document.getElementById(id);

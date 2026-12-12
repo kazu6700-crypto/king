@@ -558,6 +558,12 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
         </div>
       </div>`;
     document.body.appendChild(el);
+    // 안드로이드 뒤로가기 — index.html 의 backInstall 은 화면이 뜰 때 이미 있는 팝업만 감시하므로,
+    // 나중에 만들어진 이 팝업은 뒤로가기 목록에 직접 넣어 준다. (닫기는 roomClose 로 이어진다)
+    try {
+      const B = (window.KingBack && window.KingBack.state) || null;
+      if (B && Array.isArray(B.modals) && B.modals.indexOf("roomModal") < 0) B.modals.push("roomModal");
+    } catch (e) { console.warn("room back reg", e); }
     el.addEventListener("click", e => { if (e.target === el) roomClose(); });
     el.querySelector("#roomClose").addEventListener("click", () => roomClose());
     el.querySelector("#roomRevert").addEventListener("click", () => roomRevert());
@@ -610,6 +616,16 @@ id: "floor_tile", cat: "floor", slot: "floor", day: 50, name: ["체크 타일", 
     roomNewIds = [];
     roomDraft = null;          // 저장하지 않은 변경은 버린다
     paintRoomPill();
+    roomBackToWorker();
+  }
+
+  // 뒤로가기로 방을 닫으면 근로자 화면으로 돌아간다 (다른 화면에서 열었을 때도)
+  function roomBackToWorker() {
+    try {
+      const sw = document.getElementById("screenWorker");
+      if (sw && sw.offsetParent !== null) return;   // 이미 근로자 화면이면 그대로
+      if (typeof window.openRole === "function") window.openRole("worker");
+    } catch (e) { console.warn("room back home", e); }
   }
 
   /* ── 저장·변경 취소 — 고른 것은 '저장'을 눌렀을 때만 남는다 ─────── */
