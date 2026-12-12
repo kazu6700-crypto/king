@@ -1,14 +1,16 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 달리기 배너 (v1.9.0)
+   출근온 — 홈 마스코트 배너 (v1.9.1)
    흰 바탕 한 칸에서 우리 마스코트(남색 머리 + 주황 브릿지 + 민트 맨투맨)가
-     · 출근 전(쉬는 중)  → 서서 기다리는 정지 그림 + 아주 잔잔한 숨쉬기 · 배지 😴 쉬는 중
-     · 출근 직후/근무 중 → 오른쪽을 향해 달리는 영상(run-m/run-f.mp4)을 계속 반복 · 배지 🏃 근무 중 · Lv.X
-     · 퇴근 직후        → 잠깐 달린 뒤 🎉 퇴근 완료! 배지를 띄우고 다시 쉬는 중으로 돌아간다
-   · 그림은 성별에 따라 한 벌 — 남자(run-m.mp4 · rest-m.png) / 여자(run-f.mp4 · rest-f.png)
+     · 출근 전(쉬는 중)  → 서서 편하게 쉬는 애니메이션(rest-*.mp4) 반복 · 배지 😴 쉬는 중
+     · 출근 직후/근무 중 → 오른쪽을 향해 달리는 영상(run-*.mp4) 반복 · 배지 🏃 근무 중 · Lv.X
+     · 퇴근 직후        → 잠깐 더 달린 뒤 🎉 퇴근 완료! 배지를 띄우고 다시 쉬는 중으로 돌아간다
+   · 그림은 성별에 따라 한 벌 — 남자(rest-m·run-m) / 여자(rest-f·run-f)
      (getUser().gender === "F" 면 여자 벌, 계정·성별이 바뀌면 그 자리에서 갈아끼운다)
-   · 그림은 모두 흰 바탕(#ffffff) 그림이라 배너 흰 바탕과 이음매가 보이지 않는다.
+   · 영상 두 개(쉬는 중·달리기)를 미리 물려 두고 상태에 맞는 것만 재생한다
+     → 출근·퇴근 순간에 다시 받아 오지 않아 끊김 없이 바로 바뀐다.
+   · 영상은 모두 흰 바탕(#ffffff)에 민트 바닥 톤을 구워 넣은 그림이라 배너 바탕과 이음매가 없다.
    · 영상은 muted · loop · playsinline 으로만 재생한다(소리 없음). 자동재생이 막히면
-     같은 순간을 담은 정지 그림(run-*.png)을 그대로 보여 준다 — 빈칸이 생기지 않는다.
+     그 상태의 정지 그림(rest-*.png / run-*.png)을 그대로 보여 준다 — 빈칸이 생기지 않는다.
    · 화면에 보이지 않을 때는 재생하지 않고, 다시 보이면 이어서 튼다(배터리·데이터 아낌).
    · 색·모양은 battle.css 가 맡는다. 여기서는 상태(mode)와 배지 문구만 바꾼다.
    ══════════════════════════════════════════════════════════════════════════ */
@@ -17,7 +19,7 @@
 
   if (typeof t !== "function" || typeof getCharState !== "function" || typeof I18N_ROWS !== "object") return;
 
-  var ART_VER = 190;
+  var ART_VER = 191;
   var ART_BASE = "brand/run/";
   function artUrl(file) { return ART_BASE + file + "?v=" + ART_VER; }
 
@@ -31,17 +33,18 @@
 
   /* ── 1. 그림 한 벌 (남/여) ────────────────────────────────────────────── */
   var ART = {
-    M: { run: "run-m.mp4", still: "rest-m.png", poster: "run-m.png" },
-    F: { run: "run-f.mp4", still: "rest-f.png", poster: "run-f.png" }
+    M: { run: "run-m.mp4", runPoster: "run-m.png", rest: "rest-m.mp4", restPoster: "rest-m.png" },
+    F: { run: "run-f.mp4", runPoster: "run-f.png", rest: "rest-f.mp4", restPoster: "rest-f.png" }
   };
 
   /* ── 2. 상태 ─────────────────────────────────────────────────────────── */
   var st = {
-    host: null, stage: null, video: null, still: null, poster: null,
+    host: null, stage: null, vRest: null, vRun: null, still: null,
     chipEl: null, noteEl: null, fx: null,
     mode: "idle",            // idle(쉬는 중) | work(근무 중) | done(퇴근 축하)
     lv: 1, gender: "", userSig: "", sig: "",
-    timers: [], pendPlay: null, pendTimer: 0, playFails: 0
+    active: "",              // 지금 재생 중인 영상 ("rest" | "run")
+    timers: [], pendPlay: null, pendTimer: 0
   };
 
   var DONE_MS = 2600;        // 퇴근 축하를 보여 주는 시간
@@ -70,8 +73,8 @@
     host.innerHTML =
       '<div class="bt-stage" id="btStage" data-mode="idle">' +
         '<img class="bt-still" id="btStill" alt="" aria-hidden="true" decoding="async">' +
-        '<video class="bt-video" id="btVideo" muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture webkit-playsinline></video>' +
-        '<img class="bt-poster" id="btPoster" alt="" aria-hidden="true" decoding="async">' +
+        '<video class="bt-video bt-vid-rest" id="btVRest" muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture webkit-playsinline></video>' +
+        '<video class="bt-video bt-vid-run" id="btVRun" muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture webkit-playsinline></video>' +
         '<div class="bt-fx" id="btFx" aria-hidden="true"></div>' +
         '<span class="bt-chip" id="btChip"></span>' +
         '<span class="bt-note" id="btNote"></span>' +
@@ -79,30 +82,21 @@
 
     st.host = host;
     st.stage = host.querySelector("#btStage");
-    st.video = host.querySelector("#btVideo");
+    st.vRest = host.querySelector("#btVRest");
+    st.vRun = host.querySelector("#btVRun");
     st.still = host.querySelector("#btStill");
-    st.poster = host.querySelector("#btPoster");
     st.fx = host.querySelector("#btFx");
     st.chipEl = host.querySelector("#btChip");
     st.noteEl = host.querySelector("#btNote");
 
-    if (st.video) {
-      st.video.addEventListener("playing", function () {
-        st.playFails = 0;
-        if (st.stage) st.stage.classList.add("playing");
-      });
-      st.video.addEventListener("pause", function () {
-        if (st.stage) st.stage.classList.remove("playing");
-      });
-      st.video.addEventListener("error", function () {
-        // 영상이 없거나 못 읽으면 정지 그림(run-*.png)을 그대로 보여 준다
-        if (st.stage) st.stage.classList.remove("playing");
-      });
-      // 자동재생이 막힌 기기: 배너를 한 번 누르면 이어서 튼다
-      st.stage.addEventListener("click", function () {
-        if (st.mode === "work" && st.video && st.video.paused) playVideo(true);
-      });
-    }
+    bindVideo(st.vRest, "rest");
+    bindVideo(st.vRun, "run");
+
+    // 자동재생이 막힌 기기: 배너를 한 번 누르면 지금 상태의 영상을 이어서 튼다
+    st.stage.addEventListener("click", function () {
+      var v = activeVideo();
+      if (v && v.paused) playActive(true);
+    });
 
     setAssetSrc(genderOf(), true);
     applyMode("idle");
@@ -121,9 +115,26 @@
 
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "visible") return;
-      if (st.mode === "work") { syncState(); if (st.video && st.video.paused) playVideo(); }
+      if (st.mode !== "done") syncState();
+      var v = activeVideo();
+      if (v && v.paused) playActive();      // 쉬는 중이든 근무 중이든 멈춰 있으면 다시 튼다
     });
     return true;
+  }
+
+  function bindVideo(v, key) {
+    if (!v) return;
+    v.addEventListener("playing", function () {
+      st.active = key;
+      if (st.stage) st.stage.classList.add("playing");
+    });
+    v.addEventListener("pause", function () {
+      if (st.active === key && st.stage) st.stage.classList.remove("playing");
+    });
+    v.addEventListener("error", function () {
+      // 영상이 없거나 못 읽으면 그 상태의 정지 그림을 그대로 보여 준다
+      if (st.active === key && st.stage) st.stage.classList.remove("playing");
+    });
   }
 
   /* ── 4. 그림 갈아끼우기 (성별) ────────────────────────────────────────── */
@@ -134,42 +145,59 @@
     } catch (e) { return "M"; }
   }
 
+  function stillOf(mode, a) {
+    return (mode === "idle") ? a.restPoster : a.runPoster;
+  }
+
   function setAssetSrc(g, force) {
     var a = ART[g] || ART.M;
     if (!force && st.gender === g) return;
     st.gender = g;
-    if (st.still) st.still.src = artUrl(a.still);
-    if (st.poster) st.poster.src = artUrl(a.poster);
-    if (st.video) {
-      st.video.poster = artUrl(a.poster);
-      if (st.video.getAttribute("data-file") !== a.run) {
-        st.video.setAttribute("data-file", a.run);
-        try { st.video.src = artUrl(a.run); st.video.load(); } catch (e) { console.warn("bt", e); }
-      }
-    }
-    // 지금 근무 중이면 새 그림으로 바로 이어서 튼다
-    if (st.mode === "work") playVideo();
+
+    [["rest", st.vRest, a.rest, a.restPoster], ["run", st.vRun, a.run, a.runPoster]].forEach(function (it) {
+      var key = it[0], v = it[1], file = it[2], poster = it[3];
+      if (!v) return;
+      v.setAttribute("data-file", file);
+      v.poster = artUrl(poster);
+      try {
+        v.src = artUrl(file);
+        v.load();
+      } catch (e) { console.warn("bt", e); }
+    });
+    if (st.still) st.still.src = artUrl(stillOf(st.mode, a));
+
+    // 지금 상태에 맞는 영상을 그 자리에서 새로 튼다 (쉬는 중이면 쉬는 영상)
+    st.active = "";
+    pauseInactive();
+    playActive();
+  }
+
+  function activeVideo() {
+    if (!st.stage) return null;
+    var m = st.stage.getAttribute("data-mode");
+    return (m === "idle") ? st.vRest : st.vRun;
+  }
+
+  function pauseInactive() {
+    var keep = activeVideo();
+    if (st.vRest && st.vRest !== keep) { try { st.vRest.pause(); } catch (e) {} }
+    if (st.vRun && st.vRun !== keep) { try { st.vRun.pause(); } catch (e) {} }
   }
 
   /* ── 5. 재생 ─────────────────────────────────────────────────────────── */
-  function playVideo(userTap) {
-    if (!st.video) return;
+  function playActive(userTap) {
+    var v = activeVideo();
+    if (!v) return;
     if (reducedMotion() && !userTap) return;      // 움직임 줄이기 설정이면 정지 그림 유지
-    if (!st.video.paused) return;
-    var p = st.video.play();
+    pauseInactive();
+    if (!v.paused) return;
+    var p = v.play();
     if (p && typeof p.catch === "function") {
       p.catch(function () {
-        st.playFails++;
-        if (st.stage) st.stage.classList.remove("playing");   // 정지 그림으로 폴백
+        // 자동재생 차단 — 그 상태의 정지 그림이 이미 깔려 있으므로 빈칸이 생기지 않는다
+        if (st.stage) st.stage.classList.remove("playing");
       });
     }
-  }
-
-  function stopVideo() {
-    if (st.video) {
-      try { st.video.pause(); st.video.currentTime = 0; } catch (e) { /* 무시 */ }
-    }
-    if (st.stage) st.stage.classList.remove("playing");
   }
 
   /* ── 6. 배지·안내문 ──────────────────────────────────────────────────── */
@@ -221,19 +249,26 @@
   /* ── 8. 상태 → 화면 ──────────────────────────────────────────────────── */
   function applyMode(mode) {
     if (!st.stage) return;
+    var a = ART[st.gender] || ART.M;
     st.mode = mode;
     st.stage.setAttribute("data-mode", mode);
+    if (st.still) st.still.src = artUrl(stillOf(mode, a));
+
     if (mode === "work") {
       st.host.setAttribute("data-act", "work");
       chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
-      playVideo();
+      pauseInactive();
+      playActive();
     } else if (mode === "done") {
       st.host.setAttribute("data-act", "done");
       chip("🎉 " + t("bt.out"));
+      pauseInactive();     // 달리기 영상이 그대로 이어진다
+      playActive();
     } else {
       st.host.setAttribute("data-act", "rest");
-      stopVideo();
       chip("😴 " + t("bt.rest"));
+      pauseInactive();
+      playActive();        // 쉬는 중도 애니메이션으로 움직인다
     }
   }
 
@@ -258,10 +293,9 @@
     if (st.mode === "done") { st.sig = sig; return; }   // 축하 연출 중에는 덮지 않는다
     if (sig === st.sig) {
       // 같은 상태라도 배지 숫자(Lv)는 최신으로, 영상이 멈춰 있으면 다시 튼다
-      if (working) {
-        chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
-        if (st.video && st.video.paused) playVideo();
-      }
+      if (working) chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
+      var v = activeVideo();
+      if (v && v.paused) playActive();
       return;
     }
     st.sig = sig;
@@ -320,8 +354,8 @@
     note("");
     st.lv = lvNow();
     if (mode === "퇴근") {
-      // 1) 잠깐 더 달린다 — 2) 🎉 퇴근 완료! 3) 쉬는 중으로 복귀
-      applyMode("work");                                  // 영상이 이어서 돈다
+      // 1) 잠깐 더 달린다 — 2) 🎉 퇴근 완료! 3) 쉬는 중(rest-*.mp4)으로 복귀
+      applyMode("work");                                  // 달리기 영상이 이어서 돈다
       st.mode = "done";
       st.stage.setAttribute("data-mode", "done");
       st.host.setAttribute("data-act", "done");
@@ -357,13 +391,13 @@
   function seek(t2, mode) {
     if (!mount()) return false;
     var m = (mode === "근무" || mode === "work") ? "work" : ((mode === "퇴근" || mode === "done") ? "done" : "idle");
+    st.lv = lvNow();
+    applyMode(m);
     st.mode = m;
     st.stage.setAttribute("data-mode", m);
-    st.host.setAttribute("data-act", m === "work" ? "work" : (m === "done" ? "done" : "rest"));
-    st.lv = lvNow();
-    if (m === "work") { chip("🏃 " + t("bt.work") + " · Lv." + st.lv); playVideo(true); }
+    if (m === "work") chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
     else if (m === "done") chip("🎉 " + t("bt.out"));
-    else { stopVideo(); chip("😴 " + t("bt.rest")); }
+    else chip("😴 " + t("bt.rest"));
     return true;
   }
 

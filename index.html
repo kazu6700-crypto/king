@@ -1855,7 +1855,7 @@
   } catch (e) {}
 </script>
 <!-- 내 방 꾸미기 비활성화 (유료화 뒤 3D로 재개 예정) -->
-<link rel="stylesheet" href="battle.css?v=190">
+<link rel="stylesheet" href="battle.css?v=191">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -2085,7 +2085,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.0</div>
+    <div class="intro-ver">v1.9.1</div>
   </div>
 </div>
 
@@ -2381,8 +2381,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.0 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.0
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.1 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.1
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -9706,7 +9706,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   //  v1.8.10 — 성별(남/여) 선택 · 전환
   //  · 가입 화면: authGenderSel (가입 전 선택)  · 가입 후: user.gender
   //  · 바꾸면 기기에 저장 + 공용 DB(dbSaveUser)에 저장하고, 홈·근무자 카드와
-  //    홈 전투 배너(Battle.refresh)의 용사를 그 자리에서 바꿔 다시 그린다.
+  //    홈 마스코트 배너(Battle.refresh)의 마스코트(남/여 영상)를 그 자리에서 바꿔 다시 튼다.
   //  · 저장 모양은 기존과 같다 — gender: "M" | "F" (기존 계정은 값이 없으면 M)
   // ═══════════════════════════════════════════════════════════════════════
   let authGenderSel = "M";       // 가입 화면에서 고른 값 (기본 남성 — 기존 테스트 호환)
@@ -10841,8 +10841,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="room3d.js?v=3"></script>
 <script src="room.js?v=3"></script>
 -->
-<!-- ⚔️ 홈 전투 배너 — 대기(숨쉬기) / QR 출근이면 전투 / 퇴근이면 도망 (battle.js 안에서 끝난다) -->
-<script src="battle.js?v=190"></script>
+<!-- 🏃 홈 마스코트 배너 — 쉬는 중(rest-*.mp4) / 근무 중 달리기(run-*.mp4) / 퇴근 축하 (battle.js 안에서 끝난다) -->
+<script src="battle.js?v=191"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=4"></script>
 <script>

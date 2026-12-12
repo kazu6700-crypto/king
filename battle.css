@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 달리기 배너 (v1.9.0)
+   출근온 — 홈 마스코트 배너 (v1.9.1)
    흰 바탕 한 칸. 우리 마스코트가
-     · 쉬는 중   → 서서 기다리는 정지 그림(rest-*.png) + 잔잔한 숨쉬기 · 배지 😴 쉬는 중
+     · 쉬는 중   → 서서 편하게 쉬는 애니메이션(rest-*.mp4) 반복 · 배지 😴 쉬는 중
      · 근무 중   → 달리기 영상(run-*.mp4) 반복 재생 · 배지 🏃 근무 중 · Lv.X
-     · 퇴근 직후 → 잠깐 달린 뒤 🎉 퇴근 완료! 배지 → 다시 쉬는 중
-   · 그림·영상 모두 순백(#ffffff) 바탕이라 배너 바탕과 이음매가 없다.
-   · 영상이 재생 중일 때만 video 를 보이고(.playing), 그 밖에는 같은 순간의 정지 그림을 보인다.
+     · 퇴근 직후 → 잠깐 더 달린 뒤 🎉 퇴근 완료! 배지 → 다시 쉬는 중
+   · 그림·영상 모두 순백(#ffffff) 바탕에 민트 바닥 톤을 구워 넣어 배너 바탕과 이음매가 없다.
+   · 영상이 실제로 재생 중일 때만 video 를 보이고(.playing), 그 밖에는 같은 순간의 정지 그림을 보인다.
      → 자동재생이 막히거나 영상이 없어도 빈칸·깜빡임 없이 그림이 남는다.
    · 높이는 clamp(120px, 34vw, 150px) — 360px 폰에서 홈 카드 균형을 해치지 않는다.
    ══════════════════════════════════════════════════════════════════════════ */
@@ -32,10 +32,9 @@
   background: #ffffff;
 }
 
-/* ── 그림 세 겹: 쉬는 그림 · 영상 · 달리는 순간 그림 ───────────────────── */
+/* ── 그림 세 겹: 쉬는/달리는 정지 그림 · 쉬는 영상 · 달리기 영상 ─────────── */
 .bt-still,
-.bt-video,
-.bt-poster {
+.bt-video {
   position: absolute;
   left: 0; top: 0;
   width: 100%; height: 100%;
@@ -49,25 +48,27 @@
   background: transparent;
 }
 
-.bt-video { z-index: 2; }
-.bt-poster { z-index: 3; }
+.bt-vid-rest { z-index: 2; }
+.bt-vid-run  { z-index: 3; }
 
-/* 상태에 맞는 정지 그림 */
+/* 상태에 맞는 정지 그림 (영상이 못 돌 때의 바탕) */
 .bt-stage[data-mode="idle"] .bt-still,
+.bt-stage[data-mode="work"] .bt-still,
 .bt-stage[data-mode="done"] .bt-still { opacity: 1; }
-.bt-stage[data-mode="work"] .bt-poster { opacity: 1; }
 
 /* 영상이 실제로 재생 중이면 그 위에 영상만 (정지 그림은 확실히 가린다 — 특성값을 높여 둔다) */
-.bt-stage.playing[data-mode="work"] .bt-video,
-.bt-stage.playing[data-mode="done"] .bt-video { opacity: 1; }
-.bt-stage.playing[data-mode="work"] .bt-poster,
+.bt-stage.playing[data-mode="idle"] .bt-vid-rest,
+.bt-stage.playing[data-mode="work"] .bt-vid-run,
+.bt-stage.playing[data-mode="done"] .bt-vid-run { opacity: 1; }
+.bt-stage.playing[data-mode="idle"] .bt-still,
 .bt-stage.playing[data-mode="work"] .bt-still,
 .bt-stage.playing[data-mode="done"] .bt-still { opacity: 0; }
 
-/* 쉬는 중 — 아주 잔잔한 숨쉬기 (0.9% · 4.4초) */
-.bt-stage[data-mode="idle"] .bt-still {
+/* 쉬는 중 — 아주 잔잔한 숨쉬기 (0.9% · 4.4초). 영상·정지 그림 모두에 걸어 둔다 */
+.bt-stage[data-mode="idle"] .bt-still,
+.bt-stage.playing[data-mode="idle"] .bt-vid-rest {
   animation: btRestBreath 4.4s ease-in-out infinite;
-  transform-origin: 50% 96%;
+  transform-origin: 50% 100%;
 }
 @keyframes btRestBreath {
   0%, 100% { transform: scale(1) translateY(0); }
@@ -133,6 +134,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bt-stage[data-mode="idle"] .bt-still,
+  .bt-stage.playing[data-mode="idle"] .bt-vid-rest,
   .bt-stage[data-mode="done"] .bt-still,
   .bt-pop { animation: none; }
   .bt-video { transition: none; }
