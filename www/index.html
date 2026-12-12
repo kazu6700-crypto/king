@@ -3186,7 +3186,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "atab.pay": ["정산", "Pay", "Quyết toán", "结算", "สรุปค่าจ้าง", "Gaji", "ការទូទាត់", "Hisob", "Тооцоо", "हिसाब"],
     // v1.8.7 — '오늘 출근' 전용 탭
     "atab.today": ["오늘 출근", "Today", "Hôm nay", "今日出勤", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
-    "title.today": ["오늘 출근", "Today's attendance", "Chấm công hôm nay", "今日出勤", "การเข้างานวันนี้", "Absensi hari ini", "វត្តមានថ្ងៃនេះ", "Bugungi davomat", "Өнөөдрийн ирц", "आजको हाजिरी"],
     "today.unit": ["명", "people", "người", "人", "คน", "orang", "នាក់", "kishi", "хүн", "जना"],
     "today.in": ["출근", "In", "Vào", "上班", "เข้า", "Masuk", "ចូល", "Kirish", "Ирсэн", "आएको"],
     "today.out": ["퇴근", "Out", "Ra", "下班", "ออก", "Pulang", "ចេញ", "Chiqish", "Явсан", "गएको"],
@@ -6104,7 +6103,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (listP) listP.style.display = (key === "camps" && tab !== "create") ? "block" : "none";
     if (createP) createP.style.display = (key === "camps" && tab === "create") ? "block" : "none";
 
-    const titles = { home: "common.member", today: "title.today", camps: "title.camps", pay: "title.pay" };
+    const titles = { home: "common.member", today: "common.member", camps: "title.camps", pay: "title.pay" };
     if (tab === "create") applyHeroTitle("title.create");
     else if (tab === "daily") applyHeroTitle("title.daily");
     else if (tab === "stats") applyHeroTitle("title.stats");

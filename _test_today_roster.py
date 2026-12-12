@@ -137,8 +137,8 @@ async def main():
         check("오늘 출근 탭 → 전용 판넬만 보임",
               shown["today"] == "block" and shown["home"] == "none" and shown["camps"] == "none" and shown["pay"] == "none",
               shown)
-        check("오늘 출근 탭이 선택 표시(.on) · 헤더 제목 '오늘 출근'",
-              shown["on"] == "today" and shown["hero"].strip() == "오늘 출근", shown)
+        check("오늘 출근 탭이 선택 표시(.on) · 헤더 제목은 홈과 같게 '사업자'(중복 방지)",
+              shown["on"] == "today" and shown["hero"].strip() == "사업자", shown)
 
         # ② 오늘 출근자만 — 기록 6명 + 확정 등록 1명 = 7명, 미확정 1명은 명단에서 빠짐
         nums = await pg.evaluate("""()=>({count:document.getElementById('tdCount').textContent,
