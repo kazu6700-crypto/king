@@ -1611,6 +1611,18 @@
     cursor: pointer; padding: 0;
   }
   .ad-sync:active { transform: scale(0.96); }
+  /* v1.8.11 — 당일 출근 현황: 제목 줄 아래 도구 줄(자동 갱신 표시 + 엑셀 내보내기) */
+  .td-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 10px; }
+  .td-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .td-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+  .ad-export {
+    height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid transparent;
+    background: var(--accent); color: var(--accent-text); font-family: inherit;
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    cursor: pointer; box-shadow: 0 4px 10px var(--accent-shadow); flex: 0 0 auto;
+  }
+  .ad-export:active { transform: scale(0.98); }
+  .ad-export:disabled { opacity: .55; }
 
   /* ── 홈 요약(히어로) ──────────────────────────────────── */
   .ad-hero { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 18px 14px; }
@@ -2014,7 +2026,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.10</div>
+    <div class="intro-ver">v1.8.11</div>
   </div>
 </div>
 
@@ -2310,8 +2322,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.10 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.10
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.11 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.11
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2467,9 +2479,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="ad-head">
         <div>
           <div class="ad-date" id="tdDate">-</div>
-          <div class="ad-hello" data-i18n="atab.today">오늘 출근</div>
+          <div class="ad-hello" data-i18n="atab.today">당일 출근 현황</div>
         </div>
         <button type="button" class="ad-sync" id="tdSync" onclick="refreshTodayRoster()" aria-label="새로고침" data-i18n-title="btn.refresh">↻</button>
+      </div>
+
+      <!-- v1.8.11 — 20초 자동 갱신 표시 + 엑셀 내보내기 (수동 ↻ 없이도 최신 명단) -->
+      <div class="td-tools">
+        <span class="td-live"><i class="td-live-dot"></i><span data-i18n="today.auto">자동 갱신 중</span></span>
+        <button type="button" class="ad-export" id="tdExportBtn" onclick="exportDailyExcel(this)" data-i18n="daily.export">📊 엑셀 내보내기</button>
       </div>
 
       <div class="td-hero">
@@ -2659,7 +2677,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </button>
       <button type="button" class="ad-tab" data-tab="today" role="tab" aria-selected="false" onclick="switchAdminTab('today')">
         <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="8.2" r="3.5"/><path d="M3.8 20.2c0-3.3 2.9-5.5 6.6-5.5"/><path d="M14.2 18.3l2 2 4.1-4.6"/></svg></span>
-        <span data-i18n="atab.today">오늘 출근</span>
+        <span data-i18n="atab.today">당일 출근 현황</span>
       </button>
       <button type="button" class="ad-tab" data-tab="camps" role="tab" aria-selected="false" onclick="switchAdminTab('camps')">
         <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4 12 4.2l8 4.2-8 4.2z"/><path d="M4 12.4 12 16.6l8-4.2"/><path d="M4 16.4 12 20.6l8-4.2"/></svg></span>
@@ -3267,7 +3285,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "daily.export_csv": ["엑셀 모듈을 불러오지 못해 CSV로 만들었어요.", "Excel module did not load, so a CSV was made.", "Không tải được Excel, đã tạo CSV.", "Excel 模块未加载，已生成 CSV。", "โหลด Excel ไม่ได้ จึงสร้างเป็น CSV", "Modul Excel gagal dimuat, dibuat CSV.", "ផ្ទុក Excel មិនបាន បានបង្កើតជា CSV។", "Excel moduli yuklanmadi, CSV qilindi.", "Excel модуль ачаалагдсангүй, CSV болголоо.", "एक्सेल मोड्युल लोड भएन, CSV बनाइयो।"],
     "col.no": ["No", "No", "STT", "序号", "ลำดับ", "No", "លេខ", "№", "Д/д", "क्र."],
     "col.name": ["성함", "Name", "Họ tên", "姓名", "ชื่อ", "Nama", "ឈ្មោះ", "Ism", "Нэр", "नाम"],
-    "col.age": ["나이", "Age", "Tuổi", "年龄", "อายุ", "Usia", "អាយុ", "Yosh", "Нас", "उमेर"],
+    "col.age": ["출생년도", "Born", "Năm sinh", "出生年", "ปีเกิด", "Tahun lahir", "ឆ្នាំកំណើត", "Tugʻilgan yil", "Төрсөн он", "जन्म वर्ष"],
     "col.nat": ["국적", "Country", "Quốc tịch", "国籍", "สัญชาติ", "Kewarganegaraan", "សញ្ជាតិ", "Fuqarolik", "Иргэншил", "राष्ट्रियता"],
     "col.job": ["특수직", "Job", "Vị trí", "工种", "ตำแหน่ง", "Posisi", "មុខតំណែង", "Lavozim", "Ажлын төрөл", "पद"],
     "col.camp": ["현장", "Camp", "Công trường", "现场", "สถานที่", "Lokasi", "ទីតាំង", "Joy", "Газар", "स्थल"],
@@ -3289,13 +3307,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "atab.camps": ["캠프", "Camps", "Camp", "营地", "แคมป์", "Camp", "ជំរុំ", "Lagerlar", "Баазууд", "क्याम्प"],
     "atab.pay": ["정산", "Pay", "Quyết toán", "结算", "สรุปค่าจ้าง", "Gaji", "ការទូទាត់", "Hisob", "Тооцоо", "हिसाब"],
     // v1.8.7 — '오늘 출근' 전용 탭
-    "atab.today": ["오늘 출근", "Today", "Hôm nay", "今日出勤", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
+    "atab.today": ["당일 출근 현황", "Today", "Hôm nay", "今日出勤", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
+    "today.auto": ["자동 갱신 중", "Auto-refreshing", "Tự động cập nhật", "自动更新中", "อัปเดตอัตโนมัติ", "Diperbarui otomatis", "កំពុងធ្វើបច្ចុប្បន្នភាព", "Avtomatik yangilanadi", "Автоматаар шинэчилж байна", "स्वतः अद्यावधिक हुँदै"],
     "today.unit": ["명", "people", "người", "人", "คน", "orang", "នាក់", "kishi", "хүн", "जना"],
     "today.in": ["출근", "In", "Vào", "上班", "เข้า", "Masuk", "ចូល", "Kirish", "Ирсэн", "आएको"],
     "today.out": ["퇴근", "Out", "Ra", "下班", "ออก", "Pulang", "ចេញ", "Chiqish", "Явсан", "गएको"],
     "today.empty": ["오늘 아직 출근한 사람이 없어요.", "No one has checked in today yet.", "Hôm nay chưa có ai chấm công.", "今天还没有人出勤。", "วันนี้ยังไม่มีคนเข้างาน", "Belum ada yang absen hari ini.", "ថ្ងៃនេះមិនទាន់មានអ្នកចូលទេ", "Bugun hali hech kim kirmadi.", "Өнөөдөр хэн ч ирээгүй байна.", "आज अझै कोही आएको छैन।"],
     "today.empty_sub": ["근무자가 QR을 찍으면 이 명단에 바로 올라와요.", "When a worker scans the QR, they show up here.", "Khi nhân viên quét QR, tên sẽ hiện ở đây.", "工人扫码后会立即显示在这里。", "เมื่อพนักงานสแกน QR จะแสดงที่นี่ทันที", "Saat pekerja memindai QR, nama muncul di sini.", "ពេលកម្មករស្កេន QR នឹងបង្ហាញនៅទីនេះ", "Ishchi QR skanerlasa, shu yerda chiqadi.", "Ажилтан QR уншвал энд гарна.", "कामदारले QR स्क्यान गर्दा यहाँ देखिन्छ।"],
-    "today.hint": ["국적·나이가 빈칸이면 근무자가 가입할 때 입력한 값이 자동으로 채워져요.", "Blank country or age fills in from what the worker entered at sign-up.", "Quốc tịch/tuổi trống sẽ tự điền từ lúc nhân viên đăng ký.", "国籍或年龄为空时，会自动用工人注册时填写的信息补上。", "สัญชาติ/อายุที่ว่างจะเติมจากข้อมูลตอนพนักงานสมัคร", "Kewarganegaraan/usia kosong terisi dari data saat pekerja mendaftar.", "សញ្ជាតិ/អាយុទំនេរ នឹងបំពេញពីព័ត៌មានពេលកម្មករចុះឈ្មោះ", "Fuqarolik/yosh boʻsh boʻlsa, ishchi roʻyxatdan oʻtgandagi maʼlumot bilan toʻladi.", "Иргэншил/нас хоосон бол ажилтан бүртгүүлэхдээ өгсөн мэдээлэлээр дүүрнэ.", "राष्ट्रियता/उमेर खाली भए कामदार दर्ता गर्दा हालेको विवरणले भरिन्छ।"],
+    "today.hint": ["국적·출생년도가 빈칸이면 근무자가 가입할 때 입력한 값이 자동으로 채워져요.", "Blank country or age fills in from what the worker entered at sign-up.", "Quốc tịch/tuổi trống sẽ tự điền từ lúc nhân viên đăng ký.", "国籍或年龄为空时，会自动用工人注册时填写的信息补上。", "สัญชาติ/อายุที่ว่างจะเติมจากข้อมูลตอนพนักงานสมัคร", "Kewarganegaraan/usia kosong terisi dari data saat pekerja mendaftar.", "សញ្ជាតិ/អាយុទំនេរ នឹងបំពេញពីព័ត៌មានពេលកម្មករចុះឈ្មោះ", "Fuqarolik/yosh boʻsh boʻlsa, ishchi roʻyxatdan oʻtgandagi maʼlumot bilan toʻladi.", "Иргэншил/нас хоосон бол ажилтан бүртгүүлэхдээ өгсөн мэдээлэлээр дүүрнэ.", "राष्ट्रियता/उमेर खाली भए कामदार दर्ता गर्दा हालेको विवरणले भरिन्छ।"],
     "adhome.today_ops": ["오늘의 운영", "Today at a glance", "Tổng quan hôm nay", "今日运营", "ภาพรวมวันนี้", "Ringkasan hari ini", "សង្ខេបថ្ងៃនេះ", "Bugungi holat", "Өнөөдрийн байдал", "आजको अवस्था"],
     "adhome.camps_today": ["오늘 캠프", "Camps today", "Camp hôm nay", "今日营地", "แคมป์วันนี้", "Camp hari ini", "ជំរុំថ្ងៃនេះ", "Bugungi lagerlar", "Өнөөдрийн бааз", "आजका क्याम्प"],
     "adhome.month_pay": ["이번 달 누적 인건비", "Pay total this month", "Tổng lương tháng này", "本月累计人工费", "ค่าแรงรวมเดือนนี้", "Total upah bulan ini", "ប្រាក់ឈ្នួលសរុបខែនេះ", "Bu oy jami ish haqi", "Энэ сарын нийт хөлс", "यो महिनाको कुल ज्याला"],
@@ -3330,6 +3349,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "roster.time": ["출근 {a} → 퇴근 {b}", "In {a} → Out {b}", "Vào {a} → Ra {b}", "上班 {a} → 下班 {b}", "เข้า {a} → ออก {b}", "Masuk {a} → Pulang {b}", "ចូល {a} → ចេញ {b}", "Kirdi {a} → Chiqdi {b}", "Ирсэн {a} → Явсан {b}", "आएको {a} → गएको {b}"],
     "roster.in_only": ["출근 {a}", "In {a}", "Vào {a}", "上班 {a}", "เข้า {a}", "Masuk {a}", "ចូល {a}", "Kirdi {a}", "Ирсэн {a}", "आएको {a}"],
     "age.band": ["{n}대", "{n}s", "{n}-{m}", "{n}多岁", "อายุ {n} ปี", "{n}-an", "អាយុ {n}", "{n} yosh", "{n} нас", "{n} वर्ष"],
+    // v1.8.11 — 나이 대신 출생연도: 1990 → '90년생'
+    "age.year": ["{y}년생", "b. {y}", "SN {y}", "{y}年生", "ป.{y}", "th. {y}", "ឆ្នាំ{y}", "{y}-yil", "{y} он", "{y} साल"],
     "pay.title": ["💰 사업장별 정산 계산기", "💰 Pay calculator", "💰 Máy tính lương", "💰 工资计算器", "💰 เครื่องคำนวณค่าแรง", "💰 Kalkulator gaji", "💰 ម៉ាស៊ីនគិតប្រាក់ឈ្នួល", "💰 Ish haqi kalkulyatori", "💰 Цалингийн тооцоолуур", "💰 ज्याला क्याल्कुलेटर"],
     // ── 현장 카드 버튼 ──
     "btn.qr": ["일일 QR 보기", "View daily QR", "Xem QR ngày", "查看每日二维码", "ดู QR วันนี้", "Lihat QR harian", "មើល QR ថ្ងៃនេះ", "Kunlik QR", "Өдрийн QR", "दैनिक QR"],
@@ -3840,14 +3861,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const k = userKeyOf({ phone: rec.userPhone || rec.phone || rec.worker_phone || "" });
     return (k && cache[k]) || {};
   }
-  // v1.8.6 — 사업자 기기에서도 명단·엑셀에 나이가 나오게: 생년월일은 계정(profile)에서 받아 나이만 캐시한다
+  // v1.8.11 — 명단·엑셀의 나이 표기를 'YY년생'으로: 계정에서 받은 생년월일에서 출생연도만 캐시한다
+  //   예전(v1.8.6~10)에는 숫자 나이를 `king_worker_ages`에 캐시했으므로, 그 키는 옛 기기 호환용으로 읽기만 한다.
+  const WORKER_YEARS_KEY = "king_worker_years";
   function getWorkerAgeCache() { try { return JSON.parse(localStorage.getItem("king_worker_ages") || "{}"); } catch (e) { return {}; } }
   function saveWorkerAgeCache(map) { try { localStorage.setItem("king_worker_ages", JSON.stringify(map || {})); } catch (e) {} }
-  function ageLabelFromAge(a) {
-    if (!(typeof a === "number" && a >= 0 && a < 120)) return "";
-    const n = Math.floor(a / 10) * 10;
-    if (getLang() === "ko") return `${n}대`;
-    return t("age.band", { n: n, m: n + 9 });
+  function getWorkerYearCache() { try { return JSON.parse(localStorage.getItem(WORKER_YEARS_KEY) || "{}"); } catch (e) { return {}; } }
+  function saveWorkerYearCache(map) { try { localStorage.setItem(WORKER_YEARS_KEY, JSON.stringify(map || {})); } catch (e) {} }
+  //  1990 → '90년생' (한국어) · 다른 언어는 'b. 1990'
+  function yearLabelFromYear(y) {
+    const n = Number(y);
+    if (!(n >= 1900 && n <= 2100)) return "";
+    if (getLang() === "ko") return String(n).slice(2) + "년생";
+    return t("age.year", { y: n });
+  }
+  // 옛 캐시(숫자 나이)만 있는 기기: 올해 - 나이 로 출생연도를 되돌린다 (생일 전이면 한 해 어긋날 수 있음)
+  function yearFromLegacyAge(a) {
+    if (!(typeof a === "number" && a >= 0 && a < 120)) return null;
+    return new Date().getFullYear() - a;
   }
   async function dbFetchWorkerAges(keys) {
     const uniq = [...new Set((keys || []).filter(Boolean))];
@@ -3864,30 +3895,38 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       });
     }
     const cache = getWorkerAgeCache();
+    const years = getWorkerYearCache();
     (rows || []).forEach(r => {
-      const age = ageOf({ birthDate: r.ageBirth || "", birth6: r.ageBirth6 || "" });
-      if (age === null) return;
+      const src = { birthDate: r.ageBirth || "", birth6: r.ageBirth6 || "" };
+      const parts = birthPartsOf(src);
+      if (!parts) return;
       const k = r.user_key || "";
-      if (k) cache[k] = age;
       const ph = dg(r.phone || "");
-      if (ph) cache[ph] = age;
+      if (k) years[k] = parts.y;
+      if (ph) years[ph] = parts.y;
+      const age = ageOf(src);   // 예전 화면과 호환용 나이 캐시도 함께 남긴다
+      if (age !== null) { if (k) cache[k] = age; if (ph) cache[ph] = age; }
     });
+    saveWorkerYearCache(years);
     saveWorkerAgeCache(cache);
   }
-  // 기록에 생년월일이 실려 있으면 그 값으로, 없으면(사업자 기기) 캐시된 나이로 계산한다
-  function ageOfRecord(rec) {
+  // 기록에 생년월일이 실려 있으면 그 값으로, 없으면(사업자 기기) 캐시된 출생연도로 계산한다
+  function workerBirthYearOf(rec) {
     if (!rec) return null;
-    if (typeof rec.workerAge === "number") return rec.workerAge;
-    const direct = ageOf(rec);
-    if (direct !== null) return direct;
-    const cache = getWorkerAgeCache();
+    if (typeof rec.workerBirthYear === "number") return rec.workerBirthYear;
+    const parts = birthPartsOf(rec);
+    if (parts) return parts.y;
+    const years = getWorkerYearCache();
     const k = userKeyOf({ phone: rec.userPhone || rec.phone || rec.worker_phone || "" });
-    if (k && typeof cache[k] === "number") return cache[k];
+    if (k && typeof years[k] === "number") return years[k];
     const wk = rec.worker_key || rec.userKey || "";
-    if (wk && typeof cache[wk] === "number") return cache[wk];
-    return null;
+    if (wk && typeof years[wk] === "number") return years[wk];
+    // 예전 캐시(나이)만 남은 기기에서도 'YY년생'이 나오게
+    const legacy = getWorkerAgeCache();
+    const la = (k && typeof legacy[k] === "number") ? legacy[k] : ((wk && typeof legacy[wk] === "number") ? legacy[wk] : null);
+    return yearFromLegacyAge(la);
   }
-  function ageBandOfRecord(rec) { const a = ageOfRecord(rec); return a === null ? "" : ageLabelFromAge(a); }
+  function ageBandOfRecord(rec) { const y = workerBirthYearOf(rec); return y === null ? "" : yearLabelFromYear(y); }
   // 세 칸 셀렉트를 그린다 (prefix: 'auth' 가입 / 'set' 설정)
   function paintSkillSelects(prefix, u) {
     const box = document.getElementById(prefix + "SkillGrid");
@@ -4845,9 +4884,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const alias = { userName: base.name, userPhone: base.phone, pay: base.dailyPay, wsDate: base.date, gpsText: r.dist_text || "" };
     const natCache = getWorkerNatCache()[userKeyOf({ phone: base.phone })] || null;
     if (natCache) { base.nationality = natCache.code || "KR"; base.nationalityName = natCache.name || ""; }
-    // v1.8.6 — 사업자 기기에서도 나이가 보이게: 계정에서 받아 캐시해 둔 나이를 행에 싣는다
-    const agCache = getWorkerAgeCache()[userKeyOf({ phone: base.phone })];
-    if (typeof agCache === "number") base.workerAge = agCache;
+    // v1.8.11 — 사업자 기기에서도 'YY년생'이 보이게: 계정에서 받아 캐시해 둔 출생연도를 행에 싣는다
+    const yrCache = getWorkerYearCache()[userKeyOf({ phone: base.phone })];
+    if (typeof yrCache === "number") base.workerBirthYear = yrCache;
     // v1.3.21 — 그 근무자의 이력·주 업무(캐시)를 기록에 붙여 사업자 화면에서 보이게 한다
     const skCache = getWorkerSkillCache()[userKeyOf({ phone: base.phone })] || null;
     if (skCache) { base.career = skCache.career || ""; base.skill1 = skCache.skill1 || ""; base.skill2 = skCache.skill2 || ""; base.skill3 = skCache.skill3 || ""; }
@@ -4941,12 +4980,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         const ids = fromDb.map(w => w.id);
         if (ids.length) {
           const rows = await dbReq("king_attendance?ws_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=*");
-          await applyAttendanceRows(rows, ids, myKey, true);
-          // v1.3.21 — 근무자 계정 키는 카카오 가입이면 'kakao:...' 이므로 행의 worker_key 를 먼저 쓴다
+          // v1.8.11 — 명단을 그리기 전에 근무자 프로필(국적·주 업무·출생연도)을 먼저 받아 온다: 첫 화면부터 'YY년생'이 나온다
           const wKeys = rows.map(r => r.worker_key || userKeyOf({ phone: r.worker_phone || "" }));
           try { await dbFetchWorkerNats(wKeys); } catch (e) { console.warn(e); }
           try { await dbFetchWorkerSkills(wKeys); } catch (e) { console.warn(e); }
           try { await dbFetchWorkerAges(wKeys); } catch (e) { console.warn(e); }
+          await applyAttendanceRows(rows, ids, myKey, true);
         }
       } else {
         const rows = await dbReq("king_attendance?worker_key=eq." + encodeURIComponent(myKey) + "&select=*");
@@ -5282,11 +5321,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   function ageBandOf(src) {
-    const a = ageOf(src);
-    if (a === null) return "";
-    const n = Math.floor(a / 10) * 10;
-    if (getLang() === "ko") return `${n}대`;
-    return t("age.band", { n: n, m: (n + 9) });
+    // v1.8.11 — 연령대 대신 출생연도('YY년생')로 통일
+    const parts = birthPartsOf(src);
+    if (!parts) return "";
+    return yearLabelFromYear(parts.y);
   }
 
   function formatKakaoPhone(raw) {
@@ -6358,6 +6396,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       renderAdminPaySummary();
       switchAdminTab("home");
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("admin-open"); }, 50);
+      try { startAdminAutoRefresh(); } catch (e) { console.warn(e); }
       updatePayLockBtn();
     } else {
       const u = getUser();
@@ -6417,6 +6456,41 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: "start" }); } catch (e) {} }
       }
     }
+    // v1.8.11 — 탭을 열면 최신 출근 기록을 백그라운드로 한 번 더 받아 화면을 채운다 (↻ 없이도)
+    adminAutoSync(key);
+  }
+
+  // ══ v1.8.11 — 사업자 화면 자동 갱신 ══
+  //   탭을 열 때 · 화면으로 돌아올 때 · 20초마다: 공용 DB에서 조용히 다시 받아 지금 탭만 다시 그린다.
+  //   토스트는 띄우지 않고, 겹쳐 돌지 않게 guard 를 둔다 (syncAll 자체에도 syncInFlight 가드가 있다).
+  const AD_AUTO_MS = 20000;
+  const AD_AUTO = { timer: null, busy: false, tab: "home", lastAt: 0 };
+  function adminScreenVisible() {
+    const a = document.getElementById("screenAdmin");
+    return !!(a && a.style.display === "block" && document.visibilityState !== "hidden");
+  }
+  function renderAdminAutoTab() {
+    if (!adminScreenVisible()) return;
+    if (AD_AUTO.tab === "today") renderTodayRoster();
+    else if (AD_AUTO.tab === "camps") renderWorkspaces();
+    else if (AD_AUTO.tab === "pay") { renderAdminPaySummary(); renderAdminStats(); }
+    else { renderAdminHome(); renderDailyAttendance(); }
+  }
+  function adminAutoSync(tab) {
+    if (tab) AD_AUTO.tab = tab;
+    if (AD_AUTO.busy) return;
+    if (!dbOn() || !adminScreenVisible()) { renderAdminAutoTab(); return; }
+    AD_AUTO.busy = true;
+    AD_AUTO.lastAt = Date.now();
+    Promise.resolve(syncAll("admin-auto"))
+      .then(() => renderAdminAutoTab())
+      .catch(e => console.warn(e))
+      .finally(() => { AD_AUTO.busy = false; });
+  }
+  function startAdminAutoRefresh() {
+    if (AD_AUTO.timer) return;
+    AD_AUTO.timer = setInterval(() => { adminAutoSync(); }, AD_AUTO_MS);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") adminAutoSync(); });
   }
 
   // 사업자 홈 요약 — 오늘 출근·출근 중·대기·오늘 캠프·이번 달 누적 인건비
@@ -10267,8 +10341,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     dailyAoa(rep).forEach(r => lines.push(r.map(esc2).join(",")));
     return new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   }
-  async function exportDailyExcel() {
-    const btn = document.getElementById("dailyExportBtn");
+  // v1.8.11 — 홈(#dailyExportBtn)과 '당일 출근 현황'(#tdExportBtn)이 같은 함수를 쓴다. 파일명만 화면에 맞춘다.
+  async function exportDailyExcel(btnEl) {
+    const btn = btnEl || document.getElementById("dailyExportBtn");
+    const isToday = !!(btn && btn.id === "tdExportBtn");
+    const sheetTitle = isToday ? t("atab.today") : t("daily.sheet");
     const rep = buildDailyReport();
     if (!rep.rows.length) { showToast(t("daily.export_empty"), "err"); return; }
     if (btn) btn.disabled = true;
@@ -10283,11 +10360,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     } finally {
       if (btn) btn.disabled = false;
     }
-    const fname = `출근온_일일출근현황_${rep.summary.dateStr}.${ext}`;
+    const fname = `출근온_${isToday ? "당일출근현황" : "일일출근현황"}_${rep.summary.dateStr}.${ext}`;
     const file = new File([blob], fname, { type: blob.type });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: `${t("daily.sheet")} ${rep.summary.dateStr}`, text: `${t("daily.sheet")} ${rep.summary.dateStr} (${rep.summary.total})` });
+        await navigator.share({ files: [file], title: `${sheetTitle} ${rep.summary.dateStr}`, text: `${sheetTitle} ${rep.summary.dateStr} (${rep.summary.total})` });
         return;
       } catch (e) { if (e && e.name === "AbortError") return; }
     }
@@ -10479,6 +10556,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // v1.8.8 — 이미 로그인된 근무자도 나이·국적이 비었으면 완성 화면부터 (닫기 없음)
   try { if (profileGateMissing(getUser())) openProfileGate(); } catch (e) { console.warn(e); }
   backInstall();
+  // v1.8.11 — 사업자 화면 자동 갱신 타이머는 한 번만 건다 (사업자 화면이 보일 때만 실제로 동기화한다)
+  try { startAdminAutoRefresh(); } catch (e) { console.warn(e); }
   handleKakaoCallback();
   const pendingInv = sessionStorage.getItem("king_pending_invite");
   if (pendingInv && getUser()) {
@@ -10501,7 +10580,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.10-20261212-1746";
+  var BUILD = "1.8.11-20261212-2005";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
