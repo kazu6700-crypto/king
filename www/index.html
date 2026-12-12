@@ -1901,7 +1901,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.5</div>
+    <div class="intro-ver">v1.8.6</div>
   </div>
 </div>
 
@@ -2176,8 +2176,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.5 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.5
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.6 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.6
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -3151,6 +3151,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "prereg.already": ["이 캠프에 이미 출근 등록되어 있어요.", "You are already registered for this camp.", "Bạn đã đăng ký camp này rồi.", "您已登记该营地出勤。", "คุณลงทะเบียนแคมป์นี้แล้ว", "Anda sudah terdaftar di camp ini.", "អ្នកបានចុះឈ្មោះជំរុំនេះរួចហើយ។", "Siz bu lagerda roʻyxatdansiz.", "Та энэ баазед бүртгэлтэй байна.", "तपाईं यो क्याम्पमा दर्ता हुनुहुन्छ।"],
     "prereg.already_in": ["이 캠프에는 이미 출근 기록이 있어요.", "You already have a check-in for this camp.", "Bạn đã chấm công camp này rồi.", "该营地已有您的出勤记录。", "คุณเข้างานแคมป์นี้แล้ว", "Anda sudah absen di camp ini.", "អ្នកបានចុះវត្តមានជំរុំនេះរួចហើយ។", "Siz bu lagerda allaqachon qayd etgansiz.", "Та энэ баазед ирц бүртгүүлсэн байна.", "तपाईंको यो क्याम्पमा हाजिरी भइसक्यो।"],
     "scan.already": ["이미 {mode} 처리되었어요. ({time})", "Already {mode} ({time}).", "Đã {mode} rồi ({time}).", "已{mode}({time})。", "{mode} แล้ว ({time})", "Sudah {mode} ({time}).", "បាន{mode}រួចហើយ ({time})", "Allaqachon {mode} ({time}).", "{mode} хийгдсэн ({time}).", "{mode} भइसक्यो ({time})"],
+    // v1.8.6 — 하루 두 현장: 현장별 출퇴근 차례 판별
+    "scan.no_in_first": ["출근 기록이 없어 퇴근만 저장할 수 없어요. 먼저 출근으로 기록해 주세요.", "There is no check-in yet, so a check-out alone can't be saved. Please check in first.", "Chưa có giờ vào ca nên không thể lưu giờ tan ca. Vui lòng vào ca trước.", "还没有上班记录，不能只记录下班。请先上班。", "ยังไม่มีการเข้างาน จึงบันทึกเฉพาะออกงานไม่ได้ กรุณาเข้างานก่อน", "Belum ada catatan masuk, jadi pulang saja tidak bisa disimpan. Silakan masuk dulu.", "មិនទាន់មានការចូលការងារ ដូច្នេះរក្សាទុកតែចេញមិនបានទេ។ សូមចូលការងារជាមុន។", "Kirish yozuvi yoʻq, faqat chiqishni saqlab boʻlmaydi. Avval kiring.", "Ирсэн бүртгэл байхгүй тул зөвхөн явахыг хадгалах боломжгүй. Эхлээд ирээд бүртгүүлнэ үү.", "अझै आएको अभिलेख छैन, त्यसैले जाने मात्र सुरक्षित गर्न सकिँदैन। पहिले आउनुहोस्।"],
+    "scan.camp_in_first": ["이 현장은 오늘 출근 기록이 없어 출근으로 기록했어요.", "This site has no check-in today, so it was recorded as check-in.", "Công trường này hôm nay chưa vào ca nên đã ghi là vào ca.", "该现场今天没有上班记录，已按上班记录。", "สถานที่นี้ยังไม่เข้างานวันนี้ จึงบันทึกเป็นการเข้างาน", "Lokasi ini belum masuk hari ini, jadi dicatat sebagai masuk.", "ទីតាំងនេះថ្ងៃនេះមិនទាន់ចូល ដូច្នេះកត់ត្រាជាការចូល។", "Bu joyda bugun kirish yoʻq, shuning uchun kirish deb yozildi.", "Энэ бааз өнөөдөр ирээгүй тул ирсэн гэж бүртгэлээ.", "यो स्थलमा आज आएको छैन, त्यसैले आएको रूपमा अभिलेख गरियो।"],
+    "scan.both_done": ["이 현장은 오늘 출근·퇴근을 모두 마쳤어요.", "This site already has both check-in and check-out today.", "Công trường này hôm nay đã vào ca và tan ca rồi.", "该现场今天的上下班都已记录。", "สถานที่นี้เข้างานและออกงานครบแล้ววันนี้", "Lokasi ini sudah masuk dan pulang hari ini.", "ទីតាំងនេះថ្ងៃនេះបានចូល និងចេញរួចហើយ។", "Bu joyda bugun kirish va chiqish tugagan.", "Энэ баазад өнөөдрийн ирэх, явах бүртгэл дууссан.", "यो स्थलमा आज आउने र जाने दुवै भइसक्यो।"],
     "worker.calc": ["🧮 이번 달 내 급여 계산기", "🧮 My pay this month", "🧮 Lương tháng này", "🧮 本月工资计算", "🧮 ค่าแรงเดือนนี้", "🧮 Gaji bulan ini", "🧮 ប្រាក់ខែនេះ", "🧮 Bu oylik ish haqi", "🧮 Энэ сарын цалин", "🧮 यो महिनाको ज्याला"],
     "worker.logs": ["📋 내 출퇴근 기록", "📋 My records", "📋 Lịch sử chấm công", "📋 我的打卡记录", "📋 ประวัติลงเวลา", "📋 Riwayat absen", "📋 ប្រវត្តិចុះឈ្មោះ", "📋 Mening yozuvlarim", "📋 Миний бүртгэл", "📋 मेरो अभिलेख"],
     "worker.est_total": ["이번 달 총 예상 급여", "Estimated pay this month", "Lương dự kiến tháng này", "本月预计工资", "ค่าแรงประมาณเดือนนี้", "Perkiraan gaji bulan ini", "ប្រាក់ខែប៉ាន់ស្មាន", "Bu oy taxminiy ish haqi", "Энэ сарын тооцоолсон цалин", "यो महिनाको अनुमानित ज्याला"],
@@ -3438,6 +3442,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "wstatus.out": ["퇴근 완료", "Checked out", "Đã tan ca", "已下班", "เลิกงานแล้ว", "Sudah pulang", "ចេញហើយ", "Ish tugagan", "Ажил дууссан", "काम सकियो"],
     "wstatus.in_line": ["{t} 출근 · {d} 근무 중", "In at {t} · {d} so far", "Vào {t} · đã làm {d}", "{t} 上班 · 已工作 {d}", "เข้า {t} · ทำแล้ว {d}", "Masuk {t} · sudah {d}", "ចូល {t} · ធ្វើបាន {d}", "{t} kirdi · {d} ishladi", "{t} ирсэн · {d} ажилласан", "{t} आएको · {d} काम"],
     "wstatus.out_line": ["{a} ~ {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} ~ {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}"],
+    "wstatus.pending_line": ["{camp} 현장은 아직 출근 전이에요. 눌러서 출근으로 기록하세요.", "{camp} has no check-in yet. Tap to check in.", "{camp} chưa vào ca. Nhấn để vào ca.", "{camp} 还未上班。点按记录上班。", "{camp} ยังไม่เข้างาน แตะเพื่อเข้างาน", "{camp} belum masuk. Ketuk untuk masuk.", "{camp} មិនទាន់ចូលទេ។ ចុចដើម្បីចូលការងារ។", "{camp} hali kirmagan. Kirish uchun bosing.", "{camp} дээр ирээгүй байна. Ирц бүртгэхийн тулд дарна уу.", "{camp} मा अझै आएको छैन। आएको अभिलेख गर्न थिच्नुहोस्।"],
 
     "wweek.title": ["이번 주", "This week", "Tuần này", "本周", "สัปดาห์นี้", "Minggu ini", "សប្តាហ៍នេះ", "Bu hafta", "Энэ долоо хоног", "यो हप्ता"],
     "wstat.work": ["근무 시간", "Hours worked", "Giờ làm việc", "工作时间", "ชั่วโมงทำงาน", "Jam kerja", "ម៉ោងធ្វើការ", "Ish vaqti", "Ажлын цаг", "काम गर्ने समय"],
@@ -3608,6 +3613,54 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const k = userKeyOf({ phone: rec.userPhone || rec.phone || rec.worker_phone || "" });
     return (k && cache[k]) || {};
   }
+  // v1.8.6 — 사업자 기기에서도 명단·엑셀에 나이가 나오게: 생년월일은 계정(profile)에서 받아 나이만 캐시한다
+  function getWorkerAgeCache() { try { return JSON.parse(localStorage.getItem("king_worker_ages") || "{}"); } catch (e) { return {}; } }
+  function saveWorkerAgeCache(map) { try { localStorage.setItem("king_worker_ages", JSON.stringify(map || {})); } catch (e) {} }
+  function ageLabelFromAge(a) {
+    if (!(typeof a === "number" && a >= 0 && a < 120)) return "";
+    const n = Math.floor(a / 10) * 10;
+    if (getLang() === "ko") return `${n}대`;
+    return t("age.band", { n: n, m: n + 9 });
+  }
+  async function dbFetchWorkerAges(keys) {
+    const uniq = [...new Set((keys || []).filter(Boolean))];
+    if (!uniq.length) return;
+    let rows = [];
+    try {
+      rows = await dbReq("king_users?user_key=in.(" + uniq.map(encodeURIComponent).join(",") + ")&select=user_key,phone,ageBirth:profile->>birthDate,ageBirth6:profile->>birth6");
+    } catch (e) {
+      console.warn("age select fallback", e);
+      rows = await dbReq("king_users?user_key=in.(" + uniq.map(encodeURIComponent).join(",") + ")&select=user_key,profile");
+      rows = (rows || []).map(r => {
+        const p = r.profile || {};
+        return { user_key: r.user_key, phone: p.phone || "", ageBirth: p.birthDate || "", ageBirth6: p.birth6 || "" };
+      });
+    }
+    const cache = getWorkerAgeCache();
+    (rows || []).forEach(r => {
+      const age = ageOf({ birthDate: r.ageBirth || "", birth6: r.ageBirth6 || "" });
+      if (age === null) return;
+      const k = r.user_key || "";
+      if (k) cache[k] = age;
+      const ph = dg(r.phone || "");
+      if (ph) cache[ph] = age;
+    });
+    saveWorkerAgeCache(cache);
+  }
+  // 기록에 생년월일이 실려 있으면 그 값으로, 없으면(사업자 기기) 캐시된 나이로 계산한다
+  function ageOfRecord(rec) {
+    if (!rec) return null;
+    if (typeof rec.workerAge === "number") return rec.workerAge;
+    const direct = ageOf(rec);
+    if (direct !== null) return direct;
+    const cache = getWorkerAgeCache();
+    const k = userKeyOf({ phone: rec.userPhone || rec.phone || rec.worker_phone || "" });
+    if (k && typeof cache[k] === "number") return cache[k];
+    const wk = rec.worker_key || rec.userKey || "";
+    if (wk && typeof cache[wk] === "number") return cache[wk];
+    return null;
+  }
+  function ageBandOfRecord(rec) { const a = ageOfRecord(rec); return a === null ? "" : ageLabelFromAge(a); }
   // 세 칸 셀렉트를 그린다 (prefix: 'auth' 가입 / 'set' 설정)
   function paintSkillSelects(prefix, u) {
     const box = document.getElementById(prefix + "SkillGrid");
@@ -4564,6 +4617,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const alias = { userName: base.name, userPhone: base.phone, pay: base.dailyPay, wsDate: base.date, gpsText: r.dist_text || "" };
     const natCache = getWorkerNatCache()[userKeyOf({ phone: base.phone })] || null;
     if (natCache) { base.nationality = natCache.code || "KR"; base.nationalityName = natCache.name || ""; }
+    // v1.8.6 — 사업자 기기에서도 나이가 보이게: 계정에서 받아 캐시해 둔 나이를 행에 싣는다
+    const agCache = getWorkerAgeCache()[userKeyOf({ phone: base.phone })];
+    if (typeof agCache === "number") base.workerAge = agCache;
     // v1.3.21 — 그 근무자의 이력·주 업무(캐시)를 기록에 붙여 사업자 화면에서 보이게 한다
     const skCache = getWorkerSkillCache()[userKeyOf({ phone: base.phone })] || null;
     if (skCache) { base.career = skCache.career || ""; base.skill1 = skCache.skill1 || ""; base.skill2 = skCache.skill2 || ""; base.skill3 = skCache.skill3 || ""; }
@@ -4662,6 +4718,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           const wKeys = rows.map(r => r.worker_key || userKeyOf({ phone: r.worker_phone || "" }));
           try { await dbFetchWorkerNats(wKeys); } catch (e) { console.warn(e); }
           try { await dbFetchWorkerSkills(wKeys); } catch (e) { console.warn(e); }
+          try { await dbFetchWorkerAges(wKeys); } catch (e) { console.warn(e); }
         }
       } else {
         const rows = await dbReq("king_attendance?worker_key=eq." + encodeURIComponent(myKey) + "&select=*");
@@ -6066,7 +6123,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       rowsHtml += `<div class="log-item" style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <strong style="font-size:13px;">${escapeHtml(l.userName || "-")}</strong>
-          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")})${ageBandOf(l) ? " · " + ageBandOf(l) : ""}${natLabelForRecord(l) ? " · " + escapeHtml(natLabelForRecord(l)) : ""}${l.pinVerified ? " 🔒 PIN 인증" : ""} · ${escapeHtml(l.wsName || "")}</span>
+          <span style="font-size:11px;color:#64748b;">(${escapeHtml(l.workerType || "일반직")})${ageBandOfRecord(l) ? " · " + ageBandOfRecord(l) : ""}${natLabelForRecord(l) ? " · " + escapeHtml(natLabelForRecord(l)) : ""}${l.pinVerified ? " 🔒 PIN 인증" : ""} · ${escapeHtml(l.wsName || "")}</span>
           <div style="font-size:11px;color:#475569;">출근 ${escapeHtml(l.time || "-")}${outTime ? ` · 퇴근 ${escapeHtml(outTime)}` : ""}</div>
         </div>
         <div style="text-align:right;">
@@ -7238,7 +7295,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         const k = keyOf(l);
         if (seen.has(w.id + "|" + k)) return;
         seen.add(w.id + "|" + k);
-        push({ camp: w.name, name: l.userName || l.name || "-", age: ageBandOf(l),
+        push({ camp: w.name, name: l.userName || l.name || "-", age: ageBandOfRecord(l),
                nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
                skill: skillLineOf(skillSrcOf(l)),
                inAt: l.time || "", outAt: outMap[k] || "", pay: Number(l.pay || l.dailyPay || 0),
@@ -7248,7 +7305,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         const k = keyOf(r);
         if (seen.has(w.id + "|" + k)) return;
         seen.add(w.id + "|" + k);
-        push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOf(r),
+        push({ camp: w.name, name: r.userName || r.name || "-", age: ageBandOfRecord(r),
                nat: natLabelForRecord(r) || "-", job: r.workerType || "일반직", pin: false,
                skill: skillLineOf(skillSrcOf(r)),
                inAt: "", outAt: "", pay: 0, addr: shortAddrOfCamp(w), status: r.confirmed ? "confirmed" : "wait", sortKey: "99:99" });
@@ -7260,7 +7317,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const k = keyOf(l);
       if (seen.has((l.wsId || l.wsName) + "|" + k)) return;
       seen.add((l.wsId || l.wsName) + "|" + k);
-      push({ camp: l.wsName || "-", name: l.userName || l.name || "-", age: ageBandOf(l),
+      push({ camp: l.wsName || "-", name: l.userName || l.name || "-", age: ageBandOfRecord(l),
              nat: natLabelForRecord(l) || "-", job: l.workerType || "일반직", pin: !!l.pinVerified,
              skill: skillLineOf(skillSrcOf(l)),
              inAt: l.time || "", outAt: "", pay: Number(l.pay || l.dailyPay || 0),
@@ -7386,7 +7443,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       people.push({
         name: l.userName || l.name || "-",
         type: l.workerType || "일반직",
-        age: ageBandOf(l),
+        age: ageBandOfRecord(l),
         pin: !!l.pinVerified,
         nat: natLabelForRecord(l),
         inAt: l.time || "",
@@ -7635,7 +7692,38 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       return "closed";
     }
     stopCamera();
-    return await commitAttendance(parsed, scanMode);
+    // v1.8.6 — 하루 두 현장: 누른 버튼(scanMode)이 아니라 '이 현장의 오늘 내 기록'으로 출근/퇴근 차례를 정한다
+    //   (A 현장에서 퇴근했어도 B 현장에 오늘 출근 기록이 없으면 B는 반드시 출근으로 기록된다)
+    const want = (scanMode === "출근" || scanMode === "퇴근") ? scanMode : "";
+    const next = await resolveCampMode(parsed, want);
+    if (next.code === "done") {
+      hapticErr();
+      showToast(t("scan.both_done"), "err");
+      return "dup";
+    }
+    if (next.code === "in_done") {
+      hapticErr();
+      showToast(t("scan.already", { mode: "출근", time: next.time || "" }), "err");
+      return "dup";
+    }
+    if (want === "퇴근" && next.mode === "출근") showToast(t("scan.camp_in_first"));
+    scanMode = next.mode;
+    return await commitAttendance(parsed, next.mode);
+  }
+
+  // v1.8.6 — 이 현장·오늘 내 기록으로 처리 차례를 판단한다 (기기 기록 우선, 없으면 공용 DB 행)
+  //  반환: { code: "ok"|"done"|"in_done", mode, time }
+  async function resolveCampMode(parsed, want) {
+    const st = myCampLogState(parsed.wsId, parsed.name, parsed.date);
+    let inAt = st.inAt, outAt = st.outAt;
+    if (!inAt && !outAt) {
+      const me = getUser();
+      const ex = await dbAttendanceRowByPhone(parsed.wsId, dg(me && me.phone));
+      if (ex) { inAt = ex.check_in_time || ""; outAt = ex.check_out_time || ""; }
+    }
+    if (inAt && outAt) return { code: "done", mode: "퇴근", time: outAt };
+    if (inAt) return want === "출근" ? { code: "in_done", mode: "출근", time: inAt } : { code: "ok", mode: "퇴근" };
+    return { code: "ok", mode: "출근" };
   }
 
   // ───────────────────────────────────────────────────────────────
@@ -7664,6 +7752,21 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         hapticErr();
         showToast(t("scan.already", { mode: mode, time: dup.time || "" }), "err");
         return "dup";
+      }
+    }
+
+    // v1.8.6 — 출근 기록이 없는 현장에 퇴근만 단독으로 저장되지 않게 막는다
+    if (mode === "퇴근") {
+      const campSt = myCampLogState(parsed.wsId, parsed.name, parsed.date);
+      let hasIn = !!campSt.inAt;
+      if (!hasIn) {
+        const exIn = await dbAttendanceRowByPhone(parsed.wsId, myPhoneNow);
+        hasIn = !!(exIn && exIn.check_in_time);
+      }
+      if (!hasIn) {
+        hapticErr();
+        showToast(t("scan.no_in_first"), "err");
+        return "noin";
       }
     }
 
@@ -8953,12 +9056,45 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (wLastDay !== todayStr()) { wLastDay = todayStr(); paintWorkerHome(); }
     }, 1000);
   }
+  // v1.8.6 — 같은 날 두 현장: 출퇴근 차례는 '그 현장' 기록으로 판단한다
+  function myCampLogState(wsId, wsName, dateStr) {
+    const u = getUser();
+    const my = u ? dg(u.phone) : "";
+    const logs = getLogs().filter(l => {
+      if (!l || l.date !== dateStr) return false;
+      if (wsId && l.wsId) { if (l.wsId !== wsId) return false; }
+      else if (wsName && l.wsName !== wsName) return false;
+      return !my || dg(l.userPhone || l.phone) === my;
+    });
+    const inL = logs.find(l => l.mode === "출근") || null;
+    const outL = logs.find(l => l.mode === "퇴근") || null;
+    return { logs, inAt: inL ? (inL.time || "") : "", outAt: outL ? (outL.time || "") : "" };
+  }
+  function myCampPendingToday() {
+    const dateStr = todayStr();
+    return getWorkspaces().filter(w => w && w.date === dateStr && !wsClosedFor(w.date, w.name))
+      .filter(w => !myCampLogState(w.id, w.name, dateStr).inAt);
+  }
   function wtTodayStatus() {
-    const camps = wtDayCamps(todayStr());
+    const dateStr = todayStr();
+    const camps = wtDayCamps(dateStr);
     const inC = camps.filter(c => c.inMin !== null);
     const outC = camps.filter(c => c.outMin !== null);
-    const state = (inC.length && outC.length >= inC.length) ? "out" : (inC.length ? "in" : "before");
-    return { camps: camps, inC: inC, outC: outC, state: state };
+    const openC = camps.filter(c => c.inMin !== null && c.outMin === null);
+    const doneC = camps.filter(c => c.inMin !== null && c.outMin !== null);
+    const pendingC = myCampPendingToday();
+    // 진행 중 현장 → 아직 출근 전인 다른 현장 → 마지막 퇴근 완료 현장 순서로 본다
+    let state = "before", focus = null;
+    if (openC.length) {
+      state = "in";
+      focus = openC.reduce((a, c) => (!a || String(c.inAt) > String(a.inAt)) ? c : a, null);
+    } else if (pendingC.length) {
+      state = "before";
+    } else if (doneC.length) {
+      state = "out";
+      focus = doneC.reduce((a, c) => (!a || String(c.outAt) > String(a.outAt)) ? c : a, null);
+    }
+    return { camps: camps, inC: inC, outC: outC, openC: openC, doneC: doneC, pendingC: pendingC, state: state, focus: focus };
   }
   function paintWorkerHome() {
     const u = getUser();
@@ -8977,26 +9113,32 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     const inBtn = document.getElementById("oneTapInBtn");
     const outBtn = document.getElementById("oneTapOutBtn");
+    // v1.8.6 — 다른 현장에서 이미 퇴근했어도, 아직 출근 전인 현장이 있으면 출근 버튼을 열어 둔다
+    const needIn = st.pendingC.length > 0 || (st.camps.length === 0 && !getWorkspaces().some(w => w && w.date === todayStr()));
+    const needOut = st.openC.length > 0;
     if (inBtn) {
-      inBtn.disabled = st.inC.length > 0;
-      inBtn.classList.toggle("in", st.inC.length === 0);
-      inBtn.classList.toggle("ghost", st.inC.length > 0);
+      inBtn.disabled = !needIn;
+      inBtn.classList.toggle("in", !needOut);
+      inBtn.classList.toggle("ghost", needOut);
     }
     if (outBtn) {
-      outBtn.disabled = st.inC.length === 0;
-      outBtn.classList.toggle("out", st.inC.length === 0);
-      outBtn.classList.toggle("fill", st.inC.length > 0);
+      outBtn.disabled = !needOut;
+      outBtn.classList.toggle("out", !needOut);
+      outBtn.classList.toggle("fill", needOut);
     }
 
     const stateEl = document.getElementById("oneTapState");
     if (stateEl) {
       stateEl.className = "onetap-state";
       if (st.state === "in") {
-        const c = st.inC[0];
+        const c = st.focus || st.openC[0];
         stateEl.textContent = t("wstatus.in_line", { t: wtHHMM(c.inAt), d: wtHM(c.net) });
       } else if (st.state === "out") {
-        const c = st.outC[0];
+        const c = st.focus || st.outC[0];
         stateEl.textContent = t("wstatus.out_line", { a: wtHHMM(c.inAt), b: wtHHMM(c.outAt), d: wtHM(c.net) });
+      } else if (st.pendingC.length && st.camps.length) {
+        // 하루 두 현장 — 다음에 출근할 현장을 알려 준다
+        stateEl.textContent = t("wstatus.pending_line", { camp: wtShortCamp(st.pendingC[0].name) });
       } else {
         stateEl.textContent = t("oneTap.guide");
       }
@@ -9784,7 +9926,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.5-20261212-1446";
+  var BUILD = "1.8.6-20261212-1543";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
