@@ -1,13 +1,13 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 전투 배너 (v1.8.10)
-   흰 바탕 한 칸. SD 황금 기사(용사 1장 고정)가 쉬고 있다가,
-   출근(QR 체크)이면 마물에게 돌진해 베고, 근무 중에는 계속 대치하며 3.4초마다 벤다.
-   퇴근이면 깜짝 놀라 달아나고 마물이 사라진다.
-   · 배경 그림 없음 — #ffffff 위에 캐릭터와 발밑 옅은 그림자만.
-   · 대기(아이들)는 CSS 애니메이션만 돈다 — 숨쉬기(scaleY 1.018 · 3.1초)와
-     아주 가끔 꾸벅 졸다 깜짝 놀라는 9초 주기.
-   · 캐릭터는 투명 PNG(brand/battle/*.png) — 이동·기울기·뒤집기만 코드로 입힌다.
-   · 360px 폭에서 가로 잘림이 없게 높이 104~116px로 잡는다.
+   출근온 — 홈 달리기 배너 (v1.9.0)
+   흰 바탕 한 칸. 우리 마스코트가
+     · 쉬는 중   → 서서 기다리는 정지 그림(rest-*.png) + 잔잔한 숨쉬기 · 배지 😴 쉬는 중
+     · 근무 중   → 달리기 영상(run-*.mp4) 반복 재생 · 배지 🏃 근무 중 · Lv.X
+     · 퇴근 직후 → 잠깐 달린 뒤 🎉 퇴근 완료! 배지 → 다시 쉬는 중
+   · 그림·영상 모두 순백(#ffffff) 바탕이라 배너 바탕과 이음매가 없다.
+   · 영상이 재생 중일 때만 video 를 보이고(.playing), 그 밖에는 같은 순간의 정지 그림을 보인다.
+     → 자동재생이 막히거나 영상이 없어도 빈칸·깜빡임 없이 그림이 남는다.
+   · 높이는 clamp(120px, 34vw, 150px) — 360px 폰에서 홈 카드 균형을 해치지 않는다.
    ══════════════════════════════════════════════════════════════════════════ */
 
 .bt-banner {
@@ -27,267 +27,81 @@
 .bt-stage {
   position: relative;
   width: 100%;
-  height: clamp(104px, 30vw, 116px);
+  height: clamp(120px, 34vw, 150px);
   overflow: hidden;
   background: #ffffff;
 }
 
-/* ── 배우자리 ────────────────────────────────────────────────── */
-.bt-actor {
+/* ── 그림 세 겹: 쉬는 그림 · 영상 · 달리는 순간 그림 ───────────────────── */
+.bt-still,
+.bt-video,
+.bt-poster {
   position: absolute;
-  bottom: 13%;
-  transform-origin: 50% 100%;
-  transform: translate(-50%, 0);
-  will-change: transform, opacity;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-/* 발밑 그림자 (흰 바탕에 옅게) */
-.bt-actor::after {
-  content: "";
-  position: absolute; left: 50%; bottom: -3px;
-  width: 76%; min-width: 20px; height: 6px;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 50%, rgba(30, 41, 59, .20), rgba(30, 41, 59, 0) 70%);
-  pointer-events: none;
-}
-
-.bt-hero { left: 30%; z-index: 4; height: 68%; }
-
-.bt-hero-img {
+  left: 0; top: 0;
+  width: 100%; height: 100%;
   display: block;
-  height: 100%; width: auto; max-width: none;
-  transform-origin: 50% 100%;
-  animation: btBreath 3.1s ease-in-out infinite;
-  filter: drop-shadow(0 2px 3px rgba(20, 36, 26, .14));
+  object-fit: cover;        /* 3:1 그림 — 배너를 꽉 채우고, 남는 쪽은 흰 여백이라 잘려도 티가 없다 */
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: opacity .28s ease;
   pointer-events: none;
+  border: 0;
+  background: transparent;
 }
 
-/* 숨쉬기: 아주 미세하게 늘였다 줄였다 (1.8% · 3.1초) */
-@keyframes btBreath {
-  0%, 100% { transform: scaleY(1) translateY(0); }
-  50%      { transform: scaleY(1.018) translateY(-0.5px); }
+.bt-video { z-index: 2; }
+.bt-poster { z-index: 3; }
+
+/* 상태에 맞는 정지 그림 */
+.bt-stage[data-mode="idle"] .bt-still,
+.bt-stage[data-mode="done"] .bt-still { opacity: 1; }
+.bt-stage[data-mode="work"] .bt-poster { opacity: 1; }
+
+/* 영상이 실제로 재생 중이면 그 위에 영상만 (정지 그림은 확실히 가린다 — 특성값을 높여 둔다) */
+.bt-stage.playing[data-mode="work"] .bt-video,
+.bt-stage.playing[data-mode="done"] .bt-video { opacity: 1; }
+.bt-stage.playing[data-mode="work"] .bt-poster,
+.bt-stage.playing[data-mode="work"] .bt-still,
+.bt-stage.playing[data-mode="done"] .bt-still { opacity: 0; }
+
+/* 쉬는 중 — 아주 잔잔한 숨쉬기 (0.9% · 4.4초) */
+.bt-stage[data-mode="idle"] .bt-still {
+  animation: btRestBreath 4.4s ease-in-out infinite;
+  transform-origin: 50% 96%;
 }
-.bt-hero::after { animation: btShadow 3.1s ease-in-out infinite; }
-@keyframes btShadow {
-  0%, 100% { transform: translateX(-50%) scale(1); opacity: .92; }
-  50%      { transform: translateX(-50%) scale(.95); opacity: .78; }
+@keyframes btRestBreath {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50%      { transform: scale(1.012) translateY(-0.4px); }
 }
 
-/* 대기: 가끔 꾸벅 졸다 깜짝 놀란다 (9초 주기, 움직임 2px 안쪽) */
-.bt-hero.bt-resting { animation: btDoze 9s ease-in-out infinite; }
-@keyframes btDoze {
-  0%, 64%   { transform: translate(-50%, 0) rotate(3deg) scale(.97); }
-  70%       { transform: translate(-50%, .5px) rotate(3.5deg) scale(.972); }
-  76%       { transform: translate(-50%, 1.8px) rotate(5.4deg) scale(.968); }
-  80%       { transform: translate(-50%, -2.4px) rotate(.6deg) scale(.978); }
-  85%       { transform: translate(-50%, .3px) rotate(3.4deg) scale(.971); }
-  91%, 100% { transform: translate(-50%, 0) rotate(3deg) scale(.97); }
+/* 퇴근 축하 — 두 번 가볍게 들썩 */
+.bt-stage[data-mode="done"] .bt-still {
+  animation: btCheers .62s ease-in-out 3;
+  transform-origin: 50% 96%;
+}
+@keyframes btCheers {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35%      { transform: translateY(-5px) scale(1.018); }
+  70%      { transform: translateY(0) scale(1.003); }
 }
 
-/* 전투·도주 중에는 호흡·졸음을 끈다 (대기로 돌아오면 다시 켜진다) */
-.bt-banner[data-act="1"] .bt-hero-img,
-.bt-banner[data-act="1"] .bt-hero::after,
-.bt-banner[data-act="1"] .bt-zzz,
-.bt-banner[data-act="1"] .bt-alert,
-.bt-banner[data-act="1"] .bt-mob { animation: none; }
-.bt-banner[data-act="1"] .bt-zzz,
-.bt-banner[data-act="1"] .bt-alert { opacity: 0; }
-
-/* ── 근무 중(work) — v1.8.10 ───────────────────────────────────────
-   마물과 계속 대치한다. 용사는 검을 든 자세로 앞뒤로 살짝 흔들리고(3.4초),
-   마물도 몸을 옮기며 이쪽을 노려본다. 3.4초마다 battle.js가 짧게 전진 베기를 그린다. */
-.bt-hero.bt-working { animation: btWorkSway 3.4s ease-in-out infinite; }
-@keyframes btWorkSway {
-  0%, 100% { transform: translate(-50%, 0) rotate(-2deg) scale(1); }
-  28%      { transform: translate(-50%, -1.5px) translateX(3px) rotate(1.6deg) scale(1.014); }
-  55%      { transform: translate(-50%, 0) rotate(-0.8deg) scale(1); }
-  78%      { transform: translate(-50%, -1px) translateX(-2px) rotate(-3deg) scale(0.998); }
-}
-.bt-banner[data-act="work"] .bt-mob { animation: btMobBrace 2.6s ease-in-out infinite; }
-@keyframes btMobBrace {
-  0%, 100% { transform: translate(-50%, 0) rotate(0deg) scale(1); }
-  30%      { transform: translate(-50%, -1.5px) translateX(-2px) rotate(1.4deg) scale(1.022); }
-  62%      { transform: translate(-50%, 0) rotate(-1deg) scale(0.994); }
-}
-/* 근무 중에는 졸음(Zzz)·깜짝(!) 표시가 뜨지 않는다 */
-.bt-banner[data-act="work"] .bt-zzz,
-.bt-banner[data-act="work"] .bt-alert { animation: none; opacity: 0; }
-
-/* ── 졸음(Zzz) ───────────────────────────────────────────────── */
-.bt-zzz {
-  position: absolute; left: 58%; top: -6px;
-  display: flex; align-items: flex-end; gap: 1px;
-  pointer-events: none;
-  animation: btZWin 9s ease-in-out infinite;
-}
-@keyframes btZWin {
-  0%, 6%    { opacity: 0; }
-  12%, 66%  { opacity: 1; }
-  72%, 100% { opacity: 0; }
-}
-.bt-zzz i {
-  font-style: normal; font-weight: 900; color: #64748b;
-  line-height: 1;
-  animation: btZ 2.6s ease-in-out infinite;
-}
-.bt-zzz i:nth-child(1) { font-size: 8px;  animation-delay: 0s; }
-.bt-zzz i:nth-child(2) { font-size: 10px; animation-delay: .45s; }
-.bt-zzz i:nth-child(3) { font-size: 12px; animation-delay: .9s; }
-@keyframes btZ {
-  0%   { transform: translate(0, 3px) scale(.85); opacity: 0; }
-  25%  { opacity: .9; }
-  70%  { transform: translate(5px, -7px) scale(1); opacity: .7; }
-  100% { transform: translate(9px, -14px) scale(1.04); opacity: 0; }
-}
-
-/* ── 깜짝 놀람(!) ────────────────────────────────────────────── */
-.bt-alert {
-  position: absolute; left: 62%; top: -10px;
-  font-size: 14px; font-weight: 900; color: #ef4444;
-  text-shadow: 0 1px 0 #fff;
-  opacity: 0; transform: scale(.6);
-  pointer-events: none;
-  animation: btAlWin 9s ease-in-out infinite;
-}
-@keyframes btAlWin {
-  0%, 77%   { opacity: 0; transform: scale(.55); }
-  80.5%     { opacity: 1; transform: scale(1.12); }
-  84%       { opacity: 1; transform: scale(1); }
-  88%, 100% { opacity: 0; transform: scale(.8); }
-}
-
-/* ── 마물 ────────────────────────────────────────────────────── */
-.bt-mob {
-  left: 70%; z-index: 3; height: 46%;
-  animation: btMobIdle 3.8s ease-in-out infinite;
-}
-@keyframes btMobIdle {
-  0%, 100% { transform: translate(-50%, 0) rotate(0deg) scale(1); }
-  50%      { transform: translate(-50%, -1px) rotate(-.8deg) scale(1.012); }
-}
-.bt-mob-img {
-  display: block; height: 100%; width: auto; max-width: none;
-  filter: drop-shadow(0 2px 3px rgba(30, 20, 20, .16));
-  pointer-events: none;
-}
-
-/* ── 효과 레이어 ─────────────────────────────────────────────── */
+/* ── 축하 알갱이 (민트·주황·남색) ─────────────────────────────────────── */
 .bt-fx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
 
-/* 베기 아크 — 흰 바탕에서도 보이게 금빛 */
-.bt-slash {
-  position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px;
-  border-radius: 50%; border: 5px solid transparent;
-  border-top-color: rgba(251, 191, 36, .98);
-  border-right-color: rgba(255, 255, 255, .96);
-  filter: drop-shadow(0 0 6px rgba(251, 191, 36, .75));
-  animation: btSlash .42s cubic-bezier(.2, .8, .3, 1) forwards;
+.bt-pop {
+  position: absolute;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 2px;
+  animation: btPop .95s cubic-bezier(.2, .8, .3, 1) forwards;
 }
-@keyframes btSlash {
-  0%   { transform: rotate(-65deg) scale(.45); opacity: 0; }
+@keyframes btPop {
+  0%   { transform: translate(0, 0) scale(.35) rotate(0deg); opacity: 0; }
   22%  { opacity: 1; }
-  62%  { transform: rotate(38deg) scale(1.02); opacity: .95; }
-  100% { transform: rotate(66deg) scale(1.12); opacity: 0; }
+  100% { transform: translate(var(--dx, 20px), var(--dy, -26px)) scale(1) rotate(var(--rot, 90deg)); opacity: 0; }
 }
 
-.bt-spark {
-  position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%; background: #fbbf24;
-  box-shadow: 0 0 6px rgba(251, 191, 36, .95);
-  animation: btSpark .46s ease-out forwards;
-}
-@keyframes btSpark {
-  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
-  100% { transform: translate(var(--dx, 14px), var(--dy, -14px)) scale(.35); opacity: 0; }
-}
-
-.bt-dmg {
-  position: absolute;
-  font-size: 14px; font-weight: 900; color: #fff;
-  -webkit-text-stroke: 3px #dc2626; paint-order: stroke fill;
-  letter-spacing: -.02em;
-  animation: btDmg .62s cubic-bezier(.2, .9, .3, 1) forwards;
-}
-@keyframes btDmg {
-  0%   { transform: translate(-50%, 0) scale(.5); opacity: 0; }
-  25%  { transform: translate(-50%, -10px) scale(1.15); opacity: 1; }
-  100% { transform: translate(-50%, -26px) scale(1); opacity: 0; }
-}
-
-/* 발밑 먼지 — 흰 바탕이라 회색으로 */
-.bt-dust {
-  position: absolute; width: 24px; height: 11px; margin: 0 0 0 -12px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 60%, rgba(148, 163, 184, .55), rgba(148, 163, 184, 0) 72%);
-  animation: btDust .55s ease-out forwards;
-}
-@keyframes btDust {
-  0%   { transform: scale(.4); opacity: .9; }
-  100% { transform: scale(1.5) translateY(-4px); opacity: 0; }
-}
-
-/* 도주할 때 땀방울 */
-.bt-sweat {
-  position: absolute; width: 7px; height: 9px; margin: -9px 0 0 0;
-  border-radius: 52% 48% 50% 50% / 66% 66% 34% 34%;
-  background: linear-gradient(180deg, #bae6fd, #38bdf8);
-  box-shadow: 0 0 4px rgba(56, 189, 248, .55);
-  animation: btSweat .7s ease-out forwards;
-}
-@keyframes btSweat {
-  0%   { transform: translate(0, 4px) scale(.5); opacity: 0; }
-  25%  { transform: translate(3px, -4px) scale(1); opacity: 1; }
-  70%  { transform: translate(9px, 8px) scale(1); opacity: .95; }
-  100% { transform: translate(11px, 16px) scale(.7); opacity: 0; }
-}
-
-/* 놀람 표시(!) — 도주 시작 순간 확 튀어 오른다 */
-.bt-excl {
-  position: absolute;
-  font-size: 16px; font-weight: 900; color: #ef4444;
-  -webkit-text-stroke: 2px #fff; paint-order: stroke fill;
-  animation: btExcl .6s cubic-bezier(.2, .9, .3, 1) forwards;
-}
-@keyframes btExcl {
-  0%   { transform: translate(-50%, 4px) scale(.3); opacity: 0; }
-  30%  { transform: translate(-50%, -10px) scale(1.25); opacity: 1; }
-  60%  { transform: translate(-50%, -12px) scale(1); opacity: 1; }
-  100% { transform: translate(-50%, -18px) scale(.9); opacity: 0; }
-}
-
-.bt-star {
-  position: absolute; font-size: 12px; color: #f59e0b;
-  margin-left: -6px;
-  text-shadow: 0 0 6px rgba(251, 191, 36, .7);
-  animation: btStar .9s ease-out forwards;
-}
-@keyframes btStar {
-  0%   { transform: scale(.3) rotate(0deg); opacity: 0; }
-  30%  { opacity: 1; }
-  100% { transform: translateY(var(--dy, -22px)) scale(1) rotate(140deg); opacity: 0; }
-}
-
-.bt-hit {
-  position: absolute; inset: 0; z-index: 7;
-  background: radial-gradient(circle at 72% 48%, rgba(255, 237, 160, .85), rgba(255, 237, 160, 0) 62%);
-  opacity: 0; pointer-events: none;
-}
-.bt-hit.on { animation: btHit .22s ease-out; }
-@keyframes btHit { 0% { opacity: .85; } 100% { opacity: 0; } }
-
-.bt-shake { animation: btShake .3s cubic-bezier(.36, .07, .19, .97); }
-@keyframes btShake {
-  0%, 100% { transform: translate(0, 0); }
-  18% { transform: translate(-3px, 1px); }
-  36% { transform: translate(3px, -1px); }
-  54% { transform: translate(-2px, 1px); }
-  72% { transform: translate(2px, 0); }
-}
-
-/* ── 칩·안내문 ───────────────────────────────────────────────── */
+/* ── 배지·안내문 ─────────────────────────────────────────────────────── */
 .bt-chip {
   position: absolute; left: 8px; top: 6px; z-index: 8;
   display: inline-flex; align-items: center; gap: 4px;
@@ -300,6 +114,8 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none;
 }
+.bt-stage[data-mode="work"] .bt-chip { color: #0f766e; background: rgba(204, 251, 241, .92); }
+.bt-stage[data-mode="done"] .bt-chip { color: #9a3412; background: rgba(255, 237, 213, .95); }
 
 .bt-note {
   position: absolute; left: 50%; bottom: 5px; z-index: 8;
@@ -316,8 +132,10 @@
 .bt-note.on { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bt-hero-img, .bt-hero.bt-resting, .bt-hero::after, .bt-mob, .bt-zzz, .bt-zzz i, .bt-alert { animation: none; }
-  .bt-hero.bt-working, .bt-banner[data-act="work"] .bt-mob { animation: none; }
+  .bt-stage[data-mode="idle"] .bt-still,
+  .bt-stage[data-mode="done"] .bt-still,
+  .bt-pop { animation: none; }
+  .bt-video { transition: none; }
 }
 
 /* 어두운 테마 — 배너 바탕은 흰색 그대로, 테두리·그림자 톤만 맞춘다 */
