@@ -1687,7 +1687,7 @@
 /* v1.4.8 — 역할 카드는 '캐릭터가 뒤에서 손으로 잡고 있는' 구도.
    카드는 앱이 그리고(흰 종이 + 진한 테두리), 캐릭터는 손끝만 카드 위로 넘어오게 얹는다.
    캐릭터가 카드 밖으로 삐져나오므로 wrap 패딩·overflow:visible 로 자리를 비워 둔다. */
-.role-pick-wrap { display: flex; flex-direction: column; gap: 28px; padding: 6px 46px 0; --role-h: 102px; min-height: auto; justify-content: flex-start; }
+.role-pick-wrap { display: flex; flex-direction: column; gap: 42px; padding: 6px 46px 0; --role-h: 118px; min-height: auto; justify-content: flex-start; }
 .role-pick {
   position: relative; display: flex; align-items: center; justify-content: center;
   height: var(--role-h); width: 100%; min-width: 0; padding: 0 12px;
@@ -1900,7 +1900,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.5.2</div>
+    <div class="intro-ver">v1.8.1</div>
   </div>
 </div>
 
@@ -1991,6 +1991,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <label for="authName" data-i18n="auth.name">이름</label>
         <input id="authName" type="text" placeholder="예: 홍길동">
       </div>
+      <!-- v1.8.1 — 외국인은 한국어 이름 필수 (출근 체크·정산 명단은 한국인 담당자가 확인) -->
+      <div class="field" id="authNameKoGroup" style="display:none;">
+        <label for="authNameKo">한국어 이름 (필수)</label>
+        <input id="authNameKo" type="text" maxlength="20" placeholder="예: 바트에르덴" oninput="this.value=normalizeHangulName(this.value)">
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">출근 체크와 정산 명단은 한국어 이름으로 확인해요. 한글만 적히고, 여권 이름과 달라도 괜찮아요.</p>
+      </div>
       <div class="field">
         <label for="authPhone" data-i18n="auth.phone">연락처</label>
         <input id="authPhone" type="tel" placeholder="010-1234-5678">
@@ -2060,6 +2066,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <input id="setVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
           <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">사업자에게 체류 만료 D-day로만 보여요. 외국인등록번호는 받지 않습니다.</p>
         </div>
+      </div>
+      <div id="setNameKoWrap" style="display:none;margin-top:10px;">
+        <label for="setNameKo" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">한국어 이름 (출근 체크용)</label>
+        <input id="setNameKo" type="text" maxlength="20" placeholder="예: 바트에르덴" oninput="this.value=normalizeHangulName(this.value)" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
       </div>
       <div class="set-row" style="margin-top:10px;align-items:center;">
         <div class="set-desc" id="setNatNow">현재: 🇰🇷 한국</div>
@@ -2165,8 +2175,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.5.2 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.5.2
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.1 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.1
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -4893,9 +4903,22 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (vs && document.activeElement !== vs) vs.value = String(u.visaType || "");
       const vu = document.getElementById(pre + "VisaUntil");
       if (vu && document.activeElement !== vu) vu.value = String(u.visaUntil || "");
+      const nk = document.getElementById(pre === "auth" ? "authNameKoGroup" : "setNameKoWrap");
+      if (nk) nk.style.display = code === "KR" ? "none" : "block";
+      const nki = document.getElementById(pre === "auth" ? "authNameKo" : "setNameKo");
+      if (nki && document.activeElement !== nki) nki.value = String(u.nameKo || "");
     });
     const now = document.getElementById("setNatNow");
     if (now) now.textContent = t("home.profile_now", { v: userNatLabel(u) || natLabel("KR") });
+  }
+  // v1.8.1 — 한글 이름만 남긴다 (출근 체크·엑셀 명단이 한국어 이름으로 돌아가게)
+  function normalizeHangulName(v) {
+    return String(v || "").replace(/[^가-힣\s]/g, "").replace(/\s+/g, " ").trimStart().slice(0, 20);
+  }
+  // 명단·기록에는 한국어 이름이 있으면 그것을 쓴다
+  function displayNameOf(u) {
+    if (!u) return "";
+    return String(u.nameKo || "").trim() || String(u.name || "").trim();
   }
   function toggleNatOther(which) {
     const code = ((document.getElementById(which === "auth" ? "authNat" : "setNat") || {}).value) || "KR";
@@ -4903,6 +4926,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (el) el.style.display = code === "ETC" ? "block" : "none";
     const vw = document.getElementById(which === "auth" ? "authVisaWrap" : "setVisaWrap");
     if (vw) vw.style.display = code === "KR" ? "none" : "block";
+    const nk = document.getElementById(which === "auth" ? "authNameKoGroup" : "setNameKoWrap");
+    if (nk) nk.style.display = code === "KR" ? "none" : "block";
   }
   // 체류 만료일 D-day (외국인 근로자에게만 표시)
   function visaDday(until) {
@@ -4936,6 +4961,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const vu = document.getElementById("setVisaUntil");
     user.visaType = code === "KR" ? "" : String((vs && vs.value) || "").trim();
     user.visaUntil = code === "KR" ? "" : String((vu && vu.value) || "").trim();
+    // v1.8.1 — 외국인은 한국어 이름도 함께 저장 (출근 체크 담당자는 한국인)
+    const kEl = document.getElementById("setNameKo");
+    if (code === "KR") user.nameKo = "";
+    else if (kEl) user.nameKo = normalizeHangulName(kEl.value).trim();
     localStorage.setItem("king_user", JSON.stringify(user));
     if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
     dbSaveUser(user);
@@ -5104,9 +5133,18 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
     const natOtherEl = document.getElementById("authNatOther");
     const natCustom = natCode === "ETC" ? String((natOtherEl && natOtherEl.value) || "").trim() : "";
+    // v1.8.1 — 외국인은 한국어 이름 필수. 출근 체크·정산 명단을 한국인 담당자가 확인한다.
+    let nameKo = "";
+    if (natCode !== "KR") {
+      const kEl = document.getElementById("authNameKo");
+      nameKo = normalizeHangulName(kEl && kEl.value).trim();
+      if (!nameKo) { showToast("한국어 이름을 적어 주세요. 출근 체크 때 명단 확인에 필요해요.", "err"); if (kEl) kEl.focus(); return; }
+      if (!/^[가-힣]{2,10}$/.test(nameKo.replace(/\s+/g, ""))) { showToast("한국어 이름은 한글로 2자 이상 적어 주세요.", "err"); if (kEl) kEl.focus(); return; }
+    }
     const userObj = {
       nationality: natCode || "KR",
       nationalityName: natCustom,
+      nameKo,
       visaType: visaTypeVal,
       visaUntil: visaUntilVal,
       name, phone, role: signupRole, bizNo: formattedBizNo || bizNo,
@@ -5122,7 +5160,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     let restored = false;
     const prev = await dbLoadUser(userKeyOf(userObj));
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "visaType", "visaUntil", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "nameKo", "visaType", "visaUntil", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -7689,7 +7727,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       dailyPay: appliedPay,
       distText,
       oneTap: opts.jobType ? true : false,
-      userName: user.name,
+      userName: displayNameOf(user),
       userPhone: user.phone,
       pay: appliedPay,
       wsDate: parsed.date,
@@ -7896,10 +7934,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       wsId: ws.id,
       wsName: ws.name,
       date: ws.date,
-      name: user.name,
+      name: displayNameOf(user),
       phone: user.phone,
       workerType: "일반직",
-      userName: user.name,
+      userName: displayNameOf(user),
       userPhone: user.phone,
       wsDate: ws.date,
       confirmed: alreadyConfirmed
@@ -9204,11 +9242,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const wsId = "manual:" + ds;
     const logs = getLogs().filter(l => !(l.wsId === wsId && dg(l.userPhone || l.phone) === dg(u.phone)));
     const base = {
-      date: ds, wsName: camp || t("wcal.unspecified"), wsId: wsId, name: u.name, phone: u.phone,
+      date: ds, wsName: camp || t("wcal.unspecified"), wsId: wsId, name: displayNameOf(u), phone: u.phone,
       workerType: u.workerType || "일반직", dailyPay: 0,
       birthDate: u.birthDate || "", birth6: u.birth6 || "",
       nationality: u.nationality || "KR", nationalityName: u.nationalityName || "",
-      userName: u.name, userPhone: u.phone, pay: 0, wsDate: ds, manual: true, gpsText: ""
+      userName: displayNameOf(u), userPhone: u.phone, pay: 0, wsDate: ds, manual: true, gpsText: ""
     };
     logs.unshift(Object.assign({}, base, { mode: "출근", time: inT + ":00" }));
     if (outT) logs.unshift(Object.assign({}, base, { mode: "퇴근", time: outT + ":00" }));
