@@ -1,19 +1,23 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 홈 전투 배너 (v1.8.5)
+   출근온 — 홈 전투 배너 (v1.8.9)
    흰 바탕 한 칸에서 SD 황금 기사가 쉬고 있다가,
      · 출근(QR 체크) 성공 → 일어나 마물에게 돌진해 벤다 → 다시 쉰다
      · 퇴근 성공         → 깜짝 놀라 땀을 튀기며 왼쪽으로 달아난다 → 다시 쉰다
-   · 용사는 brand/battle/hero.png 한 장 고정 (등급·남녀 공통, 검을 이미 들고 있다)
+   · 용사는 성별에 따라 한 장 — hero.png(남) / hero-f.png(여) · 검을 이미 들고 있다
+     (getUser().gender === "F" 면 hero-f.png, 계정·성별이 바뀌면 그 자리에서 다시 마운트,
+      그림이 없거나 로드에 실패하면 hero.png 로 폴백)
    · 마물 9종은 brand/battle/mob-*.png 이미지 (같은 SD 톤 · 배경 투명)
+   · 쉬는 중에는 마물이 아예 없다(숨김). 전투·도주가 시작될 때만 왼쪽에서 스압하며 나타난다.
    · 대기 상태는 CSS 애니메이션만 돈다(스크립트 부담 0). 전투·도주 때만 짧게 rAF.
    · 배경 그림 없음 — 흰 바탕에 발밑 옅은 그림자만.
+   · 완료 알림(가운데 보라 체크)이 떠 있으면 사라진 뒤에 시작한다 — 두 개가 겹치지 않게.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
 
   if (typeof t !== "function" || typeof getCharState !== "function" || typeof I18N_ROWS !== "object") return;
 
-  var ART_VER = 185;
+  var ART_VER = 189;
   var ART_BASE = "brand/battle/";
   function artUrl(file) { return ART_BASE + file + "?v=" + ART_VER; }
 
@@ -59,7 +63,9 @@
 
   /* ── 2. 그림 (용사 1장 · 마물 9장 · 모두 투명 PNG) ──────────────────────
      h = 배너 높이에 대한 캐릭터 높이(%), x = 가로 위치(%)                        */
-  const HERO = { file: "hero.png", h: 68, x: 30 };
+  const HERO_M = { file: "hero.png",   h: 68, x: 30 };
+  const HERO_F = { file: "hero-f.png", h: 68, x: 30 };
+  const HERO = HERO_M;                                    // 남성 기본 (옛 이름 그대로 둔다)
   const MOBS = {
     slime:    { file: "mob-slime.png",    h: 42, x: 70 },
     mushroom: { file: "mob-mushroom.png", h: 52, x: 70 },
@@ -191,6 +197,7 @@
     host: null, stage: null, hero: null, heroImg: null, mobEl: null, mobImg: null,
     fx: null, chip: null, note: null, hit: null,
     sig: "", lv: 1, mobKey: "", power: 0,
+    heroFile: "", userSig: "", heroFail: {},
     mode: "idle",                 // idle | fight | flee
     t0: 0, raf: 0, last: 0, msg: "",
     timers: []
@@ -228,9 +235,15 @@
     st.note = host.querySelector("#btNote");
     st.hit = host.querySelector("#btHit");
 
-    st.heroImg.src = artUrl(HERO.file);   // 용사는 한 장 고정
-    st.hero.style.left = HERO.x + "%";
-    st.hero.style.height = HERO.h + "%";
+    st.heroImg.onerror = function () {
+      const failed = st.heroFile || HERO_M.file;
+      st.heroFail[failed] = 1;
+      if (failed !== HERO_M.file) {
+        st.heroFile = HERO_M.file;
+        st.heroImg.src = artUrl(HERO_M.file);
+      }
+    };
+    syncHero(true);   // 성별에 맞는 용사 (여성이면 hero-f.png)
 
     applyRest();
     syncState();
@@ -248,6 +261,27 @@
   }
 
   /* ── 6. 그리기 ───────────────────────────────────────────────────────── */
+  // 성별 → 용사 그림 (여성이면 hero-f.png · 그 밖엔 hero.png)
+  function genderOf() {
+    try {
+      const u = (typeof getUser === "function") ? getUser() : null;
+      return (u && String(u.gender || "").toUpperCase().charAt(0) === "F") ? "F" : "M";
+    } catch (e) { return "M"; }
+  }
+  function heroDef() {
+    if (genderOf() === "F" && !st.heroFail[HERO_F.file]) return HERO_F;
+    return HERO_M;
+  }
+  function syncHero(force) {
+    if (!st.heroImg) return;
+    const def = heroDef();
+    if (!force && st.heroFile === def.file) return;
+    st.heroFile = def.file;
+    st.hero.style.left = def.x + "%";
+    st.hero.style.height = def.h + "%";
+    st.heroImg.src = artUrl(def.file);
+  }
+
   function myState() {
     const u = (typeof getUser === "function") ? getUser() : null;
     if (!u) return null;
@@ -297,6 +331,12 @@
     if (!mount()) return;
     const me = myState();
     if (!me) return;
+    // 계정·성별이 바뀌면 용사 그림을 그 자리에서 바꿔 다시 마운트한다
+    const uSig = (typeof dg === "function" ? dg(me.u.phone) : String(me.u.phone || "")) + "|" + genderOf();
+    if (uSig !== st.userSig) {
+      st.userSig = uSig;
+      syncHero(true);
+    }
     const mob = mobFor(me.s.lv);
     const sig = me.s.lv + "|" + mob.key;
     if (sig === st.sig) return;
@@ -323,13 +363,21 @@
       " rotate(" + p.rot.toFixed(2) + "deg) scale(" + p.sc.toFixed(3) + ")";
     st.mobEl.style.opacity = String(clamp01(p.op));
   }
+  function hideMob() {
+    st.mobEl.style.opacity = "0";
+    st.mobEl.style.visibility = "hidden";
+    st.mobEl.style.transform = "translate(-50%, 0)";
+    st.mobImg.style.visibility = "hidden";
+  }
+  function showMob() {
+    st.mobEl.style.visibility = "visible";
+    st.mobImg.style.visibility = "";
+  }
   function applyRest() {
     st.hero.classList.add("bt-resting");
     st.hero.style.opacity = "1";
     st.hero.style.transform = "translate(-50%, 0)";
-    st.mobEl.style.opacity = "1";
-    st.mobEl.style.transform = "translate(-50%, 0)";
-    st.mobImg.style.visibility = "";
+    hideMob();                     // 쉬는 중에는 마물이 없다
   }
   function idleState() {
     st.mode = "idle";
@@ -417,7 +465,34 @@
   function stageW() { return st.stage ? st.stage.getBoundingClientRect().width : 360; }
 
   /* ── 9. 재생 ─────────────────────────────────────────────────────────── */
-  function play(parsed, mode, msg) {
+
+  // 완료 알림(가운데 보라 체크 #cdBg)이 떠 있으면 사라진 뒤에 시작한다 — 알림과 연출이 겹치지 않게
+  let pendPlay = null, pendTimer = 0;
+  function queuePlay(parsed, mode, msg) {
+    pendPlay = { parsed: parsed, mode: mode, msg: msg };
+    if (pendTimer) return true;
+    const t0 = Date.now();
+    pendTimer = setInterval(function () {
+      if (document.getElementById("cdBg") && Date.now() - t0 < 4200) return;
+      clearInterval(pendTimer); pendTimer = 0;
+      const p = pendPlay; pendPlay = null;
+      if (p) playNow(p.parsed, p.mode, p.msg);
+    }, 140);
+    return true;
+  }
+
+  function play(parsed, mode, msg, opts) {
+    if (!mount()) return false;
+    if (!(opts && opts.now) && document.getElementById("cdBg")) return queuePlay(parsed, mode, msg);
+    return playNow(parsed, mode, msg);
+  }
+
+  function battleChip() {
+    return st.mode === "flee" ? ("🏃 " + t("bt.flee"))
+      : ("⚔️ " + t("bt.mob." + st.mobKey) + " Lv." + st.lv);
+  }
+
+  function playNow(parsed, mode, msg) {
     if (!mount()) return false;
     syncState();
     clearTimers();
@@ -429,9 +504,9 @@
     st.host.setAttribute("data-act", "1");
     st.hero.classList.remove("bt-resting");
     st.hero.style.opacity = "1";
-    st.mobEl.style.opacity = "1";
-    st.mobImg.style.visibility = "";
-    chip(st.mode === "flee" ? ("🏃 " + t("bt.flee")) : ("⚔️ " + t("bt.mob." + st.mobKey) + " Lv." + st.lv));
+    showMob();
+    st.mobEl.style.opacity = "0";      // 등장 연출이 0에서 올린다
+    chip(battleChip());
     note("");
     start();
     return true;
@@ -454,12 +529,12 @@
 
     if (st.mode === "fight") {
       applyHero(trackAt(FIGHT_HERO, e, restFrame));
-      applyMob(trackAtMob(FIGHT_MOB, e));
+      applyMob(mobAppear(e, trackAtMob(FIGHT_MOB, e)));
       fightCues(e);
       if (e >= FIGHT_MS) { idleState(); return; }
     } else {
       applyHero(trackAt(FLEE_HERO, e, restFrame));
-      applyMob(trackAtMob(FLEE_MOB, e));
+      applyMob(mobAppear(e, trackAtMob(FLEE_MOB, e)));
       fleeCues(e);
       if (e >= FLEE_MS) { idleState(); return; }
     }
@@ -467,6 +542,20 @@
   }
 
   function restFrame() { return Object.assign({}, HERO_FRAMES.rest); }
+
+  // 마물 등장 — 왼쪽에서 스압·살짝 올라오며 나타난다 (약 0.42초)
+  const MOB_IN_MS = 420;
+  function mobAppear(e, p) {
+    if (e >= MOB_IN_MS) return p;
+    const k = easeOut(seg(e, 0, MOB_IN_MS));
+    return {
+      x: p.x - 34 * (1 - k),
+      y: p.y + 7 * (1 - k),
+      rot: p.rot - 9 * (1 - k),
+      sc: p.sc * (0.86 + 0.14 * k),
+      op: p.op * clamp01(k * 1.15)
+    };
+  }
 
   let done = {};
   function once(flag, fn) { if (done[flag]) return; done[flag] = 1; fn(); }
@@ -534,20 +623,21 @@
   else boot();
 
   // 확인용: 연출을 원하는 시각으로 바로 그린다 (검사·스크린샷용)
-  function seek(t, mode) {
+  function seek(t, mode, heroFile) {
     if (!mount()) return false;
+    if (heroFile) { st.heroFail[heroFile] = 0; }
     st.mode = (mode === "퇴근") ? "flee" : "fight";
     st.host.setAttribute("data-act", "1");
     st.hero.classList.remove("bt-resting");
     st.hero.style.opacity = "1";
-    st.mobEl.style.opacity = "1";
-    st.mobImg.style.visibility = "";
+    showMob();
+    chip(battleChip());
     if (st.mode === "fight") {
       applyHero(trackAt(FIGHT_HERO, t, restFrame));
-      applyMob(trackAtMob(FIGHT_MOB, t));
+      applyMob(mobAppear(t, trackAtMob(FIGHT_MOB, t)));
     } else {
       applyHero(trackAt(FLEE_HERO, t, restFrame));
-      applyMob(trackAtMob(FLEE_MOB, t));
+      applyMob(mobAppear(t, trackAtMob(FLEE_MOB, t)));
     }
     return true;
   }
@@ -559,8 +649,14 @@
     bands: MOB_BANDS,
     mobs: MOBS,
     hero: HERO,
+    heroM: HERO_M,
+    heroF: HERO_F,
+    heroNow: heroDef,
+    syncHero: syncHero,
     mobFor: mobFor,
     state: st,
-    idle: idleState
+    idle: idleState,
+    hideMob: hideMob,
+    mobInMs: MOB_IN_MS
   };
 })();

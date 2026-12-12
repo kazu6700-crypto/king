@@ -1758,7 +1758,7 @@
   } catch (e) {}
 </script>
 <!-- 내 방 꾸미기 비활성화 (유료화 뒤 3D로 재개 예정) -->
-<link rel="stylesheet" href="battle.css?v=185">
+<link rel="stylesheet" href="battle.css?v=189">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -1988,7 +1988,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.8</div>
+    <div class="intro-ver">v1.8.9</div>
   </div>
 </div>
 
@@ -2265,8 +2265,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.8 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.8
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.9 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.9
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -8128,7 +8128,30 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
     if (want === "퇴근" && next.mode === "출근") showToast(t("scan.camp_in_first"));
     scanMode = next.mode;
-    return await commitAttendance(parsed, next.mode);
+    const code = await commitAttendance(parsed, next.mode);
+    // v1.8.9 — 실제로 저장된 직후에만 홈 전투 배너를 재생한다 (실패·중복·마감·반경 밖은 재생 안 함)
+    if (code === "ok") battleAfterSave(parsed, next.mode);
+    return code;
+  }
+
+  // v1.8.9 — 출퇴근 저장 성공 순간의 배너 재생 (QR·원터치 공통)
+  //  · 완료 알림(보라 체크)이 떠 있으면 battle.js가 그게 사라진 뒤에 시작한다
+  //  · 근로자 홈이 다른 탭에 가려져 있으면 홈 탭으로 돌려 놓고 재생한다
+  function battleAfterSave(parsed, mode) {
+    try {
+      if (!window.Battle || typeof window.Battle.play !== "function") return false;
+      const sw = document.getElementById("screenWorker");
+      const home = document.getElementById("wtabHome");
+      if (sw && sw.style.display !== "none" && home && home.style.display === "none") {
+        try { switchWorkerTab("home"); } catch (e0) {}
+      }
+      let msg = "";
+      try {
+        msg = (window.CheckDone && typeof window.CheckDone.msg === "function") ? window.CheckDone.msg(parsed, mode) : "";
+      } catch (e1) { msg = ""; }
+      if (!msg) msg = mode + " 완료";
+      return window.Battle.play(parsed, mode, msg) !== false;
+    } catch (e) { console.warn("battle", e); return false; }
   }
 
   // v1.8.6 — 이 현장·오늘 내 기록으로 처리 차례를 판단한다 (기기 기록 우선, 없으면 공용 DB 행)
@@ -8405,6 +8428,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     oneTapBusy(false);
     if (code === "ok") {
       oneTapSetState(t("oneTap.done", { camp: ws.name, mode: mode, d: best.dist }), "on");
+      battleAfterSave(parsed, mode);
     } else if (code === "outside") {
       oneTapSetState(t("oneTap.outside", { d: best.dist, r: best.radius }), "off");
     } else if (code === "nogps") {
@@ -10346,13 +10370,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="room.js?v=3"></script>
 -->
 <!-- ⚔️ 홈 전투 배너 — 대기(숨쉬기) / QR 출근이면 전투 / 퇴근이면 도망 (battle.js 안에서 끝난다) -->
-<script src="battle.js?v=185"></script>
+<script src="battle.js?v=189"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
-<script src="checkdone.js?v=3"></script>
+<script src="checkdone.js?v=4"></script>
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.8-20261212-1710";
+  var BUILD = "1.8.9-20261212-1730";
   window.APP_BUILD = BUILD;
   async function check(){
     try {

@@ -1,9 +1,11 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   출근온 — 출퇴근 완료 알림 (v1.5.0)
+   출근온 — 출퇴근 완료 알림 (v1.8.9)
    출근/퇴근이 실제로 저장된 직후에 화면 가운데에 보라색 원 + 체크가 잠깐 뜬다.
    · 저장이 끝난 뒤에만 뜬다 → 기록은 그대로 남고, 이 알림은 보기만 한다.
    · 2.5초 뒤 저절로 사라지고, 아무 데나 눌러도 닫힌다.
    · 기존 토스트(🎉 …)는 이 알림과 겹치지 않게 잠시 감춘다.
+   · v1.8.9 — 홈 전투 배너는 index.html의 battleAfterSave()가 직접 재생한다.
+     여기서는 연출을 부르지 않고, battle.js가 이 알림(#cdBg)이 사라진 뒤에 시작한다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -171,34 +173,13 @@
     var args = arguments, self = this;
     return orig.apply(self, args).then(function (res) {
       if (res === "ok") {
-        // v1.8.3 — 홈 배너가 있으면 그 안에서 연출한다(출근=전투 / 퇴근=도주).
-        // 배너가 없거나 실패하면 기존 보라 원 알림으로 돌아간다.
-        var parsed = args[0] || {}, mode = args[1] || "출근";
-        try {
-          if (window.Battle && typeof window.Battle.play === "function") {
-            var msg = "";
-            try { msg = doneMsg(parsed, mode); } catch (e0) { msg = ""; }
-            if (window.Battle.play(parsed, mode, msg)) {
-              hideToastForBanner();
-              return res;
-            }
-          }
-        } catch (e) { console.warn("battle", e); }
-        try { showDone(parsed, mode); } catch (e) { console.warn("checkdone", e); }
+        // v1.8.9 — 보라 체크 알림은 그대로 띄우고, 홈 전투 배너는 부르는 쪽(battleAfterSave)이 맡는다.
+        //  배너는 battle.js가 이 알림이 사라진 뒤에 시작한다 → 둘이 동시에 튀지 않는다.
+        try { showDone(args[0] || {}, args[1] || "출근"); } catch (e) { console.warn("checkdone", e); }
       }
       return res;
     });
   };
-
-  /* 배너 연출이 도는 동안 아래쪽 토스트는 잠깐 감춘다 (같은 말이 두 번 뜨지 않게) */
-  function hideToastForBanner() {
-    try {
-      var tb = document.getElementById("toastBox");
-      if (!tb) return;
-      tb.style.display = "none";
-      setTimeout(function () { tb.style.display = "none"; }, 3400);
-    } catch (e) {}
-  }
 
   window.CheckDone = { show: showDone, close: close, msg: doneMsg };
 })();
