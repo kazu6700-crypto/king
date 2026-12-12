@@ -86,7 +86,8 @@
     return (p.length >= 2) ? (String(p[0]).padStart(2, "0") + ":" + String(p[1]).padStart(2, "0")) : "";
   }
 
-  function showDone(parsed, mode) {
+  // 완료 문구(몇 시 출근 / 몇 시간 근무) — 배너와 알림이 같은 문구를 쓴다
+  function doneMsg(parsed, mode) {
     var isIn = mode !== "퇴근";
     var msg = "";
     try {
@@ -116,6 +117,12 @@
         }
       }
     } catch (e) { msg = isIn ? "" : T("done.out_only"); }
+    return msg;
+  }
+
+  function showDone(parsed, mode) {
+    var isIn = mode !== "퇴근";
+    var msg = doneMsg(parsed, mode);
 
     injectCSS();
     var old = document.getElementById("cdBg");
@@ -164,10 +171,34 @@
     var args = arguments, self = this;
     return orig.apply(self, args).then(function (res) {
       if (res === "ok") {
-        try { showDone(args[0] || {}, args[1] || "출근"); } catch (e) { console.warn("checkdone", e); }
+        // v1.8.3 — 홈 배너가 있으면 그 안에서 연출한다(출근=전투 / 퇴근=도주).
+        // 배너가 없거나 실패하면 기존 보라 원 알림으로 돌아간다.
+        var parsed = args[0] || {}, mode = args[1] || "출근";
+        try {
+          if (window.Battle && typeof window.Battle.play === "function") {
+            var msg = "";
+            try { msg = doneMsg(parsed, mode); } catch (e0) { msg = ""; }
+            if (window.Battle.play(parsed, mode, msg)) {
+              hideToastForBanner();
+              return res;
+            }
+          }
+        } catch (e) { console.warn("battle", e); }
+        try { showDone(parsed, mode); } catch (e) { console.warn("checkdone", e); }
       }
       return res;
     });
   };
-  window.CheckDone = { show: showDone, close: close };
+
+  /* 배너 연출이 도는 동안 아래쪽 토스트는 잠깐 감춘다 (같은 말이 두 번 뜨지 않게) */
+  function hideToastForBanner() {
+    try {
+      var tb = document.getElementById("toastBox");
+      if (!tb) return;
+      tb.style.display = "none";
+      setTimeout(function () { tb.style.display = "none"; }, 3400);
+    } catch (e) {}
+  }
+
+  window.CheckDone = { show: showDone, close: close, msg: doneMsg };
 })();

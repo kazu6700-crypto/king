@@ -1671,6 +1671,7 @@
   } catch (e) {}
 </script>
 <link rel="stylesheet" href="room.css?v=3">
+<link rel="stylesheet" href="battle.css?v=1">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -1900,7 +1901,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.8.2</div>
+    <div class="intro-ver">v1.8.3</div>
   </div>
 </div>
 
@@ -2175,8 +2176,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.2 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.8.2
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.8.3 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.8.3
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2514,6 +2515,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     <!-- ── 홈 ───────────────────────────────────────────── -->
     <div class="wt-panel" id="wtabHome">
+      <!-- v1.8.3 — 전투 배너: 기존 카드와 별개인 칸. QR 출근이면 마물과 싸우고, 퇴근이면 도망친다. -->
+      <div class="bt-banner" id="battleBanner"></div>
       <!-- v1.4.7 — 캐릭터·인사·연속 출근·등급을 한 장에 -->
       <div class="home2-hero">
         <div class="wt-head">
@@ -2544,10 +2547,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         </div>
         <div class="onetap-state" id="oneTapState" role="status" aria-live="polite" data-i18n="oneTap.guide">현장에 도착했으면 눌러 주세요. 위치를 확인하고 바로 기록해요.</div>
         <div class="wt-btns">
-          <button type="button" id="oneTapInBtn" class="wt-btn in" onclick="oneTouchCheck('출근')" data-i18n="oneTap.in">출근</button>
-          <button type="button" id="oneTapOutBtn" class="wt-btn out" onclick="oneTouchCheck('퇴근')" data-i18n="oneTap.out">퇴근</button>
+          <button type="button" id="oneTapInBtn" class="wt-btn in" onclick="openQrCheck('출근')" data-i18n="oneTap.in">출근</button>
+          <button type="button" id="oneTapOutBtn" class="wt-btn out" onclick="openQrCheck('퇴근')" data-i18n="oneTap.out">퇴근</button>
         </div>
-        <button type="button" id="oneTapQrBtn" class="wt-qr-btn" onclick="openQrCheck()" data-i18n="oneTap.qr_btn">📷 QR 체크</button>
         <p class="onetap-desc" data-i18n="oneTap.desc">출근·퇴근 버튼은 근무지 반경 안에서 위치 확인으로 바로 기록돼요. 반경 밖이거나 다른 직종일 때는 위 QR 체크를 눌러 근무지 QR을 찍어주세요.</p>
         <p class="onetap-note" data-i18n="oneTap.profile_job">원터치 출퇴근 직종은 내 프로필 기준이에요.</p>
         <div class="cam-wrap" id="camWrap" style="display:none;">
@@ -3154,10 +3156,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "worker.est_total": ["이번 달 총 예상 급여", "Estimated pay this month", "Lương dự kiến tháng này", "本月预计工资", "ค่าแรงประมาณเดือนนี้", "Perkiraan gaji bulan ini", "ប្រាក់ខែប៉ាន់ស្មាន", "Bu oy taxminiy ish haqi", "Энэ сарын тооцоолсон цалин", "यो महिनाको अनुमानित ज्याला"],
     // v1.3.24 — 반경 안 원터치 출퇴근 (QR 없이 한 번에)
     "oneTap.title": ["📍 한 번에 출퇴근", "📍 One-tap check-in", "📍 Chấm công một chạm", "📍 一键打卡", "📍 ลงเวลาคลิกเดียว", "📍 Absen sekali ketuk", "📍 ចុះវត្តមានម្តងចុច", "📍 Bir bosishda davomat", "📍 Нэг товшоор ирц", "📍 एक ट्यापमा हाजिरी"],
-    "oneTap.desc": ["출근·퇴근 버튼은 근무지 반경 안에서 위치 확인으로 바로 기록돼요. 반경 밖이거나 다른 직종일 때는 위 QR 체크를 눌러 근무지 QR을 찍어주세요.", "Check in/out buttons record via GPS inside the site radius. If GPS fails or you are working another job type, tap QR Check above to scan the site QR.", "Trong bán kính công trường, một lần nhấn là chấm công ngay không cần QR. Ra ngoài bán kính sẽ dẫn bạn sang QR.", "在现圏范围内，按一次即可打卡，无需QR。超出范围会引导你扫码。", "อยู่ในรัศมีสถานที่ กดครั้งเดียวก็ลงเวลาได้โดยไม่ต้องสแกน QR ออกนอกรัศมีระบบจะพาไปที่ QR", "Di dalam radius lokasi, sekali ketuk langsung absen tanpa QR. Di luar radius kami arahkan ke QR.", "នៅក្នុងរង្វង់ទីតាំង ចុចម្តងគឺចុះវត្តមានបានដោយមិនត្រូវការ QR។ ចេញក្រៅរង្វង់ នឹងបង្ហាញផ្លូវទៅ QR។", "Joy radiusi ichida bir bosish bilan QR siz davomat yoziladi. Radiusdan tashqarida QR ga yo'naltiramiz.", "Газарын радиуст дотор нэг товшилтоор QR-гүй ирц бүртгэгдэнэ. Радиусаас гадна QR руу чиглүүлнэ.", "स्थलको दायराभित्र एक ट्यापमै QR बिना हाजिरी हुन्छ। दायरा बाहिर भए QR मा पठाइन्छ।"],
+    "oneTap.desc": ["출근·퇴근 버튼을 누르면 QR 화면이 열려요. 현장 QR을 찍어주세요.", "The check-in/out buttons open the QR screen. Scan the site QR code.", "Nút vào/ra ca sẽ mở màn hình QR. Hãy quét mã QR tại công trường.", "打卡按钮会打开QR画面。请扫描现场QR。", "ปุ่มเข้างาน/เลิกงานจะเปิดหน้าจอ QR กรุณาสแกน QR ที่หน้างาน", "Tombol masuk/pulang membuka layar QR. Pindai QR lokasi.", "ប៊ូតុងចូល/ចេញនឹងបើកអេក្រង់ QR។ សូមស្កេន QR នៅទីតាំង។", "Kirish/chiqish tugmalari QR ekranini ochadi. Joy QR kodini skanerlang.", "Ирц/гаралтын товч QR дэлгэцийг нээнэ. Газар дээрх QR-ыг уншина уу.", "हाजिरी बटनले QR स्क्रिन खोल्छ। स्थलको QR स्क्यान गर्नुहोस्।"],
     "oneTap.in": ["📍 출근", "📍 Check in", "📍 Vào ca", "📍 上班", "📍 เข้างาน", "📍 Masuk", "📍 ចូលធ្វើការ", "📍 Kirish", "📍 Ирэх", "📍 आउने"],
     "oneTap.out": ["🌙 퇴근", "🌙 Check out", "🌙 Tan ca", "🌙 下班", "🌙 เลิกงาน", "🌙 Pulang", "🌙 ចេញពីធ្វើការ", "🌙 Chiqish", "🌙 Явах", "🌙 जाने"],
-    "oneTap.guide": ["현장에 도착했으면 눌러 주세요. 위치를 확인하고 바로 기록해요.", "Tap when you arrive on site. We check your location and record it right away.", "Đến công trường thì nhấn nhé. Hệ thống kiểm tra vị trí và ghi nhận ngay.", "到了现场就按一下。系统确认位置后立即记录。", "ถึงหน้างานแล้วกดได้เลย ระบบตรวจตำแหน่งแล้วบันทึกทันที", "Sudah sampai lokasi? Ketuk saja. Lokasi dicek lalu langsung dicatat.", "ដល់ទីតាំងហើយ សូមចុច។ ប្រព័ន្ធពិនិត្យទីតាំងហើយកត់ត្រាភ្លាម។", "Joyga yetib kelgan bo'lsangiz bosing. Joy tekshirilib darhol yoziladi.", "Газар дээрээ ирсэн бол дарна уу. Байршлыг шалгаад шууд бүртгэнэ.", "स्थलमा पुग्नुभयो भने थिच्नुहोस्। स्थान जाँचेर तुरुन्तै हाजिरी हुन्छ।"],
+    "oneTap.guide": ["QR을 찍어주세요", "Please scan the QR code.", "Vui lòng quét mã QR.", "请扫描QR码。", "กรุณาสแกน QR", "Silakan pindai QR.", "សូមស្កេន QR", "Iltimos, QR kodni skanerlang.", "QR кодыг уншина уу.", "QR कोड स्क्यान गर्नुहोस्।"],
     "oneTap.locating": ["위치 확인 중...", "Checking location...", "Đang kiểm tra vị trí...", "正在确认位置...", "กำลังตรวจตำแหน่ง...", "Memeriksa lokasi...", "កំពុងពិនិត្យទីតាំង...", "Joy tekshirilmoqda...", "Байршил шалгаж байна...", "स्थान जाँच्दै..."],
     "oneTap.done": ["[{camp}] {mode} 완료 · 📍{d}m", "[{camp}] {mode} done · 📍{d}m", "[{camp}] Đã {mode} · 📍{d}m", "[{camp}] 已{mode} · 📍{d}m", "[{camp}] {mode} แล้ว · 📍{d}m", "[{camp}] {mode} selesai · 📍{d}m", "[{camp}] {mode} រួចរាល់ · 📍{d}m", "[{camp}] {mode} bajarildi · 📍{d}m", "[{camp}] {mode} боллоо · 📍{d}m", "[{camp}] {mode} भयो · 📍{d}m"],
     "oneTap.no_camp": ["오늘 위치로 확인할 현장이 없어요. QR을 찍어 주세요.", "No site to check by location today. Please scan the QR.", "Hôm nay không có công trường để kiểm tra vị trí. Vui lòng quét QR.", "今天没有可用位置确认的现场，请扫QR。", "วันนี้ไม่มีสถานที่ที่ตรวจด้วยตำแหน่งได้ กรุณาสแกน QR", "Hari ini tidak ada lokasi yang bisa dicek lewat lokasi. Silakan pindai QR.", "ថ្ងៃនេះមិនមានទីតាំងសម្រាប់ពិនិត្យដោយទីតាំងទេ សូមស្កេន QR។", "Bugun joy orqali tekshiriladigan joy yo'q. QR ni skanerlang.", "Өнөөдөр байршлаар шалгах газар байхгүй. QR-г уншуулна уу.", "आज स्थानबाट जाँच्ने स्थल छैन। QR स्क्यान गर्नुहोस्।"],
@@ -3165,6 +3167,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "oneTap.outside": ["현장 밖이에요(현재 {d}m · 반경 {r}m). QR을 찍어 주세요.", "You are outside the site (now {d}m · radius {r}m). Please scan the QR.", "Bạn đang ở ngoài công trường (hiện {d}m · bán kính {r}m). Vui lòng quét QR.", "不在现场范围内(现在 {d}m · 范围 {r}m)，请扫QR。", "อยู่นอกรัศมีสถานที่ (ตอนนี้ {d}m · รัศมี {r}m) กรุณาสแกน QR", "Anda di luar radius lokasi (sekarang {d}m · radius {r}m). Silakan pindai QR.", "អ្នកនៅក្រៅរង្វង់ទីតាំង (ឥឡូវ {d}m · រង្វង់ {r}m) សូមស្កេន QR។", "Siz joy radiusidan tashqaridasiz (hozir {d}m · radius {r}m). QR ni skanerlang.", "Та газарын радиусаас гадуур байна (одоо {d}m · радиус {r}m). QR-г уншуулна уу.", "तपाईं स्थलको दायरा बाहिर हुनुहुन्छ (अहिले {d}m · दायरा {r}m)। QR स्क्यान गर्नुहोस्।"],
     "oneTap.closed": ["마감된 현장이에요. 사업자에게 문의해 주세요.", "This site is closed. Please ask the business owner.", "Công trường đã đóng. Vui lòng liên hệ chủ doanh nghiệp.", "现场已结束，请联绠业主。", "สถานที่นี้ปิดแล้ว กรุณาสอบถามผู้ประกอบการ", "Lokasi ini sudah ditutup. Hubungi pemilik usaha.", "ទីតាំងនេះបានបិទហើយ សូមទាក់ទងម្ចាស់អាជីវកម្ម។", "Bu joy yopilgan. Tadbirkorga murojaat qiling.", "Энэ газар хаагдсан. Ажил олгогчоос асууна уу.", "यो स्थल बन्द भइसक्यो। व्यवसायीलाई सोध्नुहोस्।"],
     "oneTap.already": ["{mode}은 이미 기록돼 있어요.", "{mode} is already recorded.", "{mode} đã được ghi rồi.", "{mode}已有记录。", "{mode} ถูกบันทึกแล้ว", "{mode} sudah tercatat.", "{mode} បានកត់ត្រារួចហើយ។", "{mode} allaqachon yozilgan.", "{mode} аль хэдийн бүртгэгдсэн.", "{mode} पहिले नै अभिलेख भइसक्यो।"],
+    "oneTap.scan_hint": ["현장 QR을 카메라에 비춰 주세요.", "Point the camera at the site QR.", "Hướng camera vào mã QR tại công trường.", "请把现场QR对准相机。", "หันกล้องไปที่ QR ที่หน้างาน", "Arahkan kamera ke QR lokasi.", "តម្រង់កាមេរ៉ាទៅ QR នៅទីតាំង។", "Kamerani joy QR kodiga qarating.", "Камерыг газар дээрх QR руу чиглүүлнэ үү.", "क्यामेरा स्थलको QR मा देखाउनुहोस्।"],
     "oneTap.profile_job": ["직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.", "The job type follows your profile. For another job type, scan the QR.", "Loại việc theo hồ sơ của bạn. Muốn loại khác thì quét QR.", "工种按你的个人资料。其他工种请扫QR。", "ประเภทงานใช้ตามโปรไฟล์ หากต้องการประเภทอื่นให้สแกน QR", "Jenis kerja mengikuti profil Anda. Untuk jenis lain, pindai QR.", "ប្រភេទការងារតាមប្រវត្តិរូបរបស់អ្នក។ ប្រភេទផ្សេង សូមស្កេន QR។", "Ish turi profilingizga mos. Boshqa tur uchun QR ni skanerlang.", "Ажлын төрөл профайлаар тодорхойлогдоно. Өөр төрөл бол QR-г уншуулна уу.", "कामको प्रकार तपाईंको प्रोफाइलअनुसार हुन्छ। अर्को प्रकारका लागि QR स्क्यान गर्नुहोस्।"],
     // ── 설정 ──
     "set.theme": ["🎨 테마", "🎨 Theme", "🎨 Giao diện", "🎨 主题", "🎨 ธีม", "🎨 Tema", "🎨 ផ្ទាំង", "🎨 Mavzu", "🎨 Загвар", "🎨 थिम"],
@@ -7575,7 +7578,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (reason) {
         showToast(String(reason), "err");
         try { document.getElementById("camWrap").scrollIntoView({ block: "center" }); } catch (e2) {}
-      } else showToast(`${mode} QR 스캔 중... 현장 QR을 비춰주세요.`);
+      } else showToast(t("oneTap.guide") + " " + t("oneTap.scan_hint"));
     } catch (e) {
       hapticErr();
       showToast("카메라 권한을 허용해 주세요.", "err");
@@ -7807,10 +7810,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     });
   }
 
-  function openQrCheck() {
+  // v1.8.3 — 별도 QR 버튼을 없애고 출근·퇴근 버튼이 곧장 QR 화면을 연다.
+  //  누른 버튼의 처리(출근/퇴근)를 그대로 쓰고, 인자 없이 부르면 지금 상태로 정한다.
+  function openQrCheck(mode) {
     const outBtn = document.getElementById("oneTapOutBtn");
-    const mode = (outBtn && outBtn.classList.contains("fill")) ? "퇴근" : "출근";
-    startCamera(mode);
+    const m = mode || ((outBtn && outBtn.classList.contains("fill")) ? "퇴근" : "출근");
+    startCamera(m);
   }
 
   async function oneTouchCheck(mode) {
@@ -9770,12 +9775,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="vendor/three.min.js?v=1"></script>
 <script src="room3d.js?v=3"></script>
 <script src="room.js?v=3"></script>
+<!-- ⚔️ 홈 전투 배너 — 대기(숨쉬기) / QR 출근이면 전투 / 퇴근이면 도망 (battle.js 안에서 끝난다) -->
+<script src="battle.js?v=1"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=3"></script>
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.6.1-20261212-0010";
+  var BUILD = "1.8.3-20261212-1655";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
