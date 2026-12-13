@@ -60,6 +60,9 @@
 | 2026-12-14 (v1.9.13) | `chulgeunon-v33.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.14) | `chulgeunon-v34.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.15) | `chulgeunon-v35.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
+| 2026-12-14 (v1.9.16) | `chulgeunon-v36.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
+
+v1.9.16 APK: sha256 `ff0f17ffac7392aec07ce03b197b9bbd15b91bc103ab5cf905b8cfb5c5d338f5` (18,804,822 bytes · 웹 번들 `1.9.16-20261214-0252` · Actions run `49143687581` · 미래 '쉬는 중' 일상복 일러스트 남/여 + 메카 보스 4종(신규 3종) · 몬스터·아군 숨김)
 
 v1.9.15 APK: sha256 `c33aa906d011796236e1f2b99104357208e9d1ed63692c553a353b53acd95d21` (18,257,175 bytes · 웹 번들 `1.9.15-20261214-0234` · Actions run `49141684046` (attempt 2) · 중세 '쉬는 중' 일러스트 남/여 반영 · 몬스터·아군 숨김)
 
