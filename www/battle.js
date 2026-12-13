@@ -334,7 +334,7 @@
         if (!s) return;
         el.removeAttribute("src");
         raf(function () {
-          try { if (el.getAttribute("src") !== s) el.src = s; } catch (e) {}
+          try { if (!el.getAttribute("src")) el.src = s; } catch (e) {}   // 그새 새 그림이 물렸으면 그대로 둔다
         });
       } catch (e) {}
     });
