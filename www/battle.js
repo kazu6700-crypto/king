@@ -9,7 +9,7 @@
    · v1.9.2 — <video> 를 걷어내고 Animated WebP(<img>)로 바꿨다.
      <img> 애니메이션은 모바일 WebView·크롬·APK 어디서나 터치 없이 바로 재생되고,
      4장을 미리 받아 두어 상태·성별이 바뀔 때 깜빡임 없이 그 자리에서 갈아끼워진다.
-   · 움직임 줄이기(prefers-reduced-motion: reduce) 설정이면 정지 그림(rest-*.png / run-*.png)만 보인다.
+   · v1.9.11 — 움직임 줄이기(prefers-reduced-motion) 설정이어도 늘 애니메이션으로 돈다(실기기 제보).
    · 색·모양은 battle.css 가 맡는다. 여기서는 상태(mode)와 배지 문구만 바꾼다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -17,7 +17,7 @@
 
   if (typeof t !== "function" || typeof getCharState !== "function" || typeof I18N_ROWS !== "object") return;
 
-  var ART_VER = 194;
+  var ART_VER = 1911;
   var ART_BASE = "brand/run/";
   function artUrl(file) { return ART_BASE + file + "?v=" + ART_VER; }
 
@@ -30,8 +30,8 @@
     // v1.9.9 — 시대 모드(중세·미래) 전투창 문구
     "bt.era_foe_m": ["슬라임", "Slime"],
     "bt.era_foe_f": ["경비 드론", "Security drone"],
-    "bt.era_appear": ["{n}이(가) 나타났다!", "{n} appeared!"],
-    "bt.era_appear_f": ["{n}이(가) 감지되었다!", "{n} detected!"],
+    "bt.era_appear": ["{n}이 나타났다!", "{n} appeared!"],
+    "bt.era_appear_f": ["{n}이 감지되었다!", "{n} detected!"],
     "bt.era_wait": ["전투 대기 중", "Waiting for battle"],
     "bt.era_work_m": ["근무 중 · 몬스터와 교전 중!", "On the clock · fighting the monster!"],
     "bt.era_work_f": ["근무 중 · 타깃 교전 중!", "On the clock · engaging the target!"],
@@ -45,17 +45,18 @@
     F: { run: "run-f.webp", runStill: "run-f.png", rest: "rest-f.webp", restStill: "rest-f.png" }
   };
 
-  /* ── 1-b. v1.9.9 시대 모드 그림 — 배경 · 정면 몬스터 · 어빠 너머 아군(성별) ── */
-  var ERA_VER = 199;
+  /* ── 1-b. v1.9.9 시대 모드 그림 — 오른쪽 몬스터 · 왼쪽 어깨 너머 아군(성별) ──
+     v1.9.11 — 배경 그림(성벽·우주정거장)은 대표님 지시로 걷어냈다. 무대는 순백(#ffffff). */
+  var ERA_VER = 1911;
   var ERA_BASE = "brand/battle/";
   function eraUrl(file) { return ERA_BASE + file + "?v=" + ERA_VER; }
   var ERA_ART = {
     medieval: {
-      bg: "bg-medieval.jpg", foe: "foe-medieval.png",
+      foe: "foe-medieval.png",
       ally: { M: "ally-medieval-m.png", F: "ally-medieval-f.png" }
     },
     future: {
-      bg: "bg-future.jpg", foe: "foe-future.png",
+      foe: "foe-future.png",
       ally: { M: "ally-future-m.png", F: "ally-future-f.png" }
     }
   };
@@ -67,7 +68,7 @@
     mode: "idle",            // idle(쉬는 중) | work(근무 중) | done(퇴근 축하)
     lv: 1, gender: "", userSig: "", sig: "",
     era: "", eraSig: "",     // v1.9.9 — "present" | "medieval" | "future"
-    bgEl: null, foeEl: null, allyEl: null, dlgNameEl: null, dlgTextEl: null,
+    foeEl: null, allyEl: null, dlgNameEl: null, dlgTextEl: null,
     preloaded: false,
     timers: [], pendPlay: null, pendTimer: 0
   };
@@ -101,7 +102,6 @@
         '<img class="bt-anim bt-anim-rest" id="btRest" alt="" aria-hidden="true" decoding="async">' +
         '<img class="bt-anim bt-anim-run" id="btRun" alt="" aria-hidden="true" decoding="async">' +
         '<div class="bt-scene" id="btScene" aria-hidden="true">' +
-          '<div class="bt-bg" id="btBg"></div>' +
           '<img class="bt-ally" id="btAlly" alt="" decoding="async">' +
           '<img class="bt-foe" id="btFoe" alt="" decoding="async">' +
           '<div class="bt-flash" aria-hidden="true"></div>' +
@@ -124,7 +124,6 @@
     st.fx = host.querySelector("#btFx");
     st.chipEl = host.querySelector("#btChip");
     st.noteEl = host.querySelector("#btNote");
-    st.bgEl = host.querySelector("#btBg");
     st.foeEl = host.querySelector("#btFoe");
     st.allyEl = host.querySelector("#btAlly");
     st.dlgNameEl = host.querySelector("#btDlgName");
@@ -206,10 +205,6 @@
     if (st.host) st.host.setAttribute("data-era", v);
     var art = ERA_ART[v];
     if (!art) return v;
-    if (st.bgEl && st.bgEl.getAttribute("data-bg") !== art.bg) {
-      st.bgEl.setAttribute("data-bg", art.bg);
-      st.bgEl.style.backgroundImage = "url('" + eraUrl(art.bg) + "')";
-    }
     if (st.foeEl && st.foeEl.getAttribute("data-foe") !== art.foe) {
       st.foeEl.setAttribute("data-foe", art.foe);
       st.foeEl.src = eraUrl(art.foe);
@@ -404,7 +399,7 @@
 
   /* ── 8. 축하 효과 (가볍게 — 몇 개만) ─────────────────────────────────── */
   function burst(n, x, y) {
-    if (!st.fx || reducedMotion()) return;
+    if (!st.fx) return;   // v1.9.11 — 움직임 줄이기 설정과 무관하게 늘 터뜨린다
     var colors = ["#5eead4", "#34d399", "#fb923c", "#fbbf24", "#1e293b"];
     for (var i = 0; i < (n || 8); i++) {
       var el = document.createElement("i");

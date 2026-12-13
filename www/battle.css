@@ -7,7 +7,7 @@
    · 그림·애니메이션 모두 순백(#ffffff) 바탕에 민트 바닥 톤을 구워 넣어 배너 바탕과 이음매가 없다.
    · v1.9.2 — Animated WebP(<img>)는 터치 없이 바로 재생된다. 상태에 맞는 한 장만 display 로 켜서
      보이지 않는 애니메이션이 계속 디코딩되지 않게 한다(배터리·데이터).
-   · 움직임 줄이기(prefers-reduced-motion: reduce) 설정이면 애니메이션 대신 정지 그림을 보여 준다.
+   · 움직임 줄이기 설정과 무관하게 늘 애니메이션으로 돈다 (v1.9.11).
    · 높이는 clamp(120px, 34vw, 150px) — 360px 폰에서 홈 카드 균형을 해치지 않는다.
    ══════════════════════════════════════════════════════════════════════════ */
 
@@ -129,25 +129,23 @@
 }
 .bt-note.on { opacity: 1; transform: translate(-50%, 0); }
 
-/* 움직임 줄이기 — 애니메이션을 끄고 그 상태의 정지 그림(.bt-still)만 보여 준다 */
-@media (prefers-reduced-motion: reduce) {
-  .bt-anim { visibility: hidden !important; opacity: 0 !important; }
-  .bt-stage .bt-still { display: block !important; }
-  .bt-stage[data-mode="done"] .bt-still {
-    animation: btCheers .62s ease-in-out 3;
-    transform-origin: 50% 96%;
-  }
-  .bt-pop { animation: none; }
-}
+/* v1.9.11 — 움직임 줄이기(prefers-reduced-motion) 블록을 걷어냈다.
+   삼성 One UI의 '애니메이션 삭제'·절전 모드가 이 미디어 쿼리를 켜 버리면 달리기 WebP 를 감추고
+   정지 그림만 보여 주어, 출근을 찍어도 달리기가 안 되는 것처럼 보였다(대표님 실기기 제보).
+   기기 설정과 상관없이 쉬기·달리기 그림이 늘 재생된다. */
 
 /* ══════════════════════════════════════════════════════════════════════════
    v1.9.9 — 시대 모드 배너 (중세 · 미래)
    설정에서 시대로 고르면 같은 자리가 드래곤퀘스트식 1.5인칭 전투씬으로 바뀐다.
-     · 배경(성·우주정거장) + 왼쪽 아래 아군 어빠 너머 시점 + 정면 몬스터 + 드퀘식 흑백 이중 테두리 창
+     · 왼쪽 아래 아군 어깨 너머 시점 + 오른쪽 몬스터 + 드퀘식 흑백 이중 테두리 창
      · 쉬는 중 → 몬스터 숨쉬기 · 근무 중 → 진동·섬광·검기(레이저) 타격 · 퇴근 완료 → 쓰러짐 + 승리 문구
    · '현재' 모드는 기존 마스코트 달리기(rest-*.webp / run-*.webp) 그대로다.
+   · v1.9.11 — 대표님 지시로 배경 그림(성벽·네온 우주정거장)을 걷어내고 순백(#ffffff)으로 맞췄다.
+     "전투배경은 하얀게 날것같아 너무 오바야" · "몬스터를 가운데가 아닌 오른쪽에 배치해줘 배경은 하얗고"
+     배경이 하얗다 보니 흰색이던 검기·섬광은 보이지 않으므로 주황(중세)·청록(미래)으로 바꾸고,
+     캐릭터 그림자도 검정 55%에서 옅은 남색으로 눕혀 흰 바탕에 검은 때가 끼지 않게 했다.
    ══════════════════════════════════════════════════════════════════════════ */
-.bt-scene { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; background: #0b0f14; }
+.bt-scene { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; background: #ffffff; }
 .bt-banner[data-era="medieval"] .bt-scene,
 .bt-banner[data-era="future"] .bt-scene { display: block; }
 .bt-banner[data-era="medieval"] .bt-still,
@@ -156,65 +154,74 @@
 .bt-banner[data-era="future"] .bt-anim { display: none !important; visibility: hidden !important; opacity: 0 !important; }
 .bt-banner[data-era="medieval"] .bt-chip,
 .bt-banner[data-era="future"] .bt-chip { display: none; }
-/* 전투창 위로 안내문이 겹치지 않게 */
+/* 전투창 위로 안내문이 겹치지 않게 (v1.9.11 — 납작해진 창 높이에 맞춤) */
 .bt-banner[data-era="medieval"] .bt-note,
-.bt-banner[data-era="future"] .bt-note { bottom: 46px; }
+.bt-banner[data-era="future"] .bt-note { bottom: 42px; }
 .bt-banner[data-era="medieval"] .bt-stage,
-.bt-banner[data-era="future"] .bt-stage { height: clamp(156px, 44vw, 196px); }
+.bt-banner[data-era="future"] .bt-stage { height: clamp(158px, 45vw, 198px); }
 
-.bt-bg { position: absolute; inset: 0; background-size: cover; background-position: 50% 62%; transform: scale(1.03); }
+/* ── 구도: 왼쪽 아래 아군(어깨 너머) · 오른쪽 몬스터 ───────────────────
+   전투창(.bt-dlg) 위에 두 캐릭터의 발이 닿도록 bottom 을 32px 로 맞춘다.
+   (전투창 높이 ≈ 30~34px + 아래 여백 5px — v1.9.11에서 창을 납작하게 다듬었다) */
 .bt-ally {
-  position: absolute; left: -15%; bottom: -3%; height: 96%; width: auto; max-width: none; z-index: 2;
+  position: absolute; left: -9%; bottom: 32px; height: 82%; width: auto; max-width: none; z-index: 2;
   transform-origin: 30% 100%;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .55));
+  /* v1.9.11 — 흰 바탕에서는 drop-shadow 가 크게 번져 회색 때처럼 보여 걷어냈다.
+     발밑 그림자는 .bt-scene::before 의 타원 하나로 대신한다 (그림자 없이도 그림이 또렷하다). */
 }
 .bt-foe {
-  position: absolute; left: 50%; bottom: 42px; height: 54%; width: auto; max-width: none; z-index: 3;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5));
+  position: absolute; right: 8%; bottom: 32px; height: 58%; width: auto; max-width: none; z-index: 3;
+  transform-origin: 50% 100%;
 }
+/* 발밑 그림자 — 두 캐릭터가 흰 바탕에 둥둥 뜨지 않게 옅은 타원 두 개만 (그림 자체에는 필터를 걸지 않는다) */
+.bt-scene::before,
+.bt-scene::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  height: 9px; border-radius: 50%;
+  background: radial-gradient(50% 50%, rgba(30, 41, 59, .16), rgba(30, 41, 59, 0) 72%);
+}
+.bt-scene::before { left: -4%; bottom: 29px; width: 46%; }   /* 왼쪽 아군 */
+.bt-scene::after  { right: 9%; bottom: 29px; width: 25%; }   /* 오른쪽 몬스터 */
 .bt-slash {
-  position: absolute; left: 54%; top: 44%; z-index: 4; width: 140px; height: 7px; margin: -3px 0 0 -70px;
+  position: absolute; left: 76%; top: 42%; z-index: 4; width: 126px; height: 7px; margin: -3px 0 0 -63px;
   border-radius: 99px; opacity: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255,255,255,0), #ffffff 18%, #ffd59a 50%, #ffffff 82%, rgba(255,255,255,0));
-  box-shadow: 0 0 10px rgba(255, 214, 150, .85);
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0), #fdba74 16%, #fff7ed 48%, #fb923c 78%, rgba(249, 115, 22, 0));
+  box-shadow: 0 0 12px rgba(249, 115, 22, .65), 0 1px 1px rgba(154, 52, 18, .25);
 }
 .bt-flash {
   position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
-  background: radial-gradient(60% 52% at 52% 44%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%);
+  background: radial-gradient(34% 32% at 78% 46%, rgba(251, 146, 60, .55), rgba(255, 255, 255, 0) 70%);
 }
-/* 미래 — 네온 스캔라인·레이저 색 */
+/* 미래 — 레이저 색 */
 .bt-banner[data-era="future"] .bt-slash {
-  background: linear-gradient(90deg, rgba(255,255,255,0), #d9fbff 18%, #4ff0ff 50%, #b7f5ff 82%, rgba(255,255,255,0));
-  box-shadow: 0 0 12px rgba(79, 240, 255, .9);
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0), #a5f3fc 16%, #ecfeff 48%, #22d3ee 78%, rgba(34, 211, 238, 0));
+  box-shadow: 0 0 12px rgba(34, 211, 238, .70), 0 1px 1px rgba(8, 145, 178, .28);
 }
-.bt-banner[data-era="future"] .bt-scene::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(120, 240, 255, .10) 0 1px, transparent 1px 3px);
-  mix-blend-mode: screen;
+.bt-banner[data-era="future"] .bt-flash {
+  background: radial-gradient(34% 32% at 78% 46%, rgba(34, 211, 238, .55), rgba(255, 255, 255, 0) 70%);
 }
 
-/* ── 드래곤퀘스트식 전투창: 검정 바탕 + 흰색 이중 테두리 ── */
+/* ── 드래곤퀘스트식 전투창: 검정 바탕 + 흰색 이중 테두리 (v1.9.11 — 납작하게) ── */
 .bt-dlg {
-  position: absolute; left: 6px; right: 6px; bottom: 5px; z-index: 6;
-  padding: 2px; background: #05080d;
-  border: 2px solid #f8fafc; border-radius: 4px;
-  box-shadow: 0 0 0 2px #05080d, 0 3px 10px rgba(0, 0, 0, .5);
+  position: absolute; left: 5px; right: 5px; bottom: 5px; z-index: 6;
+  padding: 1px; background: #05080d;
+  border: 1.5px solid #f8fafc; border-radius: 4px;
+  box-shadow: 0 0 0 1.5px #05080d, 0 2px 7px rgba(15, 23, 42, .22);
   color: #f8fafc;
 }
 .bt-dlg-in {
-  border: 1px solid #cbd5e1; border-radius: 2px; padding: 3px 6px 4px;
-  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  border: 1px solid #cbd5e1; border-radius: 2px; padding: 1px 5px 2px;
+  display: flex; flex-direction: column; gap: 0; min-width: 0;
 }
 .bt-dlg-name {
-  font-size: 9px; font-weight: 800; letter-spacing: .02em; opacity: .92;
+  font-size: 8.5px; font-weight: 800; letter-spacing: .01em; line-height: 1.22; opacity: .92;
   color: #ffd98a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.bt-banner[data-era="future"] .bt-dlg { border-color: #a5f3fc; box-shadow: 0 0 0 2px #05080d, 0 0 12px rgba(79, 240, 255, .45); }
+.bt-banner[data-era="future"] .bt-dlg { border-color: #a5f3fc; box-shadow: 0 0 0 1.5px #05080d, 0 0 10px rgba(34, 211, 238, .30); }
 .bt-banner[data-era="future"] .bt-dlg-in { border-color: #67e8f9; }
 .bt-banner[data-era="future"] .bt-dlg-name { color: #7ff0ff; }
 .bt-dlg-text {
-  font-size: 10px; font-weight: 800; letter-spacing: -.01em; line-height: 1.32;
+  font-size: 9.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.28;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .bt-banner[data-era="medieval"] .bt-dlg-text { color: #f8fafc; }
@@ -229,13 +236,13 @@
 .bt-stage[data-mode="done"] .bt-ally { animation: btAllyWin .7s ease-in-out 2; }
 
 @keyframes btFoeIdle {
-  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
-  50%      { transform: translateX(-50%) translateY(-2px) scale(1.03); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-2px) scale(1.03); }
 }
 @keyframes btFoeHit {
-  0%, 100% { transform: translateX(-50%) translate(0, 0) rotate(0); }
-  25%      { transform: translateX(-50%) translate(-3px, 1px) rotate(-1.2deg); }
-  60%      { transform: translateX(-50%) translate(3px, -1px) rotate(1.2deg); }
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25%      { transform: translate(-3px, 1px) rotate(-1.2deg); }
+  60%      { transform: translate(3px, -1px) rotate(1.2deg); }
 }
 @keyframes btAllyStrike {
   0%, 100% { transform: translate(0, 0) rotate(0); }
@@ -247,8 +254,8 @@
   40%      { transform: translate(2px, -4px) rotate(-1deg); }
 }
 @keyframes btFoeDown {
-  0%   { transform: translateX(-50%) translateY(0) rotate(0) scale(1); opacity: 1; }
-  100% { transform: translateX(-50%) translateY(10px) rotate(14deg) scale(.86); opacity: .28; }
+  0%   { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+  100% { transform: translateY(10px) rotate(14deg) scale(.86); opacity: .28; }
 }
 @keyframes btSlash {
   0%   { opacity: 0; transform: translate(-26px, 10px) rotate(-32deg) scaleX(.6); }
@@ -263,11 +270,8 @@
   60%      { opacity: .05; }
 }
 
-/* 움직임 줄이기 — 전투 연출 정지 */
-@media (prefers-reduced-motion: reduce) {
-  .bt-scene .bt-foe, .bt-scene .bt-ally, .bt-scene .bt-slash, .bt-stage .bt-flash { animation: none !important; }
-  .bt-stage[data-mode="done"] .bt-foe { opacity: .28; }
-}
+/* v1.9.11 — 여기서도 움직임 줄이기 블록을 걷어냈다 (위 마스코트 배너와 같은 이유).
+   몬스터 숨쉬기·교전 흔들림·검기·쓰러짐이 기기 설정과 무관하게 늘 돈다. */
 
 /* 어두운 테마 — 배너 바탕은 흰색 그대로, 테두리·그림자 톤만 맞춘다 */
 html[data-theme$="-dark"] .bt-banner {
