@@ -14,6 +14,9 @@
    · v1.9.15 — 중세 모드의 '쉬는 중'에는 몬스터·어깨 너머 아군을 걷어내고, 대표님이 보낸
      해질녘 폐허에 앉아 쉬는 기사 일러스트(남/여)를 무대 가득 채운다(rest-medieval-*).
      근무 중·퇴근 직후에는 전과 같이 순백 무대 + 아군 + 몬스터 전투씬.
+   · v1.9.16 — 같은 방식을 미래 모드에도. '쉬는 중'에는 소파에서 쉬는 일상복 일러스트(남/여,
+     rest-future-*)만 남기고, 근무 중·퇴근 직후에는 순백 무대 + 아군 + 메카 보스 4종
+     (기존 foe-future + 대표님이 보낸 메카 3종) 전투씬. 출근할 때마다 다음 보스로 교체.
    · 색·모양은 battle.css 가 맡는다. 여기서는 상태(mode)와 배지 문구만 바꾼다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -43,7 +46,7 @@
 
   /* ── 1-b. v1.9.9 시대 모드 그림 — 오른쪽 몬스터 · 왼쪽 어깨 너머 아군(성별) ──
      v1.9.11 — 배경 그림(성벽·우주정거장)은 대표님 지시로 걷어냈다. 무대는 순백(#ffffff). */
-  var ERA_VER = 1915;   // v1.9.15 — 중세 '쉬는 중' 일러스트(남/여) 추가 · 몬스터 4종 그대로
+  var ERA_VER = 1916;   // v1.9.16 — 미래 '쉬는 중' 일러스트(남/여) · 메카 보스 3종 추가(미래도 4종)
   var ERA_BASE = "brand/battle/";
   function eraUrl(file) { return ERA_BASE + file + "?v=" + ERA_VER; }
   var ERA_ART = {
@@ -57,8 +60,12 @@
       rest: { M: "rest-medieval-m.jpg", F: "rest-medieval-f.jpg" }
     },
     future: {
+      // v1.9.16 — 대표님이 보낸 메카 보스 3종(보라·빨강 코어 / 거미형 / 다족 보행)을 기존과 함께 4종 풀로.
+      foes: ["foe-future.png", "foe-future-mecha1.png", "foe-future-mecha2.png", "foe-future-mecha3.png"],
       foe: "foe-future.png",
-      ally: { M: "ally-future-m.png", F: "ally-future-f.png" }
+      ally: { M: "ally-future-m.png", F: "ally-future-f.png" },
+      // v1.9.16 — '쉬는 중'(idle)일 때만 무대 가득 채우는 일러스트 (남/여 한 벌 · 일상복)
+      rest: { M: "rest-future-m.jpg", F: "rest-future-f.jpg" }
     }
   };
 
@@ -177,7 +184,7 @@
     });
   }
 
-  /* v1.9.14 — 중세 몬스터 4종을 번갈아 세운다
+  /* v1.9.14 — 중세·미래 몬스터(중세 4종 · 미래 4종)를 번갈아 세운다
      · 중세 모드로 들어올 때(새로고침·모드 전환) 한 마리를 뽑고, 그 상태가 이어지는 동안에는 고정한다
        (1초마다 갈아끼우면 몬스터가 덜덜 떨리는 것처럼 보인다)
      · 출근을 찍으면 다음 마리로 바뀐다 — 한 마리와 싸우고 다음 판으로 넘어가는 느낌 */
@@ -250,14 +257,11 @@
     if (st.host) st.host.setAttribute("data-era", v);
     var art = ERA_ART[v];
     if (!art) return v;
-    if (v === "medieval") {
-      // 이 무대에 이미 서 있는 몬스터가 있으면 그대로 둔다 (성별만 바뀐 경우 등)
-      var list = foeListOf(v);
-      var keep = (prev === "medieval") && st.foe && list.indexOf(st.foe) >= 0;
-      setFoe(keep ? st.foe : pickFoe(v, ""));
-    } else {
-      setFoe(art.foe);
-    }
+    // v1.9.16 — 중세·미래 모두 4종 풀에서 한 마리를 세운다.
+    //   이 무대에 이미 서 있는 몬스터가 있으면 그대로 둔다 (성별만 바뀐 경우 등)
+    var list = foeListOf(v);
+    var keep = (prev === v) && st.foe && list.indexOf(st.foe) >= 0;
+    setFoe(keep ? st.foe : pickFoe(v, ""));
     var g = st.gender === "F" ? "F" : "M";
     var ally = (art.ally && (art.ally[g] || art.ally.M)) || "";
     if (st.allyEl && ally && st.allyEl.getAttribute("data-ally") !== ally) {
@@ -511,8 +515,8 @@
     // 출근 — 달리기 시작
     applyMode("work");
     restartAnims();                                     // 켜진 김에 한 번 더 — 첫 프레임에 굳지 않게
-    // v1.9.14 — 출근을 찍으면 중세 몬스터를 다음 마리로 갈아 세운다
-    if (st.era === "medieval") setFoe(pickFoe("medieval", st.foe));
+    // v1.9.14 — 출근을 찍으면 몬스터를 다음 마리로 갈아 세운다 (v1.9.16 — 미래 메카도 같다)
+    if (st.era !== "present") setFoe(pickFoe(st.era, st.foe));
     // v1.9.10 — 서명에 시대(era)를 넣어 syncState() 의 서명과 어긋나지 않게 한다
     //   (어긋나면 출근 직후 첫 동기화에서 그 자리에서 상태를 다시 그려 '쉬는 중'으로 떨어질 수 있었다)
     st.sig = st.lv + "|true|" + st.gender + "|" + st.era;

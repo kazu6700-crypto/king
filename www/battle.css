@@ -145,6 +145,8 @@
    · v1.9.15 — 중세 모드의 '쉬는 중'은 몬스터·아군을 걷어내고 대표님이 보낸 쉬는 모습 일러스트
      (해질녘 폐허에 앉아 쉬는 기사 · 남/여)로 무대를 가득 채운다. 일러스트 자체에 하늘이 있어
      글자·그림이 묻지 않게 배지·테두리 톤만 조금 진하게 잡았다.
+   · v1.9.16 — 미래 모드도 같다. '쉬는 중'에는 일상복 차림으로 소파에서 쉬는 일러스트(남/여,
+     rest-future-*)만 남고, 근무 중·퇴근 직후에는 순백 무대 + 아군 + 메카 보스 4종.
    · v1.9.11 — 대표님 지시로 배경 그림(성벽·네온 우주정거장)을 걷어내고 순백(#ffffff)으로 맞췄다.
      "전투배경은 하얀게 날것같아 너무 오바야" · "몬스터를 가운데가 아닌 오른쪽에 배치해줘 배경은 하얗고"
      배경이 하얗다 보니 흰색이던 검기·섬광은 보이지 않으므로 주황(중세)·청록(미래)으로 바꾸고,
@@ -152,7 +154,8 @@
    ══════════════════════════════════════════════════════════════════════════ */
 .bt-scene { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; background: #ffffff; }
 /* v1.9.15 — 중세 '쉬는 중' 일러스트: 무대를 가득 채우고, 배너 비율(폰에서 약 2:1)에 맞춰 cover.
-   원본은 1280x714(1.79:1)라 위아래가 조금 잘린다 — 얼굴·방패가 살아남도록 위쪽을 조금 살린다. */
+   원본은 1280x714(1.79:1)라 위아래가 조금 잘린다 — 얼굴·방패가 살아남도록 위쪽을 조금 살린다.
+   v1.9.16 — 미래 '쉬는 중' 일러스트도 같은 칸을 쓴다(파일은 배너 비율 2.07:1 로 맞춰 두어 잘리지 않는다). */
 .bt-rest {
   position: absolute; inset: 0; z-index: 1;
   width: 100%; height: 100%;
@@ -162,16 +165,24 @@
   pointer-events: none;
   border: 0;
 }
-.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-rest { display: block; }
-/* 중세 '쉬는 중'에는 1.5인칭 전투 구도(아군·몬스터·발밑 그림자)를 통째로 걷어낸다 */
+.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-rest,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-rest { display: block; }
+/* 중세·미래 '쉬는 중'에는 1.5인칭 전투 구도(아군·몬스터·발밑 그림자)를 통째로 걷어낸다 */
 .bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-ally,
 .bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-foe,
 .bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-slash,
-.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-flash { display: none; }
+.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-flash,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-ally,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-foe,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-slash,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-flash { display: none; }
 .bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-scene::before,
-.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-scene::after { display: none; }
+.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-scene::after,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-scene::before,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-scene::after { display: none; }
 /* 일러스트가 밝은 하늘·모래색이라 기본 배지(연한 회색)가 묻힌다 — 프레임만 살짝 눌러 준다 */
-.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-chip {
+.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-chip,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-chip {
   background: rgba(248, 250, 252, .96);
   box-shadow: 0 1px 4px rgba(15, 32, 58, .28);
 }
@@ -234,8 +245,10 @@
 
 /* ── 상태별 연출 ─────────────────────────────────────────────────────── */
 .bt-stage[data-mode="idle"] .bt-foe { animation: btFoeIdle 3.2s ease-in-out infinite; }
-/* v1.9.15 — 중세 '쉬는 중'에는 몬스터가 없으니 숨쉬기 애니메이션도 걸지 않는다 */
-.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-foe { animation: none; }
+/* v1.9.15 — 중세 '쉬는 중'에는 몬스터가 없으니 숨쉬기 애니메이션도 걸지 않는다
+   v1.9.16 — 미래 '쉬는 중'도 같다 (일러스트만 남고 메카는 없다) */
+.bt-banner[data-era="medieval"] .bt-stage[data-mode="idle"] .bt-foe,
+.bt-banner[data-era="future"] .bt-stage[data-mode="idle"] .bt-foe { animation: none; }
 .bt-stage[data-mode="work"] .bt-foe { animation: btFoeHit .5s ease-in-out infinite; }
 .bt-stage[data-mode="work"] .bt-ally { animation: btAllyStrike .9s ease-in-out infinite; }
 .bt-stage[data-mode="work"] .bt-slash { animation: btSlash 1.1s linear infinite; }
