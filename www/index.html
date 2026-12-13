@@ -2191,7 +2191,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.12</div>
+    <div class="intro-ver">v1.9.13</div>
   </div>
 </div>
 
@@ -2511,8 +2511,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.12 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.12
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.13 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.13
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -5698,6 +5698,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   };
   let syncInFlight = false;
   let lastSyncAt = 0;
+  // v1.9.13 — 동기화가 '이 기기에서 방금 찍은 출퇴근'을 덮어쓰지 않게 하는 시각 기록
+  //   syncStartedAt    : 이 syncAll 이 서버 스냅샷을 뜨기 시작한 시각 (이보다 뒤에 찍은 기록은 스냅샷에 없다)
+  //   lastLocalCommitAt: 이 기기에서 출퇴근을 마지막으로 저장한 시각
+  let syncStartedAt = 0;
+  let lastLocalCommitAt = 0;
 
   function dg(s) { return String(s || "").replace(/[^0-9]/g, ""); }
   // v1.9.4 — 계정 키: 이미 쓰던 키(userKey)가 있으면 그대로, 없으면 구글 → 카카오 → 휴대폰 순
@@ -6023,6 +6028,30 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // ── 동기화 (DB → localStorage 캐시) ──
   function attWorkerKeyOf(rec) { return userKeyOf({ phone: rec.phone }); }
 
+  // ── v1.9.13 — 기기 기록 한 줄을 다루는 두 가지 ──
+  //  logStampMs  : 그 처리를 '찍은 시각'(ms). 출근은 checkedInAt, 퇴근은 checkedOutAt 을 먼저 본다.
+  //                (서버 행에서 만든 기록은 출근 줄에도 checkedOutAt 이 실려 있어 모드로 갈라야 한다)
+  //  logGroupKey : 같은 현장·같은 날·같은 사람을 묶는 열쇠 (사람은 전화번호, 없으면 이름)
+  function logStampMs(l) {
+    if (!l) return 0;
+    const iso = (l.mode === "퇴근") ? (l.checkedOutAt || l.checkedInAt) : (l.checkedInAt || l.checkedOutAt);
+    if (iso) { const d = new Date(iso); if (!isNaN(d.getTime())) return d.getTime(); }
+    const d2 = new Date(String(l.date || "") + "T" + String(l.time || "00:00:00"));
+    return isNaN(d2.getTime()) ? 0 : d2.getTime();
+  }
+  function logGroupKey(l) {
+    const ph = dg((l && (l.userPhone || l.phone)) || "");
+    return [String((l && l.wsId) || (l && l.wsName) || "ws"), String((l && l.date) || ""),
+      ph || ("nm:" + String((l && l.name) || ""))].join("|");
+  }
+  function isMasterTestCampId(id) { return String(id || "").indexOf("MASTER-TEST-") === 0; }
+  function stampDayStr(ms) {
+    if (!ms) return "";
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return "";
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
   async function applyAttendanceRows(rows, wsIds, myKey, isAdmin) {
     const freshLogs = [];
     const freshRegs = [];
@@ -6044,6 +6073,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       .filter(k => !k.endsWith("|")));
     const groups = {};
     getLogs().filter(inScope).forEach(l => {
+      // v1.9.13 — 마스터 테스트 현장(MASTER-TEST-YYYYMMDD)은 연출용이라 공용 DB에 올리지 않는다
+      if (isMasterTestCampId(l.wsId)) return;
       const k = `${l.wsId}_${attWorkerKeyOf(l)}`;
       if (rowMap[k]) return;
       if (dbPersonKeys.has(`${l.wsId}|${dg(l.userPhone || l.phone)}`)) return;
@@ -6080,9 +6111,41 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       });
     }
 
-    freshLogs.sort((a, b) => String(b.date + (b.time || "")).localeCompare(String(a.date + (a.time || ""))));
+    // ── v1.9.13 — 서버 스냅샷이 '방금 찍은 출퇴근'을 지우지 않는다 ──
+    //  제보: 출근 테스트를 누르고 2~3초 뒤(백그라운드 syncAll 이 끝날 때) '쉬는 중'으로 바뀜.
+    //  이유: 이 syncAll 이 서버 스냅샷을 뜨기 시작한 뒤에 이 기기에서 저장한 기록은 스냅샷에 없다.
+    //        그 스냅샷으로 king_logs 를 통째로 갈아 끼우면 방금 찍은 출근이 사라졌다.
+    //  그래서 ① syncStartedAt-2초 이후에 저장한 기록과 ② 마스터 테스트 현장의 오늘 기록을 살리고,
+    //        같은 현장·날짜·사람·처리(출근/퇴근)는 시각이 가장 새것 하나만 남긴다 (이 기기 기록이 이긴다).
+    const guardFrom = syncStartedAt ? (syncStartedAt - 2000) : 0;
+    const today0 = todayStr();
+    const keepLocalLog = l => {
+      if (!l) return false;
+      const t0 = logStampMs(l);
+      if (guardFrom > 0 && t0 >= guardFrom) return true;
+      // 찍은 시각(checkedInAt/checkedOutAt)·표시 시각이 모두 없는 옛 기록이라도,
+      // 이 동기화 도중에 이 기기에서 저장된 것이면 살린다 (서버 스냅샷에 있을 수 없다)
+      if (t0 === 0 && lastLocalCommitAt && guardFrom > 0 && lastLocalCommitAt >= guardFrom &&
+        String(l.date || "") === today0) return true;
+      // 마스터 테스트 현장은 서버에 올리지 않으므로 늘 이 기기에만 있다 — 오늘 것만 지킨다
+      if (isMasterTestCampId(l.wsId)) return String(l.date || "") === today0 || (t0 > 0 && stampDayStr(t0) === today0);
+      return false;
+    };
+    const bestLogs = {};
+    const keepBest = (l, isLocal) => {
+      if (!l) return;
+      const k = logGroupKey(l) + "|" + String(l.mode || "");
+      const s = logStampMs(l);
+      const cur = bestLogs[k];
+      if (!cur || s > cur.s || (s === cur.s && isLocal && !cur.isLocal)) bestLogs[k] = { s: s, isLocal: isLocal, l: l };
+    };
+    freshLogs.forEach(x => keepBest(x, false));
+    getLogs().forEach(l => { if (keepLocalLog(l)) keepBest(l, true); });
+    const mergedLogs = Object.keys(bestLogs).map(k => bestLogs[k].l);
+
+    mergedLogs.sort((a, b) => String(b.date + (b.time || "")).localeCompare(String(a.date + (a.time || ""))));
     freshRegs.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-    saveLogs(freshLogs);
+    saveLogs(mergedLogs);
     savePreRegs(freshRegs);
   }
 
@@ -6090,6 +6153,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const user0 = getUser();
     if (!user0 || !dbOn() || syncInFlight) return;
     syncInFlight = true;
+    // v1.9.13 — 이 시각 이후에 이 기기에서 찍은 출퇴근은 이번 스냅샷에 없다 (applyAttendanceRows 가 살린다)
+    syncStartedAt = Date.now();
     const myKey = userKeyOf(user0);
     await dbSyncMyApproval();   // v1.3.17 — 사업자 승인 상태를 먼저 맞춘 뒤 저장한다
     const user = getUser() || user0;   // 승인 상태가 갱신된 최신 기기 정보로 진행
@@ -10027,9 +10092,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     // v1.3.12 — 같은 캠프·날짜에 같은 사람이 이미 같은 처리를 했으면 중복 저장하지 않는다
+    // v1.9.13 — 단, 마스터 원클릭 테스트(masterTest)는 예외: 반복해서 눌러도 '방금 다시 찍은 것'으로 갱신한다.
+    //   제보: 오늘 이미 출근·퇴근이 남은 현장에서 테스트 출근을 누르면 dup 으로 돌아와 '퇴근 > 출근'인
+    //   옛 기록이 그대로 남아 workingNow() 가 false — 2~3초 뒤 '쉬는 중'으로 풀렸다.
+    //   일반 사용자의 중복 차단(dup)은 그대로 — 아래 분기는 masterTest 가 아닐 때만 돈다.
     const meNow = getUser();
     const myPhoneNow = meNow ? dg(meNow.phone) : "";
-    if (myPhoneNow) {
+    if (myPhoneNow && !masterTest) {
       const dup = getLogs().find(l => l.wsId === parsed.wsId && l.date === parsed.date &&
         dg(l.userPhone || l.phone) === myPhoneNow && l.mode === mode);
       if (dup) {
@@ -10099,7 +10168,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       pinVerified = jobRes.pinVerified;
     }
     const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || PAY_DEFAULTS["일반직"]);
-    const logs = getLogs();
+    let logs = getLogs();
+    // v1.9.13 — 마스터 테스트는 같은 현장·같은 날의 옛 기록을 지우고 지금 찍은 것 하나만 남긴다.
+    //   출근 테스트일 때는 그 현장에 남아 있던 옛 '퇴근'도 지운다 → 새 출근이 마지막 처리가 되어
+    //   배너가 '근무 중'으로 유지된다. (일반 사용자의 기록은 여기서 건드리지 않는다)
+    if (masterTest && myPhoneNow) {
+      const sameCamp = l => l && l.wsId === parsed.wsId && l.date === parsed.date &&
+        dg(l.userPhone || l.phone) === myPhoneNow;
+      logs = logs.filter(l => !(sameCamp(l) && (l.mode === mode || (mode === "출근" && l.mode === "퇴근"))));
+    }
     // v1.9.4 — 출근·퇴근을 찍은 시각을 함께 남긴다.
     //   현장 QR의 캠프 날짜(date)가 오늘과 달라도 배너(battle.js)가 '오늘 근무'로 판정할 수 있게.
     const nowIso = now.toISOString();
@@ -10131,6 +10208,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       gpsText: distText
     });
     saveLogs(logs);
+    lastLocalCommitAt = Date.now();   // v1.9.13 — 이 시각 이후 스냅샷이 돌아와도 이 기록은 지킨다
     renderMyLogs();
 
     // 공용 DB 동기화 (한 사람·한 현장·하루 1행으로 합쳐서 저장)
@@ -10140,6 +10218,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const rowId = (exRowDb && exRowDb.id) || `${parsed.wsId}_${myKey}`;
     const ex = exRowDb || {};
     const isOut = mode === "퇴근";
+    // v1.9.13 — 마스터 테스트 출근은 그 현장의 옛 퇴근을 서버에서도 무효로 만든다
+    //   (다른 기기에서 보아도 '근무 중', 예전 테스트의 퇴근 시각이 되살아나지 않게)
+    const clearOut = masterTest && !isOut;
     // v1.9.12 — 마스터 전용 테스트 현장(MASTER-TEST-YYYYMMDD)은 연출 테스트용이라 공용 DB에는 올리지 않는다
     if (!opts.skipDb) await dbSaveAttendance({
       id: rowId,
@@ -10153,9 +10234,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       status: isOut ? "checked_out" : "checked_in",
       daily_pay: appliedPay,
       checked_in_at: isOut ? (ex.checked_in_at || null) : new Date().toISOString(),
-      checked_out_at: isOut ? new Date().toISOString() : (ex.checked_out_at || null),
+      checked_out_at: isOut ? new Date().toISOString() : (clearOut ? null : (ex.checked_out_at || null)),
       check_in_time: isOut ? (ex.check_in_time || null) : timeStr,
-      check_out_time: isOut ? timeStr : (ex.check_out_time || null),
+      check_out_time: isOut ? timeStr : (clearOut ? null : (ex.check_out_time || null)),
       dist_text: distText ? distText.trim() : (ex.dist_text || null)
     });
 
@@ -12362,7 +12443,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.12-20261214-0108";
+  var BUILD = "1.9.13-20261214-0155";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
