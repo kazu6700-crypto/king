@@ -285,15 +285,16 @@
   .gnd-btn[data-g="F"].on { color: #be185d; }
   .gnd-btn:active { transform: scale(0.985); }
   .gnd-note { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
-  /* v1.9.8 — 가입 화면 성별: 캐릭터 그림 없이 보통 가입 폼 같은 2열 버튼만 (선택 전에는 둘 다 회색) */
-  #authGenderField .gnd-pick { gap: 8px; padding: 5px; background: #f1f5f9; }
-  #authGenderField .gnd-btn {
+  /* v1.9.8 — 가입 화면 성별: 캐릭터 그림 없이 보통 가입 폼 같은 2열 버튼만 (선택 전에는 둘 다 회색)
+     v1.9.9 — 마이페이지 '성별'(가입자 성별)도 같은 모양을 쓴다 */
+  #authGenderField .gnd-pick, #mypGenderWrap .gnd-pick { gap: 8px; padding: 5px; background: #f1f5f9; }
+  #authGenderField .gnd-btn, #mypGenderWrap .gnd-btn {
     padding: 12px 6px; font-size: 14px; font-weight: 800; border-radius: 9px;
     border: 1.5px solid transparent; background: #fff; color: #64748b;
     transition: border-color .14s ease, color .14s ease, box-shadow .14s ease;
   }
-  #authGenderField .gnd-btn.on[data-g="M"] { border-color: #2563eb; color: #1d4ed8; box-shadow: 0 2px 8px rgba(37,99,235,0.16); }
-  #authGenderField .gnd-btn.on[data-g="F"] { border-color: #db2777; color: #be185d; box-shadow: 0 2px 8px rgba(219,39,119,0.16); }
+  #authGenderField .gnd-btn.on[data-g="M"], #mypGenderWrap .gnd-btn.on[data-g="M"] { border-color: #2563eb; color: #1d4ed8; box-shadow: 0 2px 8px rgba(37,99,235,0.16); }
+  #authGenderField .gnd-btn.on[data-g="F"], #mypGenderWrap .gnd-btn.on[data-g="F"] { border-color: #db2777; color: #be185d; box-shadow: 0 2px 8px rgba(219,39,119,0.16); }
   /* 아바타 모달(남색 카드) 안에서는 밝은 글씨·노란 선택 */
   #avatarPickerModal .gnd-seg { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); margin-bottom: 10px; }
   #avatarPickerModal .gnd-btn { color: #cbd5e1; }
@@ -767,6 +768,8 @@
   .avatar-ap-reset { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #e2e8f0; }
   .avatar-ap-done { background: #fbbf24; border: 1px solid #fbbf24; color: #0f172a; }
   .avatar-ap-hint { font-size: 10px; color: #cbd5e1; line-height: 1.55; text-align: center; margin: 10px 0 0; flex: 0 0 auto; }
+  /* v1.9.9 — 아바타 모달에서 성별 전환 버튼을 빼고, 성별은 마이페이지에서 바꾼다고 알린다 */
+  .avatar-ap-gender { font-size: 10px; color: #cbd5e1; line-height: 1.55; text-align: center; margin: 8px 0 0; flex: 0 0 auto; }
   .cp-cancel { flex: 0 0 auto; background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; padding: 3px 9px; font-family: inherit; font-size: 10.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
   .cp-cancel:active { transform: scale(0.96); }
   .camp-person-act { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
@@ -1026,6 +1029,30 @@
     --danger: #ef918c; --danger-line: #5f3733;
     --shadow: rgba(0, 0, 0, 0.45);
   }
+
+  /* ===== v1.9.9 — 시대 모드 (중세 · 현재 · 미래) =====
+     기본값은 '현재'(지금 모습 그대로). 지금은 색 기반만 잡아 두고,
+     html[data-era] 로 화면별 스타일·문구를 뒤에 얹을 수 있게 해 둔다. */
+  html[data-era="medieval"] {
+    --accent: #a3762f; --accent-2: #8a6224;
+    --accent-soft: rgba(163, 118, 47, 0.22); --accent-shadow: rgba(122, 86, 30, 0.22);
+    --header-bg: linear-gradient(135deg, #4a3823 0%, #6b4f2e 58%, #8d6a3b 100%);
+    --hero-card-bg: linear-gradient(135deg, #42321f 0%, #5e4629 55%, #7c5d34 100%);
+    --badge-bg: #f2e6cf; --badge-text: #745320;
+  }
+  html[data-theme$="-dark"][data-era="medieval"] { --badge-bg: #33290f; --badge-text: #f0d68f; }
+  html[data-era="future"] {
+    --accent: #2f9bc4; --accent-2: #2482a8;
+    --accent-soft: rgba(47, 155, 196, 0.24); --accent-shadow: rgba(36, 130, 168, 0.24);
+    --header-bg: linear-gradient(135deg, #10283f 0%, #163f5c 58%, #1d5a80 100%);
+    --hero-card-bg: linear-gradient(135deg, #0f2439 0%, #143a55 55%, #1a5173 100%);
+    --badge-bg: #dcf1fb; --badge-text: #185f7e;
+  }
+  html[data-theme$="-dark"][data-era="future"] { --badge-bg: #1f3350; --badge-text: #a8c8f0; }
+  /* 설정의 모드 선택: 3열 */
+  #setEraSeg { grid-template-columns: 1fr 1fr 1fr; gap: 5px; background: var(--chip-bg); }
+  #setEraSeg .gnd-btn { padding: 11px 4px; font-size: 13.5px; border: 1.5px solid transparent; }
+  #setEraSeg .gnd-btn.on { background: var(--card); color: var(--accent); border-color: var(--accent); box-shadow: 0 2px 8px var(--accent-shadow); }
 
   /* ===== 테마 적용 레이어 ===== */
   body { background: var(--bg); color: var(--text); }
@@ -1864,7 +1891,7 @@
   } catch (e) {}
 </script>
 <!-- 내 방 꾸미기 비활성화 (유료화 뒤 3D로 재개 예정) -->
-<link rel="stylesheet" href="battle.css?v=194">
+<link rel="stylesheet" href="battle.css?v=199">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -2152,7 +2179,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.8</div>
+    <div class="intro-ver">v1.9.9</div>
   </div>
 </div>
 
@@ -2325,13 +2352,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </div>
     </div>
 
-    <!-- v1.8.10 — 캐릭터 성별 전환 (이미 가입한 근무자도 바로 바꾼다) -->
-    <div class="card set-card" id="setGenderCard" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="set.gender">🦸 캐릭터 성별</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.gender" onclick="openHelp(event,'set.gender')" onkeydown="helpKey(event,'set.gender')">?</span></div>
-      <p class="set-desc" data-i18n="set.gender_note" style="margin-bottom:10px;">고른 성별로 홈 배너와 내 캐릭터 그림이 바로 바뀌어 저장됩니다.</p>
-      <div class="gnd-seg" id="setGenderSeg" role="group" aria-label="성별">
-        <button type="button" class="gnd-btn" id="setGenderM" data-g="M" aria-pressed="false" onclick="setGender('M')">👨 <span data-i18n="gender.m">남성</span></button>
-        <button type="button" class="gnd-btn" id="setGenderF" data-g="F" aria-pressed="false" onclick="setGender('F')">👩 <span data-i18n="gender.f">여성</span></button>
+    <!-- v1.9.9 — 시대 모드: 중세 · 현재 · 미래 (기본값 현재) -->
+    <div class="card set-card" id="setEraCard" style="margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="set.era">🧭 모드</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.era" onclick="openHelp(event,'set.era')" onkeydown="helpKey(event,'set.era')">?</span></div>
+      <p class="set-desc" data-i18n="set.era_note" style="margin-bottom:10px;">앱 분위기를 고른 시대로 맞춥니다. 지금은 색이 바뀌고, 화면과 문구도 차차 맞춰 갈게요.</p>
+      <div class="gnd-seg" id="setEraSeg" role="group" aria-label="모드">
+        <button type="button" class="gnd-btn" id="setEraMedieval" data-era="medieval" aria-pressed="false" onclick="pickEra('medieval')" data-i18n="era.medieval">중세</button>
+        <button type="button" class="gnd-btn" id="setEraPresent" data-era="present" aria-pressed="false" onclick="pickEra('present')" data-i18n="era.present">현재</button>
+        <button type="button" class="gnd-btn" id="setEraFuture" data-era="future" aria-pressed="false" onclick="pickEra('future')" data-i18n="era.future">미래</button>
       </div>
     </div>
 
@@ -2471,8 +2499,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.8 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.8
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.9 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.9
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2535,6 +2563,16 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="myp-f" id="mypNameKoWrap" style="display:none;">
           <label for="mypNameKo">한국어 이름 (출근 체크용)</label>
           <input id="mypNameKo" type="text" maxlength="20" placeholder="예: 바트에르덴" oninput="this.value=normalizeHangulName(this.value)">
+        </div>
+
+        <!-- v1.9.9 — 가입자 성별 (가입 화면과 같은 담백한 2열 버튼 · 고르고 '내 정보 저장'을 눌러야 반영) -->
+        <div class="myp-f" id="mypGenderWrap">
+          <label id="mypGenderLabel" data-i18n="auth.gender">성별</label>
+          <div class="gnd-seg gnd-pick" id="mypGenderSeg" role="group" aria-labelledby="mypGenderLabel">
+            <button type="button" class="gnd-btn" id="mypGenderM" data-g="M" aria-pressed="false" onclick="pickMypGender('M')"><span data-i18n="gender.m">남성</span></button>
+            <button type="button" class="gnd-btn" id="mypGenderF" data-g="F" aria-pressed="false" onclick="pickMypGender('F')"><span data-i18n="gender.f">여성</span></button>
+          </div>
+          <p class="myp-hint" data-i18n="myp.gender_note">출근 명단과 캐릭터에 쓰이는 성별이에요. 고르고 저장을 누르면 반영됩니다.</p>
         </div>
 
         <div class="myp-f" id="mypCareerWrap">
@@ -3288,12 +3326,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <button type="button" class="avatar-ap-close" onclick="closeAvatarPicker()" data-i18n-title="btn.close" title="닫기" aria-label="닫기">✕</button>
     </div>
     <div class="avatar-ap-now" id="avatarModalNow"></div>
-    <!-- v1.8.10 — 이미 가입한 사용자도 여기서 바로 남/여를 바꾼다 -->
-    <div class="gnd-seg" id="avatarGenderSeg" role="group" aria-label="성별">
-      <button type="button" class="gnd-btn" id="avatarGenderM" data-g="M" aria-pressed="false" onclick="setGender('M')">👨 <span data-i18n="gender.m">남성</span></button>
-      <button type="button" class="gnd-btn" id="avatarGenderF" data-g="F" aria-pressed="false" onclick="setGender('F')">👩 <span data-i18n="gender.f">여성</span></button>
-    </div>
+    <!-- v1.9.9 — 성별 전환 버튼은 없앴다 (가입자 성별은 마이페이지 → 내 정보에서 수정) -->
     <div class="avatar-ap-grid" id="avatarModalGrid"></div>
+    <p class="avatar-ap-gender" data-i18n="avatar.gender_note">성별에 맞는 아바타만 보여요. 성별은 마이페이지 → 내 정보에서 바꿀 수 있어요.</p>
     <div class="avatar-ap-foot">
       <button type="button" class="avatar-ap-reset" onclick="resetSkin()" data-i18n="home.reset_img">🎨 이미지 자동으로 되돌리기</button>
       <button type="button" class="avatar-ap-done" onclick="closeAvatarPicker()" data-i18n="btn.close">닫기</button>
@@ -3602,9 +3637,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "auth.birth_none_kakao": ["카카오에서 생년월일을 받지 못했어요. 직접 적어 주세요.", "Kakao did not share a birth date. Please enter it.", "Kakao không cung cấp ngày sinh. Vui lòng nhập.", "Kakao未提供出生日期，请直接填写。", "Kakao ไม่ได้ให้วันเกิด กรุณากรอกเอง", "Kakao tidak memberi tanggal lahir. Isi sendiri.", "Kakao មិនបានផ្តល់ថ្ងៃកំណើត។ សូមបញ្ចូលដោយខ្លួនឯង។", "Kakao tugʻilgan sana bermadi. Oʻzingiz kiriting.", "Kakao төрсөн огноо өгсөнгүй. Өөрөө оруулна уу.", "Kakao ले जन्म मिति दिएन। आफैं हाल्नुहोस्।"],
     // v1.8.10 — 가입 화면 성별(캐릭터) 선택
     "auth.gender": ["성별", "Gender", "Giới tính", "性别", "เพศ", "Jenis kelamin", "ភេទ", "Jins", "Хүйс", "लिङ्ग"],
-    "auth.gender_note": ["고른 성별로 캐릭터가 시작해요. 나중에 ‘내 캐릭터’나 ⚙ 설정에서 바꿀 수 있어요.", "Your character starts with the gender you pick. You can change it later in My character or Settings.", "Nhân vật bắt đầu theo giới tính bạn chọn. Có thể đổi sau ở Nhân vật của tôi hoặc Cài đặt.", "角色将按所选性别开始，之后可在“我的角色”或设置中更改。", "ตัวละครจะเริ่มตามเพศที่เลือก เปลี่ยนภายหลังได้ที่ตัวละครของฉันหรือการตั้งค่า", "Karakter dimulai sesuai gender yang dipilih. Bisa diubah nanti di Karakter saya atau Pengaturan.", "តួអង្គចាប់ផ្តើមតាមភេទដែលជ្រើស។ ប្តូរពេលក្រោយបាននៅតួអង្គរបស់ខ្ញុំ ឬការកំណត់។", "Qahramon tanlagan jinsingiz bilan boshlanadi. Keyin “Mening qahramonim” yoki Sozlamalarda oʻzgartirasiz.", "Дүр таны сонгосон хүйсээр эхэлнэ. Дараа нь «Миний дүр» эсвэл Тохиргооноос сольж болно.", "क्यारेक्टर छानिएको लिङ्गअनुसार सुरु हुन्छ। पछि ‘मेरो क्यारेक्टर’ वा सेटिङमा बदल्न सकिन्छ।"],
+    "auth.gender_note": ["고른 성별로 캐릭터가 시작해요. 가입한 뒤에는 마이페이지 → 내 정보에서 바꿀 수 있어요.", "Your character starts with the gender you pick. You can change it later in My Page → My info.", "Nhân vật bắt đầu theo giới tính bạn chọn. Có thể đổi sau ở Trang của tôi → Thông tin của tôi.", "角色将按所选性别开始，之后可在“我的页面 → 我的信息”中更改。", "ตัวละครจะเริ่มตามเพศที่เลือก เปลี่ยนภายหลังได้ที่หน้าของฉัน → ข้อมูลของฉัน", "Karakter dimulai sesuai gender yang dipilih. Bisa diubah nanti di Halaman saya → Info saya.", "តួអង្គចាប់ផ្តើមតាមភេទដែលជ្រើស។ ប្តូរពេលក្រោយបាននៅទំព័ររបស់ខ្ញុំ → ព័ត៌មានរបស់ខ្ញុំ។", "Qahramon tanlagan jinsingiz bilan boshlanadi. Keyin “Mening sahifam” → “Mening maʼlumotlarim”da oʻzgartirasiz.", "Дүр таны сонгосон хүйсээр эхэлнэ. Дараа нь «Миний хуудас → Миний мэдээлэл»-ээс сольж болно.", "क्यारेक्टर छानिएको लिङ्गअनुसार सुरु हुन्छ। पछि मेरो पृष्ठ → मेरो जानकारीमा बदल्न सकिन्छ।"],
     "auth.gender_need": ["성별을 선택해 주세요. (필수)", "Please select a gender. (required)", "Hãy chọn giới tính. (bắt buộc)", "请选择性别（必选）", "กรุณาเลือกเพศ (จำเป็น)", "Pilih jenis kelamin. (wajib)", "សូមជ្រើសភេទ (ចាំបាច់)", "Jinsni tanlang. (majburiy)", "Хүйсээ сонгоно уу. (заавал)", "लिङ्ग छान्नुहोस्। (अनिवार्य)"],
-    "auth.gender_ready": ["{g} 선택됨 · 가입 후에도 ⚙ 설정에서 바꿀 수 있어요.", "{g} selected · you can change it later in ⚙ Settings.", "Đã chọn {g} · có thể đổi sau ở ⚙ Cài đặt.", "已选择{g} · 之后可在⚙设置中更改。", "เลือก{g}แล้ว · เปลี่ยนภายหลังได้ที่ ⚙ ตั้งค่า", "{g} dipilih · bisa diubah nanti di ⚙ Pengaturan.", "បានជ្រើស{g} · ប្តូរពេលក្រោយបាននៅ ⚙ ការកំណត់", "{g} tanlandi · keyin ⚙ Sozlamalarda oʻzgartirish mumkin.", "{g} сонгогдлоо · дараа ⚙ Тохиргооноос сольж болно.", "{g} छानियो · पछि ⚙ सेटिङमा बदल्न सकिन्छ।"],
+    "auth.gender_ready": ["{g} 선택됨 · 가입 후 마이페이지 → 내 정보에서 바꿀 수 있어요.", "{g} selected · you can change it later in My Page → My info.", "Đã chọn {g} · có thể đổi sau ở Trang của tôi → Thông tin của tôi.", "已选择{g} · 之后可在“我的页面 → 我的信息”中更改。", "เลือก{g}แล้ว · เปลี่ยนภายหลังได้ที่หน้าของฉัน → ข้อมูลของฉัน", "{g} dipilih · bisa diubah nanti di Halaman saya → Info saya.", "បានជ្រើស{g} · ប្តូរពេលក្រោយបាននៅទំព័ររបស់ខ្ញុំ → ព័ត៌មានរបស់ខ្ញុំ", "{g} tanlandi · keyin “Mening sahifam” → “Mening maʼlumotlarim”da oʻzgartirish mumkin.", "{g} сонгогдлоо · дараа нь «Миний хуудас → Миний мэдээлэл»-ээс сольж болно.", "{g} छानियो · पछि मेरो पृष्ठ → मेरो जानकारीमा बदल्न सकिन्छ।"],
     "auth.need_gender": ["성별을 선택해 주세요.", "Please select a gender.", "Hãy chọn giới tính.", "请选择性别。", "กรุณาเลือกเพศ", "Pilih jenis kelamin.", "សូមជ្រើសភេទ។", "Jinsni tanlang.", "Хүйсээ сонгоно уу.", "लिङ्ग छान्नुहोस्।"],
     "pg.title": ["🔐 프로필 완성", "🔐 Finish your profile", "🔐 Hoàn tất hồ sơ", "🔐 完善资料", "🔐 กรอกโปรไฟล์ให้ครบ", "🔐 Lengkapi profil", "🔐 បំពេញប្រវត្តិរូប", "🔐 Profilni toʻldirish", "🔐 Профайл бөглөх", "🔐 प्रोफाइल पूरा गर्नुहोस्"],
     "pg.desc": ["카카오로 들어왔어요. 출근 명단에 나이와 국적이 보이도록 두 가지만 채워 주세요. 채우기 전에는 앱에 들어갈 수 없어요.", "You signed in with Kakao. Fill these two so your age and nationality show on the work list. You cannot enter until then.", "Bạn đã vào bằng Kakao. Hãy điền hai mục để tuổi và quốc tịch hiện trong danh sách. Chưa điền thì chưa vào được.", "你用Kakao登录了。请填写这两项，让年龄和国籍显示在出勤名单上。填写前无法进入。", "คุณเข้าด้วย Kakao กรอกสองอย่างนี้เพื่อให้อายุและสัญชาติแสดงในรายชื่อ ถ้ายังไม่กรอกจะเข้าแอปไม่ได้", "Anda masuk dengan Kakao. Isi dua hal ini agar usia dan kewarganegaraan tampil di daftar. Belum bisa masuk sebelum diisi.", "អ្នកចូលដោយ Kakao។ បំពេញពីរចំណុចនេះ ដើម្បីឱ្យអាយុ និងសញ្ជាតិបង្ហាញក្នុងបញ្ជី។ មិនទាន់បំពេញមិនអាចចូលបានទេ។", "Kakao bilan kirdingiz. Ikkita maydonni toʻldiring — yosh va fuqarolik roʻyxatda koʻrinadi. Toʻldirmasangiz kira olmaysiz.", "Kakao-оор кірдіңіз. Насаа, иргэншлээ жагсаалтад харуулахын тулд энэ хоёрыг бөглөнө үү. Бөглөхгүй бол орохгүй.", "तपाईं Kakao बाट पस्नुभयो। उमेर र राष्ट्रियता सूचीमा देखाउन यी दुई भर्नुहोस्। नभरेसम्म भित्र पस्न पाइँदैन।"],
@@ -3807,14 +3842,19 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // ── 설정 ──
     "set.theme": ["🎨 테마", "🎨 Theme", "🎨 Giao diện", "🎨 主题", "🎨 ธีม", "🎨 Tema", "🎨 ផ្ទាំង", "🎨 Mavzu", "🎨 Загвар", "🎨 थिम"],
     "set.lang": ["🌐 언어 (Language)", "🌐 Language", "🌐 Ngôn ngữ", "🌐 语言", "🌐 ภาษา", "🌐 Bahasa", "🌐 ភាសា", "🌐 Til", "🌐 Хэл", "🌐 भाषा"],
-    // v1.8.10 — 캐릭터 성별(남/여) 선택 · 전환
+    // v1.9.9 — 시대 모드 (중세 · 현재 · 미래)
+    "set.era": ["🧭 모드", "🧭 Mode", "🧭 Chế độ", "🧭 模式", "🧭 โหมด", "🧭 Mode", "🧭 របៀប", "🧭 Rejim", "🧭 Горим", "🧭 मोड"],
+    "set.era_note": ["앱 분위기를 고른 시대로 맞춥니다. 지금은 색이 바뀌고, 화면과 문구도 차차 맞춰 갈게요.", "Matches the app mood to the era you pick. For now the colors change; screens and wording will follow.", "Đổi không khí ứng dụng theo thời đại bạn chọn. Hiện màu sắc thay đổi; màn hình và câu chữ sẽ dần theo.", "让应用氛围贴合所选时代。目前先改变配色，画面和文字会逐步跟上。", "ปรับบรรยากาศแอปตามยุคที่เลือก ตอนนี้สีเปลี่ยนก่อน หน้าจอและข้อความจะตามมา", "Menyuaikan suasana aplikasi dengan era pilihan. Untuk sekarang warna berubah; layar dan teks menyusul.", "បង្ហាញអារម្មណ៍កម្មវិធីតាមយុគដែលជ្រើស។ បច្ចុប្បន្នពណ៌ប្តូរ ហើយអេក្រង់ និងអត្ថបទនឹងតាមក្រោយ។", "Ilova kayfiyatini tanlagan davringizga moslaydi. Hozircha rangi oʻzgaradi; ekran va matnlar keyin moslashadi.", "Аппын уур амьсгалыг сонгосон эрин үеэс хамааруулна. Одоогоор өнгө өөрчлөгдөж, дэлгэц, текст дараа нь тохируулагдана.", "एपको वातावरण छानिएको युगअनुसार मिलाउँछ। अहिले रङ बदलिन्छ; स्क्रिन र पाठ पछि मिलाइनेछ।"],
+    "era.medieval": ["중세", "Medieval", "Trung đại", "中世纪", "ยุคกลาง", "Abad pertengahan", "យុគកណ្តាល", "Oʻrta asr", "Дундад зуун", "मध्ययुग"],
+    "era.present": ["현재", "Present", "Hiện tại", "现在", "ปัจจุบัน", "Sekarang", "បច្ចុប្បន្ន", "Hozirgi", "Одоо", "वर्तमान"],
+    "era.future": ["미래", "Future", "Tương lai", "未来", "อนาคต", "Masa depan", "អនាគត", "Kelajak", "Ирээдүй", "भविष्य"],
+    "era.saved": ["{v} 모드로 변경되었습니다.", "Switched to {v} mode.", "Đã chuyển sang chế độ {v}.", "已切换为{v}模式。", "เปลี่ยนเป็นโหมด{v}แล้ว", "Beralih ke mode {v}.", "ប្តូរទៅរបៀប{v}ហើយ", "{v} rejimiga oʻtildi.", "{v} горимд сольлоо.", "{v} मोडमा बदलियो।"],
+    "help.set.era": ["1) 앱 분위기를 중세 · 현재 · 미래 중에서 고릅니다.\n2) 누르면 바로 저장되고, 홈 배너가 그 자리에서 바뀝니다.\n3) 기본값은 '현재'이고, 중세·미래를 고르면 홈 배너가 드래곤퀘스트식 전투씬으로 바뀝니다.\n4) 지금은 색과 배너만 바뀝니다. 화면과 문구도 차차 맞춰 갑니다.", "1) Pick the app mood: medieval, present, or future.\n2) Tapping saves right away and the home banner changes on the spot.\n3) The default is Present. Medieval and Future turn the home banner into a Dragon Quest style battle scene.\n4) For now only colors and the banner change; screens and wording will follow.", "1) Chọn không khí ứng dụng: trung đại, hiện tại hoặc tương lai.\n2) Bấm là lưu ngay và banner trang chủ đổi tại chỗ.\n3) Mặc định là Hiện tại. Trung đại và Tương lai đổi banner thành cảnh chiến đấu kiểu Dragon Quest.\n4) Hiện chỉ đổi màu và banner; màn hình, câu chữ sẽ theo sau.", "1) 选择应用氛围：中世纪、现在或未来。\n2) 点击立即保存，首页横幅当场更换。\n3) 默认是“现在”。中世纪和未来会把首页横幅换成勇者斗恶龙式战斗场景。\n4) 目前只更换配色和横幅，界面与文字会逐步跟上。", "1) เลือกบรรยากาศแอป: ยุคกลาง ปัจจุบัน หรืออนาคต\n2) กดแล้วบันทึกทันทีและแบนเนอร์หน้าแรกเปลี่ยนทันที\n3) ค่าเริ่มต้นคือปัจจุบัน ยุคกลางและอนาคตจะเปลี่ยนแบนเนอร์เป็นฉากต่อสู้สไตล์ Dragon Quest\n4) ตอนนี้เปลี่ยนแค่สีและแบนเนอร์ หน้าจอและข้อความจะตามมา", "1) Pilih suasana aplikasi: abad pertengahan, sekarang, atau masa depan.\n2) Menekan langsung menyimpan dan banner beranda berubah saat itu.\n3) Bawaannya Sekarang. Abad pertengahan dan Masa depan mengubah banner beranda jadi adegan tempur gaya Dragon Quest.\n4) Untuk sekarang hanya warna dan banner yang berubah; layar dan teks menyusul.", "1) ជ្រើសអារម្មណ៍កម្មវិធី៖ យុគកណ្តាល បច្ចុប្បន្ន ឬអនាគត។\n2) ចុចហើយរក្សាទុកភ្លាម ហើយផ្ទាំងដើមប្តូរនៅនឹងកន្លែង។\n3) លំនាំដើមគឺ បច្ចុប្បន្ន។ យុគកណ្តាល និងអនាគត ប្តូរផ្ទាំងដើមទៅជាឆាកប្រយុទ្ធបែប Dragon Quest។\n4) បច្ចុប្បន្នប្តូរតែពណ៌ និងផ្ទាំងដើម អេក្រង់ និងអត្ថបទនឹងតាមក្រោយ។", "1) Ilova kayfiyatini tanlang: oʻrta asr, hozirgi yoki kelajak.\n2) Bosilganda darhol saqlanadi va bosh sahifa banneri shu yerda oʻzgaradi.\n3) Birlamchi qiymat — Hozirgi. Oʻrta asr va Kelajak bannerini Dragon Quest uslubidagi jang sahnasiga aylantiradi.\n4) Hozircha faqat rang va banner oʻzgaradi; ekran va matnlar keyin moslashadi.", "1) Аппын уур амьсгалыг сонгоно: дундад зуун, одоо, ирээдүй.\n2) Дарахад шууд хадгалагдаж, нүүр баннер тэр дор солигдоно.\n3) Үндсэн утга нь «Одоо». Дундад зуун, Ирээдүйг сонговол нүүр баннер Dragon Quest маягийн тулааны дүрс болно.\n4) Одоогоор зөвхөн өнгө, баннер солигдоно; дэлгэц, текст дараа нь тохируулагдана.", "1) एपको वातावरण छान्नुहोस्: मध्ययुग, वर्तमान वा भविष्य।\n2) थिच्नेबित्तिकै सुरक्षित हुन्छ र गृह ब्यानर त्यहीँ बदलिन्छ।\n3) पूर्वनिर्धारित वर्तमान हो। मध्ययुग र भविष्यले गृह ब्यानरलाई Dragon Quest शैलीको युद्ध दृश्यमा बदल्छ।\n4) अहिले रङ र ब्यानर मात्र बदलिन्छ; स्क्रिन र पाठ पछि मिलाइनेछ।"],
+    // v1.9.9 — 캐릭터 성별 대신 가입자 성별로 정리
+    "myp.gender_note": ["출근 명단과 캐릭터에 쓰이는 성별이에요. 고르고 저장을 누르면 반영됩니다.", "This is the gender used on rosters and on your character. Pick one and press Save.", "Đây là giới tính dùng cho danh sách và nhân vật của bạn. Chọn rồi nhấn Lưu.", "这是用于出勤名单和角色的性别。选择后点保存即可。", "เพศนี้ใช้ในรายชื่อและตัวละครของคุณ เลือกแล้วกดบันทึก", "Gender ini dipakai pada daftar hadir dan karakter Anda. Pilih lalu tekan Simpan.", "ភេទនេះប្រើក្នុងបញ្ជីវត្តមាន និងតួអង្គរបស់អ្នក។ ជ្រើសរួចចុចរក្សាទុក។", "Bu jins roʻyxat va qahramoningizda ishlatiladi. Tanlab, Saqlash tugmasini bosing.", "Энэ хүйс ирцийн жагсаалт, таны дүрд ашиглагдана. Сонгоод Хадгалах дарна уу.", "यो लिङ्ग हाजिरी सूची र तपाईंको पात्रमा प्रयोग हुन्छ। छानेर सुरक्षित थिच्नुहोस्।"],
     "gender.m": ["남성", "Male", "Nam", "男性", "ชาย", "Pria", "ប្រុស", "Erkak", "Эрэгтэй", "पुरुष"],
     "gender.f": ["여성", "Female", "Nữ", "女性", "หญิง", "Wanita", "ស្រី", "Ayol", "Эмэгтэй", "महिला"],
-    "gender.saved": ["{g} 캐릭터로 바꿨어요.", "Switched to the {g} character.", "Đã đổi sang nhân vật {g}.", "已切换为{g}角色。", "เปลี่ยนเป็นตัวละคร{g}แล้ว", "Beralih ke karakter {g}.", "ប្តូរទៅតួអង្គ{g}ហើយ", "{g} qahramonga oʻtildi.", "{g} дүр рүү сольлоо.", "{g} क्यारेक्टरमा बदलियो।"],
-    "set.gender": ["🦸 캐릭터 성별", "🦸 Character gender", "🦸 Giới tính nhân vật", "🦸 角色性别", "🦸 เพศตัวละคร", "🦸 Gender karakter", "🦸 ភេទតួអង្គ", "🦸 Qahramon jinsi", "🦸 Дүрийн хүйс", "🦸 क्यारेक्टर लिङ्ग"],
-    "set.gender_note": ["고른 성별로 홈 배너와 내 캐릭터 그림이 바로 바뀌어 저장됩니다.", "The home banner and your character switch to the gender you pick and save right away.", "Banner trang chủ và nhân vật của bạn đổi theo giới tính đã chọn và lưu ngay.", "首页横幅和你的角色会按所选性别立即切换并保存。", "แบนเนอร์หน้าแรกและตัวละครของคุณจะเปลี่ยนตามเพศที่เลือกและบันทึกทันที", "Banner beranda dan karakter Anda berganti sesuai gender yang dipilih dan langsung tersimpan.", "ផ្ទាំងដើម និងតួអង្គរបស់អ្នកប្តូរតាមភេទដែលបានជ្រើស ហើយរក្សាទុកភ្លាម។", "Tanlangan jinsga koʻra bosh sahifa banneri va qahramoningiz darhol oʻzgarib saqlanadi.", "Сонгосон хүйсээр нүүр баннер, таны дүр шууд солигдож хадгалагдана.", "छानिएको लिङ्गअनुसार गृह ब्यानर र तपाईंको क्यारेक्टर तुरुन्तै बदलिएर सुरक्षित हुन्छ।"],
-    "help.set.gender": ["1) 내 캐릭터와 홈 배너 용사를 남성/여성으로 고를 수 있어요.\n2) 누르면 바로 저장되고 그림이 그 자리에서 바뀌어요.\n3) 가입할 때는 가입 화면의 '성별'에서 고르고, 가입한 뒤에는 여기서 바꿔요.", "1) Choose male or female for your character and the home banner hero.\n2) Tapping saves right away and the picture changes on the spot.\n3) Pick it at sign-up, or change it here after signing up.", "1) Chọn nam/nữ cho nhân vật và hero ở banner trang chủ.\n2) Bấm là lưu ngay và hình đổi tại chỗ.\n3) Chọn khi đăng ký, hoặc đổi ở đây sau khi đăng ký.", "1) 可为你的角色和首页横幅勇者选择男性/女性。\n2) 点击立即保存并当场更换图片。\n3) 注册时在注册画面选择，注册后在这里更改。", "1) เลือกชาย/หญิงให้ตัวละครของคุณและฮีโร่ในแบนเนอร์หน้าแรก\n2) กดแล้วบันทึกทันทีและรูปเปลี่ยนทันที\n3) เลือกตอนสมัคร หรือเปลี่ยนที่นี่หลังสมัคร", "1) Pilih pria/wanita untuk karakter Anda dan hero banner beranda.\n2) Menekan langsung menyimpan dan gambar berubah saat itu.\n3) Pilih saat mendaftar, atau ubah di sini setelahnya.", "1) ជ្រើសប្រុស/ស្រីសម្រាប់តួអង្គរបស់អ្នក និងតួអង្គនៅផ្ទាំងដើម។\n2) ចុចហើយរក្សាទុកភ្លាម រូបប្តូរនៅនឹងកន្លែង។\n3) ជ្រើសពេលចុះឈ្មោះ ឬប្តូរនៅទីនេះក្រោយចុះឈ្មោះ។", "1) Qahramoningiz va bosh sahifa banneridagi qahramon uchun erkak/ayolni tanlang.\n2) Bosilganda darhol saqlanadi va rasm shu yerda oʻzgaradi.\n3) Roʻyxatdan oʻtishda tanlang yoki keyin shu yerda oʻzgartiring.", "1) Өөрийн дүр, нүүр баннерын баатарт эрэгтэй/эмэгтэйг сонгоно.\n2) Дарахад шууд хадгалагдаж, зураг тэр дор солигдоно.\n3) Бүртгүүлэхдээ сонгох, эсвэл дараа нь эндээс солих боломжтой.", "1) आफ्नो क्यारेक्टर र गृह ब्यानरको हिरोका लागि पुरुष/महिला छान्नुहोस्।\n2) थिच्नेबित्तिकै सुरक्षित हुन्छ र तस्बिर त्यहीँ बदलिन्छ।\n3) दर्ता गर्दा छान्नुहोस्, वा पछि यहीँबाट बदल्नुहोस्।"],
-    "set.lang_note": ["앱 전체 메뉴가 고른 언어로 바뀝니다. 언제든 다시 바꿀 수 있어요.", "The whole app switches to this language. You can change it anytime.", "Toàn bộ ứng dụng đổi sang ngôn ngữ này. Có thể đổi lại bất cứ lúc nào.", "整个应用会切换为该语言，随时可更改。", "ทั้งแอปจะเปลี่ยนเป็นภาษานี้ เปลี่ยนได้ตลอดเวลา", "Seluruh aplikasi berganti ke bahasa ini. Bisa diubah kapan saja.", "កម្មវិធីទាំងមូលប្តូរទៅភាសានេះ ប្តូរវិញបានគ្រប់ពេល", "Butun ilova shu tilga oʻtadi. Istalgan vaqtda oʻzgartirish mumkin.", "Бүх апп энэ хэл рүү шилжинэ. Хүссэн үедээ солино.", "पूरै एप यो भाषामा बदलिन्छ। जहिले पनि फेर्न सकिन्छ"],
+    "avatar.gender_note": ["성별에 맞는 아바타만 보여요. 성별은 마이페이지 → 내 정보에서 바꿀 수 있어요.", "Only avatars for your gender are shown. You can change gender in My Page → My info.", "Chỉ hiện avatar theo giới tính của bạn. Đổi giới tính ở Trang của tôi → Thông tin của tôi.", "只显示与您性别相符的头像。可在“我的页面 → 我的信息”中更改性别。", "แสดงเฉพาะอวตารตามเพศของคุณ เปลี่ยนเพศได้ที่หน้าของฉัน → ข้อมูลของฉัน", "Hanya avatar sesuai gender Anda yang ditampilkan. Ubah gender di Halaman saya → Info saya.", "បង្ហាញតែរូបតំណាងតាមភេទរបស់អ្នក។ ប្តូរភេទបាននៅទំព័ររបស់ខ្ញុំ → ព័ត៌មានរបស់ខ្ញុំ។", "Faqat jinsingizga mos avatarlar koʻrsatiladi. Jinsni “Mening sahifam” → “Mening maʼlumotlarim”da oʻzgartirasiz.", "Зөвхөн таны хүйстэй тохирох аватар харагдана. Хүйсээ «Миний хуудас → Миний мэдээлэл»-ээс сольж болно.", "तपाईंको लिङ्गअनुसारको अवतार मात्र देखिन्छ। लिङ्ग मेरो पृष्ठ → मेरो जानकारीमा बदल्नुहोस्।"],    "set.lang_note": ["앱 전체 메뉴가 고른 언어로 바뀝니다. 언제든 다시 바꿀 수 있어요.", "The whole app switches to this language. You can change it anytime.", "Toàn bộ ứng dụng đổi sang ngôn ngữ này. Có thể đổi lại bất cứ lúc nào.", "整个应用会切换为该语言，随时可更改。", "ทั้งแอปจะเปลี่ยนเป็นภาษานี้ เปลี่ยนได้ตลอดเวลา", "Seluruh aplikasi berganti ke bahasa ini. Bisa diubah kapan saja.", "កម្មវិធីទាំងមូលប្តូរទៅភាសានេះ ប្តូរវិញបានគ្រប់ពេល", "Butun ilova shu tilga oʻtadi. Istalgan vaqtda oʻzgartirish mumkin.", "Бүх апп энэ хэл рүү шилжинэ. Хүссэн үедээ солино.", "पूरै एप यो भाषामा बदलिन्छ। जहिले पनि फेर्न सकिन्छ"],
     "set.nat": ["🌍 국적", "🌍 Nationality", "🌍 Quốc tịch", "🌍 国籍", "🌍 สัญชาติ", "🌍 Kewarganegaraan", "🌍 សញ្ជាតិ", "🌍 Fuqarolik", "🌍 Иргэншил", "🌍 राष्ट्रियता"],
     "set.nat_note": ["출근 현황과 정산서에 표시될 국적입니다. 외국인등록번호는 묻지 않고, 비자 종류와 체류 만료일만 선택으로 받습니다.", "The nationality shown in attendance and pay reports. We never ask for a foreigner registration number; only the visa type and expiry date are optional.", "Quốc tịch hiển thị trong báo cáo chấm công và bảng lương. Không hỏi số đăng ký người nước ngoài; chỉ chọn loại visa và ngày hết hạn.", "显示在出勤和结算中的国籍。不询问外国人登录号码，仅选择性填写签证种类和滞留到期日。", "สัญชาติที่แสดงในรายงานลงเวลาและค่าแรง ไม่ถามเลขทะเบียนต่างด้าว เลือกได้เฉพาะประเภทวีซ่าและวันหมดอายุ", "Kewarganegaraan yang tampil di absensi dan laporan gaji. Kami tidak meminta nomor registrasi asing; hanya jenis visa dan masa berlaku yang opsional.", "សញ្ជាតិដែលបង្ហាញក្នុងរបាយការណ៍វត្តមាន និងប្រាក់ខែ។ មិនសួរលេខចុះឈ្មោះជនបរទេសទេ ជ្រើសបានតែប្រភេទវីសា និងថ្ងៃផុតកំណត់។", "Davomat va ish haqi hisobotlarida koʻrinadigan fuqarolik. Xorijiy roʻyxat raqami soʻralmaydi; faqat viza turi va amal muddati ixtiyoriy.", "Ирц, цалингийн тайланд харагдах иргэншил. Гадаадын иргэний бүртгэлийн дугаар асуухгүй; зөвхөн визийн төрөл, хугацаа дуусах өдрийг сонголтоор авна.", "हाजिरी र ज्याला प्रतिवेदनमा देखिने राष्ट्रियता। विदेशी दर्ता नम्बर सोधिँदैन; भिसाको प्रकार र बसाइ म्याद मात्र वैकल्पिक रूपमा लिइन्छ।"],
     "set.theme_note": ["화면 색을 골라 주세요. 누르면 바로 바뀌고 앱을 다시 열어도 유지됩니다.", "Pick a screen color. It applies at once and stays.", "Chọn màu màn hình. Đổi ngay và giữ nguyên.", "选择界面颜色，立即生效并保留。", "เลือกสีหน้าจอ เปลี่ยนทันทีและคงอยู่", "Pilih warna layar. Langsung berubah dan tersimpan.", "ជ្រើសពណ៌អេក្រង់ ប្តូរភ្លាម និងរក្សា", "Ekran rangini tanlang. Darhol oʻzgaradi.", "Дэлгэцийн өнгө сонгоно. Шууд солигдоно.", "स्क्रिन रङ छान्नुहोस्। तुरुन्तै लागू हुन्छ"],
@@ -4490,7 +4530,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     try { paintSkillSetting(true); } catch (e) {}
     try { paintCareerSelects(); } catch (e) {}   // v1.9.8 — 언어를 바꾸면 근무 경력 11개 선택지도 그 언어로
     try { if (document.getElementById("authSkillGrid")) paintSkillSelects("auth", readSkillValues("auth")); } catch (e) {}
-    try { paintGenderSegs(); } catch (e) {}   // v1.9.7 — 언어를 바꾸면 성별 안내도 그 언어로
+    try { paintGenderSegs(); } catch (e) {}   // v1.9.9 — 언어를 바꾸면 성별 안내도 그 언어로
+    try { paintEraSegs(); } catch (e) {}      // v1.9.9 — 시대 모드 버튼도 그 언어로
+    try { if (window.Battle && typeof Battle.refresh === "function") Battle.refresh(); } catch (e) {}   // v1.9.9 — 전투창 문구도 번역
     if (isDeleteWsOpen()) renderDeleteWsModal();
     if (isDelPassOpen()) renderDelPassModal();
     if (isPayPassOpen()) renderPayPassModal();
@@ -4601,6 +4643,46 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     saveSettings({ theme: id });
     showToast(t("theme.picked", { v: tm ? themeName(tm) : "" }));
   }
+
+  // ═══════════════════════════════════════════════════════════════════
+  //  v1.9.9 — 시대 모드 (중세 · 현재 · 미래)
+  //  · 사용자 정보라 계정에 저장한다 (user.eraMode → localStorage + king_users.profile)
+  //  · 기본값 '현재' · html[data-era] 로 화면별 스타일·문구를 뒤에 얹는다
+  //  · 중세·미래는 홈 배너가 드래곤퀘스트식 1.5인칭 전투씬으로 바뀠다 (battle.js)
+  // ═══════════════════════════════════════════════════════════════════
+  const ERA_LIST = ["medieval", "present", "future"];
+  const ERA_DEFAULT = "present";
+  function eraOf(u) {
+    const v = String((u && u.eraMode) || "").trim().toLowerCase();
+    return ERA_LIST.indexOf(v) >= 0 ? v : ERA_DEFAULT;
+  }
+  function applyEraMode(id) {
+    const v = ERA_LIST.indexOf(id) >= 0 ? id : ERA_DEFAULT;
+    try { document.documentElement.dataset.era = v; } catch (e) {}
+    try {
+      const b = document.body;
+      if (b) { ERA_LIST.forEach(x => b.classList.remove("era-" + x)); b.classList.add("era-" + v); }
+    } catch (e) {}
+    document.querySelectorAll("#setEraSeg .gnd-btn").forEach(btn => {
+      const on = btn.getAttribute("data-era") === v;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    return v;
+  }
+  function paintEraSegs() { return applyEraMode(eraOf(getUser())); }
+  function pickEra(id) {
+    const v = ERA_LIST.indexOf(id) >= 0 ? id : ERA_DEFAULT;
+    const user = getUser();
+    if (user) {
+      user.eraMode = v;
+      persistUser(user);          // 기기 저장 · 카카오 캐시 · dbSaveUser → king_users.profile
+    }
+    applyEraMode(v);
+    try { if (window.Battle && typeof window.Battle.refresh === "function") window.Battle.refresh(); } catch (e) {}
+    showToast(t("era.saved", { v: t("era." + v) }));
+    return v;
+  }
   function toggleSetting(key) {
     const s = getSettings();
     if (key === "reminder") {
@@ -4630,7 +4712,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (foot) foot.style.display = "none";
     applySettings();
     paintNatForm();
-    try { paintGenderSegs(); } catch (e) { console.warn(e); }   // v1.8.10 — 캐릭터 성별 선택 상태
+    try { paintGenderSegs(); } catch (e) { console.warn(e); }   // v1.9.9 — 가입자 성별(마이페이지) 버튼 상태
+    try { paintEraSegs(); } catch (e) { console.warn(e); }      // v1.9.9 — 시대 모드 선택 상태
     try { paintSkillSetting(); } catch (e) {}
     try { paintPayPassRow(); } catch (e) {}
     try { updateMasterUI(); } catch (e) { console.warn(e); }
@@ -4713,6 +4796,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (ns) { ns.innerHTML = natOptionsHtml(code, false); try { ns.value = code; } catch (e) {} }
     put("mypNatOther", String(user.nationalityName || ""));
     put("mypNameKo", String(user.nameKo || ""));
+    // v1.9.9 — 가입자 성별: 저장된 값이 선택된 상태로 열린다
+    mypGenderSel = genderCode(user.gender);
+    try { paintMypGender(); } catch (e) { console.warn(e); }
     setCareerSelect("mypCareer", String(user.career || ""));
     try { paintSkillSelects("myp", user); } catch (e) { console.warn(e); }
     // 근무 이력·주 업무는 근무자 정보라 사업자 계정에는 보이지 않는다 (설정 화면과 같은 규칙)
@@ -4841,11 +4927,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     if (btn) btn.disabled = true;
+    // v1.9.9 — 가입자 성별: 마이페이지에서 고른 값 (고르지 않았으면 저장된 값 그대로)
+    const gPrev = genderCode(user.gender);
+    const gPick = (mypGenderSel === "M" || mypGenderSel === "F") ? mypGenderSel : gPrev;
     try {
       // 휴대폰 번호를 바꿔도 출근 기록·정산이 끊기지 않게 계정 키를 먼저 고정한다
       if (!user.userKey) user.userKey = userKeyOf(user);
       user.name = nm.name;
       user.phone = ph.digits;
+      user.gender = gPick;
       if (birthDate) {
         user.birthDate = birthDate;
         user.birth6 = birth6;
@@ -4883,6 +4973,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       try { updateUserBanner(); } catch (e) {}
       try { if (typeof renderHomeCharacter === "function") renderHomeCharacter(); } catch (e) {}
       try { if (typeof refreshCharCards === "function") refreshCharCards(user); } catch (e) {}
+      // v1.9.9 — 성별이 바뀌면 홈 배너·근무자 캐릭터·아바타 목록도 그 자리에서 새 성별로 다시 그린다
+      if (gPick !== gPrev) {
+        try { if (window.Battle && typeof window.Battle.refresh === "function") window.Battle.refresh(); } catch (e) {}
+        try { if (isAvatarPickerOpen()) renderAvatarPicker(); } catch (e) {}
+      }
       showToast("내 정보를 저장했어요.");
     } catch (e) {
       console.warn(e);
@@ -6922,6 +7017,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // v1.9.7 — 다음 가입자가 이전 성별 선택을 물려받지 않게 되돌린다
     authGenderSel = "";
     authGenderTouched = false;
+    mypGenderSel = "";   // v1.9.9 — 다음 로그인 사용자가 앞사람 성별 선택을 몰려받지 않게
+    try { applyEraMode(ERA_DEFAULT); } catch (e) {}   // v1.9.9 — 시대 모드도 기본값(현재)으로
     window._kakaoGender = null;
     window._kakaoBirth6 = "";
     window._kakaoBirthDate = "";
@@ -6978,6 +7075,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   function initScreen() {
     const user = getUser();
+    try { applyEraMode(eraOf(user)); } catch (e) { console.warn(e); }   // v1.9.9 — 계정의 시대 모드로 화면을 맞춘다
     const introSeen = sessionStorage.getItem("king_intro_seen");
     if (!user && !introSeen) {
       document.getElementById("screenIntro").style.display = "flex";
@@ -10758,7 +10856,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "worker.calc": "worker.calc",
     "worker.logs": "worker.logs",
     "set.lang": "set.lang",
-    "set.gender": "set.gender",
+    "set.era": "set.era",
     "set.theme": "set.theme",
     "set.nat": "set.nat",
     "set.skill": "set.skill",
@@ -10892,6 +10990,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // ═══════════════════════════════════════════════════════════════════════
   let authGenderSel = "";        // v1.9.7 — 처음에는 아무것도 고르지 않았다 ("" | "M" | "F") · 반드시 직접 골라야 가입된다
   let authGenderTouched = false;  // 사용자가 직접 골랐는지 (카카오가 준 성별은 자동 선택 = 골라진 것으로 본다)
+  let mypGenderSel = "";          // v1.9.9 — 마이페이지에서 골랐지만 아직 저장 전인 성별 ("" | "M" | "F")
   function genderCode(v) {
     return String(v || "").trim().toUpperCase().charAt(0) === "F" ? "F" : "M";
   }
@@ -10916,11 +11015,21 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     try { paintAuthGenderPreview(); } catch (e) { console.warn(e); }
-    document.querySelectorAll("#setGenderSeg .gnd-btn, #avatarGenderSeg .gnd-btn").forEach(b => {
-      const on = b.getAttribute("data-g") === now;
+    try { paintMypGender(); } catch (e) { console.warn(e); }   // v1.9.9 — 마이페이지 '성별' 버튼도 같은 언어·상태로
+  }
+  // v1.9.9 — 마이페이지 '성별'(가입자 성별): 고르기만 하고, '내 정보 저장'을 눌러야 계정에 반영된다
+  function paintMypGender() {
+    const u = getUser();
+    const cur = (mypGenderSel === "M" || mypGenderSel === "F") ? mypGenderSel : (u ? genderCode(u.gender) : "");
+    document.querySelectorAll("#mypGenderSeg .gnd-btn").forEach(b => {
+      const on = !!cur && b.getAttribute("data-g") === cur;
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+  }
+  function pickMypGender(g) {
+    mypGenderSel = genderCode(g);
+    paintMypGender();
   }
   // 가입 화면 — 버튼만 바꾼다 (가입 버튼을 눌러야 저장된다)
   function pickAuthGender(g) {
@@ -10928,22 +11037,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     authGenderTouched = true;
     paintGenderSegs();
   }
-  // 가입 후 — 누르는 순간 저장(localStorage + dbSaveUser)하고 그림을 바꾼다
-  function setGender(g) {
-    const user = getUser();
-    if (!user) return false;
-    const v = genderCode(g);
-    authGenderSel = v;
-    if (genderCode(user.gender) === v) { paintGenderSegs(); return true; }
-    user.gender = v;
-    persistUser(user);            // 기기 저장 · 카카오 캐시 · dbSaveUser → 공용 DB
-    try { refreshCharCards(user); } catch (e) { console.warn(e); }           // 홈·근무자 캐릭터 카드
-    try { if (isAvatarPickerOpen()) renderAvatarPicker(); } catch (e) {}     // 모달 안 미리보기·그리드
-    paintGenderSegs();
-    try { if (window.Battle && typeof window.Battle.refresh === "function") window.Battle.refresh(); } catch (e) {}
-    showToast(t("gender.saved", { g: t(v === "F" ? "gender.f" : "gender.m") }));
-    return true;
-  }
+  // v1.9.9 — 설정/아바타 모달의 '캐릭터 성별' 전환 버튼과 setGender()는 없앴다.
+  //   성별은 가입자 정보이므로 마이페이지 → 내 정보에서 고르고 '내 정보 저장'으로 반영한다.
 
   // 10단계 계급장 (인라인 SVG)
   const RANK_COLORS = [
@@ -12037,7 +12132,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="room.js?v=3"></script>
 -->
 <!-- 🏃 홈 마스코트 배너 — 쉬는 중(rest-*.webp) / 근무 중 달리기(run-*.webp) / 퇴근 축하 (battle.js 안에서 끝난다) -->
-<script src="battle.js?v=194"></script>
+<script src="battle.js?v=199"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=4"></script>
 <!-- 📷 얼굴 인식 (가입 얼굴 등록 · QR 본인 확인) — face-api.js 로컬 번들. 필요할 때만 불러온다 -->
@@ -12045,7 +12140,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.8-20261213-2240";
+  var BUILD = "1.9.9-20261213-2335";
   window.APP_BUILD = BUILD;
   async function check(){
     try {

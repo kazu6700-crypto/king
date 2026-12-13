@@ -26,7 +26,17 @@
     "bt.rest": ["쉬는 중", "Resting"],
     "bt.work": ["근무 중", "On the clock"],
     "bt.in": ["출근 완료", "Checked in"],
-    "bt.out": ["퇴근 완료", "Checked out"]
+    "bt.out": ["퇴근 완료", "Checked out"],
+    // v1.9.9 — 시대 모드(중세·미래) 전투창 문구
+    "bt.era_foe_m": ["슬라임", "Slime"],
+    "bt.era_foe_f": ["경비 드론", "Security drone"],
+    "bt.era_appear": ["{n}이(가) 나타났다!", "{n} appeared!"],
+    "bt.era_appear_f": ["{n}이(가) 감지되었다!", "{n} detected!"],
+    "bt.era_wait": ["전투 대기 중", "Waiting for battle"],
+    "bt.era_work_m": ["근무 중 · 몬스터와 교전 중!", "On the clock · fighting the monster!"],
+    "bt.era_work_f": ["근무 중 · 타깃 교전 중!", "On the clock · engaging the target!"],
+    "bt.era_done_m": ["몬스터를 물리쳤다! 🎉 퇴근 완료", "You defeated the monster! 🎉 Checked out"],
+    "bt.era_done_f": ["시스템 제압 완료! 🎉 퇴근 완료", "System neutralized! 🎉 Checked out"]
   });
 
   /* ── 1. 그림 한 벌 (남/여) ────────────────────────────────────────────── */
@@ -35,12 +45,29 @@
     F: { run: "run-f.webp", runStill: "run-f.png", rest: "rest-f.webp", restStill: "rest-f.png" }
   };
 
+  /* ── 1-b. v1.9.9 시대 모드 그림 — 배경 · 정면 몬스터 · 어빠 너머 아군(성별) ── */
+  var ERA_VER = 199;
+  var ERA_BASE = "brand/battle/";
+  function eraUrl(file) { return ERA_BASE + file + "?v=" + ERA_VER; }
+  var ERA_ART = {
+    medieval: {
+      bg: "bg-medieval.jpg", foe: "foe-medieval.png",
+      ally: { M: "ally-medieval-m.png", F: "ally-medieval-f.png" }
+    },
+    future: {
+      bg: "bg-future.jpg", foe: "foe-future.png",
+      ally: { M: "ally-future-m.png", F: "ally-future-f.png" }
+    }
+  };
+
   /* ── 2. 상태 ─────────────────────────────────────────────────────────── */
   var st = {
     host: null, stage: null, elRest: null, elRun: null, still: null,
     chipEl: null, noteEl: null, fx: null,
     mode: "idle",            // idle(쉬는 중) | work(근무 중) | done(퇴근 축하)
     lv: 1, gender: "", userSig: "", sig: "",
+    era: "", eraSig: "",     // v1.9.9 — "present" | "medieval" | "future"
+    bgEl: null, foeEl: null, allyEl: null, dlgNameEl: null, dlgTextEl: null,
     preloaded: false,
     timers: [], pendPlay: null, pendTimer: 0
   };
@@ -73,6 +100,17 @@
         '<img class="bt-still" id="btStill" alt="" aria-hidden="true" decoding="async">' +
         '<img class="bt-anim bt-anim-rest" id="btRest" alt="" aria-hidden="true" decoding="async">' +
         '<img class="bt-anim bt-anim-run" id="btRun" alt="" aria-hidden="true" decoding="async">' +
+        '<div class="bt-scene" id="btScene" aria-hidden="true">' +
+          '<div class="bt-bg" id="btBg"></div>' +
+          '<img class="bt-ally" id="btAlly" alt="" decoding="async">' +
+          '<img class="bt-foe" id="btFoe" alt="" decoding="async">' +
+          '<div class="bt-flash" aria-hidden="true"></div>' +
+          '<div class="bt-slash" aria-hidden="true"></div>' +
+          '<div class="bt-dlg"><div class="bt-dlg-in">' +
+            '<span class="bt-dlg-name" id="btDlgName"></span>' +
+            '<span class="bt-dlg-text" id="btDlgText"></span>' +
+          '</div></div>' +
+        '</div>' +
         '<div class="bt-fx" id="btFx" aria-hidden="true"></div>' +
         '<span class="bt-chip" id="btChip"></span>' +
         '<span class="bt-note" id="btNote"></span>' +
@@ -86,8 +124,14 @@
     st.fx = host.querySelector("#btFx");
     st.chipEl = host.querySelector("#btChip");
     st.noteEl = host.querySelector("#btNote");
+    st.bgEl = host.querySelector("#btBg");
+    st.foeEl = host.querySelector("#btFoe");
+    st.allyEl = host.querySelector("#btAlly");
+    st.dlgNameEl = host.querySelector("#btDlgName");
+    st.dlgTextEl = host.querySelector("#btDlgText");
 
     setAssetSrc(genderOf(), true);
+    setEra(eraNow());          // v1.9.9 — 설정의 시대 모드(중세·현재·미래)를 먼저 맞춘다
     preloadAll();
     applyMode("idle");
     syncState();
@@ -138,6 +182,59 @@
     if (st.elRest) st.elRest.src = artUrl(a.rest);
     if (st.elRun) st.elRun.src = artUrl(a.run);
     if (st.still) st.still.src = artUrl(stillOf(st.mode, a));
+    if (st.era && st.era !== "present") setEra(st.era, true);   // v1.9.9 — 어빠 너머 아군도 성별 벌으로 갈아끼운다
+  }
+
+  /* ── 4-b. v1.9.9 — 시대 모드 (중세 · 현재 · 미래) ─────────────────────
+     · 설정에서 고른 값은 index.html 이 html[data-era] 로 먼저 적어 둔다 (user.eraMode 저장)
+     · '중세' · '미래' 는 드래곤퀘스트식 1.5인칭 전투씬 — 배경 · 정면 몬스터 · 어빠 너머 아군
+     · Battle.refresh() 한 번으로 그 자리에서 갈아끼워진다 */
+  function eraNow() {
+    try {
+      var d = String(document.documentElement.getAttribute("data-era") || "").toLowerCase();
+      if (d === "medieval" || d === "future" || d === "present") return d;
+      var u = (typeof getUser === "function") ? getUser() : null;
+      var v = String((u && u.eraMode) || "").toLowerCase();
+      return (v === "medieval" || v === "future") ? v : "present";
+    } catch (e) { return "present"; }
+  }
+
+  function setEra(era, force) {
+    var v = (era === "medieval" || era === "future") ? era : "present";
+    if (!force && st.era === v) return v;
+    st.era = v;
+    if (st.host) st.host.setAttribute("data-era", v);
+    var art = ERA_ART[v];
+    if (!art) return v;
+    if (st.bgEl && st.bgEl.getAttribute("data-bg") !== art.bg) {
+      st.bgEl.setAttribute("data-bg", art.bg);
+      st.bgEl.style.backgroundImage = "url('" + eraUrl(art.bg) + "')";
+    }
+    if (st.foeEl && st.foeEl.getAttribute("data-foe") !== art.foe) {
+      st.foeEl.setAttribute("data-foe", art.foe);
+      st.foeEl.src = eraUrl(art.foe);
+    }
+    var g = st.gender === "F" ? "F" : "M";
+    var ally = (art.ally && (art.ally[g] || art.ally.M)) || "";
+    if (st.allyEl && ally && st.allyEl.getAttribute("data-ally") !== ally) {
+      st.allyEl.setAttribute("data-ally", ally);
+      st.allyEl.src = eraUrl(ally);
+    }
+    // 모드가 바뀐 그 자리에서 전투창 문구도 맞춘다 (퇴근 축하 중에 바꿔도 묻히지 않게)
+    if (v !== "present") { try { paintEra(st.mode); } catch (e) {} }
+    return v;
+  }
+
+  /* 전투창 문구 — 상태에 맞춰 2줄(몬스터 이름 · 안내)을 바꿔 쓴다 */
+  function paintEra(mode) {
+    var fut = st.era === "future";
+    var foeName = t(fut ? "bt.era_foe_f" : "bt.era_foe_m");
+    if (st.dlgNameEl) st.dlgNameEl.textContent = foeName + " · Lv." + st.lv;
+    var msg;
+    if (mode === "work") msg = t(fut ? "bt.era_work_f" : "bt.era_work_m", { lv: st.lv });
+    else if (mode === "done") msg = t(fut ? "bt.era_done_f" : "bt.era_done_m");
+    else msg = t(fut ? "bt.era_appear_f" : "bt.era_appear", { n: foeName }) + " " + t("bt.era_wait", { lv: st.lv });
+    if (st.dlgTextEl) st.dlgTextEl.textContent = msg;
   }
 
   /* ── 5. 배지·안내문 ──────────────────────────────────────────────────── */
@@ -223,6 +320,16 @@
     if (st.still) st.still.src = artUrl(stillOf(mode, a));
     if (prev !== mode) restartAnims();
 
+    // v1.9.9 — 중세·미래 모드면 마스코트 대신 전투씬을 굴린다
+    var era = eraNow();
+    if (era !== st.era) setEra(era, true);
+    if (st.era !== "present") {
+      st.host.setAttribute("data-act", mode === "work" ? "work" : (mode === "done" ? "done" : "rest"));
+      chip("");
+      paintEra(mode);
+      return;
+    }
+
     if (mode === "work") {
       st.host.setAttribute("data-act", "work");
       chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
@@ -252,11 +359,14 @@
     }
     st.lv = lvNow();
     var working = workingNow();
-    var sig = st.lv + "|" + working + "|" + g;
+    var era = eraNow();
+    if (era !== st.era) setEra(era, true);      // v1.9.9 — 설정에서 모드를 바꾸면 여기서 바로 갈아끼워진다
+    var sig = st.lv + "|" + working + "|" + g + "|" + era;
     if (st.mode === "done") { st.sig = sig; return; }   // 축하 연출 중에는 덮지 않는다
     if (sig === st.sig) {
       // 같은 상태라도 배지 숫자(Lv)는 최신으로
       if (working) chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
+      if (st.era !== "present") { try { paintEra(st.mode); } catch (e) {} }
       return;
     }
     st.sig = sig;
@@ -320,7 +430,8 @@
       st.mode = "done";
       st.stage.setAttribute("data-mode", "done");
       st.host.setAttribute("data-act", "done");
-      chip("🎉 " + t("bt.out"));
+      if (st.era !== "present") { chip(""); paintEra("done"); }   // v1.9.9 — 전투씬: 쓰러짐 + 승리 문구
+      else chip("🎉 " + t("bt.out"));
       if (msg) note(msg, DONE_MS - 200);
       burstAtFeet(10);
       timer(function () {
@@ -357,6 +468,7 @@
     applyMode(m);
     st.mode = m;
     st.stage.setAttribute("data-mode", m);
+    if (st.era !== "present") { paintEra(m); return true; }
     if (m === "work") chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
     else if (m === "done") chip("🎉 " + t("bt.out"));
     else chip("😴 " + t("bt.rest"));
@@ -372,9 +484,13 @@
     work: function () { st.lv = lvNow(); applyMode("work"); return true; },
     working: workingNow,
     genderNow: genderOf,
+    eraNow: eraNow,
+    setEra: function (e) { var v = setEra(e, true); return v; },
     assets: ART,
     artBase: ART_BASE,
     artVer: ART_VER,
+    eraArtBase: ERA_BASE,
+    eraArtVer: ERA_VER,
     reduced: reducedMotion
   };
 })();
