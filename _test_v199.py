@@ -237,7 +237,7 @@ async def main():
         chk("중세: 배너 data-era", st["bannerEra"] == "medieval", st["bannerEra"])
         chk("중세: 전투씬 보임", st["sceneDisplay"] == "block", st["sceneDisplay"])
         chk("중세: 배경 그림 로드", "bg-medieval.jpg" in st["bgImage"], st["bgImage"])
-        chk("중세: 몬스터 그림 로드", bool(st["foe"]) and "foe-medieval.png" in st["foe"]["src"] and st["foe"]["w"] > 0, st["foe"])
+        chk("중세: 몬스터 그림 로드", bool(st["foe"]) and "foe-medieval" in st["foe"]["src"] and st["foe"]["w"] > 0, st["foe"])  # v1.9.14 — 중세 몬스터 4종
         chk("중세: 아군(여자) 어깨 너머 그림", bool(st["ally"]) and "ally-medieval-f.png" in st["ally"]["src"] and st["ally"]["w"] > 0, st["ally"])
         chk("중세 idle 문구", "슬라임" in st["dlgName"] and "나타났다" in st["dlgText"], st["dlgName"] + " | " + st["dlgText"])
         await shot_el(pg, "#battleBanner", "07_medieval_idle_banner")

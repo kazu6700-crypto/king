@@ -40,11 +40,14 @@
 
   /* ── 1-b. v1.9.9 시대 모드 그림 — 오른쪽 몬스터 · 왼쪽 어깨 너머 아군(성별) ──
      v1.9.11 — 배경 그림(성벽·우주정거장)은 대표님 지시로 걷어냈다. 무대는 순백(#ffffff). */
-  var ERA_VER = 1912;
+  var ERA_VER = 1914;   // v1.9.14 — 중세 몬스터 4종(슬라임·날개 슬라임·선인장·버섯)
   var ERA_BASE = "brand/battle/";
   function eraUrl(file) { return ERA_BASE + file + "?v=" + ERA_VER; }
   var ERA_ART = {
     medieval: {
+      // v1.9.14 — 대표님이 보낸 시안 3종(보라 날개 슬라임·초록 선인장·빨간 버섯)을 기존 슬라임과 함께 4종 풀로 쓴다.
+      //   foe 는 foes 가 없을 때를 위한 단일 값(구버전 호환)이다.
+      foes: ["foe-medieval.png", "foe-medieval-bat.png", "foe-medieval-cactus.png", "foe-medieval-mushroom.png"],
       foe: "foe-medieval.png",
       ally: { M: "ally-medieval-m.png", F: "ally-medieval-f.png" }
     },
@@ -61,7 +64,7 @@
     mode: "idle",            // idle(쉬는 중) | work(근무 중) | done(퇴근 축하)
     lv: 1, gender: "", userSig: "", sig: "",
     era: "", eraSig: "",     // v1.9.9 — "present" | "medieval" | "future"
-    foeEl: null, allyEl: null,
+    foeEl: null, allyEl: null, foe: "",   // v1.9.14 — 지금 무대에 세운 몬스터 파일명(상태가 이어지는 동안 고정)
     preloaded: false,
     timers: [], pendPlay: null, pendTimer: 0
   };
@@ -119,6 +122,7 @@
     setAssetSrc(genderOf(), true);
     setEra(eraNow());          // v1.9.9 — 설정의 시대 모드(중세·현재·미래)를 먼저 맞춘다
     preloadAll();
+    preloadEra();              // v1.9.14 — 몬스터 4종·어깨 너머 아군을 미리 받아 둔다
     applyMode("idle");
     syncState();
 
@@ -147,6 +151,50 @@
     ["rest-m.webp", "run-m.webp", "rest-f.webp", "run-f.webp"].forEach(function (f) {
       try { var im = new Image(); im.src = artUrl(f); } catch (e) {}
     });
+  }
+
+  /* v1.9.14 — 시대 모드 그림(중세 몬스터 4종 · 미래 몬스터)과 어깨 너머 아군을 미리 받아 둔다.
+     뽑기가 바뀌는 순간(출근)에 빈 칸이 잠깐 보이지 않게. */
+  function preloadEra() {
+    ["medieval", "future"].forEach(function (e) {
+      foeListOf(e).forEach(function (f) {
+        try { var im = new Image(); im.src = eraUrl(f); } catch (err) {}
+      });
+      var a = ERA_ART[e] && ERA_ART[e].ally;
+      ["M", "F"].forEach(function (g) {
+        if (!a || !a[g]) return;
+        try { var im2 = new Image(); im2.src = eraUrl(a[g]); } catch (err) {}
+      });
+    });
+  }
+
+  /* v1.9.14 — 중세 몬스터 4종을 번갈아 세운다
+     · 중세 모드로 들어올 때(새로고침·모드 전환) 한 마리를 뽑고, 그 상태가 이어지는 동안에는 고정한다
+       (1초마다 갈아끼우면 몬스터가 덜덜 떨리는 것처럼 보인다)
+     · 출근을 찍으면 다음 마리로 바뀐다 — 한 마리와 싸우고 다음 판으로 넘어가는 느낌 */
+  function foeListOf(era) {
+    var a = ERA_ART[era];
+    if (!a) return [];
+    if (a.foes && a.foes.length) return a.foes;
+    return a.foe ? [a.foe] : [];
+  }
+
+  function pickFoe(era, avoid) {
+    var list = foeListOf(era);
+    if (!list.length) return "";
+    if (list.length === 1) return list[0];
+    var i = Math.floor(Math.random() * list.length);
+    if (avoid && list[i] === avoid) i = (i + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    return list[i];
+  }
+
+  function setFoe(file) {
+    if (!file) return;
+    st.foe = file;
+    if (!st.foeEl) return;
+    if (st.foeEl.getAttribute("data-foe") === file) return;
+    st.foeEl.setAttribute("data-foe", file);
+    st.foeEl.src = eraUrl(file);
   }
 
   /* ── 4. 그림 갈아끼우기 (성별) ────────────────────────────────────────── */
@@ -188,13 +236,18 @@
   function setEra(era, force) {
     var v = (era === "medieval" || era === "future") ? era : "present";
     if (!force && st.era === v) return v;
+    var prev = st.era;
     st.era = v;
     if (st.host) st.host.setAttribute("data-era", v);
     var art = ERA_ART[v];
     if (!art) return v;
-    if (st.foeEl && st.foeEl.getAttribute("data-foe") !== art.foe) {
-      st.foeEl.setAttribute("data-foe", art.foe);
-      st.foeEl.src = eraUrl(art.foe);
+    if (v === "medieval") {
+      // 이 무대에 이미 서 있는 몬스터가 있으면 그대로 둔다 (성별만 바뀐 경우 등)
+      var list = foeListOf(v);
+      var keep = (prev === "medieval") && st.foe && list.indexOf(st.foe) >= 0;
+      setFoe(keep ? st.foe : pickFoe(v, ""));
+    } else {
+      setFoe(art.foe);
     }
     var g = st.gender === "F" ? "F" : "M";
     var ally = (art.ally && (art.ally[g] || art.ally.M)) || "";
@@ -443,6 +496,8 @@
     // 출근 — 달리기 시작
     applyMode("work");
     restartAnims();                                     // 켜진 김에 한 번 더 — 첫 프레임에 굳지 않게
+    // v1.9.14 — 출근을 찍으면 중세 몬스터를 다음 마리로 갈아 세운다
+    if (st.era === "medieval") setFoe(pickFoe("medieval", st.foe));
     // v1.9.10 — 서명에 시대(era)를 넣어 syncState() 의 서명과 어긋나지 않게 한다
     //   (어긋나면 출근 직후 첫 동기화에서 그 자리에서 상태를 다시 그려 '쉬는 중'으로 떨어질 수 있었다)
     st.sig = st.lv + "|true|" + st.gender + "|" + st.era;
@@ -488,6 +543,9 @@
     artVer: ART_VER,
     eraArtBase: ERA_BASE,
     eraArtVer: ERA_VER,
+    foes: foeListOf,                                  // v1.9.14 — 시대별 몬스터 목록
+    foeNow: function () { return st.foe; },
+    setFoe: function (f) { setFoe(f); return st.foe; },
     reduced: reducedMotion
   };
 })();
