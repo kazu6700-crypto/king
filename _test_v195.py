@@ -298,6 +298,14 @@ async def main():
           roleCards: document.querySelectorAll('#screenHome .role-pick').length,
           hero: document.getElementById('heroTitle').textContent })""")
         await pg.screenshot(path=OUT + "/12-back-home-360.png")
+        # 안드로이드 뒤로가기 — 마이페이지에서 한 번 누르면 홈으로
+        await pg.evaluate("()=>openMypage()")
+        await pg.wait_for_timeout(500)
+        RES["back_from_mypage"] = await pg.evaluate("""()=>{ const r = window.KingBack.action(); return { r,
+          now: window.KingBack.screen(), home: getComputedStyle(document.getElementById('screenHome')).display,
+          myp: getComputedStyle(document.getElementById('screenMypage')).display }; }""")
+        await pg.wait_for_timeout(500)
+        RES["back_from_mypage_final"] = await pg.evaluate("()=>({ screen: window.KingBack.screen(), home: getComputedStyle(document.getElementById('screenHome')).display })")
         RES["errs_fit"] = errs[:5]
         await ctx.close()
         await br.close()

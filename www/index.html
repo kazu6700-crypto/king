@@ -11535,6 +11535,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     };
     if (vis("screenIntro")) return "intro";
     if (vis("screenSettings")) return "settings";
+    if (vis("screenMypage")) return "mypage";   // v1.9.5
     if (vis("screenAdmin")) return "admin";
     if (vis("screenWorker")) return "worker";
     if (vis("screenHome")) return "home";
@@ -11593,6 +11594,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       else if (key === "admin") openRole("admin");
       else if (key === "worker") openRole("worker");
       else if (key === "settings") openSettings();
+      else if (key === "mypage") openMypage();   // v1.9.5
       else if (key === "intro") goIntroScreen();
       else if (key === "auth") initScreen();
     } catch (e) { console.warn("back nav", key, e); }
@@ -11655,7 +11657,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     });
     // 화면 표시가 바뀌면 이력에 기록
     const mo = new MutationObserver(() => backRecordScreen());
-    ["screenIntro", "screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings"].forEach(id => {
+    ["screenIntro", "screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings", "screenMypage"].forEach(id => {
       const el = document.getElementById(id);
       if (el) mo.observe(el, { attributes: true, attributeFilter: ["style"] });
     });
@@ -11707,7 +11709,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.5-20261213-1550";
+  var BUILD = "1.9.5-20261213-1620";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
