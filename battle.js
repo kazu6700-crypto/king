@@ -10,6 +10,7 @@
      <img> 애니메이션은 모바일 WebView·크롬·APK 어디서나 터치 없이 바로 재생되고,
      4장을 미리 받아 두어 상태·성별이 바뀔 때 깜빡임 없이 그 자리에서 갈아끼워진다.
    · v1.9.11 — 움직임 줄이기(prefers-reduced-motion) 설정이어도 늘 애니메이션으로 돈다(실기기 제보).
+   · v1.9.12 — 중세·미래 전투씬의 하단 검은 전투창(#btDlg)을 걷어냈다. 순백 무대에 왼쪽 아군·오른쪽 몬스터만.
    · 색·모양은 battle.css 가 맡는다. 여기서는 상태(mode)와 배지 문구만 바꾼다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -17,7 +18,7 @@
 
   if (typeof t !== "function" || typeof getCharState !== "function" || typeof I18N_ROWS !== "object") return;
 
-  var ART_VER = 1911;
+  var ART_VER = 1912;
   var ART_BASE = "brand/run/";
   function artUrl(file) { return ART_BASE + file + "?v=" + ART_VER; }
 
@@ -27,16 +28,8 @@
     "bt.work": ["근무 중", "On the clock"],
     "bt.in": ["출근 완료", "Checked in"],
     "bt.out": ["퇴근 완료", "Checked out"],
-    // v1.9.9 — 시대 모드(중세·미래) 전투창 문구
-    "bt.era_foe_m": ["슬라임", "Slime"],
-    "bt.era_foe_f": ["경비 드론", "Security drone"],
-    "bt.era_appear": ["{n}이 나타났다!", "{n} appeared!"],
-    "bt.era_appear_f": ["{n}이 감지되었다!", "{n} detected!"],
-    "bt.era_wait": ["전투 대기 중", "Waiting for battle"],
-    "bt.era_work_m": ["근무 중 · 몬스터와 교전 중!", "On the clock · fighting the monster!"],
-    "bt.era_work_f": ["근무 중 · 타깃 교전 중!", "On the clock · engaging the target!"],
-    "bt.era_done_m": ["몬스터를 물리쳤다! 🎉 퇴근 완료", "You defeated the monster! 🎉 Checked out"],
-    "bt.era_done_f": ["시스템 제압 완료! 🎉 퇴근 완료", "System neutralized! 🎉 Checked out"]
+    // v1.9.12 — 하단 전투창을 걷어내면서 몬스터 이름·교전 문구(bt.era_*)는 쓰지 않는다.
+    //   중세·미래도 위쪽 상태 배지(bt.rest·bt.work·bt.out) 하나로 상태를 보여 준다.
   });
 
   /* ── 1. 그림 한 벌 (남/여) ────────────────────────────────────────────── */
@@ -47,7 +40,7 @@
 
   /* ── 1-b. v1.9.9 시대 모드 그림 — 오른쪽 몬스터 · 왼쪽 어깨 너머 아군(성별) ──
      v1.9.11 — 배경 그림(성벽·우주정거장)은 대표님 지시로 걷어냈다. 무대는 순백(#ffffff). */
-  var ERA_VER = 1911;
+  var ERA_VER = 1912;
   var ERA_BASE = "brand/battle/";
   function eraUrl(file) { return ERA_BASE + file + "?v=" + ERA_VER; }
   var ERA_ART = {
@@ -68,7 +61,7 @@
     mode: "idle",            // idle(쉬는 중) | work(근무 중) | done(퇴근 축하)
     lv: 1, gender: "", userSig: "", sig: "",
     era: "", eraSig: "",     // v1.9.9 — "present" | "medieval" | "future"
-    foeEl: null, allyEl: null, dlgNameEl: null, dlgTextEl: null,
+    foeEl: null, allyEl: null,
     preloaded: false,
     timers: [], pendPlay: null, pendTimer: 0
   };
@@ -106,10 +99,6 @@
           '<img class="bt-foe" id="btFoe" alt="" decoding="async">' +
           '<div class="bt-flash" aria-hidden="true"></div>' +
           '<div class="bt-slash" aria-hidden="true"></div>' +
-          '<div class="bt-dlg"><div class="bt-dlg-in">' +
-            '<span class="bt-dlg-name" id="btDlgName"></span>' +
-            '<span class="bt-dlg-text" id="btDlgText"></span>' +
-          '</div></div>' +
         '</div>' +
         '<div class="bt-fx" id="btFx" aria-hidden="true"></div>' +
         '<span class="bt-chip" id="btChip"></span>' +
@@ -126,8 +115,6 @@
     st.noteEl = host.querySelector("#btNote");
     st.foeEl = host.querySelector("#btFoe");
     st.allyEl = host.querySelector("#btAlly");
-    st.dlgNameEl = host.querySelector("#btDlgName");
-    st.dlgTextEl = host.querySelector("#btDlgText");
 
     setAssetSrc(genderOf(), true);
     setEra(eraNow());          // v1.9.9 — 설정의 시대 모드(중세·현재·미래)를 먼저 맞춘다
@@ -215,21 +202,16 @@
       st.allyEl.setAttribute("data-ally", ally);
       st.allyEl.src = eraUrl(ally);
     }
-    // 모드가 바뀐 그 자리에서 전투창 문구도 맞춘다 (퇴근 축하 중에 바꿔도 묻히지 않게)
-    if (v !== "present") { try { paintEra(st.mode); } catch (e) {} }
+    // v1.9.12 — 전투창이 없어졌으므로 시대를 바꿔도 상태 배지만 그대로다
     return v;
   }
 
-  /* 전투창 문구 — 상태에 맞춰 2줄(몬스터 이름 · 안내)을 바꿔 쓴다 */
-  function paintEra(mode) {
-    var fut = st.era === "future";
-    var foeName = t(fut ? "bt.era_foe_f" : "bt.era_foe_m");
-    if (st.dlgNameEl) st.dlgNameEl.textContent = foeName + " · Lv." + st.lv;
-    var msg;
-    if (mode === "work") msg = t(fut ? "bt.era_work_f" : "bt.era_work_m", { lv: st.lv });
-    else if (mode === "done") msg = t(fut ? "bt.era_done_f" : "bt.era_done_m");
-    else msg = t(fut ? "bt.era_appear_f" : "bt.era_appear", { n: foeName }) + " " + t("bt.era_wait", { lv: st.lv });
-    if (st.dlgTextEl) st.dlgTextEl.textContent = msg;
+  /* v1.9.12 — 위쪽 상태 배지 하나 (현재·중세·미래 공통)
+     하단 검은 전투창(#btDlg)은 걷어냈다. 무대는 순백에 왼쪽 아군·오른쪽 몬스터만. */
+  function paintChip(mode) {
+    if (mode === "work") chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
+    else if (mode === "done") chip("🎉 " + t("bt.out"));
+    else chip("😴 " + t("bt.rest"));
   }
 
   /* ── 5. 배지·안내문 ──────────────────────────────────────────────────── */
@@ -345,25 +327,19 @@
     if (prev !== mode) restartAnims();
 
     // v1.9.9 — 중세·미래 모드면 마스코트 대신 전투씬을 굴린다
+    // v1.9.12 — 전투창을 걷어냈으므로 중세·미래도 위쪽 상태 배지 하나만 남긴다
     var era = eraNow();
     if (era !== st.era) setEra(era, true);
     if (st.era !== "present") {
       st.host.setAttribute("data-act", mode === "work" ? "work" : (mode === "done" ? "done" : "rest"));
-      chip("");
-      paintEra(mode);
-      return;
-    }
-
-    if (mode === "work") {
+    } else if (mode === "work") {
       st.host.setAttribute("data-act", "work");
-      chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
     } else if (mode === "done") {
       st.host.setAttribute("data-act", "done");
-      chip("🎉 " + t("bt.out"));
     } else {
       st.host.setAttribute("data-act", "rest");
-      chip("😴 " + t("bt.rest"));
     }
+    paintChip(mode);
   }
 
   function idleState() {
@@ -389,8 +365,7 @@
     if (st.mode === "done") { st.sig = sig; return; }   // 축하 연출 중에는 덮지 않는다
     if (sig === st.sig) {
       // 같은 상태라도 배지 숫자(Lv)는 최신으로
-      if (working) chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
-      if (st.era !== "present") { try { paintEra(st.mode); } catch (e) {} }
+      if (working) paintChip("work");
       return;
     }
     st.sig = sig;
@@ -454,8 +429,7 @@
       st.mode = "done";
       st.stage.setAttribute("data-mode", "done");
       st.host.setAttribute("data-act", "done");
-      if (st.era !== "present") { chip(""); paintEra("done"); }   // v1.9.9 — 전투씬: 쓰러짐 + 승리 문구
-      else chip("🎉 " + t("bt.out"));
+      paintChip("done");                                  // v1.9.12 — 중세·미래도 같은 '🎉 퇴근 완료' 배지
       if (msg) note(msg, DONE_MS - 200);
       burstAtFeet(10);
       timer(function () {
@@ -472,7 +446,7 @@
     // v1.9.10 — 서명에 시대(era)를 넣어 syncState() 의 서명과 어긋나지 않게 한다
     //   (어긋나면 출근 직후 첫 동기화에서 그 자리에서 상태를 다시 그려 '쉬는 중'으로 떨어질 수 있었다)
     st.sig = st.lv + "|true|" + st.gender + "|" + st.era;
-    chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
+    paintChip("work");
     if (msg) note(msg, NOTE_MS);
     burstAtFeet(7);
     return true;
@@ -494,10 +468,7 @@
     applyMode(m);
     st.mode = m;
     st.stage.setAttribute("data-mode", m);
-    if (st.era !== "present") { paintEra(m); return true; }
-    if (m === "work") chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
-    else if (m === "done") chip("🎉 " + t("bt.out"));
-    else chip("😴 " + t("bt.rest"));
+    paintChip(m);
     return true;
   }
 

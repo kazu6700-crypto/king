@@ -1482,6 +1482,18 @@
   #screenWorker .onetap-note { margin-top: 2px; font-size: 11px; color: var(--wt-muted); opacity: .75; line-height: 1.55; word-break: keep-all; text-align: left; }
   #screenWorker .cam-wrap { margin-top: 12px; }
 
+  /* ── v1.9.12 — 마스터(대표님) 전용 원클릭 출퇴근 테스트 ── */
+  .mq-wrap { margin-top: 14px; padding: 11px 12px 12px; border: 1px dashed var(--wt-line); border-radius: 16px; background: var(--wt-soft); }
+  .mq-title { font-size: 11px; font-weight: 800; color: var(--wt-muted); letter-spacing: -0.01em; line-height: 1.45; margin-bottom: 8px; word-break: keep-all; }
+  .mq-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mq-btn {
+    height: 42px; border-radius: 999px; border: 1.5px solid var(--wt-line);
+    background: var(--card); color: var(--wt-text); font-family: inherit;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .mq-btn.in { border-color: var(--accent); color: var(--wt-accent); }
+  .mq-btn:active { transform: scale(.975); }
+
   /* ── 달력 ─────────────────────────────────────────────── */
   .wt-monthbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 12px; }
   .wt-monthbar b { font-size: 15.5px; font-weight: 800; color: var(--wt-text); letter-spacing: -0.01em; }
@@ -1891,7 +1903,7 @@
   } catch (e) {}
 </script>
 <!-- 내 방 꾸미기 비활성화 (유료화 뒤 3D로 재개 예정) -->
-<link rel="stylesheet" href="battle.css?v=1911">
+<link rel="stylesheet" href="battle.css?v=1912">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -2179,7 +2191,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.11</div>
+    <div class="intro-ver">v1.9.12</div>
   </div>
 </div>
 
@@ -2499,8 +2511,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.11 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.11
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.12 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.12
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -3120,6 +3132,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="wt-btns">
           <button type="button" id="oneTapInBtn" class="wt-btn in" onclick="openQrCheck('출근')" data-i18n="oneTap.in">출근</button>
           <button type="button" id="oneTapOutBtn" class="wt-btn out" onclick="openQrCheck('퇴근')" data-i18n="oneTap.out">퇴근</button>
+        </div>
+        <!-- v1.9.12 — 대표님(마스터) 전용 원클릭 테스트. 일반 근무자에게는 절대 그려지지 않는다. -->
+        <div class="mq-wrap" id="masterQuick" style="display:none;">
+          <div class="mq-title">🧪 마스터 테스트 · QR·얼굴·GPS 확인 없이 바로 기록</div>
+          <div class="mq-btns">
+            <button type="button" id="masterQuickIn" class="mq-btn in" onclick="masterQuickCheck('출근')">⚡ 테스트 출근</button>
+            <button type="button" id="masterQuickOut" class="mq-btn out" onclick="masterQuickCheck('퇴근')">⚡ 테스트 퇴근</button>
+          </div>
         </div>
         <p class="onetap-desc" data-i18n="oneTap.desc">출근·퇴근 버튼은 근무지 반경 안에서 위치 확인으로 바로 기록돼요. 반경 밖이거나 다른 직종일 때는 위 QR 체크를 눌러 근무지 QR을 찍어 주세요.</p>
         <p class="onetap-note" data-i18n="oneTap.profile_job">원터치 출퇴근 직종은 내 프로필 기준이에요.</p>
@@ -9874,6 +9894,111 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     return { code: "ok", mode: "출근" };
   }
 
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.9.12 — 같은 폰 다른 아이디 대리 출석 차단
+  //  · 기기에 영구 보존되는 식별자(localStorage + IndexedDB)와 날짜별 출근 계정 기록으로
+  //    '오늘 이 기기에서 이미 다른 계정이 출근했는지'를 본다. 로그아웃해도 지우지 않는다.
+  //  · 마스터(대표님) 계정은 테스트를 위해 이 제한에서 예외다 (막히지도, 기록을 남기지도 않는다).
+  //  · 차단 문구는 대표님 지시 그대로: "이 기기에서는 오늘 다른 계정으로 이미 출근해 대리 출석이 차단됩니다."
+  // ═══════════════════════════════════════════════════════════════
+  const DEV_ID_KEY = "chulgeunon_device_id";
+  const DEV_MARKS_KEY = "chulgeunon_device_marks_v1";
+  const DEV_DB_NAME = "chulgeunon_device";
+  const DEV_STORE = "kv";
+  const DEV_PROXY_MSG = "이 기기에서는 오늘 다른 계정으로 이미 출근해 대리 출석이 차단됩니다.";
+  let _devDbPromise = null;
+
+  function devDb() {
+    if (_devDbPromise) return _devDbPromise;
+    _devDbPromise = new Promise(resolve => {
+      try {
+        if (typeof indexedDB === "undefined") return resolve(null);
+        const rq = indexedDB.open(DEV_DB_NAME, 1);
+        rq.onupgradeneeded = () => { try { if (!rq.result.objectStoreNames.contains(DEV_STORE)) rq.result.createObjectStore(DEV_STORE); } catch (e) {} };
+        rq.onsuccess = () => resolve(rq.result || null);
+        rq.onerror = () => resolve(null);
+        rq.onblocked = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+    return _devDbPromise;
+  }
+  function devDbGet(key) {
+    return devDb().then(db => new Promise(resolve => {
+      if (!db) return resolve(null);
+      try {
+        const rq = db.transaction(DEV_STORE, "readonly").objectStore(DEV_STORE).get(key);
+        rq.onsuccess = () => resolve(rq.result === undefined ? null : rq.result);
+        rq.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    }));
+  }
+  function devDbSet(key, val) {
+    return devDb().then(db => new Promise(resolve => {
+      if (!db) return resolve(false);
+      try {
+        const tx = db.transaction(DEV_STORE, "readwrite");
+        tx.objectStore(DEV_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    }));
+  }
+  function devNewId() {
+    try { if (window.crypto && typeof crypto.randomUUID === "function") return "dev-" + crypto.randomUUID(); } catch (e) {}
+    return "dev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  // 기기 식별자 — 한쪽 저장소가 지워져도 살아남게 localStorage 와 IndexedDB 양쪽에 같은 값을 남긴다
+  async function deviceId() {
+    let id = "";
+    try { id = String(localStorage.getItem(DEV_ID_KEY) || ""); } catch (e) { id = ""; }
+    const fromDb = await devDbGet("device_id");
+    if (!id && fromDb) id = String(fromDb);
+    if (!id) id = devNewId();
+    try { if (localStorage.getItem(DEV_ID_KEY) !== id) localStorage.setItem(DEV_ID_KEY, id); } catch (e) {}
+    if (fromDb !== id) devDbSet("device_id", id);
+    return id;
+  }
+  function devReadMarks() {
+    try {
+      const a = JSON.parse(localStorage.getItem(DEV_MARKS_KEY) || "[]");
+      return Array.isArray(a) ? a.filter(m => m && m.d) : [];
+    } catch (e) { return []; }
+  }
+  // 날짜별 기록 한 줄 — 같은 날짜는 마지막 값 하나만 남긴다
+  async function devAllMarks() {
+    const byDate = {};
+    devReadMarks().forEach(m => { byDate[String(m.d)] = m; });
+    const dbMarks = await devDbGet("marks");
+    if (Array.isArray(dbMarks)) dbMarks.forEach(m => { if (m && m.d && !byDate[String(m.d)]) byDate[String(m.d)] = m; });
+    return Object.keys(byDate).sort().map(k => byDate[k]).slice(-90);
+  }
+  function devAccountKey(u) { return dg(u && u.phone) || userKeyOf(u) || ""; }
+  // 오늘 이 기기에서 다른 계정으로 출근한 기록이 있으면 그 기록을 돌려준다 (없으면 null)
+  async function devProxyMark(u) {
+    if (!u) return null;
+    const mine = devAccountKey(u);
+    if (!mine) return null;
+    const marks = await devAllMarks();
+    return marks.find(m => String(m.d) === todayStr() && String(m.k) !== mine) || null;
+  }
+  // 출근이 실제로 저장된 순간, 오늘의 출근 계정으로 기록 (마스터는 남기지 않는다)
+  async function devRememberCheckIn(u) {
+    if (!u || isMasterUser(u)) return;
+    const today = todayStr();
+    const mine = devAccountKey(u);
+    if (!mine) return;
+    const marks = (await devAllMarks()).filter(m => String(m.d) !== today);
+    marks.push({ d: today, k: mine, n: String(u.name || ""), at: new Date().toISOString() });
+    const kept = marks.slice(-90);
+    try { localStorage.setItem(DEV_MARKS_KEY, JSON.stringify(kept)); } catch (e) {}
+    await devDbSet("marks", kept);
+    await deviceId();
+  }
+  // 검사·화면용: 지금 기기의 식별자와 오늘 기록
+  async function devInfo() {
+    return { id: await deviceId(), marks: await devAllMarks(), blocked: !!(await devProxyMark(getUser())) };
+  }
+
   // ───────────────────────────────────────────────────────────────
   //  v1.3.24 — 출퇴근 기록 공통 처리
   //  · QR 스캔과 '반경 안 원터치'가 같은 검증·저장 경로를 쓴다 (경로마다 규칙이 갈라지지 않게)
@@ -9884,6 +10009,17 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // ───────────────────────────────────────────────────────────────
   async function commitAttendance(parsed, mode, opts) {
     opts = opts || {};
+    // v1.9.12 — 대표님(마스터)이 근무자 화면에서 누르는 원클릭 테스트: GPS·직종 PIN 확인을 건너뛴다
+    const masterTest = !!opts.master && isMasterUser(getUser());
+    // v1.9.12 — 같은 폰 다른 아이디 대리 출근 차단 (QR 체크·원터치 모두 이 한 곳을 지난다)
+    if (mode === "출근" && !isMasterUser(getUser())) {
+      const proxy = await devProxyMark(getUser());
+      if (proxy) {
+        hapticErr();
+        showToast(DEV_PROXY_MSG, "err");
+        return "proxy";
+      }
+    }
     if (wsClosedFor(parsed.date, parsed.name)) {
       hapticErr();
       showToast("마감된 현장이에요. 수정이 필요하면 사업자에게 문의해 주세요.", "err");
@@ -9919,7 +10055,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
 
     let distText = "";
-    if (parsed.gps) {
+    if (parsed.gps && !masterTest) {
       let dist = (typeof opts.dist === "number" && isFinite(opts.dist)) ? Math.round(opts.dist) : null;
       if (dist === null) {
         const myGps = await getCurrentGps();
@@ -9945,7 +10081,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // 직종은 원터치면 프로필 기준으로 바로, QR이면 스캔 시점에 선택 — 특수직종은 사업자 PIN으로 확인
     let wt = "일반직";
     let pinVerified = false;
-    if (opts.jobType) {
+    if (masterTest) {
+      wt = (opts.jobType && PAY_DEFAULTS[opts.jobType]) ? opts.jobType : "일반직";
+    } else if (opts.jobType) {
       if (opts.jobType !== "일반직") {
         const jobRes = await resolveJobType(parsed, opts.jobType);
         if (!jobRes) { showToast("출퇴근 등록을 취소했어요.", "err"); return "cancel"; }
@@ -10002,7 +10140,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const rowId = (exRowDb && exRowDb.id) || `${parsed.wsId}_${myKey}`;
     const ex = exRowDb || {};
     const isOut = mode === "퇴근";
-    await dbSaveAttendance({
+    // v1.9.12 — 마스터 전용 테스트 현장(MASTER-TEST-YYYYMMDD)은 연출 테스트용이라 공용 DB에는 올리지 않는다
+    if (!opts.skipDb) await dbSaveAttendance({
       id: rowId,
       ws_id: parsed.wsId,
       ws_name: parsed.name,
@@ -10027,6 +10166,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (leftRegs.length !== before.length) savePreRegs(leftRegs);
     } catch (e) { console.warn(e); }
 
+    // v1.9.12 — 출근이 실제로 저장됐을 때만 '오늘 이 기기의 출근 계정'으로 남긴다
+    if (mode === "출근") { try { await devRememberCheckIn(user); } catch (e) { console.warn(e); } }
     showToast(`🎉 [${parsed.name}] ${user.name}님 ${mode} 완료! (${timeStr}${distText})`);
     hapticOk();
     // v1.9.4 — 저장이 끝난 그 자리에서 홈 배너 상태를 다시 맞춘다 (출근 직후 달리기로)
@@ -10149,9 +10290,76 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       oneTapSetState(t("oneTap.closed"), "off");
     } else if (code === "dup") {
       oneTapSetState(t("oneTap.already", { mode: mode }), "off");
+    } else if (code === "proxy") {
+      // v1.9.12 — 같은 폰 다른 아이디 대리 출근 차단
+      oneTapSetState(DEV_PROXY_MSG, "off");
     } else {
       oneTapSetState();
     }
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.9.12 — 대표님(마스터) 전용 원클릭 출퇴근 테스트
+  //  · QR 스캔·얼굴 인식·GPS 반경 확인 없이 한 번 누르면 바로 기록 + 달리기·전투·퇴근 연출
+  //  · 오늘 열린 현장이 있으면 그 현장으로, 없으면 마스터 전용 테스트 현장(MASTER-TEST-YYYYMMDD)으로
+  //  · 이미 오늘 기록이 있으면 연출만 다시 재생 (반복 테스트)
+  //  · 일반 사용자에게는 이 문이 절대 열리지 않는다 — 첫 줄에서 마스터인지 확인하고, 버튼도 마스터에게만 보인다
+  // ═══════════════════════════════════════════════════════════════
+  async function masterQuickCheck(mode) {
+    const u = getUser();
+    if (!isMasterUser(u)) {
+      hapticErr();
+      showToast("대표님(마스터) 계정에서만 쓸 수 있어요.", "err");
+      return "denied";
+    }
+    const m = (mode === "퇴근") ? "퇴근" : "출근";
+    const today = todayStr();
+    const camps = getWorkspaces().filter(w => w && String(w.date || "") === today && !wsClosedFor(w.date, w.name));
+    // 퇴근 테스트는 '내가 지금 근무 중인 현장'을 먼저 고른다 (없으면 오늘 첫 현장, 그것도 없으면 테스트 현장)
+    let ws = null;
+    if (m === "퇴근") {
+      ws = camps.find(w => { const st0 = myCampLogState(w.id, w.name, w.date); return !!st0.inAt && !st0.outAt; }) || null;
+    }
+    if (!ws) ws = camps[0] || null;
+    const paysOf = w => {
+      const p = (w && w.pays) || defaultPayRates();
+      return {
+        "일반직": Number(p["일반직"] || PAY_DEFAULTS["일반직"]),
+        "특수보직1": Number(p["특수보직1"] || PAY_DEFAULTS["특수보직1"]),
+        "특수보직2": Number(p["특수보직2"] || PAY_DEFAULTS["특수보직2"])
+      };
+    };
+    const testCamp = !ws;
+    const parsed = testCamp
+      ? { wsId: "MASTER-TEST-" + today.replace(/-/g, ""), date: today, name: "마스터 테스트 현장",
+          gps: null, spPinHash: "", pays: paysOf(null), dailyPay: PAY_DEFAULTS["일반직"] }
+      : { wsId: ws.id, date: ws.date, name: ws.name,
+          gps: ws.gps ? { lat: Number(ws.gps.lat), lng: Number(ws.gps.lng), radius: Math.max(50, Math.min(300, Number(ws.gpsRadius || 150))) } : null,
+          spPinHash: ws.spPinHash || "", pays: paysOf(ws), dailyPay: ws.dailyPay || PAY_DEFAULTS["일반직"] };
+    const want = (["일반직", "특수보직1", "특수보직2"].indexOf(u.workerType) >= 0) ? u.workerType : "일반직";
+    oneTapBusy(true);
+    let code;
+    try {
+      code = await commitAttendance(parsed, m, { dist: 0, jobType: want, master: true, skipDb: testCamp });
+    } finally { oneTapBusy(false); }
+    // 홈 상태줄을 먼저 다시 그린 뒤에 테스트 안내를 덮어쓴다 (paintWorkerHome 이 안내문을 지우지 않게)
+    try { paintWorkerHome(); } catch (e) { console.warn(e); }
+    if (code === "ok") {
+      battleAfterSave(parsed, m);
+      oneTapSetState(`⚡ 마스터 테스트 ${m} 완료 — [${parsed.name}]`, "on");
+    } else if (code === "dup") {
+      // 오늘 이미 같은 기록이 있다 — 저장은 그대로 두고 연출만 다시 보여 준다
+      battleAfterSave(parsed, m);
+      oneTapSetState(`이미 오늘 ${m} 기록이 있어 연출만 다시 보여 줍니다.`, "on");
+    } else if (code === "noin") {
+      oneTapSetState("퇴근 연출을 테스트하려면 ⚡ 테스트 출근을 먼저 눌러 주세요.", "off");
+      showToast("퇴근 연출을 테스트하려면 ⚡ 테스트 출근을 먼저 눌러 주세요.", "err");
+    } else if (code === "proxy") {
+      oneTapSetState(DEV_PROXY_MSG, "off");
+    } else {
+      oneTapSetState();
+    }
+    return code;
   }
 
   function stopCamera() {
@@ -11334,6 +11542,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       outBtn.classList.toggle("fill", needOut);
     }
 
+    // v1.9.12 — 대표님(마스터)에게만 원클릭 테스트 버튼을 보여 준다 (일반 근무자에게는 늘 숨김)
+    const mq = document.getElementById("masterQuick");
+    if (mq) mq.style.display = isMasterUser(u) ? "block" : "none";
+
     const stateEl = document.getElementById("oneTapState");
     if (stateEl) {
       stateEl.className = "onetap-state";
@@ -12142,7 +12354,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="room.js?v=3"></script>
 -->
 <!-- 🏃 홈 마스코트 배너 — 쉬는 중(rest-*.webp) / 근무 중 달리기(run-*.webp) / 퇴근 축하 (battle.js 안에서 끝난다) -->
-<script src="battle.js?v=1911"></script>
+<script src="battle.js?v=1912"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=4"></script>
 <!-- 📷 얼굴 인식 (가입 얼굴 등록 · QR 본인 확인) — face-api.js 로컬 번들. 필요할 때만 불러온다 -->
@@ -12150,7 +12362,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.11-20261214-0035";
+  var BUILD = "1.9.12-20261214-0108";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
