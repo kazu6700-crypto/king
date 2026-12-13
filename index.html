@@ -1855,7 +1855,7 @@
   } catch (e) {}
 </script>
 <!-- 내 방 꾸미기 비활성화 (유료화 뒤 3D로 재개 예정) -->
-<link rel="stylesheet" href="battle.css?v=193">
+<link rel="stylesheet" href="battle.css?v=194">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -2082,10 +2082,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   <div class="intro-cta">
     <button type="button" class="btn-intro-primary" style="background:#FEE500;color:#191919;" onclick="loginWithKakao()" data-i18n="intro.kakao">💬 카카오톡으로 시작하기</button>
+    <!-- v1.9.4 — 구글 인증(진짜 계정)으로도 시작할 수 있다 -->
+    <button type="button" class="btn-intro-primary" style="background:#ffffff;color:#1a73e8;border:1.5px solid #c7d7f5;margin-top:8px;box-shadow:none;" onclick="loginWithGoogle()" data-i18n="intro.google">🔵 Google로 시작하기</button>
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.3</div>
+    <div class="intro-ver">v1.9.4</div>
   </div>
 </div>
 
@@ -2109,23 +2111,36 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
-    <h2 data-i18n="auth.title">🟡 카카오 인증으로 시작하기</h2>
-    <p class="desc" style="margin-bottom:12px;" data-i18n="auth.desc">카카오 인증 후 최초 1회만 입력하면 바로 이용할 수 있어요.</p>
+    <h2 data-i18n="auth.title">🔐 카카오·구글 인증으로 시작하기</h2>
+    <p class="desc" style="margin-bottom:12px;" data-i18n="auth.desc">카카오 또는 구글 인증 후 최초 1회만 입력하면 바로 이용할 수 있어요. 인증 없이는 가입되지 않아요.</p>
 
     <div id="kakaoBeforeBox">
       <button type="button" class="btn" onclick="loginWithKakao()" style="background:#FEE500;color:#191919;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(254,229,0,0.35);">
-        <span>💬</span><span data-i18n="auth.kakao_btn">카카오로 3초 시작하기</span>
+        <span data-i18n="auth.kakao_btn">💬 카카오로 3초 시작하기</span>
+      </button>
+      <!-- v1.9.4 — 구글 인증 -->
+      <button type="button" class="btn" onclick="loginWithGoogle()" style="margin-top:8px;background:#ffffff;color:#1a73e8;border:1.5px solid #c7d7f5;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span data-i18n="auth.google_btn">🔵 Google 계정으로 인증하기</span>
       </button>
       <div id="kakaoKeyNotice" class="demo-hint" style="margin-top:10px;display:none;">
-        ⚙️ 카카오 JavaScript 키 연결 대기 중입니다. 키 연결 전에는 아래 테스트 가입으로 먼저 체험할 수 있어요.
+        ⚙️ 카카오 JavaScript 키 연결 대기 중입니다. 그동안은 Google 인증으로 가입할 수 있어요.
       </div>
+    </div>
+
+    <div id="googleAfterBadge" class="demo-hint" style="display:none;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;">
+      ✅ 구글 인증 완료 (<strong id="googleEmailText">-</strong>) · 아래 추가 정보를 1회 입력해 주세요.
+    </div>
+
+    <!-- v1.9.4 — 인증 전에는 가입 입력란을 열지 않는다 -->
+    <div id="signupLockHint" class="demo-hint" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;line-height:1.6;">
+      🔒 본인 인증이 필요해요. 위의 <b>카카오</b> 또는 <b>Google</b> 버튼으로 인증을 마치면 가입 입력란이 열립니다.
     </div>
 
     <div id="kakaoAfterBadge" class="demo-hint" style="display:none;background:#fef9c3;color:#854d0e;border:1px solid #fde047;">
       ✅ 카카오 인증 완료 (<strong id="kakaoNickText">-</strong>) · 아래 추가 정보를 1회 입력해 주세요.
     </div>
 
-    <div id="signupDetailWrap">
+    <div id="signupDetailWrap" style="display:none;">
       <div class="seg-wrap" style="margin-top:12px;">
         <button type="button" class="seg-btn active-worker" id="roleBtnWorker" onclick="pickSignupRole('worker')" data-i18n="auth.role_worker">👷 근무자 가입</button>
         <button type="button" class="seg-btn" id="roleBtnAdmin" onclick="pickSignupRole('admin')" data-i18n="auth.role_admin">🏢 사업자 가입</button>
@@ -2381,8 +2396,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.3 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.3
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.4 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.4
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2788,6 +2803,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </div>
 
       <div class="wt-status" id="oneTapCard">
+        <!-- v1.9.4 — 카메라 화면을 '오늘 근무' 제목 위쪽에 연다 (버튼 아래에 끼어 밀려나던 문제) -->
+        <div class="cam-wrap" id="camWrap" style="display:none;">
+          <video id="camVideo" playsinline></video>
+          <canvas id="camCanvas"></canvas>
+        </div>
+        <button type="button" class="wt-btn-line" id="camStopBtn" style="display:none;margin:0 0 12px;width:100%;" onclick="stopCamera()" data-i18n="worker.cam_off">카메라 끄기</button>
         <h2 class="wt-status-title" data-i18n="oneTap.title">오늘 근무</h2>
         <div class="wt-status-line">
           <span class="wt-dot" aria-hidden="true"></span>
@@ -2800,11 +2821,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         </div>
         <p class="onetap-desc" data-i18n="oneTap.desc">출근·퇴근 버튼은 근무지 반경 안에서 위치 확인으로 바로 기록돼요. 반경 밖이거나 다른 직종일 때는 위 QR 체크를 눌러 근무지 QR을 찍어주세요.</p>
         <p class="onetap-note" data-i18n="oneTap.profile_job">원터치 출퇴근 직종은 내 프로필 기준이에요.</p>
-        <div class="cam-wrap" id="camWrap" style="display:none;">
-          <video id="camVideo" playsinline></video>
-          <canvas id="camCanvas"></canvas>
-        </div>
-        <button type="button" class="wt-btn-line" id="camStopBtn" style="display:none;margin-top:10px;width:100%;" onclick="stopCamera()" data-i18n="worker.cam_off">카메라 끄기</button>
       </div>
 
       <div class="wt-card">
@@ -3281,6 +3297,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "intro.head_b": ["정산은 정확하게", "get paid accurately", "tính lương chính xác", "结算准确。", "จ่ายค่าจ้างแม่นยำ", "upah dihitung akurat", "គណនាប្រាក់ឈ្នួលច្បាស់លាស់", "hisob-kitob aniq", "цалин нарийн", "हिसाब ठ्याक्कै"],
     "intro.sub": ["현장 출퇴근 확인부터 일당 계산·정산까지 한곳에서", "Site check-in, daily pay calculation and settlement — all in one place", "Từ chấm công tại công trường đến tính và quyết toán lương ngày — tất cả một nơi", "从现场考勤到日薪计算、结算，一站完成", "ลงเวลาหน้างาน ถึงคำนวณและสรุปค่าจ้างรายวัน ในที่เดียว", "Dari absen di lokasi sampai hitung dan penyelesaian upah harian, satu tempat", "ពីចុះវត្តមាននៅកន្លែងការងារ ដល់គណនា និងទូទាត់ប្រាក់ឈ្នួលប្រចាំថ្ងៃ", "Ish joyidagi davomatdan kunlik haq hisobi va yakunigacha — bir joyda", "Газар дээрх ирцээс өдрийн цалингийн тооцоо хүртэл нэг дор", "साइटको हाजिरीदेखि दैनिक ज्याला गणना र भुक्तानीसम्म एकै ठाउँमा"],
     "intro.kakao": ["💬 카카오톡으로 시작하기", "💬 Start with KakaoTalk", "💬 Bắt đầu với KakaoTalk", "💬 用KakaoTalk开始", "💬 เริ่มด้วย KakaoTalk", "💬 Mulai dengan KakaoTalk", "💬 ចាប់ផ្តើមជាមួយ KakaoTalk", "💬 KakaoTalk bilan boshlash", "💬 KakaoTalk-оор эхлэх", "💬 KakaoTalk बाट सुरु"],
+    // v1.9.4 — 구글 인증
+    "intro.google": ["🔵 Google로 시작하기", "🔵 Start with Google", "🔵 Bắt đầu với Google", "🔵 用Google开始", "🔵 เริ่มด้วย Google", "🔵 Mulai dengan Google", "🔵 ចាប់ផ្តើមជាមួយ Google", "🔵 Google bilan boshlash", "🔵 Google-оор эхлэх", "🔵 Google बाट सुरु"],
     "intro.phone": ["휴대폰 번호로 직접 입력하기", "Enter your phone number instead", "Tự nhập số điện thoại", "直接输入手机号码", "กรอกเบอร์โทรเอง", "Masukkan nomor HP sendiri", "បញ្ចូលលេខទូរស័ព្ទដោយខ្លួនឯង", "Telefon raqamini oʻzim kiritaman", "Утасны дугаараа өөрөө оруулах", "फोन नम्बर आफैं हाल्नुहोस्"],
     "intro.member_q": ["이미 회원이신가요?", "Already a member?", "Đã là thành viên?", "已经是会员？", "เป็นสมาชิกอยู่แล้ว?", "Sudah jadi anggota?", "ជាសមាជិករួចហើយ?", "Aʼzomisiz?", "Гишүүн болсон уу?", "पहिले नै सदस्य?"],
     "intro.login_link": ["카카오 로그인", "Kakao login", "Đăng nhập Kakao", "Kakao登录", "เข้าสู่ระบบ Kakao", "Masuk Kakao", "ចូលដោយ Kakao", "Kakao orqali kirish", "Kakao-оор нэвтрэх", "Kakao लगइन"],
@@ -3289,8 +3307,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "common.member": ["사업자", "Business", "Doanh nghiệp", "企业", "ผู้ประกอบการ", "Pengusaha", "អាជីវករ", "Tadbirkor", "Бизнес", "व्यवसायी"],
     "common.worker": ["근무자", "Worker", "Người lao động", "工人", "พนักงาน", "Pekerja", "កម្មករ", "Ishchi", "Ажилтан", "कामदार"],
     // ── 로그인/가입 ──
-    "auth.title": ["🟡 카카오 인증으로 시작하기", "🟡 Start with Kakao", "🟡 Bắt đầu với Kakao", "🟡 使用Kakao开始", "🟡 เริ่มด้วย Kakao", "🟡 Mulai dengan Kakao", "🟡 ចាប់ផ្តើមជាមួយ Kakao", "🟡 Kakao bilan boshlash", "🟡 Kakao-оор эхлэх", "🟡 Kakao बाट सुरु"],
-    "auth.desc": ["카카오로 본인 확인 후 최초 1회만 입력하면 바로 이용할 수 있어요.", "Verify with Kakao, fill in your details once, and start right away.", "Xác minh bằng Kakao, nhập thông tin một lần là dùng được ngay.", "用Kakao验证后填写一次信息即可使用。", "ยืนยันด้วย Kakao กรอกข้อมูลครั้งเดียวก็ใช้งานได้", "Verifikasi dengan Kakao, isi sekali saja lalu langsung pakai.", "ផ្ទៀងផ្ទាត់ដោយ Kakao បំពេញម្តងហើយប្រើបាន", "Kakao bilan tasdiqlang, bir marta toʻldiring va foydalaning.", "Kakao-оор баталгаажуулж нэг л удаа бөглөнө.", "Kakao बाट प्रमाणित गरी एकपटक भर्नुहोस्"],
+    "auth.title": ["🔐 카카오·구글 인증으로 시작하기", "🔐 Start with Kakao or Google", "🔐 Bắt đầu với Kakao hoặc Google", "🔐 用Kakao或Google开始", "🔐 เริ่มด้วย Kakao หรือ Google", "🔐 Mulai dengan Kakao atau Google", "🔐 ចាប់ផ្តើមជាមួយ Kakao ឬ Google", "🔐 Kakao yoki Google bilan boshlash", "🔐 Kakao эсвэл Google-оор эхлэх", "🔐 Kakao वा Google बाट सुरु"],
+    "auth.desc": ["카카오 또는 구글 인증 후 최초 1회만 입력하면 바로 이용할 수 있어요. 인증 없이는 가입되지 않아요.", "Verify with Kakao or Google, fill in your details once, and start right away.", "Xác minh bằng Kakao hoặc Google, nhập thông tin một lần là dùng được ngay.", "用Kakao或Google验证后填写一次信息即可使用。", "ยืนยันด้วย Kakao หรือ Google กรอกข้อมูลครั้งเดียวก็ใช้งานได้", "Verifikasi dengan Kakao atau Google, isi sekali saja lalu langsung pakai.", "ផ្ទៀងផ្ទាត់ដោយ Kakao ឬ Google បំពេញម្តងហើយប្រើបាន", "Kakao yoki Google bilan tasdiqlang, bir marta toʻldiring.", "Kakao эсвэл Google-оор баталгаажуулж нэг л удаа бөглөнө.", "Kakao वा Google बाट प्रमाणित गरी एकपटक भर्नुहोस्"],
+    // v1.9.4 — 구글 인증 버튼
+    "auth.google_btn": ["🔵 Google 계정으로 인증하기", "🔵 Verify with Google", "🔵 Xác minh bằng Google", "🔵 用Google验证", "🔵 ยืนยันด้วย Google", "🔵 Verifikasi dengan Google", "🔵 ផ្ទៀងផ្ទាត់ដោយ Google", "🔵 Google bilan tasdiqlash", "🔵 Google-оор баталгаажуулах", "🔵 Google बाट प्रमाणित"],
     "auth.kakao_btn": ["💬 카카오로 3초 시작하기", "💬 Continue with Kakao", "💬 Tiếp tục với Kakao", "💬 用Kakao继续", "💬 ดำเนินการต่อด้วย Kakao", "💬 Lanjut dengan Kakao", "💬 បន្តជាមួយ Kakao", "💬 Kakao bilan davom etish", "💬 Kakao-оор үргэлжлүүлэх", "💬 Kakao बाट जारी"],
     "auth.role_worker": ["👷 근무자 가입", "👷 Worker sign-up", "👷 Đăng ký lao động", "👷 工人注册", "👷 สมัครพนักงาน", "👷 Daftar pekerja", "👷 ចុះឈ្មោះកម្មករ", "👷 Ishchi roʻyxati", "👷 Ажилтан бүртгэл", "👷 कामदार दर्ता"],
     "auth.role_admin": ["🏢 사업자 가입", "🏢 Business sign-up", "🏢 Đăng ký doanh nghiệp", "🏢 企业注册", "🏢 สมัครผู้ประกอบการ", "🏢 Daftar pengusaha", "🏢 ចុះឈ្មោះអាជីវករ", "🏢 Tadbirkor roʻyxati", "🏢 Бизнес бүртгэл", "🏢 व्यवसायी दर्ता"],
@@ -4705,7 +4725,36 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   let lastSyncAt = 0;
 
   function dg(s) { return String(s || "").replace(/[^0-9]/g, ""); }
-  function userKeyOf(u) { if (!u) return ""; return u.kakaoId ? "kakao:" + u.kakaoId : dg(u.phone); }
+  // v1.9.4 — 계정 키: 이미 쓰던 키(userKey)가 있으면 그대로, 없으면 구글 → 카카오 → 휴대폰 순
+  function userKeyOf(u) {
+    if (!u) return "";
+    if (u.userKey) return String(u.userKey);
+    return u.googleId ? "google:" + u.googleId : (u.kakaoId ? "kakao:" + u.kakaoId : dg(u.phone));
+  }
+
+  // ── v1.9.4 — 가짜 번호·아무 이름 가입 차단 ─────────────────────────
+  //  010으로 시작하는 11자리만 허용하고, 01077777777 처럼 반복·연속 숫자로 만든 번호는 막는다.
+  var FAKE_PHONE_TAILS = ["12345678", "87654321", "01234567", "98765432", "12341234",
+    "23456789", "34567890", "45678901", "56789012", "67890123", "78901234", "89012345", "90123456"];
+  function phoneCheck(raw) {
+    const d = dg(raw);
+    if (!d) return { ok: false, msg: "휴대폰 번호를 입력해 주세요." };
+    if (!/^010\d{8}$/.test(d)) return { ok: false, msg: "휴대폰 번호는 010으로 시작하는 11자리로 입력해 주세요." };
+    const tail = d.slice(3);
+    if (/^(\d)\1{7}$/.test(tail)) return { ok: false, msg: "같은 숫자만 반복된 번호는 가입에 쓸 수 없어요. 실제 쓰는 번호를 적어 주세요." };
+    if (/^(\d)\1{3}(\d)\2{3}$/.test(tail)) return { ok: false, msg: "같은 숫자를 반복한 가짜 번호는 쓸 수 없어요." };
+    if (FAKE_PHONE_TAILS.indexOf(tail) >= 0) return { ok: false, msg: "연속된 숫자로 만든 가짜 번호는 쓸 수 없어요." };
+    if (/^(\d{2,4})\1+$/.test(tail)) return { ok: false, msg: "같은 숫자가 되풀이되는 번호는 쓸 수 없어요." };
+    return { ok: true, digits: d };
+  }
+  function nameCheck(raw) {
+    const s = String(raw || "").trim();
+    const c = s.replace(/\s+/g, "");
+    if (c.length < 2) return { ok: false, msg: "이름은 2글자 이상 적어 주세요." };
+    if (!/[가-힣A-Za-z]/.test(c)) return { ok: false, msg: "이름에는 글자가 들어가야 해요. 숫자·특수문자만으로는 가입할 수 없어요." };
+    if (/(.)\1{2,}/.test(c)) return { ok: false, msg: "같은 글자를 되풀이한 이름으로는 가입할 수 없어요." };
+    return { ok: true, name: s };
+  }
   function isMasterUser(u) {
     if (!u) return false;
     return String(u.name || "").trim() === "유용호" && (dg(u.phone) === "01067001331" || dg(u.bizNo) === "01067001331");
@@ -4766,6 +4815,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   function rowToUser(r) {
     const p = (r.profile && typeof r.profile === "object") ? r.profile : {};
     return Object.assign({}, p, {
+      userKey: r.user_key || p.userKey || "",
       name: r.name || p.name || "",
       phone: r.phone || p.phone || "",
       role: r.role || p.role || "worker",
@@ -5219,6 +5269,20 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   const KAKAO_JS_KEY = "91373d736f7719127a409549d880b156"; // 카카오 디벨로퍼스 JavaScript 키 입력 시 실제 카카오 로그인 활성화
   const NTS_API_KEY = "209e60c9bec7f954e83323942f712f5cf25bb15459c6d92394473758a631f774"; // 공공데이터포털 국세청 사업자등록정보 진위확인 API 서비스키 입력 시 실시간 인증 활성화
   let kakaoSession = null;
+  // v1.9.4 — 구글(Supabase OAuth) 인증 세션: 인증을 마쳐야만 가입 입력란이 열린다
+  //   새로고침·자동 최신화(location.replace)로 페이지가 한 번 다시 뜨는 경우에도 인증을 잃지 않게 sessionStorage 에도 남긴다
+  let googleSession = null;
+  try {
+    const _gs = sessionStorage.getItem("king_google_session");
+    if (_gs) googleSession = JSON.parse(_gs);
+  } catch (e) { googleSession = null; }
+  function saveGoogleSession(s) {
+    googleSession = s;
+    try {
+      if (s) sessionStorage.setItem("king_google_session", JSON.stringify(s));
+      else sessionStorage.removeItem("king_google_session");
+    } catch (e) {}
+  }
 
   function getKakaoProfiles() {
     try { return JSON.parse(localStorage.getItem("king_kakao_profiles") || "{}"); } catch { return {}; }
@@ -5440,6 +5504,129 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     window.location.href = authUrl;
   }
 
+  // ══ v1.9.4 — 구글 인증 (Supabase OAuth · provider=google) ══════════════
+  //  · 인트로·가입 화면의 'Google로 시작하기' → 구글 로그인 → Supabase가 토큰을 #access_token= 형태로 돌려준다
+  //  · 돌아온 토큰으로 /auth/v1/user 를 읽어 구글 계정 id·이메일·이름을 가져온다
+  //  · 기존 회원이면 바로 로그인, 처음이면 가입 입력란을 열어 1회만 추가 정보를 받는다
+  function authReturnUrl() { return window.location.origin + window.location.pathname; }
+
+  function loginWithGoogle() {
+    if (!KING_DB.url || !KING_DB.key) {
+      showToast("구글 로그인 연결이 아직 준비되지 않았어요.", "err");
+      return;
+    }
+    const url = KING_DB.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(authReturnUrl());
+    window.location.href = url;
+  }
+
+  // googleId 등 profile(jsonb) 안의 값으로 계정 찾기 (계정 키가 휴대폰으로 잡힌 기존 회원도 이어진다)
+  async function dbLoadUserByProfile(field, value) {
+    if (!dbOn() || !field || !value) return null;
+    try {
+      const rows = await dbReq("king_users?select=*&profile->>" + encodeURIComponent(field) + "=eq." + encodeURIComponent(value));
+      return rows && rows[0] ? rowToUser(rows[0]) : null;
+    } catch (e) { console.warn("profile lookup", e); return null; }
+  }
+
+  function googleSessionBadge(show, email) {
+    const gb = document.getElementById("googleAfterBadge");
+    if (gb) gb.style.display = show ? "block" : "none";
+    const gt = document.getElementById("googleEmailText");
+    if (gt) gt.textContent = email || "-";
+  }
+
+  function openSignupDetail() {
+    const w = document.getElementById("signupDetailWrap");
+    if (w) w.style.display = "block";
+    const l = document.getElementById("signupLockHint");
+    if (l) l.style.display = "none";
+  }
+
+  function closeSignupDetail() {
+    const w = document.getElementById("signupDetailWrap");
+    if (w) w.style.display = "none";
+    const l = document.getElementById("signupLockHint");
+    if (l) l.style.display = "block";
+  }
+
+  // 새로고침으로 돌아온 구글 인증 세션을 화면에 반영한다
+  function resumeGoogleUi() {
+    if (!googleSession) return;
+    const kb = document.getElementById("kakaoBeforeBox"); if (kb) kb.style.display = "none";
+    const ab = document.getElementById("kakaoAfterBadge"); if (ab) ab.style.display = "none";
+    googleSessionBadge(true, googleSession.email);
+    openSignupDetail();
+    const nameEl = document.getElementById("authName");
+    if (nameEl && !nameEl.value && googleSession.name) nameEl.value = googleSession.name;
+  }
+
+  // 이미 있는 계정으로 돌아온 경우
+  function enterWithGoogle(saved) {
+    localStorage.setItem("king_user", JSON.stringify(saved));
+    sessionStorage.setItem("king_intro_seen", "1");
+    if (profileGateMissing(saved)) {
+      initScreen();
+      openProfileGate(async () => { const u = getUser(); if (u) await dbSaveUser(u); initScreen(); });
+      return;
+    }
+    showToast(`${saved.name}님, 구글 로그인 완료!`, "ok", saved.role === "admin" ? "boss" : "");
+    initScreen();
+    try { dbSaveUser(saved); } catch (e) {}
+    try { syncAll("google-login"); } catch (e) {}
+  }
+
+  async function handleGoogleCallback() {
+    const hash = String(window.location.hash || "");
+    if (hash.indexOf("access_token=") < 0) return false;
+    const hp = new URLSearchParams(hash.replace(/^#/, ""));
+    const accessToken = hp.get("access_token");
+    if (!accessToken) return false;
+    // 주소창에서 토큰을 지운다 (뒤로가기·공유로 새지 않게)
+    try { window.history.replaceState({}, "", authReturnUrl()); } catch (e) {}
+    sessionStorage.setItem("king_intro_seen", "1");
+    let me = null;
+    try {
+      const r = await fetch(KING_DB.url + "/auth/v1/user", {
+        headers: { apikey: KING_DB.key, Authorization: "Bearer " + accessToken }
+      });
+      me = await r.json();
+    } catch (e) { console.warn("google user", e); }
+    const gid = me && me.id ? String(me.id) : "";
+    if (!gid) {
+      showToast("구글 인증 정보를 받지 못했어요. 다시 시도해 주세요.", "err");
+      initScreen();
+      return true;
+    }
+    const email = String((me && me.email) || "");
+    const meta = (me && me.user_metadata) || {};
+    const gname = String(meta.full_name || meta.name || (email ? email.split("@")[0] : "구글 회원")).trim();
+    googleSession = { googleId: gid, email: email, name: gname };
+    saveGoogleSession(googleSession);
+
+    // 1) 구글 키로 만든 계정 → 2) 예전 휴대폰 키 계정에 profile.googleId / googleEmail 이 있으면 그 계정
+    let saved = await dbLoadUser("google:" + gid);
+    if (!saved) saved = await dbLoadUserByProfile("googleId", gid);
+    if (!saved && email) saved = await dbLoadUserByProfile("googleEmail", email);
+    if (saved) {
+      if (!saved.googleId) saved.googleId = gid;
+      enterWithGoogle(saved);
+      return true;
+    }
+
+    // 처음 오는 구글 계정 — 가입 입력란을 열고 이름만 미리 채운다
+    initScreen();
+    const kb = document.getElementById("kakaoBeforeBox"); if (kb) kb.style.display = "none";
+    const ab = document.getElementById("kakaoAfterBadge"); if (ab) ab.style.display = "none";
+    googleSessionBadge(true, email);
+    openSignupDetail();
+    const nameEl = document.getElementById("authName");
+    if (nameEl && !nameEl.value) nameEl.value = gname;
+    const phEl = document.getElementById("authPhone");
+    if (phEl && !phEl.value) setTimeout(() => { try { phEl.focus(); } catch (e) {} }, 350);
+    showToast("구글 인증 완료! 나이·국적·연락처를 채우면 가입됩니다.");
+    return true;
+  }
+
   async function handleKakaoCallback() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("code");
@@ -5506,6 +5693,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       document.getElementById("kakaoBeforeBox").style.display = "none";
       document.getElementById("kakaoAfterBadge").style.display = "block";
       document.getElementById("kakaoNickText").textContent = nickname;
+      googleSessionBadge(false);          // v1.9.4 — 인증을 마쳤으니 가입 입력란을 연다
+      openSignupDetail();
       const fill = (id, v) => { const el = document.getElementById(id); if (el && v && !el.value) el.value = v; };
       fill("authName", nickname);
       fill("authPhone", kPhone ? formatKakaoPhone(kPhone) : "");
@@ -5668,6 +5857,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   async function verifyLogin() {
+    // v1.9.4 — 본인 인증(카카오 또는 구글)을 마치지 않으면 가입되지 않는다
+    if (!kakaoSession && !googleSession) {
+      showToast("먼저 카카오 또는 구글 인증을 완료해 주세요.", "err");
+      try { document.getElementById("screenAuth").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      return;
+    }
     const agP = document.getElementById("agreePrivacy");
     const agE = document.getElementById("agreeExpose");
     if (!(agP && agP.checked) || !(agE && agE.checked)) {
@@ -5678,6 +5873,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const phone = document.getElementById("authPhone").value.trim();
     const bizNo = document.getElementById("authBizNo").value.trim();
     if (!name || !phone) { showToast("이름과 휴대폰 번호를 입력해 주세요.", "err"); return; }
+    // v1.9.4 — 아무 이름·가짜 번호로 가입되던 구멍을 막는다
+    const nmChk = nameCheck(name);
+    if (!nmChk.ok) { showToast(nmChk.msg, "err"); try { document.getElementById("authName").focus(); } catch (e) {} return; }
+    const phChk = phoneCheck(phone);
+    if (!phChk.ok) { showToast(phChk.msg, "err"); try { document.getElementById("authPhone").focus(); } catch (e) {} return; }
+    const phoneDigits = phChk.digits;
     let formattedBizNo = "";
     let bizStartDt = "";
     if (signupRole === "admin") {
@@ -5748,23 +5949,33 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       nameKo,
       visaType: visaTypeVal,
       visaUntil: visaUntilVal,
-      name, phone, role: signupRole, bizNo: formattedBizNo || bizNo,
+      name, phone: phoneDigits, role: signupRole, bizNo: formattedBizNo || bizNo,
       gender, idMasked, idHash,
       birthDate: kakaoBirthDateFor6(birth6),
       birth6: birth6 || "",
       career, skill1: skillVals.skill1, skill2: skillVals.skill2, skill3: skillVals.skill3,
       kakaoId: kakaoSession ? kakaoSession.kakaoId : "",
-      authProvider: kakaoSession ? "kakao" : "test"
+      googleId: googleSession ? googleSession.googleId : "",
+      googleEmail: googleSession ? googleSession.email : "",
+      authProvider: googleSession ? "google" : (kakaoSession ? "kakao" : "")
     };
 
     // 공용 DB에 같은 계정이 있으면 사업자 인증·직종 등 기존 정보를 그대로 이어받는다
     let restored = false;
-    const prev = await dbLoadUser(userKeyOf(userObj));
+    let prev = await dbLoadUser(userKeyOf(userObj));
+    // v1.9.4 — 예전에 휴대폰 번호 키로 만든 계정이 있으면 그 계정에 구글 id 를 붙여 이어 간다 (중복 계정 방지)
+    if (!prev) {
+      const byPhone = await dbLoadUser(phoneDigits);
+      if (byPhone && String(byPhone.name || "").trim() === String(name).trim()) prev = byPhone;
+    }
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
       ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "nameKo", "visaType", "visaUntil", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
+      if (prev.googleId && !userObj.googleId) userObj.googleId = prev.googleId;
+      // v1.9.4 — 기존 계정의 키(휴대폰 번호 등)를 그대로 쓴다 → 출근 기록·정산이 끊기지 않는다
+      if (prev.userKey || prev.user_key) userObj.userKey = prev.userKey || prev.user_key;
       // v1.3.21 — 이력·주 업무: 이번에 입력한 값이 있으면 그대로, 비어 있으면 기존 값을 이어받는다
       ["career", "skill1", "skill2", "skill3"].forEach(k => { if (!userObj[k] && prev[k]) userObj[k] = prev[k]; });
       // v1.8.10 — 이번 가입 화면에서 성별을 직접 골랐으면 그 선택이 이긴다 (예: 여성으로 다시 시작)
@@ -5784,6 +5995,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   function logout() {
     stopCamera();
     localStorage.removeItem("king_user");
+    // v1.9.4 — 로그아웃하면 인증 세션도 버린다 (다음 사람이 같은 구글 계정으로 보이지 않게)
+    try { saveGoogleSession(null); } catch (e) {}
+    kakaoSession = null;
+    try { closeSignupDetail(); googleSessionBadge(false); } catch (e) {}
     initScreen();
   }
 
@@ -5833,6 +6048,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     try { updateMasterUI(); } catch (e) { console.warn(e); }
     if (!user) {
       document.getElementById("screenAuth").style.display = "block";
+      // v1.9.4 — 카카오·구글 인증을 마쳐야만 가입 입력란이 열린다
+      if (kakaoSession || googleSession) openSignupDetail(); else closeSignupDetail();
+      if (googleSession) resumeGoogleUi();
       try { paintAuthSkills(); } catch (e) { console.warn(e); }
       try { paintGenderSegs(); } catch (e) { console.warn(e); }   // v1.8.10 — 가입 화면 성별 선택
       document.getElementById("logoutBtn").style.display = "none";
@@ -8474,10 +8692,11 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       document.getElementById("camWrap").style.display = "block";
       document.getElementById("camStopBtn").style.display = "block";
       scanTimer = setInterval(tickScan, 250);
+      // v1.9.4 — 카메라 화면은 '오늘 근무' 위쪽에 열린다. 열자마자 화면 안으로 끌어온다.
+      try { document.getElementById("camWrap").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e1) {}
       // v1.3.24 — 원터치에서 반경 밖·위치 실패로 넘어오면 이유를 먼저 보여 주고, 카메라를 화면에 올린다
       if (reason) {
         showToast(String(reason), "err");
-        try { document.getElementById("camWrap").scrollIntoView({ block: "center" }); } catch (e2) {}
       } else showToast(t("oneTap.guide") + " " + t("oneTap.scan_hint"));
     } catch (e) {
       hapticErr();
@@ -8573,6 +8792,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         msg = (window.CheckDone && typeof window.CheckDone.msg === "function") ? window.CheckDone.msg(parsed, mode) : "";
       } catch (e1) { msg = ""; }
       if (!msg) msg = mode + " 완료";
+      // v1.9.4 — 달리는 모습이 화면에 보이도록 배너를 시야 안으로 가져온다
+      try { const bb = document.getElementById("battleBanner"); if (bb) bb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e2) {}
       return window.Battle.play(parsed, mode, msg) !== false;
     } catch (e) { console.warn("battle", e); return false; }
   }
@@ -8680,9 +8901,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
     const appliedPay = (parsed.pays && parsed.pays[wt]) ? parsed.pays[wt] : (parsed.dailyPay || PAY_DEFAULTS["일반직"]);
     const logs = getLogs();
+    // v1.9.4 — 출근·퇴근을 찍은 시각을 함께 남긴다.
+    //   현장 QR의 캠프 날짜(date)가 오늘과 달라도 배너(battle.js)가 '오늘 근무'로 판정할 수 있게.
+    const nowIso = now.toISOString();
     logs.unshift({
       date: parsed.date,
       time: timeStr,
+      checkedInAt: mode === "출근" ? nowIso : "",
+      checkedOutAt: mode === "퇴근" ? nowIso : "",
       wsName: parsed.name,
       wsId: parsed.wsId,
       mode: mode,
@@ -8742,6 +8968,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     showToast(`🎉 [${parsed.name}] ${user.name}님 ${mode} 완료! (${timeStr}${distText})`);
     hapticOk();
+    // v1.9.4 — 저장이 끝난 그 자리에서 홈 배너 상태를 다시 맞춘다 (출근 직후 달리기로)
+    try { if (window.Battle && typeof window.Battle.refresh === "function") window.Battle.refresh(); } catch (e) { console.warn(e); }
     return "ok";
   }
 
@@ -10827,6 +11055,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // v1.8.11 — 사업자 화면 자동 갱신 타이머는 한 번만 건다 (사업자 화면이 보일 때만 실제로 동기화한다)
   try { startAdminAutoRefresh(); } catch (e) { console.warn(e); }
   handleKakaoCallback();
+  // v1.9.4 — 구글 인증으로 돌아왔으면(#access_token=...) 계정을 이어서 연다
+  handleGoogleCallback();
   const pendingInv = sessionStorage.getItem("king_pending_invite");
   if (pendingInv && getUser()) {
     sessionStorage.removeItem("king_pending_invite");
@@ -10842,13 +11072,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="room.js?v=3"></script>
 -->
 <!-- 🏃 홈 마스코트 배너 — 쉬는 중(rest-*.webp) / 근무 중 달리기(run-*.webp) / 퇴근 축하 (battle.js 안에서 끝난다) -->
-<script src="battle.js?v=193"></script>
+<script src="battle.js?v=194"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=4"></script>
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.8.14-20261212-2222";
+  var BUILD = "1.9.4-20261213-0530";
   window.APP_BUILD = BUILD;
   async function check(){
     try {

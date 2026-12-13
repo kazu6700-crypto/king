@@ -9,7 +9,9 @@
       "kazu6700-crypto.github.io",
       "kauth.kakao.com",
       "accounts.kakao.com",
-      "*.kakao.com"
+      "*.kakao.com",
+      "accounts.google.com",
+      "sojlcsdrmgqxykokocoj.supabase.co"
     ]
   },
   "plugins": {

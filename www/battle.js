@@ -17,7 +17,7 @@
 
   if (typeof t !== "function" || typeof getCharState !== "function" || typeof I18N_ROWS !== "object") return;
 
-  var ART_VER = 193;
+  var ART_VER = 194;
   var ART_BASE = "brand/run/";
   function artUrl(file) { return ART_BASE + file + "?v=" + ART_VER; }
 
@@ -163,7 +163,11 @@
       var logs = (typeof getLogs === "function") ? getLogs() : [];
       var camps = {};
       logs.forEach(function (l) {
-        if (!l || l.date !== today) return;
+        if (!l) return;
+        // v1.9.4 — 현장 QR에 찍힌 캠프 날짜(l.date)가 오늘과 달라도,
+        //   출근을 찍은 시각(checkedInAt)이 오늘이면 오늘 근무로 본다.
+        //   (예전 QR·캠프 날짜로 찍어도 달리기가 6초 뒤 쉬는 중으로 돌아가던 문제)
+        if (l.date !== today && dayOf(l.checkedInAt) !== today && dayOf(l.checkedOutAt) !== today) return;
         var lph = (typeof dg === "function") ? dg(l.userPhone || l.phone) : String(l.userPhone || l.phone || "").replace(/[^0-9]/g, "");
         if (ph && lph !== ph) return;
         var k = String(l.wsId || l.wsName || "ws");
@@ -173,6 +177,16 @@
       });
       return Object.keys(camps).some(function (k) { return camps[k].in && !camps[k].out; });
     } catch (e) { return false; }
+  }
+
+  /* 날짜 문자열(YYYY-MM-DD)로 맞춘다 — 기기 시간대 기준 */
+  function dayOf(iso) {
+    if (!iso) return "";
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    } catch (e) { return ""; }
   }
 
   function lvNow() {
@@ -187,12 +201,27 @@
   }
 
   /* ── 7. 상태 → 화면 ──────────────────────────────────────────────────── */
+  /* 달리기·쉬는 그림을 그 자리에서 다시 물린다.
+     모바일 WebView 는 display:none 이었던 Animated WebP 를 켜면 첫 프레임에 굳는 일이 있어,
+     상태가 바뀌는 순간 같은 주소를 한 번 다시 물려 재생을 새로 시작하게 한다. */
+  function restartAnims() {
+    [st.elRun, st.elRest].forEach(function (el) {
+      if (!el) return;
+      try {
+        var s = el.getAttribute("src");
+        if (s) el.src = s;
+      } catch (e) {}
+    });
+  }
+
   function applyMode(mode) {
     if (!st.stage) return;
+    var prev = st.mode;
     var a = ART[st.gender] || ART.M;
     st.mode = mode;
     st.stage.setAttribute("data-mode", mode);
     if (st.still) st.still.src = artUrl(stillOf(mode, a));
+    if (prev !== mode) restartAnims();
 
     if (mode === "work") {
       st.host.setAttribute("data-act", "work");
@@ -304,6 +333,7 @@
     }
     // 출근 — 달리기 시작
     applyMode("work");
+    restartAnims();                                     // 켜진 김에 한 번 더 — 첫 프레임에 굳지 않게
     st.sig = st.lv + "|true|" + st.gender;
     chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
     if (msg) note(msg, NOTE_MS);

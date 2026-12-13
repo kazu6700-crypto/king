@@ -33,13 +33,16 @@
   background: #ffffff;
 }
 
-/* ── 그림 세 겹: 정지 그림 · 쉬는 중 애니메이션 · 달리기 애니메이션 ───────── */
+/* ── 그림 세 겹: 정지 그림 · 쉬는 중 애니메이션 · 달리기 애니메이션 ─────────
+   v1.9.4 — 애니메이션 그림은 display:none 으로 감추지 않는다.
+   display:none 이었던 Animated WebP 를 다시 켜면 일부 모바일 WebView·크롬에서 첫 프레임에 굳어
+   '달려야 하는데 안 달리는' 것처럼 보였다. 두 애니메이션은 늘 rendering 상태로 두고
+   visibility·opacity 로 보이는 한 장만 고른다(보이지 않는 쪽도 계속 재생된다). */
 .bt-still,
 .bt-anim {
   position: absolute;
   left: 0; top: 0;
   width: 100%; height: 100%;
-  display: none;            /* 상태에 맞는 한 장만 켠다 */
   object-fit: cover;        /* 3:1 그림 — 배너를 꽉 채우고, 남는 쪽은 흰 여백이라 잘려도 티가 없다 */
   object-position: 50% 50%;
   pointer-events: none;
@@ -47,13 +50,27 @@
   background: transparent;
 }
 
-.bt-still  { z-index: 1; }
+.bt-still {
+  z-index: 1;
+  display: none;            /* 정지 그림은 움직임 줄이기 설정에서만 보인다 */
+}
+
+.bt-anim {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .12s linear;
+}
+
 .bt-anim-rest { z-index: 2; }
 .bt-anim-run  { z-index: 3; }
 
 .bt-stage[data-mode="idle"] .bt-anim-rest,
 .bt-stage[data-mode="work"] .bt-anim-run,
-.bt-stage[data-mode="done"] .bt-anim-run { display: block; }
+.bt-stage[data-mode="done"] .bt-anim-run {
+  visibility: visible;
+  opacity: 1;
+}
 
 /* 퇴근 축하 — 두 번 가볍게 들썩 */
 .bt-stage[data-mode="done"] .bt-anim-run {
@@ -114,7 +131,7 @@
 
 /* 움직임 줄이기 — 애니메이션을 끄고 그 상태의 정지 그림(.bt-still)만 보여 준다 */
 @media (prefers-reduced-motion: reduce) {
-  .bt-anim { display: none !important; }
+  .bt-anim { visibility: hidden !important; opacity: 0 !important; }
   .bt-stage .bt-still { display: block !important; }
   .bt-stage[data-mode="done"] .bt-still {
     animation: btCheers .62s ease-in-out 3;
