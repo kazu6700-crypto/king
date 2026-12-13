@@ -540,6 +540,18 @@ async def main():
         st = await state(pgD)
         chk("[대리출석] 원터치 출근도 차단 문구", "대리 출석이 차단됩니다" in ot, ot)
 
+        # localStorage 기록만 지워도 IndexedDB 사본으로 계속 막는지 (브라우저 데이터 일부 삭제 상황)
+        await pgD.evaluate("() => { localStorage.removeItem('chulgeunon_device_marks_v1'); localStorage.removeItem('chulgeunon_device_id'); }")
+        keep = await pgD.evaluate("async () => await devInfo()")
+        chk("[대리출석] localStorage 기록을 지워도 IndexedDB 사본으로 유지",
+            len(keep["marks"]) >= 1 and any(m.get("d") == TODAY and str(m.get("k")) == "01028467391" for m in keep["marks"]) and keep["id"].startswith("dev-"),
+            keep)
+        code2b = await pgD.evaluate("""async (parsed) => {
+            const c = await commitAttendance(parsed, '출근', { dist: 5, jobType: '일반직' });
+            return c;
+        }""", {"wsId": "ws-d2b", "date": TODAY, "name": "D현장2b", "dailyPay": 120000})
+        chk("[대리출석] localStorage 를 지운 뒤에도 B 출근 차단", code2b == "proxy", code2b)
+
         # 마스터 계정은 같은 기기·같은 날이어도 예외
         await pgD.evaluate("() => { localStorage.removeItem('king_user'); }")
         await pgD.evaluate(seed_js(MASTER))
