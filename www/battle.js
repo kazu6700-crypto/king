@@ -251,11 +251,31 @@
   /* ── 6. 근무 중 판정 ────────────────────────────────────────────────────
      오늘 내 기록에 '출근'이 있고 아직 '퇴근'이 없는 현장(캠프)이 하나라도 있으면 근무 중.
      현장이 여럿이면 캠프별로 본다 (A 현장 퇴근 · B 현장 근무 중이면 근무 중). */
+  /* v1.9.10 — 전화번호 비교용 키: "+82 10-6700-1331" · "010-6700-1331" · "01067001331" 을 같은 사람으로 본다.
+     (서버에서 온 기록과 내 계정의 번호 표기가 달라 '남의 기록'으로 걸러지면 배너가 쉬는 중으로 떨어졌다) */
+  function phoneKey(s) {
+    var d = String(s || "").replace(/[^0-9]/g, "");
+    if (d.length > 10 && d.indexOf("82") === 0) d = "0" + d.slice(2);
+    if (d.length === 10 && d.charAt(0) !== "0") d = "0" + d;
+    return d;
+  }
+
+  /* 기록 한 줄에서 '그 처리를 찍은 시각'(ms) — checkedInAt/checkedOutAt 이 있으면 그것,
+     없으면(구버전 기록) 캠프 날짜 + 표시 시각으로 대신한다 */
+  function stampOf(l, key) {
+    try {
+      var v = l && l[key];
+      if (v) { var d = new Date(v); if (!isNaN(d.getTime())) return d.getTime(); }
+      var d2 = new Date(String((l && l.date) || "") + "T" + String((l && l.time) || "00:00:00"));
+      return isNaN(d2.getTime()) ? 0 : d2.getTime();
+    } catch (e) { return 0; }
+  }
+
   function workingNow() {
     try {
       var u = (typeof getUser === "function") ? getUser() : null;
       if (!u) return false;
-      var ph = (typeof dg === "function") ? dg(u.phone) : String(u.phone || "").replace(/[^0-9]/g, "");
+      var ph = phoneKey(u.phone);
       var today = (typeof todayStr === "function") ? todayStr() : new Date().toISOString().slice(0, 10);
       var logs = (typeof getLogs === "function") ? getLogs() : [];
       var camps = {};
@@ -265,14 +285,16 @@
         //   출근을 찍은 시각(checkedInAt)이 오늘이면 오늘 근무로 본다.
         //   (예전 QR·캠프 날짜로 찍어도 달리기가 6초 뒤 쉬는 중으로 돌아가던 문제)
         if (l.date !== today && dayOf(l.checkedInAt) !== today && dayOf(l.checkedOutAt) !== today) return;
-        var lph = (typeof dg === "function") ? dg(l.userPhone || l.phone) : String(l.userPhone || l.phone || "").replace(/[^0-9]/g, "");
-        if (ph && lph !== ph) return;
+        var lph = phoneKey(l.userPhone || l.phone);
+        if (ph && lph && lph !== ph) return;
         var k = String(l.wsId || l.wsName || "ws");
-        if (!camps[k]) camps[k] = { in: false, out: false };
-        if (l.mode === "출근") camps[k].in = true;
-        if (l.mode === "퇴근") camps[k].out = true;
+        if (!camps[k]) camps[k] = { inMs: 0, outMs: 0 };
+        // v1.9.10 — 현장마다 '가장 마지막에 찍은 것이 출근인지'로 판정한다.
+        //   같은 현장 행에 예전 퇴근 시각이 남아 있어도(테스트 QR 재사용) 새 출근이 이긴다.
+        if (l.mode === "출근") { var a = stampOf(l, "checkedInAt"); if (a > camps[k].inMs) camps[k].inMs = a; }
+        else if (l.mode === "퇴근") { var b = stampOf(l, "checkedOutAt"); if (b > camps[k].outMs) camps[k].outMs = b; }
       });
-      return Object.keys(camps).some(function (k) { return camps[k].in && !camps[k].out; });
+      return Object.keys(camps).some(function (k) { return camps[k].inMs > 0 && camps[k].inMs > camps[k].outMs; });
     } catch (e) { return false; }
   }
 
@@ -291,7 +313,7 @@
       var u = (typeof getUser === "function") ? getUser() : null;
       if (!u) return st.lv;
       var logs = (typeof getLogs === "function" ? getLogs() : []).filter(function (l) {
-        return (typeof dg === "function" ? dg(l.phone) : l.phone) === dg(u.phone);
+        return phoneKey(l.userPhone || l.phone) === phoneKey(u.phone);
       });
       return getCharState(logs, u).lv;
     } catch (e) { return st.lv; }
@@ -302,11 +324,18 @@
      모바일 WebView 는 display:none 이었던 Animated WebP 를 켜면 첫 프레임에 굳는 일이 있어,
      상태가 바뀌는 순간 같은 주소를 한 번 다시 물려 재생을 새로 시작하게 한다. */
   function restartAnims() {
+    // v1.9.10 — 같은 주소를 그대로 다시 넣으면 WebView 가 '바뀐 게 없다'며 무시해 첫 프레임에 굳는다.
+    //   주소를 한 번 떼었다가 다음 프레임에 다시 물려 재생을 확실히 새로 시작한다.
+    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
     [st.elRun, st.elRest].forEach(function (el) {
       if (!el) return;
       try {
         var s = el.getAttribute("src");
-        if (s) el.src = s;
+        if (!s) return;
+        el.removeAttribute("src");
+        raf(function () {
+          try { if (el.getAttribute("src") !== s) el.src = s; } catch (e) {}
+        });
       } catch (e) {}
     });
   }
@@ -445,7 +474,9 @@
     // 출근 — 달리기 시작
     applyMode("work");
     restartAnims();                                     // 켜진 김에 한 번 더 — 첫 프레임에 굳지 않게
-    st.sig = st.lv + "|true|" + st.gender;
+    // v1.9.10 — 서명에 시대(era)를 넣어 syncState() 의 서명과 어긋나지 않게 한다
+    //   (어긋나면 출근 직후 첫 동기화에서 그 자리에서 상태를 다시 그려 '쉬는 중'으로 떨어질 수 있었다)
+    st.sig = st.lv + "|true|" + st.gender + "|" + st.era;
     chip("🏃 " + t("bt.work") + " · Lv." + st.lv);
     if (msg) note(msg, NOTE_MS);
     burstAtFeet(7);
