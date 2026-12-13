@@ -57,6 +57,9 @@
 | 2026-12-14 (v1.9.10) | `chulgeunon-v30.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (v28·v29와 같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.11) | `chulgeunon-v31.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.12) | `chulgeunon-v32.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
+| 2026-12-14 (v1.9.13) | `chulgeunon-v33.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
+
+v1.9.13 APK: sha256 `b4264666de60e0f85832f76dc5d8a7cfb3adf7882b16ce19a04a527422dd526c` (17,355,315 bytes · 웹 번들 `1.9.13-20261214-0155` · Actions run `49138269097` · 출근 테스트 2~3초 뒤 '쉬는 중'으로 풀리던 동기화 덮어쓰기 수정)
 
 v1.9.12 APK: sha256 `5afcd6c8c7695a3159a6cfc4f820f57e83fba1409cf875a3daba168143a1d7cb` (17,352,988 bytes · 웹 번들 `1.9.12-20261214-0108` · Actions run `49134894766` · 하단 전투창 제거 · 대리 출석 차단 · 마스터 원클릭 테스트)
 
