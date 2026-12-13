@@ -285,34 +285,15 @@
   .gnd-btn[data-g="F"].on { color: #be185d; }
   .gnd-btn:active { transform: scale(0.985); }
   .gnd-note { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
-  /* v1.9.7 — 가입 화면 성별 카드: 고른 성별의 캐릭터가 바로 보인다 (안 고른 쪽은 흐리게) */
-  #authGenderField .gnd-pick { gap: 8px; padding: 6px; background: #eef2f7; }
-  #authGenderField .gnd-card {
-    position: relative; flex-direction: column; gap: 6px;
-    padding: 10px 6px 9px; border-radius: 13px;
-    border: 2px solid transparent; background: #fff; color: #64748b;
-    opacity: .5; filter: grayscale(1);
-    transition: opacity .16s ease, filter .16s ease, border-color .16s ease, transform .16s ease;
+  /* v1.9.8 — 가입 화면 성별: 캐릭터 그림 없이 보통 가입 폼 같은 2열 버튼만 (선택 전에는 둘 다 회색) */
+  #authGenderField .gnd-pick { gap: 8px; padding: 5px; background: #f1f5f9; }
+  #authGenderField .gnd-btn {
+    padding: 12px 6px; font-size: 14px; font-weight: 800; border-radius: 9px;
+    border: 1.5px solid transparent; background: #fff; color: #64748b;
+    transition: border-color .14s ease, color .14s ease, box-shadow .14s ease;
   }
-  #authGenderField .gnd-card .gnd-thumb {
-    width: 66px; height: 120px; object-fit: cover; object-position: 50% 50%;
-    border-radius: 10px; background: #fff; pointer-events: none;
-  }
-  #authGenderField .gnd-card .gnd-lb { font-size: 13px; font-weight: 900; letter-spacing: -0.01em; }
-  #authGenderField .gnd-card .gnd-tick {
-    position: absolute; top: 6px; right: 7px; width: 19px; height: 19px; border-radius: 50%;
-    background: #0f766e; color: #fff; font-size: 12px; font-weight: 900; line-height: 1;
-    display: none; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(15,23,42,.25);
-  }
-  #authGenderField .gnd-card.on {
-    opacity: 1; filter: none; transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(15,23,42,0.12);
-  }
-  #authGenderField .gnd-card.on .gnd-tick { display: flex; }
-  #authGenderField .gnd-card[data-g="M"].on { border-color: #2563eb; }
-  #authGenderField .gnd-card[data-g="M"].on .gnd-tick { background: #2563eb; }
-  #authGenderField .gnd-card[data-g="F"].on { border-color: #db2777; }
-  #authGenderField .gnd-card[data-g="F"].on .gnd-tick { background: #db2777; }
+  #authGenderField .gnd-btn.on[data-g="M"] { border-color: #2563eb; color: #1d4ed8; box-shadow: 0 2px 8px rgba(37,99,235,0.16); }
+  #authGenderField .gnd-btn.on[data-g="F"] { border-color: #db2777; color: #be185d; box-shadow: 0 2px 8px rgba(219,39,119,0.16); }
   /* 아바타 모달(남색 카드) 안에서는 밝은 글씨·노란 선택 */
   #avatarPickerModal .gnd-seg { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); margin-bottom: 10px; }
   #avatarPickerModal .gnd-btn { color: #cbd5e1; }
@@ -2171,7 +2152,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.7</div>
+    <div class="intro-ver">v1.9.8</div>
   </div>
 </div>
 
@@ -2198,7 +2179,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <!-- 1. 카카오 인증 로그인 -->
   <div id="screenAuth" class="card" style="display:none;">
     <h2 data-i18n="auth.title">🔐 카카오·구글 인증으로 시작하기</h2>
-    <p class="desc" style="margin-bottom:12px;" data-i18n="auth.desc">카카오 또는 구글 인증 후 최초 1회만 입력하면 바로 이용할 수 있어요. 인증 없이는 가입되지 않아요.</p>
+    <p class="desc" style="margin-bottom:12px;" data-i18n="auth.desc">카카오 또는 구글 인증 후 최초 1회만 입력하시면 바로 이용할 수 있습니다. 인증 없이는 가입되지 않습니다.</p>
 
     <div id="kakaoBeforeBox">
       <button type="button" class="btn" onclick="loginWithKakao()" style="background:#FEE500;color:#191919;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(254,229,0,0.35);">
@@ -2219,7 +2200,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     <!-- v1.9.4 — 인증 전에는 가입 입력란을 열지 않는다 -->
     <div id="signupLockHint" class="demo-hint" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;line-height:1.6;">
-      🔒 본인 인증이 필요해요. 위의 <b>카카오</b> 또는 <b>Google</b> 버튼으로 인증을 마치면 가입 입력란이 열립니다.
+      🔒 본인 인증이 필요합니다. 위의 <b>카카오</b> 또는 <b>Google</b> 버튼으로 인증을 마치면 가입 입력란이 열립니다.
     </div>
 
     <div id="kakaoAfterBadge" class="demo-hint" style="display:none;background:#fef9c3;color:#854d0e;border:1px solid #fde047;">
@@ -2232,22 +2213,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <button type="button" class="seg-btn" id="roleBtnAdmin" onclick="pickSignupRole('admin')" data-i18n="auth.role_admin">🏢 사업자 가입</button>
       </div>
 
-      <!-- v1.9.7 — 성별: 근무자·사업자 모두 여기서 직접 고른다. 고른 성별의 캐릭터가 그 자리에서 보인다 -->
+      <!-- v1.9.8 — 성별: 캐릭터 그림 없이 일반 가입 폼처럼 남성/여성 두 버튼으로 고른다 (근무자·사업자 공통) -->
       <div class="field" id="authGenderField" style="margin-top:14px;">
-        <label data-i18n="auth.gender">성별 (캐릭터)</label>
+        <label data-i18n="auth.gender">성별</label>
         <div class="gnd-seg gnd-pick" id="authGenderSeg" role="group" aria-label="성별">
-          <button type="button" class="gnd-btn gnd-card" id="authGenderM" data-g="M" aria-pressed="false" onclick="pickAuthGender('M')">
-            <img class="gnd-thumb" src="chars/m_1.jpg?v=190" alt="" aria-hidden="true">
-            <span class="gnd-lb">👨 <span data-i18n="gender.m">남성</span></span>
-            <span class="gnd-tick" aria-hidden="true">✓</span>
-          </button>
-          <button type="button" class="gnd-btn gnd-card" id="authGenderF" data-g="F" aria-pressed="false" onclick="pickAuthGender('F')">
-            <img class="gnd-thumb" src="chars/f_1.jpg?v=190" alt="" aria-hidden="true">
-            <span class="gnd-lb">👩 <span data-i18n="gender.f">여성</span></span>
-            <span class="gnd-tick" aria-hidden="true">✓</span>
-          </button>
+          <button type="button" class="gnd-btn" id="authGenderM" data-g="M" aria-pressed="false" onclick="pickAuthGender('M')"><span data-i18n="gender.m">남성</span></button>
+          <button type="button" class="gnd-btn" id="authGenderF" data-g="F" aria-pressed="false" onclick="pickAuthGender('F')"><span data-i18n="gender.f">여성</span></button>
         </div>
-        <p class="gnd-note" id="authGenderNote">성별을 골라 주세요. 고른 성별로 내 캐릭터가 시작해요.</p>
+        <p class="gnd-note" id="authGenderNote">성별을 선택해 주세요. (필수)</p>
       </div>
 
       <div class="field" id="bizNoGroup" style="display:none;">
@@ -2262,24 +2235,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <input id="authBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 830918">
           <!-- v1.8.8 — 카카오가 준 생년월일은 숨기지 않고 이 줄로 보여 준다 -->
           <p id="authBirthKakaoNote" style="display:none;font-size:11.5px;font-weight:800;color:#166534;margin-top:4px;line-height:1.5;word-break:keep-all;"></p>
-          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않습니다. 앞 6자리는 해시로만 저장됩니다.</p>
         </div>
         <div class="field">
-          <label for="authCareer" data-i18n="auth.career">근무 이력 (선택)</label>
-          <input id="authCareer" type="text" maxlength="40" data-i18n-ph="auth.career_ph" placeholder="예: 물류센터 3년, 식품센터 피킹">
+          <label for="authCareer" data-i18n="auth.career">근무 경력 (선택)</label>
+          <select id="authCareer" class="career-sel" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
         </div>
         <div class="field">
           <label data-i18n="auth.skills">주 업무 (최대 3개, 선택)</label>
           <div class="skill-grid" id="authSkillGrid"></div>
           <input id="authSkillEtc" type="text" maxlength="20" data-i18n-ph="auth.skill_etc_ph" placeholder="기타 업무 직접 입력 (예: 크레인)" style="display:none;margin-top:8px;">
-          <p class="skill-note" data-i18n="auth.skills_note">주로 하는 일을 적어 주세요. 하나만 적어도 되고, 비워도 괜찮아요.</p>
+          <p class="skill-note" data-i18n="auth.skills_note">주로 하는 일을 골라 주세요. 하나만 골라도 되고, 비워 두어도 괜찮아요.</p>
         </div>
-        <p style="font-size:11px;color:var(--muted);margin:8px 0 12px;line-height:1.55;">직종은 QR을 찍고 출근할 때 고릅니다. 특수보직은 현장 사업자의 PIN이 있어야 그 일당이 적용돼요. (외국인 가입은 별도)</p>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 12px;line-height:1.55;">직종은 QR을 찍고 출근할 때 선택합니다. 특수보직은 현장 사업자의 PIN이 있어야 해당 일당이 적용됩니다. (외국인 가입은 별도)</p>
       </div>
       <div class="field">
-        <label for="authNat" data-i18n="auth.nat">국가 (국적)</label>
+        <label for="authNat" data-i18n="auth.nat">국적</label>
         <select id="authNat" onchange="toggleNatOther('auth')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
-        <input id="authNatOther" type="text" placeholder="국가명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;">
+        <input id="authNatOther" type="text" placeholder="국적명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;">
         <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;" data-i18n="auth.nat_note">외국인등록번호는 받지 않아요. 비자 종류와 체류 만료일만 선택으로 받습니다.</p>
       <div id="authVisaWrap" style="display:none;">
         <div class="field" style="margin-top:10px;">
@@ -2289,7 +2262,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="field" style="margin-top:10px;">
           <label for="authVisaUntil">체류 만료일 (선택)</label>
           <input id="authVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
-          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">사업자에게 체류 만료 D-day로만 보여요. 외국인등록번호는 받지 않습니다.</p>
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">체류 만료일은 사업자에게 D-day로만 표시됩니다. 외국인등록번호는 받지 않습니다.</p>
         </div>
       </div>
       </div>
@@ -2297,7 +2270,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="field" id="authFaceField">
         <label style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">📷 본인 얼굴 등록 <span class="face-badge off" id="authFaceBadge">미등록</span></label>
         <button type="button" class="face-btn" id="authFaceBtn" onclick="registerFaceForSignup()">📷 본인 얼굴 등록</button>
-        <p class="face-hint" id="authFaceHint">가입 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 해요. 근무자는 꼭 등록해야 해요. 사진은 저장하지 않고 특징값(128개 숫자)만 저장해요.</p>
+        <p class="face-hint" id="authFaceHint">가입 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 합니다. 근무자는 반드시 등록해야 합니다. 사진은 저장하지 않고 특징 정보(128개 숫자)만 저장합니다.</p>
       </div>
       <div class="field">
         <label for="authName" data-i18n="auth.name">이름</label>
@@ -2307,24 +2280,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="field" id="authNameKoGroup" style="display:none;">
         <label for="authNameKo">한국어 이름 (필수)</label>
         <input id="authNameKo" type="text" maxlength="20" placeholder="예: 바트에르덴" oninput="this.value=normalizeHangulName(this.value)">
-        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">출근 체크와 정산 명단은 한국어 이름으로 확인해요. 한글만 적히고, 여권 이름과 달라도 괜찮아요.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">출근 체크와 정산 명단은 한국어 이름으로 확인합니다. 한글만 입력하며, 여권 이름과 달라도 괜찮습니다.</p>
       </div>
       <div class="field">
         <label for="authPhone" data-i18n="auth.phone">연락처</label>
         <input id="authPhone" type="tel" placeholder="010-1234-5678">
-        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">※ 지금은 문자(SMS) 인증을 보내지 않아요. 실제로 쓰는 번호만 적어 주세요 — 같은 숫자가 반복된 가짜 번호는 저장되지 않아요.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">※ 지금은 문자(SMS) 인증을 보내지 않습니다. 실제로 사용하는 번호만 입력해 주세요. 같은 숫자가 반복된 번호는 저장되지 않습니다.</p>
       </div>
       <!-- v1.4.6 — 가입 동의(필수) -->
       <div id="authConsentBox" style="margin:4px 0 14px;padding:12px 13px;border:1.5px solid var(--soft-line);border-radius:12px;background:var(--bg-soft);text-align:left;">
-        <b style="display:block;font-size:12.5px;margin-bottom:6px;color:var(--text);">가입하면 이렇게 활용됩니다</b>
-        <p style="font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 10px;">적어 주신 이름·직종·경력·가능 지역은 출근온에 사업자 회원으로 가입한 관련 업체에 구인 정보로 게시·노출될 수 있어요. 연락처는 내가 수락할 때만 전달되고, 회원 탈퇴 시 바로 파기됩니다. <b>얼굴은 사진이 아니라 특징값(128개 숫자)만 저장</b>하고, QR 출퇴근 본인 확인에만 씁니다.</p>
+        <b style="display:block;font-size:12.5px;margin-bottom:6px;color:var(--text);">가입하신 정보는 이렇게 활용됩니다</b>
+        <p style="font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 10px;">입력하신 이름·직종·경력·가능 지역은 출근온의 사업자 회원 업체에 구인 정보로 게시·노출될 수 있습니다. 연락처는 본인이 수락할 때만 전달되며, 회원 탈퇴 시 즉시 파기됩니다. <b>얼굴은 사진이 아닌 특징 정보(128개 숫자)만 저장</b>하며, QR 출퇴근 본인 확인에만 사용합니다.</p>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;margin-bottom:8px;cursor:pointer;">
           <input type="checkbox" id="agreePrivacy" style="margin-top:2px;width:16px;height:16px;flex:none;">
           <span>[필수] 개인정보 수집·이용 동의 — 본인 확인, 인력풀 등록·관리, 업체 매칭, 급여 정산에 사용하며 탈퇴 시 파기합니다.</span>
         </label>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;cursor:pointer;">
           <input type="checkbox" id="agreeExpose" style="margin-top:2px;width:16px;height:16px;flex:none;">
-          <span>[필수] 구인 정보 노출 동의 — 일부 가린 이름·직종·경력·평점·가능 지역이 관련 업체에 게시·노출될 수 있습니다.</span>
+          <span>[필수] 구인 정보 노출 동의 — 직종·경력·평점·가능 지역과 일부 가린 이름이 관련 업체에 게시·노출될 수 있습니다.</span>
         </label>
       </div>
       <button class="btn" id="authSubmitBtn" onclick="verifyLogin()" data-i18n="auth.submit">가입 완료 및 입장하기</button>
@@ -2355,7 +2328,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <!-- v1.8.10 — 캐릭터 성별 전환 (이미 가입한 근무자도 바로 바꾼다) -->
     <div class="card set-card" id="setGenderCard" style="margin-bottom:12px;">
       <div class="card-head"><h2 data-i18n="set.gender">🦸 캐릭터 성별</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.gender" onclick="openHelp(event,'set.gender')" onkeydown="helpKey(event,'set.gender')">?</span></div>
-      <p class="set-desc" data-i18n="set.gender_note" style="margin-bottom:10px;">홈 배너 용사와 내 캐릭터 그림이 이 성별로 바뀝니다.</p>
+      <p class="set-desc" data-i18n="set.gender_note" style="margin-bottom:10px;">고른 성별로 홈 배너와 내 캐릭터 그림이 바로 바뀌어 저장됩니다.</p>
       <div class="gnd-seg" id="setGenderSeg" role="group" aria-label="성별">
         <button type="button" class="gnd-btn" id="setGenderM" data-g="M" aria-pressed="false" onclick="setGender('M')">👨 <span data-i18n="gender.m">남성</span></button>
         <button type="button" class="gnd-btn" id="setGenderF" data-g="F" aria-pressed="false" onclick="setGender('F')">👩 <span data-i18n="gender.f">여성</span></button>
@@ -2375,10 +2348,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="card set-card" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="set.nat">🌍 국가 (국적)</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.nat" onclick="openHelp(event,'set.nat')" onkeydown="helpKey(event,'set.nat')">?</span></div>
-      <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.nat_note">출근 현황·정산서에 표시될 나라예요.</p>
+      <div class="card-head"><h2 data-i18n="set.nat">🌍 국적</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.nat" onclick="openHelp(event,'set.nat')" onkeydown="helpKey(event,'set.nat')">?</span></div>
+      <p class="set-desc" style="margin-bottom:8px;" data-i18n="set.nat_note">출근 현황과 정산서에 표시될 국적입니다.</p>
       <select id="setNat" onchange="toggleNatOther('set')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
-      <input id="setNatOther" type="text" placeholder="국가명 직접 입력" style="display:none;margin-top:8px;">
+      <input id="setNatOther" type="text" placeholder="국적명 직접 입력" style="display:none;margin-top:8px;">
       <div id="setVisaWrap" style="display:none;">
         <div class="field" style="margin-top:10px;">
           <label for="setVisa">체류자격 (비자 종류)</label>
@@ -2387,7 +2360,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="field" style="margin-top:10px;">
           <label for="setVisaUntil">체류 만료일 (선택)</label>
           <input id="setVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
-          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">사업자에게 체류 만료 D-day로만 보여요. 외국인등록번호는 받지 않습니다.</p>
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">체류 만료일은 사업자에게 D-day로만 표시됩니다. 외국인등록번호는 받지 않습니다.</p>
         </div>
       </div>
       <div id="setNameKoWrap" style="display:none;margin-top:10px;">
@@ -2404,7 +2377,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="card-head"><h2 data-i18n="set.simple">🔤 간단 모드</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.simple" onclick="openHelp(event,'set.simple')" onkeydown="helpKey(event,'set.simple')">?</span></div>
       <div class="set-row" style="margin-top:4px;">
         <div>
-          <b data-i18n="set.simple_note">글자는 크게, 화면은 간단히</b>
+          <b data-i18n="set.simple_note">글자는 크게, 화면은 간단하게</b>
           <p class="set-desc">글자를 한 단계 키우고, 등급 안내·상태 표시처럼 부가적인 블록을 접어요.</p>
         </div>
         <button class="switch" id="swSimple" type="button" aria-pressed="false" onclick="toggleSetting('simple')"><span></span></button>
@@ -2438,12 +2411,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="set-note" id="reminderNote">알림을 켜면 이 기기에서 언제 알려드릴 수 있는지 표시됩니다.</div>
     </div>
 
-    <!-- v1.3.21 — 내 이력·주 업무 (근무자 전용 · 사업자 화면에서는 숨김) -->
+    <!-- v1.3.21 — 내 경력·주 업무 (근무자 전용 · 사업자 화면에서는 숨김) -->
     <div class="card set-card" id="setSkillCard" style="display:none;margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="set.skill">🧰 내 이력·주 업무</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.skill" onclick="openHelp(event,'set.skill')" onkeydown="helpKey(event,'set.skill')">?</span></div>
+      <div class="card-head"><h2 data-i18n="set.skill">🧰 내 경력·주 업무</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.skill" onclick="openHelp(event,'set.skill')" onkeydown="helpKey(event,'set.skill')">?</span></div>
       <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.skill_note">사업자가 일을 배치할 때 참고하는 정보예요. 언제든 고칠 수 있어요.</p>
-      <label for="setCareer" data-i18n="auth.career" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--muted);">근무 이력 (선택)</label>
-      <input id="setCareer" type="text" maxlength="40" data-i18n-ph="auth.career_ph" placeholder="예: 물류센터 3년, 식품센터 피킹" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+      <label for="setCareer" data-i18n="auth.career" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--muted);">근무 경력 (선택)</label>
+      <select id="setCareer" class="career-sel" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
       <div class="skill-grid" id="setSkillGrid" style="margin-top:10px;"></div>
       <input id="setSkillEtc" type="text" maxlength="20" data-i18n-ph="auth.skill_etc_ph" placeholder="기타 업무 직접 입력 (예: 크레인)" style="display:none;margin-top:8px;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
       <div class="set-row" style="margin-top:10px;align-items:center;">
@@ -2498,8 +2471,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.7 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.7
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.8 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.8
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2544,7 +2517,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="myp-f">
           <label for="mypPhone">휴대폰 번호</label>
           <input id="mypPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel">
-          <p class="myp-hint">※ 출근온은 아직 실제 문자(SMS) 인증을 보내지 않아요. 실제로 쓰는 번호만 저장되고, <b>010으로 시작하는 11자리</b>가 아니거나 같은 숫자가 반복된 번호는 저장되지 않아요.</p>
+          <p class="myp-hint">※ 출근온은 아직 실제 문자(SMS) 인증을 보내지 않습니다. 실제로 사용하는 번호만 저장되며, <b>010으로 시작하는 11자리</b>가 아니거나 같은 숫자가 반복된 번호는 저장되지 않습니다.</p>
         </div>
 
         <div class="myp-f">
@@ -2556,7 +2529,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="myp-f">
           <label for="mypNat">국적</label>
           <select id="mypNat" onchange="mypNatChange()"></select>
-          <input id="mypNatOther" type="text" maxlength="20" placeholder="국가명 직접 입력" style="display:none;margin-top:8px;">
+          <input id="mypNatOther" type="text" maxlength="20" placeholder="국적명 직접 입력" style="display:none;margin-top:8px;">
         </div>
 
         <div class="myp-f" id="mypNameKoWrap" style="display:none;">
@@ -2565,8 +2538,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         </div>
 
         <div class="myp-f" id="mypCareerWrap">
-          <label for="mypCareer">근무 이력 (선택)</label>
-          <input id="mypCareer" type="text" maxlength="40" placeholder="예: 물류센터 3년, 식품센터 피킹">
+          <label for="mypCareer" data-i18n="auth.career">근무 경력 (선택)</label>
+          <select id="mypCareer" class="career-sel"></select>
         </div>
 
         <div class="myp-f" id="mypSkillWrap">
@@ -2579,7 +2552,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <div class="myp-f" id="mypFaceWrap">
           <label style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">📷 얼굴 등록 <span class="face-badge off" id="mypFaceBadge">미등록</span></label>
           <button type="button" class="face-btn" id="mypFaceBtn" onclick="registerFaceMypage()">📷 얼굴 등록</button>
-          <p class="myp-hint" id="mypFaceHint">QR 체크로 출퇴근할 때 이 얼굴로 본인 확인을 해요. 다시 찍으면 새 얼굴로 갱신돼요. 사진은 저장하지 않고 특징값만 저장해요.</p>
+          <p class="myp-hint" id="mypFaceHint">QR 체크로 출퇴근할 때 이 얼굴로 본인 확인을 합니다. 다시 찍으면 새 얼굴로 갱신됩니다. 사진은 저장하지 않고 특징 정보만 저장합니다.</p>
         </div>
 
         <button type="button" class="myp-save" id="mypSaveBtn" onclick="saveMypageInfo()">💾 내 정보 저장</button>
@@ -2590,7 +2563,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <div id="mypPanelQna" style="display:none;">
       <div class="card set-card" style="margin-bottom:12px;">
         <div class="card-head"><h2>❓ 자주 묻는 질문</h2></div>
-        <p class="set-desc" style="margin-bottom:12px;">질문을 누르면 답이 열려요. 해결되지 않으면 아래 <b>문의·건의</b> 탭에 남겨 주세요.</p>
+        <p class="set-desc" style="margin-bottom:12px;">질문을 선택하시면 답이 열립니다. 해결되지 않으면 아래 <b>문의·건의</b> 탭에 남겨 주세요.</p>
 
         <button type="button" class="myp-q" id="mypQ_qr" onclick="toggleMypQ('qr')"><span>📷 QR 출근·퇴근은 어떻게 하나요?</span><span class="arw">▶</span></button>
         <div class="myp-a" id="mypA_qr">
@@ -2639,7 +2612,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
         <button type="button" class="myp-q" id="mypQ_inq" onclick="toggleMypQ('inq')"><span>📩 문의를 남기면 어떻게 처리되나요?</span><span class="arw">▶</span></button>
         <div class="myp-a" id="mypA_inq">
-          <b>문의·건의</b> 탭에서 분류·제목·내용을 적어 보내면 <b>접수</b> 상태로 저장되고, 아래 <b>내가 남긴 문의</b>에서 바로 확인할 수 있어요. 운영자가 확인한 뒤 적어 주신 연락처로 답을 드려요.<br><br>
+          <b>문의·건의</b> 탭에서 분류·제목·내용을 적어 보내면 <b>접수</b> 상태로 저장되고, 아래 <b>내 문의 내역</b>에서 바로 확인할 수 있어요. 운영자가 확인한 뒤 적어 주신 연락처로 답을 드려요.<br><br>
           버그 제보에는 <b>어떤 화면에서·무엇을 눌렀을 때·무엇이 잘못됐는지</b>를 같이 적어 주시면 빨라요.
         </div>
       </div>
@@ -2671,7 +2644,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       </div>
 
       <div class="card set-card">
-        <div class="card-head"><h2>🗂 내가 남긴 문의</h2></div>
+        <div class="card-head"><h2>🗂 내 문의 내역</h2></div>
         <div id="mypAskList"></div>
       </div>
     </div>
@@ -3110,7 +3083,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <button type="button" id="oneTapInBtn" class="wt-btn in" onclick="openQrCheck('출근')" data-i18n="oneTap.in">출근</button>
           <button type="button" id="oneTapOutBtn" class="wt-btn out" onclick="openQrCheck('퇴근')" data-i18n="oneTap.out">퇴근</button>
         </div>
-        <p class="onetap-desc" data-i18n="oneTap.desc">출근·퇴근 버튼은 근무지 반경 안에서 위치 확인으로 바로 기록돼요. 반경 밖이거나 다른 직종일 때는 위 QR 체크를 눌러 근무지 QR을 찍어주세요.</p>
+        <p class="onetap-desc" data-i18n="oneTap.desc">출근·퇴근 버튼은 근무지 반경 안에서 위치 확인으로 바로 기록돼요. 반경 밖이거나 다른 직종일 때는 위 QR 체크를 눌러 근무지 QR을 찍어 주세요.</p>
         <p class="onetap-note" data-i18n="oneTap.profile_job">원터치 출퇴근 직종은 내 프로필 기준이에요.</p>
       </div>
 
@@ -3177,7 +3150,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <div class="wt-card"><div class="wt-monthsum" id="wMonthSum"></div></div>
 
       <div class="wt-card" id="preRegCard" style="display:none;">
-        <div class="wt-card-head"><b data-i18n="worker.prereg">현장 출근 등록</b><span data-i18n="prereg.sub">그 날 현장에 미리 이름을 올려 둘 수 있어요</span></div>
+        <div class="wt-card-head"><b data-i18n="worker.prereg">현장 출근 등록</b><span data-i18n="prereg.sub">그날 현장에 미리 이름을 올려 둘 수 있어요</span></div>
         <div id="preRegList"></div>
       </div>
       <div id="myLogList" style="display:none;"></div>
@@ -3518,9 +3491,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
     <p class="set-desc" id="pgBody" data-i18n="pg.desc" style="font-size:12.5px;line-height:1.65;word-break:keep-all;margin-top:6px;">출근 명단에 나이와 국적이 보이도록 두 가지만 채워 주세요. 채우기 전에는 앱에 들어갈 수 없어요.</p>
     <div class="field">
-      <label for="pgNat" data-i18n="auth.nat">국가 (국적)</label>
+      <label for="pgNat" data-i18n="auth.nat">국적</label>
       <select id="pgNat" onchange="toggleNatOther('pg')" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;"></select>
-      <input id="pgNatOther" type="text" placeholder="국가명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
+      <input id="pgNatOther" type="text" placeholder="국적명 직접 입력 (예: 파키스탄)" style="display:none;margin-top:8px;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;">
       <div id="pgVisaWrap" style="display:none;">
         <select id="pgVisa" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;margin-top:8px;"><option value="">체류자격 (선택)</option><option value="E-9">E-9 비전문취업</option><option value="H-2">H-2 방문취업</option><option value="F-4">F-4 재외동포</option><option value="F-6">F-6 결혼이민</option><option value="D-2">D-2 유학</option><option value="G-1">G-1 기타</option><option value="ETC">기타</option></select>
         <input id="pgVisaUntil" type="date" style="width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px;margin-top:8px;">
@@ -3609,7 +3582,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "common.worker": ["근무자", "Worker", "Người lao động", "工人", "พนักงาน", "Pekerja", "កម្មករ", "Ishchi", "Ажилтан", "कामदार"],
     // ── 로그인/가입 ──
     "auth.title": ["🔐 카카오·구글 인증으로 시작하기", "🔐 Start with Kakao or Google", "🔐 Bắt đầu với Kakao hoặc Google", "🔐 用Kakao或Google开始", "🔐 เริ่มด้วย Kakao หรือ Google", "🔐 Mulai dengan Kakao atau Google", "🔐 ចាប់ផ្តើមជាមួយ Kakao ឬ Google", "🔐 Kakao yoki Google bilan boshlash", "🔐 Kakao эсвэл Google-оор эхлэх", "🔐 Kakao वा Google बाट सुरु"],
-    "auth.desc": ["카카오 또는 구글 인증 후 최초 1회만 입력하면 바로 이용할 수 있어요. 인증 없이는 가입되지 않아요.", "Verify with Kakao or Google, fill in your details once, and start right away.", "Xác minh bằng Kakao hoặc Google, nhập thông tin một lần là dùng được ngay.", "用Kakao或Google验证后填写一次信息即可使用。", "ยืนยันด้วย Kakao หรือ Google กรอกข้อมูลครั้งเดียวก็ใช้งานได้", "Verifikasi dengan Kakao atau Google, isi sekali saja lalu langsung pakai.", "ផ្ទៀងផ្ទាត់ដោយ Kakao ឬ Google បំពេញម្តងហើយប្រើបាន", "Kakao yoki Google bilan tasdiqlang, bir marta toʻldiring.", "Kakao эсвэл Google-оор баталгаажуулж нэг л удаа бөглөнө.", "Kakao वा Google बाट प्रमाणित गरी एकपटक भर्नुहोस्"],
+    "auth.desc": ["카카오 또는 구글 인증 후 최초 1회만 입력하시면 바로 이용할 수 있습니다. 인증 없이는 가입되지 않습니다.", "Verify with Kakao or Google, fill in your details once, and start right away.", "Xác minh bằng Kakao hoặc Google, nhập thông tin một lần là dùng được ngay.", "用Kakao或Google验证后填写一次信息即可使用。", "ยืนยันด้วย Kakao หรือ Google กรอกข้อมูลครั้งเดียวก็ใช้งานได้", "Verifikasi dengan Kakao atau Google, isi sekali saja lalu langsung pakai.", "ផ្ទៀងផ្ទាត់ដោយ Kakao ឬ Google បំពេញម្តងហើយប្រើបាន", "Kakao yoki Google bilan tasdiqlang, bir marta toʻldiring.", "Kakao эсвэл Google-оор баталгаажуулж нэг л удаа бөглөнө.", "Kakao वा Google बाट प्रमाणित गरी एकपटक भर्नुहोस्"],
     // v1.9.4 — 구글 인증 버튼
     "auth.google_btn": ["🔵 Google 계정으로 인증하기", "🔵 Verify with Google", "🔵 Xác minh bằng Google", "🔵 用Google验证", "🔵 ยืนยันด้วย Google", "🔵 Verifikasi dengan Google", "🔵 ផ្ទៀងផ្ទាត់ដោយ Google", "🔵 Google bilan tasdiqlash", "🔵 Google-оор баталгаажуулах", "🔵 Google बाट प्रमाणित"],
     "auth.kakao_btn": ["💬 카카오로 3초 시작하기", "💬 Continue with Kakao", "💬 Tiếp tục với Kakao", "💬 用Kakao继续", "💬 ดำเนินการต่อด้วย Kakao", "💬 Lanjut dengan Kakao", "💬 បន្តជាមួយ Kakao", "💬 Kakao bilan davom etish", "💬 Kakao-оор үргэлжлүүлэх", "💬 Kakao बाट जारी"],
@@ -3620,26 +3593,26 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "auth.birth": ["생년월일 (필수, 주민번호 앞 6자리)", "Birth date (required, 6 digits)", "Ngày sinh (bắt buộc, 6 số)", "出生日期（必填，前6位）", "วันเกิด (จำเป็น, 6 หลัก)", "Tanggal lahir (wajib, 6 digit)", "ថ្ងៃកំណើត (ចាំបាច់ ៦ ខ្ទង់)", "Tugʻilgan sana (majburiy, 6 raqam)", "Төрсөн огноо (заавал, 6 орон)", "जन्म मिति (अनिवार्य, ६ अंक)"],
     "auth.name": ["이름", "Name", "Họ tên", "姓名", "ชื่อ", "Nama", "ឈ្មោះ", "Ism", "Нэр", "नाम"],
     "auth.phone": ["연락처 (휴대폰 번호)", "Phone number", "Số điện thoại", "手机号码", "เบอร์โทร", "Nomor HP", "លេខទូរស័ព្ទ", "Telefon raqami", "Утасны дугаар", "फोन नम्बर"],
-    "auth.nat": ["국가 (국적)", "Country (nationality)", "Quốc gia (quốc tịch)", "国家(国籍)", "ประเทศ (สัญชาติ)", "Negara (kewarganegaraan)", "ប្រទេស (សញ្ជាតិ)", "Davlat (fuqarolik)", "Улс (иргэншил)", "देश (राष्ट्रियता)"],
-    "auth.nat_note": ["비자·외국인등록번호는 받지 않아요. 나라만 골라 주세요.", "We do not ask for visa or ID numbers. Just pick your country.", "Chúng tôi không hỏi về visa hay số ID. Chỉ chọn quốc gia.", "不会询问签证或外国人登录号，只需选择国家。", "ไม่ถามเรื่องวีซ่าหรือเลขบัตร เพียงเลือกประเทศ", "Kami tidak meminta visa atau nomor ID. Pilih negara saja.", "យើងមិនសួរវីសា ឬលេខសម្គាល់ទេ គ្រាន់តែជ្រើសប្រទេស", "Viza yoki ID soʻralmaydi. Faqat davlatni tanlang.", "Виз, ID дугаар асуухгүй. Зөвхөн улсаа сонгоно.", "भिसा वा परिचयपत्र नम्बर सोध्दैनौं। देश मात्र छान्नुहोस्।"],
+    "auth.nat": ["국적", "Nationality", "Quốc tịch", "国籍", "สัญชาติ", "Kewarganegaraan", "សញ្ជាតិ", "Fuqarolik", "Иргэншил", "राष्ट्रियता"],
+    "auth.nat_note": ["외국인등록번호는 받지 않습니다. 비자 종류와 체류 만료일만 선택으로 받습니다.", "We do not ask for a foreigner registration number. Only the visa type and expiry date are optional.", "Chúng tôi không nhận số đăng ký người nước ngoài. Chỉ chọn loại visa và ngày hết hạn.", "不收取外国人登录号码，仅选择性填写签证种类和滞留到期日。", "ไม่รับเลขทะเบียนต่างด้าว เลือกได้เฉพาะประเภทวีซ่าและวันหมดอายุ", "Kami tidak meminta nomor registrasi asing. Hanya jenis visa dan masa berlaku yang opsional.", "យើងមិនទទួលលេខចុះឈ្មោះជនបរទេសទេ។ ជ្រើសបានតែប្រភេទវីសា និងថ្ងៃផុតកំណត់។", "Xorijiy roʻyxat raqami olinmaydi. Faqat viza turi va amal muddati ixtiyoriy.", "Гадаадын иргэний бүртгэлийн дугаар авахгүй. Зөвхөн визийн төрөл, хугацаа дуусах өдрийг сонголтоор авна.", "विदेशी दर्ता नम्बर लिइँदैन। भिसाको प्रकार र बसाइ म्याद मात्र वैकल्पिक रूपमा लिइन्छ।"],
     "auth.submit": ["가입 완료 및 입장하기", "Finish and enter", "Hoàn tất và vào", "完成并进入", "เสร็จสิ้นและเข้าใช้", "Selesai dan masuk", "បញ្ចប់ និងចូល", "Tugatish va kirish", "Дуусгаж орох", "समाप्त गरी प्रवेश"],
     // ══ v1.8.8 — 가입·로그인 나이·국적 필수 게이트 ══
-    "auth.nat_ph": ["국가를 골라 주세요", "Choose your country", "Chọn quốc gia", "请选择国家", "เลือกประเทศ", "Pilih negara", "ជ្រើសប្រទេស", "Davlatni tanlang", "Улсаа сонгоно уу", "देश छान्नुहोस्"],
+    "auth.nat_ph": ["국적을 선택해 주세요", "Select your nationality", "Chọn quốc tịch", "请选择国籍", "เลือกสัญชาติ", "Pilih kewarganegaraan", "ជ្រើសសញ្ជាតិ", "Fuqarolikni tanlang", "Иргэншлээ сонгоно уу", "राष्ट्रियता छान्नुहोस्"],
     "auth.birth_from_kakao": ["카카오에서 받은 생년월일 {v} — 맞으면 그대로, 다르면 고쳐 주세요.", "Birth date from Kakao: {v} — keep it or correct it.", "Ngày sinh từ Kakao: {v} — giữ nguyên hoặc sửa.", "从Kakao获取的出生日期 {v} — 正确就保留，不对就修改。", "วันเกิดจาก Kakao: {v} — ถูกแล้วเก็บไว้ ไม่ถูกแก้ได้", "Tanggal lahir dari Kakao: {v} — biarkan atau perbaiki.", "ថ្ងៃកំណើតពី Kakao៖ {v} — ត្រូវទុកដើម ខុសកែបាន។", "Kakaodan olingan tugʻilgan sana: {v} — toʻgʻri boʻlsa qoldiring, boʻlmasa tuzating.", "Kakao-оос авсан төрсөн огноо: {v} — зөв бол хэвээр, буруу бол засаарай.", "Kakao बाट प्राप्त जन्म मिति: {v} — ठीक भए यथावत्, फरक भए सच्याउनुहोस्।"],
     "auth.birth_none_kakao": ["카카오에서 생년월일을 받지 못했어요. 직접 적어 주세요.", "Kakao did not share a birth date. Please enter it.", "Kakao không cung cấp ngày sinh. Vui lòng nhập.", "Kakao未提供出生日期，请直接填写。", "Kakao ไม่ได้ให้วันเกิด กรุณากรอกเอง", "Kakao tidak memberi tanggal lahir. Isi sendiri.", "Kakao មិនបានផ្តល់ថ្ងៃកំណើត។ សូមបញ្ចូលដោយខ្លួនឯង។", "Kakao tugʻilgan sana bermadi. Oʻzingiz kiriting.", "Kakao төрсөн огноо өгсөнгүй. Өөрөө оруулна уу.", "Kakao ले जन्म मिति दिएन। आफैं हाल्नुहोस्।"],
     // v1.8.10 — 가입 화면 성별(캐릭터) 선택
-    "auth.gender": ["성별 (캐릭터)", "Gender (character)", "Giới tính (nhân vật)", "性别（角色）", "เพศ (ตัวละคร)", "Jenis kelamin (karakter)", "ភេទ (តួអង្គ)", "Jins (qahramon)", "Хүйс (дүр)", "लिङ्ग (क्यारेक्टर)"],
+    "auth.gender": ["성별", "Gender", "Giới tính", "性别", "เพศ", "Jenis kelamin", "ភេទ", "Jins", "Хүйс", "लिङ्ग"],
     "auth.gender_note": ["고른 성별로 캐릭터가 시작해요. 나중에 ‘내 캐릭터’나 ⚙ 설정에서 바꿀 수 있어요.", "Your character starts with the gender you pick. You can change it later in My character or Settings.", "Nhân vật bắt đầu theo giới tính bạn chọn. Có thể đổi sau ở Nhân vật của tôi hoặc Cài đặt.", "角色将按所选性别开始，之后可在“我的角色”或设置中更改。", "ตัวละครจะเริ่มตามเพศที่เลือก เปลี่ยนภายหลังได้ที่ตัวละครของฉันหรือการตั้งค่า", "Karakter dimulai sesuai gender yang dipilih. Bisa diubah nanti di Karakter saya atau Pengaturan.", "តួអង្គចាប់ផ្តើមតាមភេទដែលជ្រើស។ ប្តូរពេលក្រោយបាននៅតួអង្គរបស់ខ្ញុំ ឬការកំណត់។", "Qahramon tanlagan jinsingiz bilan boshlanadi. Keyin “Mening qahramonim” yoki Sozlamalarda oʻzgartirasiz.", "Дүр таны сонгосон хүйсээр эхэлнэ. Дараа нь «Миний дүр» эсвэл Тохиргооноос сольж болно.", "क्यारेक्टर छानिएको लिङ्गअनुसार सुरु हुन्छ। पछि ‘मेरो क्यारेक्टर’ वा सेटिङमा बदल्न सकिन्छ।"],
-    "auth.gender_need": ["성별을 골라 주세요. 고른 성별로 내 캐릭터가 시작해요.", "Please pick a gender. Your character starts with the one you pick.", "Hãy chọn giới tính. Nhân vật của bạn bắt đầu theo giới tính đã chọn.", "请选择性别，角色将按所选性别开始。", "กรุณาเลือกเพศ ตัวละครจะเริ่มตามเพศที่เลือก", "Pilih gender. Karakter mulai sesuai pilihan itu.", "សូមជ្រើសភេទ។ តួអង្គរបស់អ្នកចាប់ផ្តើមតាមភេទដែលបានជ្រើស។", "Jinsni tanlang. Qahramoningiz tanlangan jins bilan boshlanadi.", "Хүйсээ сонгоно уу. Таны дүр сонгосон хүйсээр эхэлнэ.", "लिङ्ग छान्नुहोस्। तपाईंको क्यारेक्टर छानिएको लिङ्गअनुसार सुरु हुन्छ।"],
-    "auth.gender_ready": ["{g} 캐릭터로 시작해요. 나중에 ⚙ 설정에서 바꿀 수 있어요.", "You start with the {g} character. You can change it later in Settings.", "Bạn bắt đầu với nhân vật {g}. Có thể đổi sau ở Cài đặt.", "将以{g}角色开始，之后可在设置中更改。", "เริ่มด้วยตัวละคร{g} เปลี่ยนภายหลังได้ในการตั้งค่า", "Kamu mulai dengan karakter {g}. Bisa diubah nanti di Pengaturan.", "អ្នកចាប់ផ្តើមជាមួយតួអង្គ{g}។ ប្តូរពេលក្រោយបាននៅការកំណត់។", "{g} qahramon bilan boshlaysiz. Keyin Sozlamalarda oʻzgartirasiz.", "{g} дүрээр эхэлнэ. Дараа нь Тохиргооноос сольж болно.", "{g} क्यारेक्टरसँग सुरु हुन्छ। पछि सेटिङमा बदल्न सकिन्छ।"],
-    "auth.need_gender": ["성별을 선택해 주세요. 캐릭터가 이 성별로 시작해요.", "Please select a gender. Your character starts with it.", "Hãy chọn giới tính. Nhân vật sẽ bắt đầu theo giới tính đó.", "请选择性别，角色将按该性别开始。", "กรุณาเลือกเพศ ตัวละครจะเริ่มตามเพศนั้น", "Pilih gender. Karakter mulai sesuai pilihan itu.", "សូមជ្រើសភេទ។ តួអង្គនឹងចាប់ផ្តើមតាមភេទនោះ។", "Jinsni tanlang. Qahramon shu jins bilan boshlanadi.", "Хүйсээ сонгоно уу. Дүр энэ хүйсээр эхэлнэ.", "लिङ्ग छान्नुहोस्। क्यारेक्टर यही लिङ्गमा सुरु हुन्छ।"],
+    "auth.gender_need": ["성별을 선택해 주세요. (필수)", "Please select a gender. (required)", "Hãy chọn giới tính. (bắt buộc)", "请选择性别（必选）", "กรุณาเลือกเพศ (จำเป็น)", "Pilih jenis kelamin. (wajib)", "សូមជ្រើសភេទ (ចាំបាច់)", "Jinsni tanlang. (majburiy)", "Хүйсээ сонгоно уу. (заавал)", "लिङ्ग छान्नुहोस्। (अनिवार्य)"],
+    "auth.gender_ready": ["{g} 선택됨 · 가입 후에도 ⚙ 설정에서 바꿀 수 있어요.", "{g} selected · you can change it later in ⚙ Settings.", "Đã chọn {g} · có thể đổi sau ở ⚙ Cài đặt.", "已选择{g} · 之后可在⚙设置中更改。", "เลือก{g}แล้ว · เปลี่ยนภายหลังได้ที่ ⚙ ตั้งค่า", "{g} dipilih · bisa diubah nanti di ⚙ Pengaturan.", "បានជ្រើស{g} · ប្តូរពេលក្រោយបាននៅ ⚙ ការកំណត់", "{g} tanlandi · keyin ⚙ Sozlamalarda oʻzgartirish mumkin.", "{g} сонгогдлоо · дараа ⚙ Тохиргооноос сольж болно.", "{g} छानियो · पछि ⚙ सेटिङमा बदल्न सकिन्छ।"],
+    "auth.need_gender": ["성별을 선택해 주세요.", "Please select a gender.", "Hãy chọn giới tính.", "请选择性别。", "กรุณาเลือกเพศ", "Pilih jenis kelamin.", "សូមជ្រើសភេទ។", "Jinsni tanlang.", "Хүйсээ сонгоно уу.", "लिङ्ग छान्नुहोस्।"],
     "pg.title": ["🔐 프로필 완성", "🔐 Finish your profile", "🔐 Hoàn tất hồ sơ", "🔐 完善资料", "🔐 กรอกโปรไฟล์ให้ครบ", "🔐 Lengkapi profil", "🔐 បំពេញប្រវត្តិរូប", "🔐 Profilni toʻldirish", "🔐 Профайл бөглөх", "🔐 प्रोफाइल पूरा गर्नुहोस्"],
     "pg.desc": ["카카오로 들어왔어요. 출근 명단에 나이와 국적이 보이도록 두 가지만 채워 주세요. 채우기 전에는 앱에 들어갈 수 없어요.", "You signed in with Kakao. Fill these two so your age and nationality show on the work list. You cannot enter until then.", "Bạn đã vào bằng Kakao. Hãy điền hai mục để tuổi và quốc tịch hiện trong danh sách. Chưa điền thì chưa vào được.", "你用Kakao登录了。请填写这两项，让年龄和国籍显示在出勤名单上。填写前无法进入。", "คุณเข้าด้วย Kakao กรอกสองอย่างนี้เพื่อให้อายุและสัญชาติแสดงในรายชื่อ ถ้ายังไม่กรอกจะเข้าแอปไม่ได้", "Anda masuk dengan Kakao. Isi dua hal ini agar usia dan kewarganegaraan tampil di daftar. Belum bisa masuk sebelum diisi.", "អ្នកចូលដោយ Kakao។ បំពេញពីរចំណុចនេះ ដើម្បីឱ្យអាយុ និងសញ្ជាតិបង្ហាញក្នុងបញ្ជី។ មិនទាន់បំពេញមិនអាចចូលបានទេ។", "Kakao bilan kirdingiz. Ikkita maydonni toʻldiring — yosh va fuqarolik roʻyxatda koʻrinadi. Toʻldirmasangiz kira olmaysiz.", "Kakao-оор кірдіңіз. Насаа, иргэншлээ жагсаалтад харуулахын тулд энэ хоёрыг бөглөнө үү. Бөглөхгүй бол орохгүй.", "तपाईं Kakao बाट पस्नुभयो। उमेर र राष्ट्रियता सूचीमा देखाउन यी दुई भर्नुहोस्। नभरेसम्म भित्र पस्न पाइँदैन।"],
     "pg.save": ["저장하고 들어가기", "Save and enter", "Lưu và vào", "保存并进入", "บันทึกและเข้า", "Simpan dan masuk", "រក្សាទុក ហើយចូល", "Saqlash va kirish", "Хадгалаад орох", "सुरक्षित गरी प्रवेश"],
-    "pg.need_nat": ["국가를 골라 주세요. 국적은 출근 명단에 표시돼요.", "Please choose your country. It shows on the work list.", "Hãy chọn quốc gia. Quốc tịch hiện trong danh sách.", "请选择国家。国籍会显示在出勤名单上。", "กรุณาเลือกประเทศ สัญชาติจะแสดงในรายชื่อ", "Pilih negara. Kewarganegaraan tampil di daftar.", "សូមជ្រើសប្រទេស។ សញ្ជាតិបង្ហាញក្នុងបញ្ជី។", "Davlatni tanlang. Fuqarolik roʻyxatda koʻrinadi.", "Улсаа сонгоно уу. Иргэншил жагсаалтад харагдана.", "देश छान्नुहोस्। राष्ट्रियता सूचीमा देखिन्छ।"],
+    "pg.need_nat": ["국적을 선택해 주세요. 출근 명단에 표시됩니다.", "Please select your nationality. It appears on the attendance list.", "Hãy chọn quốc tịch. Quốc tịch hiển thị trong danh sách chấm công.", "请选择国籍，国籍会显示在出勤名单上。", "กรุณาเลือกสัญชาติ สัญชาติจะแสดงในรายชื่อเข้างาน", "Pilih kewarganegaraan. Kewarganegaraan tampil di daftar absensi.", "សូមជ្រើសសញ្ជាតិ។ សញ្ជាតិបង្ហាញក្នុងបញ្ជីវត្តមាន។", "Fuqarolikni tanlang. Fuqarolik davomat roʻyxatida koʻrinadi.", "Иргэншлээ сонгоно уу. Иргэншил ирцийн жагсаалтад харагдана.", "राष्ट्रियता छान्नुहोस्। यो हाजिरी सूचीमा देखिन्छ।"],
     "pg.need_birth": ["생년월일 6자리를 적어 주세요. 나이 확인에 필요해요.", "Enter your birth date (6 digits). Needed to show your age.", "Nhập ngày sinh 6 số. Cần để hiện tuổi.", "请输入出生日期6位。用于显示年龄。", "กรอกวันเกิด 6 หลัก จำเป็นสำหรับแสดงอายุ", "Masukkan tanggal lahir 6 digit. Untuk menampilkan usia.", "បញ្ចូលថ្ងៃកំណើត ៦ ខ្ទង់ សម្រាប់បង្ហាញអាយុ។", "Tugʻilgan sana 6 raqamini kiriting. Yosh koʻrsatish uchun.", "Төрсөн огноо 6 орон оруулна уу. Нас харуулахад хэрэгтэй.", "जन्म मिति ६ अंक हाल्नुहोस्। उमेर देखाउन आवश्यक।"],
     "pg.bad_birth": ["생년월일을 다시 확인해 주세요.", "Please check the birth date.", "Vui lòng kiểm tra lại ngày sinh.", "请重新确认出生日期。", "กรุณาตรวจวันเกิดอีกครั้ง", "Periksa lagi tanggal lahir.", "សូមពិនិត្យថ្ងៃកំណើតម្តងទៀត។", "Tugʻilgan sanani qayta tekshiring.", "Төрсөн огноогоо дахин шалгана уу.", "जन्म मिति फेरि जाँच्नुहोस्।"],
-    "pg.need_nat_name": ["국가명을 직접 적어 주세요.", "Please type the country name.", "Hãy nhập tên quốc gia.", "请直接填写国家名。", "กรุณาพิมพ์ชื่อประเทศ", "Ketik nama negara.", "សូមវាយឈ្មោះប្រទេស។", "Davlat nomini yozing.", "Улсын нэрийг бичнэ үү.", "देशको नाम लेख्नुहोस्।"],
+    "pg.need_nat_name": ["국적명을 직접 입력해 주세요.", "Please type your nationality.", "Hãy nhập quốc tịch.", "请直接填写国籍名称。", "กรุณาพิมพ์ชื่อสัญชาติ", "Ketik kewarganegaraan Anda.", "សូមវាយឈ្មោះសញ្ជាតិ។", "Fuqarolik nomini yozing.", "Иргэншлээ бичнэ үү.", "राष्ट्रियताको नाम लेख्नुहोस्।"],
     "pg.saved": ["프로필을 저장했어요. 이제 들어갈 수 있어요.", "Profile saved. You can go in now.", "Đã lưu hồ sơ. Bạn vào được rồi.", "资料已保存，可以进入了。", "บันทึกโปรไฟล์แล้ว เข้าใช้งานได้เลย", "Profil tersimpan. Sekarang bisa masuk.", "បានរក្សាទុកប្រវត្តិរូប។ ចូលបានហើយ។", "Profil saqlandi. Endi kirishingiz mumkin.", "Профайл хадгалагдлаа. Одоо орж болно.", "प्रोफाइल सुरक्षित भयो। अब भित्र पस्न सकिन्छ।"],
     "pg.save_fail": ["저장하지 못했어요. 연결을 확인하고 다시 눌러 주세요.", "Could not save. Check your connection and try again.", "Không lưu được. Kiểm tra kết nối và thử lại.", "未能保存，请检查网络后重试。", "บันทึกไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่", "Gagal menyimpan. Periksa koneksi lalu coba lagi.", "រក្សាទុកមិនបាន។ ពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។", "Saqlab boʻlmadi. Ulanishni tekshirib, qayta bosing.", "Хадгалж чадсангүй. Холболтоо шалгаад дахин дарна уу.", "सुरक्षित गर्न सकिएन। जडान जाँचेर फेरि थिच्नुहोस्।"],
     "pg.need_both": ["프로필을 먼저 채워야 앱에 들어갈 수 있어요.", "Finish your profile to enter the app.", "Hoàn tất hồ sơ để vào ứng dụng.", "请先完善资料再进入应用。", "กรอกโปรไฟล์ให้ครบก่อนเข้าแอป", "Lengkapi profil dulu untuk masuk.", "បំពេញប្រវត្តិរូបសិន ទើបចូលបាន។", "Avval profilni toʻldiring, keyin kiring.", "Эхлээд профайлаа бөглөж, дараа нь орно уу.", "पहिले प्रोफाइल पूरा गर्नुहोस्, त्यसपछि प्रवेश।"],
@@ -3801,7 +3774,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "prereg.link_copied": ["등록 링크를 복사했어요! 카톡에 붙여넣기 하세요.", "Registration link copied. Paste it in KakaoTalk.", "Đã sao chép liên kết đăng ký.", "已复制登记链接。", "คัดลอกลิงก์ลงทะเบียนแล้ว", "Tautan pendaftaran disalin.", "បានចម្លងតំណចុះឈ្មោះ។", "Roʻyxatdan oʻtish havolasi nusxalandi.", "Бүртгэлийн холбоос хуулагдлаа.", "दर्ता लिंक कपी भयो।"],
     "prereg.link": ["등록 링크", "Registration link", "Liên kết đăng ký", "登记链接", "ลิงก์ลงทะเบียน", "Tautan pendaftaran", "តំណចុះឈ្មោះ", "Roʻyxat havolasi", "Бүртгэлийн холбоос", "दर्ता लिंक"],
     "prereg.empty": ["사업자가 보낸 등록 링크로 들어오면 여기에 현장이 표시됩니다.", "Open the registration link from your employer and the site appears here.", "Mở liên kết đăng ký từ người sử dụng lao động.", "打开雇主发来的登记链接后，现场会显示在这里。", "เปิดลิงก์ลงทะเบียนจากนายจ้าง", "Buka tautan pendaftaran dari pemberi kerja.", "បើកតំណចុះឈ្មោះពីនិយោជក។", "Ish beruvchidan kelgan havolani oching.", "Ажил олгогчийн холбоосыг нээнэ үү.", "रोजगारदाताको लिंक खोल्नुहोस्।"],
-    "prereg.invited": ["초대받은 현장이 열렸어요! 출근 등록을 눌러주세요.", "The invited site is open. Tap Register.", "Điểm được mời đã mở. Nhấn Đăng ký.", "受邀现场已开放，请点击登记出勤。", "สถานที่ที่ได้รับเชิญเปิดแล้ว กดลงทะเบียน", "Lokasi undangan terbuka. Ketuk Daftar.", "ទីតាំងដែលបានអញ្ជើញបើកហើយ។", "Taklif qilingan joy ochildi.", "Уригдсан газар нээгдлээ.", "निमन्त्रित स्थल खुल्यो।"],
+    "prereg.invited": ["초대받은 현장이 열렸어요! 출근 등록을 눌러 주세요.", "The invited site is open. Tap Register.", "Điểm được mời đã mở. Nhấn Đăng ký.", "受邀现场已开放，请点击登记出勤。", "สถานที่ที่ได้รับเชิญเปิดแล้ว กดลงทะเบียน", "Lokasi undangan terbuka. Ketuk Daftar.", "ទីតាំងដែលបានអញ្ជើញបើកហើយ។", "Taklif qilingan joy ochildi.", "Уригдсан газар нээгдлээ.", "निमन्त्रित स्थल खुल्यो।"],
     "prereg.canceled": ["출근 등록을 취소했어요.", "Registration cancelled.", "Đã hủy đăng ký.", "已取消登记。", "ยกเลิกการลงทะเบียนแล้ว", "Pendaftaran dibatalkan.", "បានបោះបង់ការចុះឈ្មោះ។", "Roʻyxatdan chiqdingiz.", "Бүртгэлээ цуцаллаа.", "दर्ता रद्द भयो।"],
     // v1.3.12 — 출근 확정 취소 · 중복 신청 방지
     "btn.unconfirm": ["취소", "Cancel", "Hủy", "取消", "ยกเลิก", "Batal", "បោះបង់", "Bekor qilish", "Цуцлах", "रद्द"],
@@ -3818,10 +3791,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "worker.est_total": ["이번 달 총 예상 급여", "Estimated pay this month", "Lương dự kiến tháng này", "本月预计工资", "ค่าแรงประมาณเดือนนี้", "Perkiraan gaji bulan ini", "ប្រាក់ខែប៉ាន់ស្មាន", "Bu oy taxminiy ish haqi", "Энэ сарын тооцоолсон цалин", "यो महिनाको अनुमानित ज्याला"],
     // v1.3.24 — 반경 안 원터치 출퇴근 (QR 없이 한 번에)
     "oneTap.title": ["📍 한 번에 출퇴근", "📍 One-tap check-in", "📍 Chấm công một chạm", "📍 一键打卡", "📍 ลงเวลาคลิกเดียว", "📍 Absen sekali ketuk", "📍 ចុះវត្តមានម្តងចុច", "📍 Bir bosishda davomat", "📍 Нэг товшоор ирц", "📍 एक ट्यापमा हाजिरी"],
-    "oneTap.desc": ["출근·퇴근 버튼을 누르면 QR 화면이 열려요. 현장 QR을 찍어주세요.", "The check-in/out buttons open the QR screen. Scan the site QR code.", "Nút vào/ra ca sẽ mở màn hình QR. Hãy quét mã QR tại công trường.", "打卡按钮会打开QR画面。请扫描现场QR。", "ปุ่มเข้างาน/เลิกงานจะเปิดหน้าจอ QR กรุณาสแกน QR ที่หน้างาน", "Tombol masuk/pulang membuka layar QR. Pindai QR lokasi.", "ប៊ូតុងចូល/ចេញនឹងបើកអេក្រង់ QR។ សូមស្កេន QR នៅទីតាំង។", "Kirish/chiqish tugmalari QR ekranini ochadi. Joy QR kodini skanerlang.", "Ирц/гаралтын товч QR дэлгэцийг нээнэ. Газар дээрх QR-ыг уншина уу.", "हाजिरी बटनले QR स्क्रिन खोल्छ। स्थलको QR स्क्यान गर्नुहोस्।"],
+    "oneTap.desc": ["출근·퇴근 버튼을 누르면 QR 화면이 열려요. 현장 QR을 찍어 주세요.", "The check-in/out buttons open the QR screen. Scan the site QR code.", "Nút vào/ra ca sẽ mở màn hình QR. Hãy quét mã QR tại công trường.", "打卡按钮会打开QR画面。请扫描现场QR。", "ปุ่มเข้างาน/เลิกงานจะเปิดหน้าจอ QR กรุณาสแกน QR ที่หน้างาน", "Tombol masuk/pulang membuka layar QR. Pindai QR lokasi.", "ប៊ូតុងចូល/ចេញនឹងបើកអេក្រង់ QR។ សូមស្កេន QR នៅទីតាំង។", "Kirish/chiqish tugmalari QR ekranini ochadi. Joy QR kodini skanerlang.", "Ирц/гаралтын товч QR дэлгэцийг нээнэ. Газар дээрх QR-ыг уншина уу.", "हाजिरी बटनले QR स्क्रिन खोल्छ। स्थलको QR स्क्यान गर्नुहोस्।"],
     "oneTap.in": ["📍 출근", "📍 Check in", "📍 Vào ca", "📍 上班", "📍 เข้างาน", "📍 Masuk", "📍 ចូលធ្វើការ", "📍 Kirish", "📍 Ирэх", "📍 आउने"],
     "oneTap.out": ["🌙 퇴근", "🌙 Check out", "🌙 Tan ca", "🌙 下班", "🌙 เลิกงาน", "🌙 Pulang", "🌙 ចេញពីធ្វើការ", "🌙 Chiqish", "🌙 Явах", "🌙 जाने"],
-    "oneTap.guide": ["QR을 찍어주세요", "Please scan the QR code.", "Vui lòng quét mã QR.", "请扫描QR码。", "กรุณาสแกน QR", "Silakan pindai QR.", "សូមស្កេន QR", "Iltimos, QR kodni skanerlang.", "QR кодыг уншина уу.", "QR कोड स्क्यान गर्नुहोस्।"],
+    "oneTap.guide": ["QR을 찍어 주세요", "Please scan the QR code.", "Vui lòng quét mã QR.", "请扫描QR码。", "กรุณาสแกน QR", "Silakan pindai QR.", "សូមស្កេន QR", "Iltimos, QR kodni skanerlang.", "QR кодыг уншина уу.", "QR कोड स्क्यान गर्नुहोस्।"],
     "oneTap.locating": ["위치 확인 중...", "Checking location...", "Đang kiểm tra vị trí...", "正在确认位置...", "กำลังตรวจตำแหน่ง...", "Memeriksa lokasi...", "កំពុងពិនិត្យទីតាំង...", "Joy tekshirilmoqda...", "Байршил шалгаж байна...", "स्थान जाँच्दै..."],
     "oneTap.done": ["[{camp}] {mode} 완료 · 📍{d}m", "[{camp}] {mode} done · 📍{d}m", "[{camp}] Đã {mode} · 📍{d}m", "[{camp}] 已{mode} · 📍{d}m", "[{camp}] {mode} แล้ว · 📍{d}m", "[{camp}] {mode} selesai · 📍{d}m", "[{camp}] {mode} រួចរាល់ · 📍{d}m", "[{camp}] {mode} bajarildi · 📍{d}m", "[{camp}] {mode} боллоо · 📍{d}m", "[{camp}] {mode} भयो · 📍{d}m"],
     "oneTap.no_camp": ["오늘 위치로 확인할 현장이 없어요. QR을 찍어 주세요.", "No site to check by location today. Please scan the QR.", "Hôm nay không có công trường để kiểm tra vị trí. Vui lòng quét QR.", "今天没有可用位置确认的现场，请扫QR。", "วันนี้ไม่มีสถานที่ที่ตรวจด้วยตำแหน่งได้ กรุณาสแกน QR", "Hari ini tidak ada lokasi yang bisa dicek lewat lokasi. Silakan pindai QR.", "ថ្ងៃនេះមិនមានទីតាំងសម្រាប់ពិនិត្យដោយទីតាំងទេ សូមស្កេន QR។", "Bugun joy orqali tekshiriladigan joy yo'q. QR ni skanerlang.", "Өнөөдөр байршлаар шалгах газар байхгүй. QR-г уншуулна уу.", "आज स्थानबाट जाँच्ने स्थल छैन। QR स्क्यान गर्नुहोस्।"],
@@ -3839,13 +3812,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "gender.f": ["여성", "Female", "Nữ", "女性", "หญิง", "Wanita", "ស្រី", "Ayol", "Эмэгтэй", "महिला"],
     "gender.saved": ["{g} 캐릭터로 바꿨어요.", "Switched to the {g} character.", "Đã đổi sang nhân vật {g}.", "已切换为{g}角色。", "เปลี่ยนเป็นตัวละคร{g}แล้ว", "Beralih ke karakter {g}.", "ប្តូរទៅតួអង្គ{g}ហើយ", "{g} qahramonga oʻtildi.", "{g} дүр рүү сольлоо.", "{g} क्यारेक्टरमा बदलियो।"],
     "set.gender": ["🦸 캐릭터 성별", "🦸 Character gender", "🦸 Giới tính nhân vật", "🦸 角色性别", "🦸 เพศตัวละคร", "🦸 Gender karakter", "🦸 ភេទតួអង្គ", "🦸 Qahramon jinsi", "🦸 Дүрийн хүйс", "🦸 क्यारेक्टर लिङ्ग"],
-    "set.gender_note": ["홈 배너 용사와 내 캐릭터 그림이 이 성별로 바뀝니다. 누르면 바로 저장돼요.", "The home banner hero and your character switch to this gender. It saves right away.", "Nhân vật ở banner trang chủ và nhân vật của bạn đổi theo giới tính này. Lưu ngay khi bấm.", "首页横幅勇者和你的角色会切换为该性别，点击即保存。", "ฮีโร่ในแบนเนอร์หน้าแรกและตัวละครของคุณจะเปลี่ยนตามเพศนี้ บันทึกทันทีที่กด", "Hero banner beranda dan karakter Anda berganti sesuai gender ini dan langsung tersimpan.", "តួអង្គនៅផ្ទាំងដើម និងតួអង្គរបស់អ្នកប្តូរតាមភេទនេះ ហើយរក្សាទុកភ្លាម", "Bosh sahifa banneridagi qahramon va sizning qahramoningiz shu jinsga oʻtadi va darhol saqlanadi.", "Нүүр баннерын баатар, таны дүр энэ хүйсээр солигдоно. Дарахад шууд хадгалагдана.", "गृह ब्यानरको हिरो र तपाईंको क्यारेक्टर यही लिङ्गमा बदलिन्छ, थिच्नेबित्तिकै सुरक्षित हुन्छ।"],
+    "set.gender_note": ["고른 성별로 홈 배너와 내 캐릭터 그림이 바로 바뀌어 저장됩니다.", "The home banner and your character switch to the gender you pick and save right away.", "Banner trang chủ và nhân vật của bạn đổi theo giới tính đã chọn và lưu ngay.", "首页横幅和你的角色会按所选性别立即切换并保存。", "แบนเนอร์หน้าแรกและตัวละครของคุณจะเปลี่ยนตามเพศที่เลือกและบันทึกทันที", "Banner beranda dan karakter Anda berganti sesuai gender yang dipilih dan langsung tersimpan.", "ផ្ទាំងដើម និងតួអង្គរបស់អ្នកប្តូរតាមភេទដែលបានជ្រើស ហើយរក្សាទុកភ្លាម។", "Tanlangan jinsga koʻra bosh sahifa banneri va qahramoningiz darhol oʻzgarib saqlanadi.", "Сонгосон хүйсээр нүүр баннер, таны дүр шууд солигдож хадгалагдана.", "छानिएको लिङ्गअनुसार गृह ब्यानर र तपाईंको क्यारेक्टर तुरुन्तै बदलिएर सुरक्षित हुन्छ।"],
     "help.set.gender": ["1) 내 캐릭터와 홈 배너 용사를 남성/여성으로 고를 수 있어요.\n2) 누르면 바로 저장되고 그림이 그 자리에서 바뀌어요.\n3) 가입할 때는 가입 화면의 '성별'에서 고르고, 가입한 뒤에는 여기서 바꿔요.", "1) Choose male or female for your character and the home banner hero.\n2) Tapping saves right away and the picture changes on the spot.\n3) Pick it at sign-up, or change it here after signing up.", "1) Chọn nam/nữ cho nhân vật và hero ở banner trang chủ.\n2) Bấm là lưu ngay và hình đổi tại chỗ.\n3) Chọn khi đăng ký, hoặc đổi ở đây sau khi đăng ký.", "1) 可为你的角色和首页横幅勇者选择男性/女性。\n2) 点击立即保存并当场更换图片。\n3) 注册时在注册画面选择，注册后在这里更改。", "1) เลือกชาย/หญิงให้ตัวละครของคุณและฮีโร่ในแบนเนอร์หน้าแรก\n2) กดแล้วบันทึกทันทีและรูปเปลี่ยนทันที\n3) เลือกตอนสมัคร หรือเปลี่ยนที่นี่หลังสมัคร", "1) Pilih pria/wanita untuk karakter Anda dan hero banner beranda.\n2) Menekan langsung menyimpan dan gambar berubah saat itu.\n3) Pilih saat mendaftar, atau ubah di sini setelahnya.", "1) ជ្រើសប្រុស/ស្រីសម្រាប់តួអង្គរបស់អ្នក និងតួអង្គនៅផ្ទាំងដើម។\n2) ចុចហើយរក្សាទុកភ្លាម រូបប្តូរនៅនឹងកន្លែង។\n3) ជ្រើសពេលចុះឈ្មោះ ឬប្តូរនៅទីនេះក្រោយចុះឈ្មោះ។", "1) Qahramoningiz va bosh sahifa banneridagi qahramon uchun erkak/ayolni tanlang.\n2) Bosilganda darhol saqlanadi va rasm shu yerda oʻzgaradi.\n3) Roʻyxatdan oʻtishda tanlang yoki keyin shu yerda oʻzgartiring.", "1) Өөрийн дүр, нүүр баннерын баатарт эрэгтэй/эмэгтэйг сонгоно.\n2) Дарахад шууд хадгалагдаж, зураг тэр дор солигдоно.\n3) Бүртгүүлэхдээ сонгох, эсвэл дараа нь эндээс солих боломжтой.", "1) आफ्नो क्यारेक्टर र गृह ब्यानरको हिरोका लागि पुरुष/महिला छान्नुहोस्।\n2) थिच्नेबित्तिकै सुरक्षित हुन्छ र तस्बिर त्यहीँ बदलिन्छ।\n3) दर्ता गर्दा छान्नुहोस्, वा पछि यहीँबाट बदल्नुहोस्।"],
     "set.lang_note": ["앱 전체 메뉴가 고른 언어로 바뀝니다. 언제든 다시 바꿀 수 있어요.", "The whole app switches to this language. You can change it anytime.", "Toàn bộ ứng dụng đổi sang ngôn ngữ này. Có thể đổi lại bất cứ lúc nào.", "整个应用会切换为该语言，随时可更改。", "ทั้งแอปจะเปลี่ยนเป็นภาษานี้ เปลี่ยนได้ตลอดเวลา", "Seluruh aplikasi berganti ke bahasa ini. Bisa diubah kapan saja.", "កម្មវិធីទាំងមូលប្តូរទៅភាសានេះ ប្តូរវិញបានគ្រប់ពេល", "Butun ilova shu tilga oʻtadi. Istalgan vaqtda oʻzgartirish mumkin.", "Бүх апп энэ хэл рүү шилжинэ. Хүссэн үедээ солино.", "पूरै एप यो भाषामा बदलिन्छ। जहिले पनि फेर्न सकिन्छ"],
-    "set.nat": ["🌍 국가 (국적)", "🌍 Country", "🌍 Quốc gia", "🌍 国家", "🌍 ประเทศ", "🌍 Negara", "🌍 ប្រទេស", "🌍 Davlat", "🌍 Улс", "🌍 देश"],
-    "set.nat_note": ["출근 현황·정산서에 표시될 나라예요. 외국인등록번호는 묻지 않고, 비자 종류·체류 만료일만 선택으로 받습니다.", "Shown in attendance and pay reports. We never ask for visa or ID numbers.", "Hiển thị trong chấm công và bảng lương. Không hỏi visa hay số ID.", "显示在出勤和结算中，不问签证或登录号。", "แสดงในรายงานลงเวลาและค่าแรง ไม่ถามวีซ่าหรือเลขบัตร", "Tampil di absensi dan laporan gaji. Tidak menanyakan visa/ID.", "បង្ហាញក្នុងរបាយការណ៍វត្តមាន និងប្រាក់ខែ មិនសួរវីសា", "Davomat va ish haqida koʻrinadi. Viza soʻralmaydi.", "Ирц, цалингийн тайланд харагдана. Виз асуухгүй.", "हाजिरी र ज्यालामा देखिन्छ। भिसा सोध्दैन"],
+    "set.nat": ["🌍 국적", "🌍 Nationality", "🌍 Quốc tịch", "🌍 国籍", "🌍 สัญชาติ", "🌍 Kewarganegaraan", "🌍 សញ្ជាតិ", "🌍 Fuqarolik", "🌍 Иргэншил", "🌍 राष्ट्रियता"],
+    "set.nat_note": ["출근 현황과 정산서에 표시될 국적입니다. 외국인등록번호는 묻지 않고, 비자 종류와 체류 만료일만 선택으로 받습니다.", "The nationality shown in attendance and pay reports. We never ask for a foreigner registration number; only the visa type and expiry date are optional.", "Quốc tịch hiển thị trong báo cáo chấm công và bảng lương. Không hỏi số đăng ký người nước ngoài; chỉ chọn loại visa và ngày hết hạn.", "显示在出勤和结算中的国籍。不询问外国人登录号码，仅选择性填写签证种类和滞留到期日。", "สัญชาติที่แสดงในรายงานลงเวลาและค่าแรง ไม่ถามเลขทะเบียนต่างด้าว เลือกได้เฉพาะประเภทวีซ่าและวันหมดอายุ", "Kewarganegaraan yang tampil di absensi dan laporan gaji. Kami tidak meminta nomor registrasi asing; hanya jenis visa dan masa berlaku yang opsional.", "សញ្ជាតិដែលបង្ហាញក្នុងរបាយការណ៍វត្តមាន និងប្រាក់ខែ។ មិនសួរលេខចុះឈ្មោះជនបរទេសទេ ជ្រើសបានតែប្រភេទវីសា និងថ្ងៃផុតកំណត់។", "Davomat va ish haqi hisobotlarida koʻrinadigan fuqarolik. Xorijiy roʻyxat raqami soʻralmaydi; faqat viza turi va amal muddati ixtiyoriy.", "Ирц, цалингийн тайланд харагдах иргэншил. Гадаадын иргэний бүртгэлийн дугаар асуухгүй; зөвхөн визийн төрөл, хугацаа дуусах өдрийг сонголтоор авна.", "हाजिरी र ज्याला प्रतिवेदनमा देखिने राष्ट्रियता। विदेशी दर्ता नम्बर सोधिँदैन; भिसाको प्रकार र बसाइ म्याद मात्र वैकल्पिक रूपमा लिइन्छ।"],
     "set.theme_note": ["화면 색을 골라 주세요. 누르면 바로 바뀌고 앱을 다시 열어도 유지됩니다.", "Pick a screen color. It applies at once and stays.", "Chọn màu màn hình. Đổi ngay và giữ nguyên.", "选择界面颜色，立即生效并保留。", "เลือกสีหน้าจอ เปลี่ยนทันทีและคงอยู่", "Pilih warna layar. Langsung berubah dan tersimpan.", "ជ្រើសពណ៌អេក្រង់ ប្តូរភ្លាម និងរក្សា", "Ekran rangini tanlang. Darhol oʻzgaradi.", "Дэлгэцийн өнгө сонгоно. Шууд солигдоно.", "स्क्रिन रङ छान्नुहोस्। तुरुन्तै लागू हुन्छ"],
-    "set.simple_note": ["글자는 크게, 화면은 간단히", "Bigger text, simpler screen", "Chữ lớn hơn, màn hình gọn hơn", "字更大，界面更简洁", "ตัวอักษรใหญ่ขึ้น หน้าจอง่ายขึ้น", "Teks lebih besar, layar lebih ringkas", "អក្សរធំជាង អេក្រង់សាមញ្ញ", "Kattaroq matn, sodda ekran", "Том үсэг, энгийн дэлгэц", "ठूलो अक्षर, सरल स्क्रिन"],
+    "set.simple_note": ["글자는 크게, 화면은 간단하게", "Bigger text, simpler screen", "Chữ lớn hơn, màn hình gọn hơn", "字更大，界面更简洁", "ตัวอักษรใหญ่ขึ้น หน้าจอง่ายขึ้น", "Teks lebih besar, layar lebih ringkas", "អក្សរធំជាង អេក្រង់សាមញ្ញ", "Kattaroq matn, sodda ekran", "Том үсэг, энгийн дэлгэц", "ठूलो अक्षर, सरल स्क्रिन"],
     "set.haptic_note": ["QR 찍을 때 알려주기", "Alert when scanning QR", "Báo khi quét QR", "扫码时提醒", "แจ้งเมื่อสแกน QR", "Beri tahu saat pindai QR", "ជូនដំណឹងពេលស្កេន QR", "QR skanerlaganda bildirish", "QR уншихад мэдэгдэх", "QR स्क्यान गर्दा जनाउने"],
     "set.reminder_note": ["정한 시간에 알려주기", "Remind me at a set time", "Nhắc vào giờ đã đặt", "在设定时间提醒", "เตือนตามเวลาที่ตั้ง", "Ingatkan pada jam tertentu", "រំលឹកតាមពេលកំណត់", "Belgilangan vaqtda eslatish", "Тогтоосон цагт сануулах", "तोकिएको समयमा सम्झाउने"],
     "set.danger_note": ["계정을 지우면 되돌릴 수 없어요.", "Deleting the account cannot be undone.", "Xóa tài khoản không thể hoàn tác.", "注销账号后无法恢复。", "ลบบัญชีแล้วกู้คืนไม่ได้", "Hapus akun tidak bisa dibatalkan.", "លុបគណនីមិនអាចត្រឡប់វិញ", "Hisobni oʻchirish qaytarilmaydi.", "Бүртгэл устгасныг буцаахгүй.", "खाता मेटेपछि फर्काउन सकिँदैन"],
@@ -3917,10 +3890,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "help.worker.prereg": ["1) 초대 링크로 받은 현장이 여기에 떠요.\n2) '출근 등록'을 누르면 그날 대기 명단에 올라가요.\n3) 한 번 더 누르면 등록이 취소돼요.", "1) Sites you received by invite link appear here.\n2) Tap 'Register' to join that day's waiting list.\n3) Tap again to cancel the registration.", "1) Công trường nhận qua link mời sẽ hiện ở đây.\n2) Nhấn 'Đăng ký' để vào danh sách chờ ngày đó.\n3) Nhấn lần nữa để hủy đăng ký.", "1) 通过邀请链接收到的现场会显示在这里。\n2) 点“出勤登记”即加入当天等待名单。\n3) 再点一次即取消登记。", "1) แคมป์ที่ได้รับทางลิงก์เชิญจะแสดงที่นี่\n2) กด 'ลงทะเบียนเข้างาน' เพื่อเข้าทะเบียนรอของวันนั้น\n3) กดอีกครั้งเพื่อยกเลิกการลงทะเบียน", "1) Lokasi dari tautan undangan muncul di sini.\n2) Ketuk 'Daftar masuk' untuk masuk daftar tunggu hari itu.\n3) Ketuk sekali lagi untuk membatalkan.", "1) ទីតាំងដែលទទួលបានតាមតំណអញ្ជើញ នឹងបង្ហាញនៅទីនេះ។\n2) ចុច 'ចុះឈ្មោះចូល' ដើម្បីចូលបញ្ជីរង់ចាំថ្ងៃនោះ។\n3) ចុចម្តងទៀត ដើម្បីបោះបង់ការចុះឈ្មោះ។", "1) Taklif havolasi bilan kelgan joylar shu yerda chiqadi.\n2) 'Roʻyxatdan oʻtish' bosilsa, oʻsha kun kutish roʻyxatiga qoʻshiladi.\n3) Yana bosilsa, roʻyxatdan chiqadi.", "1) Урилгын холбоосоор ирсэн баазууд энд харагдана.\n2) 'Бүртгүүлэх' дарвал тухайн өдрийн хүлээлгийн жагсаалтад орно.\n3) Дахин дарвал бүртгэл цуцлагдана.", "1) निमन्त्रणा लिंकबाट आएको स्थल यहाँ देखिन्छ।\n2) 'दर्ता गर्नुहोस्' थिचे त्यो दिनको पर्खाइ सूचीमा पर्छ।\n3) फेरि थिचे दर्ता रद्द हुन्छ।"],
     "help.worker.calc": ["1) 이번 달 급여 계산기는 처음에 접혀 있어요. 금액은 보이지 않아요.\n2) 🔒 눌러서 보기를 누르고 비밀번호를 넣으면 이 자리에서 금액이 열려요.\n3) 열리면 이번 달 합계·3.3% 공제 후 실수령·현장별 일한 날수를 함께 봐요.\n4) 접기를 누르면 다시 가려지고, 앱을 새로 열어도 접힌 채로 시작해요.", "1) The pay calculator starts folded, so no amounts are shown.\n2) Tap 🔒 Tap to view and enter your password — the amounts open right here.\n3) Once open you see this month's total, the 3.3% take-home and days per site.\n4) Fold it to hide the amounts again; it also starts folded when the app reopens.", "1) Máy tính lương mở ra ở dạng thu gọn, không hiện số tiền.\n2) Nhấn 🔒 Nhấn để xem và nhập mật khẩu — số tiền mở ngay tại đây.\n3) Khi mở, bạn thấy tổng tháng này, thực nhận sau trừ 3,3% và số ngày theo công trường.\n4) Nhấn Thu gọn để ẩn lại; mở lại ứng dụng cũng thu gọn.", "1) 工资计算器默认收起，不显示金额。\n2) 点按 🔒 点按查看 并输入密码，金额就在这里展开。\n3) 展开后可看本月合计、扣除3.3%后的实收和按现场的工作天数。\n4) 点按收起即可再次隐藏，重新打开应用也保持收起。", "1) เครื่องคิดเลขค่าจ้างเริ่มแบบย่อ ไม่แสดงยอดเงิน\n2) แตะ 🔒 แตะเพื่อดู แล้วกรอกรหัส ยอดเงินจะเปิดตรงนี้\n3) เมื่อเปิดจะเห็นยอดรวมเดือนนี้ ยอดรับจริงหลังหัก 3.3% และจำนวนวันแยกตามสถานที่\n4) แตะย่อเพื่อซ่อนอีกครั้ง เปิดแอปใหม่ก็ยังย่ออยู่", "1) Kalkulator upah mulai dalam keadaan terlipat, nominal tidak tampil.\n2) Ketuk 🔒 Ketuk untuk lihat dan masukkan kata sandi — nominal terbuka di sini.\n3) Setelah terbuka terlihat total bulan ini, terima bersih setelah potongan 3,3% dan jumlah hari per lokasi.\n4) Ketuk Tutup untuk menyembunyikan lagi; saat aplikasi dibuka lagi juga terlipat.", "1) ម៉ាស៊ីនគិតប្រាក់ឈ្នួលចាប់ផ្តើមបិទទុក មិនបង្ហាញទឹកប្រាក់។\n2) ចុច 🔒 ចុចដើម្បីមើល ហើយបញ្ចូលពាក្យសម្ងាត់ ទឹកប្រាក់នឹងបើកនៅទីនេះ។\n3) ពេលបើក ឃើញសរុបខែនេះ ប្រាក់ទទួលក្រោយកាត់ 3.3% និងចំនួនថ្ងៃតាមទីតាំង។\n4) ចុចបិទវិញ ដើម្បីលាក់ម្តងទៀត។ បើកកម្មវិធីថ្មីក៏បិទទុកដែរ។", "1) Ish haqi kalkulyatori yigʻilgan holda ochiladi — summalar koʻrinmaydi.\n2) 🔒 Koʻrish uchun bosing ni bosib parolni kiriting — summalar shu yerda ochiladi.\n3) Ochilgach bu oy jami, 3,3% ushlangandan keyingi qoʻlga tegishi va joy boʻyicha kunlar koʻrinadi.\n4) Yigʻish ni bosib yana yashirasiz; ilova qayta ochilsa ham yigʻilgan turadi.", "1) Хөлсийн тооцоолуур эвхэгдсэн байдалтай нээгдэж, дүн харагдахгүй.\n2) 🔒 Харах бол дарна дарж нууц үгээ оруулбал дүн яг энд нээгдэнэ.\n3) Нээгдэхэд энэ сарын нийт, 3.3% суутгасны дараах гарт орох дүн, баазаар өдрийн тоо харагдана.\n4) Хураах дарж дахин нууна; апп дахин нээгдэхэд ч эвхэгдсэн байна.", "1) ज्याला क्याल्कुलेटर सुरुमा बन्द (folded) हुन्छ, रकम देखिँदैन।\n2) 🔒 हेर्न थिच्नुहोस् थिचेर पासवर्ड हाल्नुहोस्, रकम यहीँ खुल्छ।\n3) खुल्दा यो महिनाको जम्मा, ३.३% कटौतीपछिको हातमा आउने र स्थलअनुसार दिन देखिन्छ।\n4) बन्द गर्नुहोस् थिचेर फेरि लुकाउनुहोस्; एप फेरि खोल्दा पनि बन्द रहन्छ।"],
     "help.worker.onetap": ["1) 근무자 화면에서 [출근]·[퇴근] 큰 버튼을 눌러요.\n2) 위치가 현장 반경 안이면 QR 없이 그대로 기록되고, 현장 안 표시와 거리가 함께 남아요.\n3) 반경 밖이거나 위치를 못 잡으면 이유를 알려 주고 카메라 QR로 넘겨요.\n4) 직종은 내 프로필 기준이에요. 다른 직종은 QR로 찍어 주세요.", "1) On the worker screen, tap the big [Check in] or [Check out] button.\n2) Inside the site radius it records right away without a QR, with the distance noted.\n3) Outside the radius, or if the location fails, it tells you why and opens the QR camera.\n4) The job type follows your profile; scan the QR for another job type.", "1) Ở màn hình lao động, nhấn nút lớn [Vào ca] hoặc [Tan ca].\n2) Trong bán kính công trường, hệ thống ghi ngay không cần QR và lưu khoảng cách.\n3) Ngoài bán kính hoặc không đọc được vị trí, hệ thống báo lý do rồi mở camera QR.\n4) Loại việc theo hồ sơ của bạn; muốn loại khác hãy quét QR.", "1) 在工人画面点按大按钮[上班]或[下班]。\n2) 位置在现场范围内时无需QR，直接记录并保留距离。\n3) 超出范围或无法确认位置时，会告知原因并打开QR相机。\n4) 工种按个人资料；其他工种请扫QR。", "1) ที่หน้าพนักงาน กดปุ่มใหญ่ [เข้างาน] หรือ [ออกงาน]\n2) ถ้าอยู่ในรัศมี จะบันทึกทันทีโดยไม่ต้องสแกน QR พร้อมระยะทาง\n3) ถ้าอยู่นอกรัศมีหรืออ่านตำแหน่งไม่ได้ จะบอกสาเหตุแล้วเปิดกล้อง QR\n4) ประเภทงานใช้ตามโปรไฟล์ หากต้องการประเภทอื่นให้สแกน QR", "1) Di layar pekerja, ketuk tombol besar [Masuk] atau [Pulang].\n2) Di dalam radius lokasi, langsung tercatat tanpa QR beserta jaraknya.\n3) Di luar radius atau lokasi gagal, alasannya diberitahu lalu kamera QR terbuka.\n4) Jenis kerja mengikuti profil; untuk jenis lain pindai QR.", "1) នៅអេក្រង់កម្មករ ចុចប៊ូតុងធំ [ចូល] ឬ [ចេញ]។\n2) បើនៅក្នុងរង្វង់ទីតាំង កត់ត្រាភ្លាមដោយមិនត្រូវការ QR ព្រមទាំងចម្ងាយ។\n3) បើក្រៅរង្វង់ ឬអានទីតាំងមិនបាន នឹងប្រាប់មូលហេតុ ហើយបើកកាមេរ៉ា QR។\n4) ប្រភេទការងារតាមប្រវត្តិរូប។ ប្រភេទផ្សេង សូមស្កេន QR។", "1) Ishchi ekranida katta [Kirish] yoki [Chiqish] tugmasini bosing.\n2) Joy radiusi ichida QR siz darhol yoziladi va masofa saqlanadi.\n3) Radiusdan tashqarida yoki joy aniqlanmasa, sababi aytilib QR kamera ochiladi.\n4) Ish turi profilingizga mos; boshqa tur uchun QR ni skanerlang.", "1) Ажилтны дэлгэц дээр [Ирэх] эсвэл [Явах] том товчийг дарна.\n2) Радиуст дотор байвал QR-гүй шууд бүртгэгдэж, зай нь хамт хадгалагдана.\n3) Радиусаас гадна эсвэл байршил олдохгүй бол шалтгааныг хэлж QR камер нээнэ.\n4) Ажлын төрөл профайлаар; өөр төрөл бол QR-г уншуулна уу.", "1) कामदार स्क्रिनमा ठूलो [आउने] वा [जाने] बटन थिच्नुहोस्।\n2) दायराभित्र भए QR बिना तुरुन्तै हाजिरी हुन्छ र दूरी पनि रहन्छ।\n3) दायरा बाहिर वा स्थान नपाए कारण देखाएर QR क्यामेरा खोल्छ।\n4) कामको प्रकार प्रोफाइलअनुसार; अर्को प्रकारका लागि QR स्क्यान गर्नुहोस्।"],
-    "help.worker.logs": ["1) 내가 찍은 출근·퇴근 기록이 날짜순으로 쌓여요.\n2) 날짜·시각·현장과 출근/퇴근 표시를 확인해요.\n3) 이번 달 기록은 위 급여 계산기에 바로 반영돼요.", "1) Your check-in and check-out records stack up by date.\n2) Each row shows date, time, site, and in/out.\n3) This month's records feed the pay calculator above.", "1) Lịch sử vào/ra ca của bạn xếp theo ngày.\n2) Mỗi dòng có ngày, giờ, công trường và vào/ra.\n3) Bản ghi tháng này tính ngay vào máy tính lương ở trên.", "1) 你拍的上下班记录按日期累积。\n2) 每行显示日期、时间、现场和上班/下班。\n3) 本月记录会立即计入上方工资计算器。", "1) ประวัติเข้า-ออกงานของคุณเรียงตามวันที่\n2) แต่ละแถวมีวันที่ เวลา สถานที่ และเข้า/ออก\n3) เดือนนี้ถูกคำนวณในเครื่องคิดเลขค่าจ้างด้านบนทันที", "1) Riwayat masuk-pulang Anda tersusun per tanggal.\n2) Tiap baris memuat tanggal, jam, lokasi, dan masuk/pulang.\n3) Data bulan ini langsung masuk ke kalkulator upah di atas.", "1) កំណត់ត្រាចូល-ចេញរបស់អ្នក តម្រៀបតាមកាលបរិច្ឆេទ។\n2) ជួរនីមួយៗមានកាលបរិច្ឆេទ ម៉ោង ទីតាំង និងចូល/ចេញ។\n3) ខែនេះត្រូវគណនាក្នុងម៉ាស៊ីនគិតលុយខាងលើភ្លាម។", "1) Kirish-chiqish yozuvlaringiz sana boʻyicha yigʻiladi.\n2) Har qatorda sana, vaqt, joy va kirish/chiqish koʻrinadi.\n3) Bu oy yozuvlari yuqoridagi kalkulyatorga darhol qoʻshiladi.", "1) Таны ирц, гаралтын бүртгэл огноогоор хуримтлагдана.\n2) Мөр бүрт огноо, цаг, бааз, ирсэн/гарсан харагдана.\n3) Энэ сарын бүртгэл дээрх хөлсийн тооцоололд шууд орно.", "1) तपाईंका आउने-जाने अभिलेख मितिअनुसार जम्मा हुन्छ।\n2) हरेक पङ्क्तिमा मिति, समय, स्थल र आएको/गएको देखिन्छ।\n3) यो महिनाको अभिलेख माथिको ज्याला क्याल्कुलेटरमा तुरुन्त जोडिन्छ।"],
+    "help.worker.logs": ["1) 본인이 찍은 출근·퇴근 기록이 날짜순으로 쌓입니다.\n2) 날짜·시각·현장과 출근/퇴근 표시를 확인합니다.\n3) 이번 달 기록은 위 급여 계산기에 바로 반영됩니다.", "1) Your check-in and check-out records stack up by date.\n2) Each row shows date, time, site, and in/out.\n3) This month's records feed the pay calculator above.", "1) Lịch sử vào/ra ca của bạn xếp theo ngày.\n2) Mỗi dòng có ngày, giờ, công trường và vào/ra.\n3) Bản ghi tháng này tính ngay vào máy tính lương ở trên.", "1) 你拍的上下班记录按日期累积。\n2) 每行显示日期、时间、现场和上班/下班。\n3) 本月记录会立即计入上方工资计算器。", "1) ประวัติเข้า-ออกงานของคุณเรียงตามวันที่\n2) แต่ละแถวมีวันที่ เวลา สถานที่ และเข้า/ออก\n3) เดือนนี้ถูกคำนวณในเครื่องคิดเลขค่าจ้างด้านบนทันที", "1) Riwayat masuk-pulang Anda tersusun per tanggal.\n2) Tiap baris memuat tanggal, jam, lokasi, dan masuk/pulang.\n3) Data bulan ini langsung masuk ke kalkulator upah di atas.", "1) កំណត់ត្រាចូល-ចេញរបស់អ្នក តម្រៀបតាមកាលបរិច្ឆេទ។\n2) ជួរនីមួយៗមានកាលបរិច្ឆេទ ម៉ោង ទីតាំង និងចូល/ចេញ។\n3) ខែនេះត្រូវគណនាក្នុងម៉ាស៊ីនគិតលុយខាងលើភ្លាម។", "1) Kirish-chiqish yozuvlaringiz sana boʻyicha yigʻiladi.\n2) Har qatorda sana, vaqt, joy va kirish/chiqish koʻrinadi.\n3) Bu oy yozuvlari yuqoridagi kalkulyatorga darhol qoʻshiladi.", "1) Таны ирц, гаралтын бүртгэл огноогоор хуримтлагдана.\n2) Мөр бүрт огноо, цаг, бааз, ирсэн/гарсан харагдана.\n3) Энэ сарын бүртгэл дээрх хөлсийн тооцоололд шууд орно.", "1) तपाईंका आउने-जाने अभिलेख मितिअनुसार जम्मा हुन्छ।\n2) हरेक पङ्क्तिमा मिति, समय, स्थल र आएको/गएको देखिन्छ।\n3) यो महिनाको अभिलेख माथिको ज्याला क्याल्कुलेटरमा तुरुन्त जोडिन्छ।"],
     "help.set.lang": ["1) 앱 전체 메뉴가 고른 언어로 바뀌어요.\n2) 한국어·영어·베트남어 등 10개 언어를 지원해요.\n3) 언제든 다시 바꿀 수 있어요.", "1) All menus switch to the language you pick.\n2) 10 languages are supported, including Korean, English, and Vietnamese.\n3) You can change it any time.", "1) Toàn bộ menu đổi sang ngôn ngữ bạn chọn.\n2) Hỗ trợ 10 ngôn ngữ, gồm tiếng Hàn, Anh, Việt.\n3) Có thể đổi lại bất cứ lúc nào.", "1) 整个应用菜单切换为所选语言。\n2) 支持韩语、英语、越南语等10种语言。\n3) 随时可以再次更改。", "1) เมนูทั้งหมดเปลี่ยนเป็นภาษาที่เลือก\n2) รองรับ 10 ภาษา เช่น เกาหลี อังกฤษ เวียดนาม\n3) เปลี่ยนใหม่ได้ทุกเมื่อ", "1) Seluruh menu berganti ke bahasa pilihan Anda.\n2) Mendukung 10 bahasa, termasuk Korea, Inggris, Vietnam.\n3) Bisa diubah kapan saja.", "1) ម៉ឺនុយទាំងអស់ប្តូរទៅភាសាដែលអ្នកជ្រើស។\n2) គាំទ្រ 10 ភាសា ដូចជា កូរ៉េ អង់គ្លេស វៀតណាម។\n3) អាចប្តូរវិញបានគ្រប់ពេល។", "1) Barcha menyular tanlagan tilingizga oʻtadi.\n2) Koreys, ingliz, vyetnam kabi 10 til qoʻllanadi.\n3) Istalgan vaqtda oʻzgartirsangiz boʻladi.", "1) Бүх цэс сонгосон хэл рүү шилжинэ.\n2) Солонгос, англи, вьетнам зэрэг 10 хэл дэмжинэ.\n3) Хүссэн үедээ дахин сольж болно.", "1) सबै मेनु छानिएको भाषामा बदलिन्छ।\n2) कोरियन, अंग्रेजी, भियतनामी लगायत १० भाषा समर्थित।\n3) जुनसुकै बेला फेरि बदल्न सकिन्छ।"],
     "help.set.theme": ["1) 화면 색(테마)을 고를 수 있어요.\n2) 블루·그린의 밝은/어두운 4가지를 지원해요.\n3) 고르면 바로 적용되고 기억돼요.", "1) Choose the screen colour (theme).\n2) Four options: blue/green, light/dark.\n3) It applies right away and is remembered.", "1) Chọn màu màn hình (giao diện).\n2) Có 4 lựa chọn: xanh dương/xanh lá, sáng/tối.\n3) Áp dụng ngay và được ghi nhớ.", "1) 可以选择画面颜色(主题)。\n2) 支持蓝/绿的明亮/深色共4种。\n3) 选好立即生效并记住。", "1) เลือกสีหน้าจอ (ธีม)\n2) มี 4 แบบ: ฟ้า/เขียว อย่างละสว่าง-มืด\n3) เลือกแล้วใช้ทันทีและจำไว้", "1) Pilih warna layar (tema).\n2) Empat pilihan: biru/hijau, terang/gelap.\n3) Langsung berlaku dan diingat.", "1) ជ្រើសពណ៌អេក្រង់ (ផ្ទាំង)។\n2) មាន 4 ជម្រើស៖ ខៀវ/បៃតង ភ្លឺ/ងងឹត។\n3) អនុវត្តភ្លាម និងចងចាំ។", "1) Ekran rangini (mavzusini) tanlang.\n2) Toʻrt variant: koʻk/yashil, yorugʻ/qorongʻi.\n3) Darhol qoʻllanadi va eslab qolinadi.", "1) Дэлгэцийн өнгө (загвар) сонгоно.\n2) Хөх/ногоон, гэрэлт/бараан гэсэн 4 хувилбар.\n3) Сонгосон даруй хэрэгжиж, хадгалагдана.", "1) स्क्रिनको रङ (थिम) छान्नुहोस्।\n2) निलो/हरियो, उज्यालो/गाढा गरी ४ विकल्प।\n3) छानेपछि तुरुन्त लागू हुन्छ र सम्झिन्छ।"],
-    "help.set.nat": ["1) 내 국적을 골라요.\n2) 출근 현황과 정산서에 이 나라가 표시돼요.\n3) '저장'을 눌러야 반영돼요.", "1) Pick your country.\n2) It appears in attendance lists and reports.\n3) Press 'Save' to apply.", "1) Chọn quốc gia của bạn.\n2) Quốc gia này hiện trong bảng điểm danh và báo cáo.\n3) Nhấn 'Lưu' để áp dụng.", "1) 选择你的国籍。\n2) 出勤情况和结算书会显示这个国家。\n3) 需按“保存”才生效。", "1) เลือกประเทศของคุณ\n2) ประเทศนี้จะแสดงในรายชื่อเข้างานและใบสรุป\n3) ต้องกด 'บันทึก' จึงมีผล", "1) Pilih negara Anda.\n2) Negara ini tampil di absensi dan laporan.\n3) Tekan 'Simpan' agar berlaku.", "1) ជ្រើសសញ្ជាតិរបស់អ្នក។\n2) ប្រទេសនេះបង្ហាញក្នុងវត្តមាន និងរបាយការណ៍។\n3) ត្រូវចុច 'រក្សាទុក' ទើបអនុវត្ត។", "1) Davlatingizni tanlang.\n2) Bu davlat davomat va hisobotlarda koʻrinadi.\n3) Qoʻllanishi uchun 'Saqlash' ni bosing.", "1) Улсаа сонгоно.\n2) Энэ улс ирц, тайланд харагдана.\n3) 'Хадгалах' дарж баталгаажуулна.", "1) आफ्नो देश छान्नुहोस्।\n2) यो देश हाजिरी र प्रतिवेदनमा देखिन्छ।\n3) लागू गर्न 'सुरक्षित' थिच्नुहोस्।"],
+    "help.set.nat": ["1) 국적을 선택합니다.\n2) 출근 현황과 정산서에 이 국적이 표시됩니다.\n3) '저장'을 눌러야 반영됩니다.", "1) Select your nationality.\n2) It appears in attendance lists and pay reports.\n3) Press 'Save' to apply.", "1) Chọn quốc tịch.\n2) Quốc tịch này hiện trong bảng chấm công và báo cáo.\n3) Nhấn 'Lưu' để áp dụng.", "1) 选择国籍。\n2) 出勤情况和结算书会显示该国籍。\n3) 需按“保存”才生效。", "1) เลือกสัญชาติ\n2) สัญชาตินี้จะแสดงในรายชื่อเข้างานและใบสรุป\n3) ต้องกด 'บันทึก' จึงมีผล", "1) Pilih kewarganegaraan.\n2) Kewarganegaraan tampil di absensi dan laporan.\n3) Tekan 'Simpan' agar berlaku.", "1) ជ្រើសសញ្ជាតិ។\n2) សញ្ជាតិនេះបង្ហាញក្នុងវត្តមាន និងរបាយការណ៍។\n3) ត្រូវចុច 'រក្សាទុក' ទើបអនុវត្ត។", "1) Fuqarolikni tanlang.\n2) Bu fuqarolik davomat va hisobotlarda koʻrinadi.\n3) Qoʻllanishi uchun 'Saqlash' ni bosing.", "1) Иргэншлээ сонгоно.\n2) Энэ иргэншил ирц, тайланд харагдана.\n3) 'Хадгалах' дарж баталгаажуулна.", "1) राष्ट्रियता छान्नुहोस्।\n2) यो राष्ट्रियता हाजिरी र प्रतिवेदनमा देखिन्छ।\n3) लागू गर्न 'सुरक्षित' थिच्नुहोस्।"],
     "help.set.simple": ["1) 글자를 크게, 화면은 간단하게 바꿔요.\n2) 어려운 안내와 등급 안내를 숨겨요.\n3) 처음 쓰는 분께 편해요.", "1) Makes text bigger and the screen simpler.\n2) Hides detailed guides and the tier guide.\n3) Helpful for first-time users.", "1) Chữ to hơn, màn hình đơn giản hơn.\n2) Ẩn các hướng dẫn rườm rà và bảng cấp bậc.\n3) Tiện cho người mới dùng.", "1) 字号变大，界面更简单。\n2) 隐藏复杂说明和等级说明。\n3) 适合第一次使用的人。", "1) ตัวอักษรใหญ่ขึ้น หน้าจอเรียบง่ายขึ้น\n2) ซ่อนคำอธิบายที่ซับซ้อนและขั้นระดับ\n3) เหมาะกับผู้ใช้ครั้งแรก", "1) Teks lebih besar, layar lebih sederhana.\n2) Menyembunyikan panduan rumit dan panduan tingkat.\n3) Cocok untuk pengguna baru.", "1) អក្សរធំជាង អេក្រង់សាមញ្ញជាង។\n2) លាក់ការណែនាំស្មុគស្មាញ និងថ្នាក់។\n3) ស្រួលសម្រាប់អ្នកប្រើដំបូង។", "1) Matn kattaroq, ekran sodda boʻladi.\n2) Murakkab qoʻllanma va daraja boʻlimini yashiradi.\n3) Yangi foydalanuvchilar uchun qulay.", "1) Үсэг томорч, дэлгэц энгийн болно.\n2) Нарийн заавар, шатын мэдээллийг нууна.\n3) Анх хэрэглэгчдэд тохиромжтой.", "1) अक्षर ठूलो र स्क्रिन सरल हुन्छ।\n2) जटिल निर्देशन र स्तर विवरण लुकाउँछ।\n3) पहिलो पटक प्रयोग गर्नेलाई सजिलो।"],
     "help.set.haptic": ["1) QR을 찍었을 때 진동·소리로 알려줘요.\n2) 성공·실패를 손에 쥔 폰으로 바로 확인해요.", "1) Vibrates and beeps when a QR is scanned.\n2) You feel success or failure right in your hand.", "1) Rung và kêu khi quét QR.\n2) Biết ngay thành công hay lỗi trong tay.", "1) 扫描QR时用震动和声音提示。\n2) 成功或失败可立刻在手机上感知。", "1) สั่นและมีเสียงเมื่อสแกน QR\n2) รู้ทันทีว่าสำเร็จหรือผิดพลาดจากมือถือ", "1) Bergetar dan berbunyi saat QR dipindai.\n2) Langsung terasa di tangan berhasil atau gagal.", "1) ញ័រ និងបន្លឺសំឡេង ពេលស្កេន QR។\n2) ដឹងភ្លាមជោគជ័យ ឬបរាជ័យក្នុងដៃ។", "1) QR skanerlanganda titraydi va ovoz beradi.\n2) Muvaffaqiyat yoki xatoni qoʻldagi telefonda darhol bilasiz.", "1) QR уншуулахад чичрэж, дуугарна.\n2) Амжилт эсвэл алдааг гар дээрх утсаар шууд мэднэ.", "1) QR स्क्यान गर्दा कम्पन र आवाज हुन्छ।\n2) सफल वा असफल तुरुन्तै हातको फोनले थाहा हुन्छ।"],
     "help.set.reminder": ["1) 정한 시간에 출근 알림을 보내요.\n2) 켜 두면 잊지 않고 챙길 수 있어요.\n3) 끄면 알림이 오지 않아요.", "1) Sends a check-in reminder at the time you set.\n2) Keep it on so you don't forget.\n3) Turn it off and no reminder comes.", "1) Gửi nhắc vào ca theo giờ bạn đặt.\n2) Bật để không quên.\n3) Tắt thì sẽ không nhắc.", "1) 在设定时间发送上班提醒。\n2) 开着就不会忘记。\n3) 关掉就不会提醒。", "1) ส่งเตือนเข้างานตามเวลาที่ตั้ง\n2) เปิดไว้จะไม่ลืม\n3) ปิดแล้วจะไม่มีการเตือน", "1) Mengirim pengingat masuk pada jam yang diatur.\n2) Biarkan aktif agar tidak lupa.\n3) Jika dimatikan, tidak ada pengingat.", "1) ផ្ញើការរំលឹកចូលតាមម៉ោងកំណត់។\n2) បើកទុក នឹងមិនបំភ្លេច។\n3) បិទ នោះនឹងគ្មានការរំលឹក។", "1) Belgilangan vaqtda kirish eslatmasini yuboradi.\n2) Yoniq tursa, esdan chiqmaydi.\n3) Oʻchirsangiz, eslatma kelmaydi.", "1) Тогтоосон цагт ирцийн сануулга илгээнэ.\n2) Асаалттай байвал мартагдахгүй.\n3) Унтраавал сануулга ирэхгүй.", "1) तोकेको समयमा हाजिरी सम्झाउनी पठाउँछ।\n2) खुला राखे बिर्सिँदैन।\n3) बन्द गरे सम्झाउनी आउँदैन।"],
@@ -4030,7 +4003,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "pending.title": ["⏳ 사업자 권한 승인 대기", "⏳ Waiting for approval", "⏳ Chờ duyệt quyền doanh nghiệp", "⏳ 等待企业权限审批", "⏳ รออนุมัติสิทธิ์ผู้ประกอบการ", "⏳ Menunggu persetujuan usaha", "⏳ រង់ចាំការអនុម័តសិទ្ធិអាជីវកម្ម", "⏳ Tadbirkor huquqi kutilmoqda", "⏳ Бизнес эрхийн зөвшөөрөл хүлээж байна", "⏳ व्यवसाय अधिकार स्वीकृतिको पर्खाइमा"],
     "pending.body": ["사업자 권한 승인 대기 중이에요. 관리자 승인 후 사용할 수 있어요.", "Your business access is waiting for approval. You can use it after the admin approves.", "Quyền doanh nghiệp đang chờ duyệt. Bạn dùng được sau khi quản trị viên duyệt.", "企业权限正在等待审批。管理员批准后即可使用。", "สิทธิ์ผู้ประกอบการกำลังรออนุมัติ ใช้ได้หลังผู้ดูแลอนุมัติ", "Akses usaha Anda menunggu persetujuan. Bisa dipakai setelah admin menyetujui.", "សិទ្ធិអាជីវកម្មកំពុងរង់ចាំការអនុម័ត។ អាចប្រើបានបន្ទាប់ពីអ្នកគ្រប់គ្រងអនុម័ត។", "Tadbirkor huquqingiz tasdiqlashni kutmoqda. Administrator tasdiqlagach foydalanasiz.", "Бизнес эрх зөвшөөрөл хүлээж байна. Админ зөвшөөрсний дараа ашиглана.", "व्यवसाय अधिकार स्वीकृतिको पर्खाइमा छ। एड्मिनले स्वीकृत गरेपछि प्रयोग गर्न सकिन्छ।"],
     "pending.body_none": ["아직 사업자 가입신청이 없어요. 사업자 가입신청을 먼저 해 주세요.", "No business request yet. Please apply for business sign-up first.", "Chưa có đơn đăng ký doanh nghiệp. Hãy đăng ký doanh nghiệp trước.", "还没有企业注册申请，请先申请企业注册。", "ยังไม่มีคำขอสมัครผู้ประกอบการ กรุณาสมัครก่อน", "Belum ada permintaan usaha. Daftar usaha terlebih dahulu.", "មិនទាន់មានការស្នើអាជីវកម្មទេ។ សូមស្នើចុះឈ្មោះអាជីវកម្មជាមុន។", "Hali tadbirkor soʻrovi yoʻq. Avval tadbirkor roʻyxatidan oʻting.", "Бизнесийн хүсэлт байхгүй. Эхлээд бизнесээр бүртгүүлнэ үү.", "अझै व्यवसाय दर्ता माग छैन। पहिले व्यवसाय दर्ता गर्नुहोस्।"],
-    "pending.apply": ["사업자 가입신청", "Business sign-up", "Đăng ký doanh nghiệp", "企业注册申请", "สมัครผู้ประกอบการ", "Daftar usaha", "ចុះឈ្មោះអាជីវកម្ម", "Tadbirkor roʻyxati", "Бизнес бүртгэл", "व्यवसाय दर्ता"],
+    "pending.apply": ["사업자 가입 신청", "Business sign-up", "Đăng ký doanh nghiệp", "企业注册申请", "สมัครผู้ประกอบการ", "Daftar usaha", "ចុះឈ្មោះអាជីវកម្ម", "Tadbirkor roʻyxati", "Бизнес бүртгэл", "व्यवसाय दर्ता"],
     "help.master.set": ["1) 사업자 가입신청한 계정을 한곳에 모아 봐요.\n2) 승인을 누르면 그 계정에서 관리자용 기능이 열려요.\n3) 승인 해제를 누르면 바로 다시 잠겨요.", "1) Every account that applied as a business is gathered here.\n2) Approving opens admin features for that account.\n3) Revoking locks it again right away.", "1) Mọi tài khoản đã đăng ký doanh nghiệp được gom ở đây.\n2) Nhấn Duyệt để mở chức năng quản lý cho tài khoản đó.\n3) Nhấn Thu hồi để khóa lại ngay.", "1) 所有申请企业权限的账号都集中在这里。\n2) 点击批准，该账号即可使用管理功能。\n3) 点击取消批准会立即再次锁定。", "1) รวมบัญชีที่สมัครผู้ประกอบการไว้ที่นี่\n2) กดอนุมัติเพื่อเปิดฟังก์ชันผู้ดูแลให้บัญชีนั้น\n3) กดถอนสิทธิ์เพื่อล็อกกลับทันที", "1) Semua akun yang mendaftar usaha dikumpulkan di sini.\n2) Tekan Setujui untuk membuka fitur admin akun itu.\n3) Tekan Cabut untuk mengunci lagi seketika.", "1) គណនីទាំងអស់ដែលបានស្នើអាជីវកម្ម មូលនៅទីនេះ។\n2) ចុចអនុម័ត ដើម្បីបើកមុខងារអ្នកគ្រប់គ្រងឱ្យគណនីនោះ។\n3) ចុចដកសិទ្ធិ ដើម្បីចាក់សោវិញភ្លាម។", "1) Tadbirkor soʻragan barcha hisoblar shu yerda.\n2) Tasdiqlashni bossangiz, oʻsha hisobda admin funksiyalari ochiladi.\n3) Bekor qilishni bossangiz, darhol qulflanadi.", "1) Бизнес хүссэн бүх бүртгэл энд цуглана.\n2) Зөвшөөрөхийг дарвал тухайн бүртгэлд админ функц нээгдэнэ.\n3) Цуцлахыг дарвал шууд дахин түгжигдэнэ.", "1) व्यवसाय अधिकार मागेका सबै खाता यहाँ जम्मा हुन्छन्।\n2) स्वीकृत थिच्दा त्यो खातामा एड्मिन सुविधा खुल्छ।\n3) रद्द थिच्दा तुरुन्तै फेरि लक हुन्छ।"],
     // ══ v1.3.18 — master 전용 📊 운영 현황 ══
     "ops.title": ["📊 운영 현황", "📊 Operations", "📊 Tình hình vận hành", "📊 运营现状", "📊 สถานะการดำเนินงาน", "📊 Ringkasan operasi", "📊 ស្ថានភាពប្រតិបត្តិការ", "📊 Faoliyat holati", "📊 Үйл ажиллагаа", "📊 सञ्चालन स्थिति"],
@@ -4066,16 +4039,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "help.ops": ["1) 전체 회원수를 무료·유료로 나눠 보여 줘요.\n2) 캠프별 위치·인원·무료/유료 인원을 한 줄씩 보여 줘요.\n3) 활성은 오늘 이후 날짜의 캠프예요.\n4) 읽기 전용이라 DB를 바꾸지 않아요.", "1) Total members split into free and paid.\n2) Each camp's location, headcount and free/paid split.\n3) Active means a camp dated today or later.\n4) Read-only; it never changes the DB.", "1) Tổng thành viên chia miễn phí và trả phí.\n2) Mỗi điểm làm hiển thị vị trí, số người và số miễn phí/trả phí.\n3) Đang chạy là điểm làm có ngày hôm nay trở đi.\n4) Chỉ đọc, không thay đổi DB.", "1) 全体会员按免费、付费分开显示。\n2) 每个营地显示位置、人数及免费/付费人数。\n3) 进行中是指今天及以后日期的营地。\n4) 只读，不会更改数据库。", "1) แสดงสมาชิกทั้งหมดแยกฟรี/เสียเงิน\n2) แต่ละแคมป์แสดงตำแหน่ง จำนวนคน และจำนวนฟรี/เสียเงิน\n3) ใช้งานอยู่หมายถึงแคมป์ที่มีวันที่วันนี้หรือหลังจากนี้\n4) อ่านอย่างเดียว ไม่เปลี่ยนฐานข้อมูล", "1) Total anggota dipisah gratis dan berbayar.\n2) Tiap kamp menampilkan lokasi, jumlah orang, dan gratis/berbayar.\n3) Aktif berarti kamp bertanggal hari ini atau setelahnya.\n4) Hanya baca; tidak mengubah DB.", "1) ចំនួនសមាជិកសរុប បែងចែកឥតគិតថ្លៃ និងបង់ថ្លៃ។\n2) ជំរុំនីមួយៗបង្ហាញទីតាំង ចំនួនមនុស្ស និងចំនួនឥតគិតថ្លៃ/បង់ថ្លៃ។\n3) សកម្ម មានន័យថាជំរុំដែលមានកាលបរិច្ឆេទថ្ងៃនេះ ឬក្រោយ។\n4) អានតែប៉ុណ្ណោះ មិនផ្លាស់ប្តូរ DB ទេ។", "1) Jami aʼzolar bepul va toʻlovli boʻlib koʻrsatiladi.\n2) Har bir joyda joylashuv, odam soni va bepul/toʻlovli soni.\n3) Faol — bugun yoki keyingi sanadagi joy.\n4) Faqat oʻqish; DBni oʻzgartirmaydi.", "1) Нийт гишүүдийг үнэгүй, төлбөртэй гэж харуулна.\n2) Бааз бүрийн байршил, хүн, үнэгүй/төлбөртэй тоо.\n3) Идэвхтэй гэдэг нь өнөөдөр буюу дараагийн огноотой бааз.\n4) Зөвхөн уншина; DB-г өөрчлөхгүй.", "1) कुल सदस्यलाई निःशुल्क र सशुल्क गरी देखाउँछ।\n2) प्रत्येक स्थलको स्थान, जनसंख्या र निःशुल्क/सशुल्क संख्या।\n3) सक्रिय भन्नाले आज वा पछिको मितिको स्थल।\n4) पढ्ने मात्र; DB बदल्दैन।"],
 
     // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 (근무자 가입·설정) ──
-    "auth.career": ["근무 이력 (선택)", "Work history (optional)", "Kinh nghiệm làm việc (không bắt buộc)", "工作经历（选填）", "ประวัติการทำงาน (ไม่บังคับ)", "Riwayat kerja (opsional)", "ប្រវត្តិការងារ (ស្រេចចិត្ត)", "Ish tajribasi (ixtiyoriy)", "Ажлын түүх (сонголтоор)", "कामको इतिहास (वैकल्पिक)"],
+    "auth.career": ["근무 경력 (선택)", "Work experience (optional)", "Kinh nghiệm làm việc (không bắt buộc)", "工作经历（选填）", "ประสบการณ์ทำงาน (ไม่บังคับ)", "Pengalaman kerja (opsional)", "បទពិសោធន៍ការងារ (ស្រេចចិត្ត)", "Ish tajribasi (ixtiyoriy)", "Ажлын туршлага (сонголтоор)", "कामको अनुभव (वैकल्पिक)"],
+    // v1.9.8 — 근무 경력 11개 선택지 (신규 ~ 10년 이상)
+    "career.none": ["선택 안 함", "Not selected", "Không chọn", "不选择", "ไม่เลือก", "Tidak dipilih", "មិនជ្រើស", "Tanlanmagan", "Сонгохгүй", "नछान्ने"],
+    "career.new": ["신규", "New", "Mới", "新手", "ใหม่", "Baru", "ថ្មី", "Yangi", "Шинэ", "नयाँ"],
+    "career.years": ["{n}년", "{n} yr", "{n} năm", "{n}年", "{n} ปี", "{n} thn", "{n} ឆ្នាំ", "{n} yil", "{n} жил", "{n} वर्ष"],
+    "career.10plus": ["10년 이상", "10+ years", "Trên 10 năm", "10年以上", "10 ปีขึ้นไป", "10+ tahun", "១០ ឆ្នាំឡើង", "10 yildan ortiq", "10+ жил", "१० वर्षभन्दा बढी"],
     "auth.career_ph": ["예: 물류센터 3년, 식품센터 피킹", "e.g. 3 years at a logistics center", "VD: 3 năm ở trung tâm logistics", "例：物流中心3年", "เช่น ศูนย์โลจิสติกส์ 3 ปี", "Mis. 3 tahun di pusat logistik", "ឧ. មជ្ឈមណ្ឌលឡូជីស្ទីក ៣ ឆ្នាំ", "Mas. logistika markazida 3 yil", "Жишээ: логистикийн төвд 3 жил", "उदाहरण: लजिस्टिक केन्द्रमा ३ वर्ष"],
     "auth.skills": ["주 업무 (최대 3개, 선택)", "Main tasks (up to 3, optional)", "Việc chính (tối đa 3, không bắt buộc)", "主要工作（最多3项，选填）", "งานหลัก (ไม่เกิน 3 อย่าง)", "Pekerjaan utama (maks. 3)", "ការងារចម្បង (អតិបរមា ៣)", "Asosiy ishlar (3 tagacha)", "Үндсэн ажил (3 хүртэл)", "मुख्य काम (३ सम्म)"],
-    "auth.skills_note": ["주로 하는 일을 하나 이상 골라 주세요. 최대 3개까지 됩니다.", "Write what you usually do. One is enough and you can skip it.", "Ghi việc bạn thường làm. Một việc là đủ và có thể bỏ trống.", "填写你平时做的工作。只填一项也可以，留空也行。", "เขียนงานที่คุณทำเป็นประจำ หนึ่งอย่างก็พอ หรือเว้นว่างได้", "Tulis pekerjaan yang biasa Anda lakukan. Satu saja cukup dan boleh dikosongkan.", "សរសេរការងារដែលអ្នកធ្វើជាញឹកញាប់។ មួយគឺគ្រប់គ្រាន់ ហើយអាចទុកទទេបាន។", "Odatda qiladigan ishingizni yozing. Bittasi yetarli, boʻsh qoldirsangiz ham boʻladi.", "Ихэвчлэн хийдэг ажлаа бичнэ үү. Нэг нь хангалттай, хоосон орхиж болно.", "तपाईं प्रायः गर्ने काम लेख्नुहोस्। एउटा भए पुग्छ, खाली पनि छोड्न सकिन्छ।"],
+    "auth.skills_note": ["주로 하는 일을 골라 주세요. 하나만 골라도 되고, 비워 두어도 괜찮아요.", "Choose the tasks you usually do. One is enough, and leaving it empty is fine.", "Chọn việc bạn thường làm. Một việc là đủ, bỏ trống cũng được.", "请选择你常做的工作。选一项即可，留空也可以。", "เลือกงานที่คุณทำประจำ อย่างเดียวก็พอ เว้นว่างก็ได้", "Pilih pekerjaan yang biasa Anda lakukan. Satu saja cukup, boleh dikosongkan.", "ជ្រើសការងារដែលអ្នកធ្វើជាញឹកញាប់។ មួយគឺគ្រប់គ្រាន់ ហើយទុកទទេក៏បាន។", "Odatda qiladigan ishlaringizni tanlang. Bittasi yetarli, boʻsh qoldirsangiz ham boʻladi.", "Ихэвчлэн хийдэг ажлаа сонгоно уу. Нэг нь хангалттай, хоосон орхиж болно.", "प्रायः गर्ने काम छान्नुहोस्। एउटा भए पुग्छ, खाली छोड्न पनि सकिन्छ।"],
     "auth.skill_etc_ph": ["기타 업무 직접 입력 (예: 크레인)", "Other task (e.g. crane)", "Việc khác (VD: cần cẩu)", "其他工作（例：吊车）", "งานอื่น (เช่น เครน)", "Pekerjaan lain (mis. crane)", "ការងារផ្សេង (ឧ. ស្ទូច)", "Boshqa ish (mas. kran)", "Бусад ажил (жишээ: кран)", "अन्य काम (उदाहरण: क्रेन)"],
     "skill.label_n": ["주 업무 {n}", "Task {n}", "Việc {n}", "工作{n}", "งาน {n}", "Kerja {n}", "ការងារ {n}", "Ish {n}", "Ажил {n}", "काम {n}"],
     "skill.none": ["선택 안 함", "Not set", "Không chọn", "不选", "ไม่เลือก", "Tidak dipilih", "មិនជ្រើស", "Tanlanmagan", "Сонгоогүй", "नछानिएको"],
     "skill.none_now": ["아직 정하지 않았어요", "Not set yet", "Chưa chọn", "还未设置", "ยังไม่ได้ตั้ง", "Belum diisi", "មិនទាន់កំណត់", "Hali belgilanmagan", "Хараахан тохируулаагүй", "अझै तोकिएको छैन"],
     "skill.dup": ["이미 고른 업무예요. 다른 걸 골라 주세요.", "You already picked that. Choose another.", "Bạn đã chọn việc này rồi. Chọn việc khác.", "已经选过了，请选别的。", "เลือกงานนี้แล้ว กรุณาเลือกอย่างอื่น", "Sudah dipilih. Pilih yang lain.", "អ្នកបានជ្រើសរួចហើយ។ សូមជ្រើសផ្សេង។", "Bu allaqachon tanlangan. Boshqasini tanlang.", "Аль хэдийн сонгосон байна. Өөрийг сонгоно уу.", "पहिले नै छानिएको छ। अर्को छान्नुहोस्।"],
     "skill.load": ["상하차", "Loading/unloading", "Bốc xếp", "装卸", "ยกขนสินค้า", "Bongkar muat", "ផ្ទុកចុះឡើង", "Yuklash-tushirish", "Ачих буулгах", "लोड/अनलोड"],
+    // v1.9.8 — 묶은 주 업무 (피킹+패킹 / 상하차+분류)
+    "skill.pick_pack": ["피패킹", "Pick & pack", "Lấy hàng & đóng gói", "拣货·包装", "หยิบและแพ็ค", "Picking & packing", "រើស និងវេចខ្ចប់", "Yigʻish va qadoqlash", "Пикинг ба багцлалт", "पिकिङ र प्याकिङ"],
+    "skill.load_sort": ["상하차·분류", "Loading & sorting", "Bốc xếp & phân loại", "装卸·分拣", "ยกขนและคัดแยก", "Bongkar muat & sortir", "ផ្ទុកចុះឡើង និងចាត់ថ្នាក់", "Yuklash-tushirish va saralash", "Ачих буулгах ба ангилалт", "लोड/अनलोड र छुट्याउने"],
     "skill.pick": ["피킹", "Picking", "Lấy hàng", "拣货", "หยิบสินค้า", "Picking", "រើសទំនិញ", "Yigʻish (picking)", "Пикинг", "पिकिङ"],
     "skill.pack": ["패킹", "Packing", "Đóng gói", "包装", "แพ็คสินค้า", "Packing", "វេចខ្ចប់", "Qadoqlash", "Багцлах", "प्याकिङ"],
     "skill.sort": ["분류", "Sorting", "Phân loại", "分拣", "คัดแยก", "Sortir", "ចាត់ថ្នាក់", "Saralash", "Ангилах", "छुट्याउने"],
@@ -4083,9 +4064,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "skill.fork_reach": ["지게차(리치)", "Forklift (reach)", "Xe nâng (reach)", "叉车（前移式）", "โฟล์คลิฟท์ (รีช)", "Forklift (reach)", "រថយន្តលើក (reach)", "Forklift (rich)", "Өргөгч (рич)", "फोर्कलिफ्ट (रिच)"],
     "skill.fork_counter": ["지게차(카운터)", "Forklift (counter)", "Xe nâng (counter)", "叉车（平衡式）", "โฟล์คลิฟท์ (เคาน์เตอร์)", "Forklift (counter)", "រថយន្តលើក (counter)", "Forklift (kounter)", "Өргөгч (каунтер)", "फोर्कलिफ्ट (काउन्टर)"],
     "skill.etc": ["기타", "Other", "Khác", "其他", "อื่น ๆ", "Lainnya", "ផ្សេង", "Boshqa", "Бусад", "अन्य"],
-    "set.skill": ["🧰 내 이력·주 업무", "🧰 My history & tasks", "🧰 Kinh nghiệm & việc chính", "🧰 经历与主要工作", "🧰 ประวัติและงานหลัก", "🧰 Riwayat & pekerjaan", "🧰 ប្រវត្តិ និងការងារ", "🧰 Tajriba va ishlar", "🧰 Туршлага ба ажил", "🧰 इतिहास र काम"],
+    "set.skill": ["🧰 내 경력·주 업무", "🧰 My experience & tasks", "🧰 Kinh nghiệm & việc chính", "🧰 经历与主要工作", "🧰 ประสบการณ์และงานหลัก", "🧰 Pengalaman & pekerjaan", "🧰 បទពិសោធន៍ និងការងារ", "🧰 Tajriba va ishlar", "🧰 Туршлага ба ажил", "🧰 अनुभव र काम"],
     "set.skill_note": ["사업자가 일을 배치할 때 참고하는 정보예요. 언제든 고칠 수 있어요.", "Businesses use this when assigning work. You can change it anytime.", "Doanh nghiệp dùng thông tin này khi phân công việc. Bạn có thể sửa bất cứ lúc nào.", "企业安排工作时会参考这些信息，随时可以修改。", "ผู้ประกอบการใช้ข้อมูลนี้ในการจัดงาน แก้ไขได้ตลอด", "Pengusaha memakai ini saat membagi kerja. Bisa diubah kapan saja.", "អាជីវករប្រើព័ត៌មាននេះពេលចាត់ការងារ។ កែបានគ្រប់ពេល។", "Tadbirkor ish taqsimlashda shundan foydalanadi. Istalgan payt oʻzgartirsangiz boʻladi.", "Ажил хуваарилахда ашиглагдана. Хэзээ ч засаж болно.", "काम बाँड्दा यसलाई हेरिन्छ। जुनसुकै बेला परिवर्तन गर्न सक्नुहुन्छ।"],
-    "help.set.skill": ["1) 주 업무(주로 하는 일)를 세 개까지 쉽게 골라요.\n2) 근무 이력은 짧게 한 줄이면 충분해요.\n3) 사업자는 이 정보를 보고 일을 배치해요.\n4) 고른 뒤 저장을 눌러 주세요.", "1) Pick up to three tasks you usually do.\n2) One short line of work history is enough.\n3) Businesses use this to assign work.\n4) Press Save after choosing.", "1) Chọn tối đa ba việc bạn thường làm.\n2) Kinh nghiệm chỉ cần một dòng ngắn.\n3) Doanh nghiệp dựa vào đây để phân công.\n4) Nhấn Lưu sau khi chọn.", "1) 最多选三项你常做的工作。\n2) 工作经历写一行就够。\n3) 企业据此安排工作。\n4) 选好后点保存。", "1) เลือกงานที่ทำประจำได้ไม่เกิน 3 อย่าง\n2) ประวัติการทำงานเขียนสั้น ๆ บรรทัดเดียวพอ\n3) ผู้ประกอบการใช้ข้อมูลนี้จัดงาน\n4) เลือกแล้วกดบันทึก", "1) Pilih maksimal tiga pekerjaan yang biasa Anda lakukan.\n2) Riwayat kerja cukup satu baris singkat.\n3) Pengusaha memakainya untuk membagi kerja.\n4) Tekan Simpan setelah memilih.", "1) ជ្រើសការងារដែលអ្នកធ្វើជាញឹកញាប់បានដល់ ៣។\n2) ប្រវត្តិការងារសរសេរបន្ទាត់ខ្លីមួយគឺគ្រប់គ្រាន់។\n3) អាជីវករប្រើព័ត៌មាននេះដើម្បីចាត់ការងារ។\n4) ជ្រើសរួចហើយចុចរក្សាទុក។", "1) Odatda qiladigan ishlaringizdan uchtagacha tanlang.\n2) Ish tajribasi uchun qisqa bir qator yetarli.\n3) Tadbirkor shunga qarab ish taqsimlaydi.\n4) Tanlagach Saqlashni bosing.", "1) Ихэвчлэн хийдэг ажлаасаа гурв хүртэл сонгоно.\n2) Ажлын түүх богино нэг мөр хангалттай.\n3) Ажил олгогч үүгээр ажил хуваарилна.\n4) Сонгосны дараа Хадгалахыг дарна.", "1) प्रायः गर्ने काममध्ये तीनसम्म छान्नुहोस्।\n2) कामको इतिहास छोटो एक लाइन भए पुग्छ।\n3) रोजगारदाताले यसैअनुसार काम बाँड्छ।\n4) छानिसकेपछि सुरक्षित थिच्नुहोस्।"],
+    "help.set.skill": ["1) 주 업무(주로 하는 일)를 세 개까지 쉽게 골라요.\n2) 근무 경력은 신규부터 10년 이상까지 11개 중에서 골라요.\n3) 사업자는 이 정보를 보고 일을 배치해요.\n4) 고른 뒤 저장을 눌러 주세요.", "1) Pick up to three tasks you usually do.\n2) Choose your work experience from 11 options (New to 10+ years).\n3) Businesses use this to assign work.\n4) Press Save after choosing.", "1) Chọn tối đa ba việc bạn thường làm.\n2) Chọn kinh nghiệm trong 11 mức (Mới đến trên 10 năm).\n3) Doanh nghiệp dựa vào đây để phân công.\n4) Nhấn Lưu sau khi chọn.", "1) 最多选三项你常做的工作。\n2) 工作经历可从新手到10年以上共11项中选择。\n3) 企业据此安排工作。\n4) 选好后点保存。", "1) เลือกงานที่ทำประจำได้ไม่เกิน 3 อย่าง\n2) เลือกประสบการณ์ได้ 11 ระดับ (ใหม่ ถึง 10 ปีขึ้นไป)\n3) ผู้ประกอบการใช้ข้อมูลนี้จัดงาน\n4) เลือกแล้วกดบันทึก", "1) Pilih maksimal tiga pekerjaan yang biasa Anda lakukan.\n2) Pilih pengalaman dari 11 pilihan (Baru sampai 10+ tahun).\n3) Pengusaha memakainya untuk membagi kerja.\n4) Tekan Simpan setelah memilih.", "1) ជ្រើសការងារដែលអ្នកធ្វើជាញឹកញាប់បានដល់ ៣។\n2) ជ្រើសបទពិសោធន៍ការងារក្នុង ១១ ជម្រើស (ថ្មី ដល់ ១០ ឆ្នាំឡើង)។\n3) អាជីវករប្រើព័ត៌មាននេះដើម្បីចាត់ការងារ។\n4) ជ្រើសរួចហើយចុចរក្សាទុក។", "1) Odatda qiladigan ishlaringizdan uchtagacha tanlang.\n2) Ish tajribasini 11 variantdan tanlang (Yangi – 10 yildan ortiq).\n3) Tadbirkor shunga qarab ish taqsimlaydi.\n4) Tanlagach Saqlashni bosing.", "1) Ихэвчлэн хийдэг ажлаасаа гурв хүртэл сонгоно.\n2) Ажлын туршлагаа 11 сонголтоос сонгоно (Шинэ – 10+ жил).\n3) Ажил олгогч үүгээр ажил хуваарилна.\n4) Сонгосны дараа Хадгалахыг дарна.", "1) प्रायः गर्ने काममध्ये तीनसम्म छान्नुहोस्।\n2) कामको अनुभव ११ विकल्पमध्येबाट छान्नुहोस् (नयाँ – १० वर्षभन्दा बढी)।\n3) रोजगारदाताले यसैअनुसार काम बाँड्छ।\n4) छानिसकेपछि सुरक्षित थिच्नुहोस्।"],
     // ══ v1.3.22 — 안드로이드 뒤로가기 안내 ══
     "back.twice": ["한 번 더 누르면 종료됩니다", "Press back again to exit", "Nhấn quay lại lần nữa để thoát", "再按一次返回即可退出", "กดย้อนกลับอีกครั้งเพื่อออก", "Tekan kembali lagi untuk keluar", "ចុចត្រឡប់ម្តងទៀត ដើម្បីចាកចេញ", "Chiqish uchun yana bir marta bosing", "Гарахын тулд дахин нэг дарна уу", "बाहिरिन फेरि एकपटक थिच्नुहोस्"],
   };
@@ -4147,7 +4128,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "wcal.over_chip": ["초과 {d}", "OT {d}", "Tăng ca {d}", "加班 {d}", "ล่วงเวลา {d}", "Lembur {d}", "បន្ថែម {d}", "Qoʻshimcha {d}", "Илүү {d}", "अतिरिक्त {d}"],
     "wcal.manual_chip": ["직접 기록", "Added by me", "Tự ghi", "手动记录", "บันทึกเอง", "Ditambah sendiri", "កត់ដោយខ្លួនឯង", "Oʻzim kiritdim", "Өөрөө бүртгэсэн", "आफैं थपेको"],
     "wcal.month_days": ["이번 달 {n}일 근무", "{n} days this month", "{n} ngày tháng này", "本月出勤 {n}天", "เดือนนี้ {n} วัน", "{n} hari bulan ini", "ខែនេះ {n} ថ្ងៃ", "Bu oy {n} kun", "Энэ сард {n} өдөр", "यो महिना {n} दिन"],
-    "prereg.sub": ["그 날 현장에 미리 이름을 올려 둘 수 있어요", "You can register for that day in advance", "Bạn có thể đăng ký trước cho ngày đó", "可以提前登记那天的现场", "ลงชื่อล่วงหน้าสำหรับวันนั้นได้", "Bisa mendaftar lebih awal untuk hari itu", "អាចចុះឈ្មោះជាមុនសម្រាប់ថ្ងៃនោះ", "Oʻsha kunga oldindan yozilish mumkin", "Тэр өдөрт урьдчилан бүртгүүлж болно", "त्यो दिनका लागि अग्रिम दर्ता गर्न सकिन्छ"],
+    "prereg.sub": ["그날 현장에 미리 이름을 올려 둘 수 있어요", "You can register for that day in advance", "Bạn có thể đăng ký trước cho ngày đó", "可以提前登记那天的现场", "ลงชื่อล่วงหน้าสำหรับวันนั้นได้", "Bisa mendaftar lebih awal untuk hari itu", "អាចចុះឈ្មោះជាមុនសម្រាប់ថ្ងៃនោះ", "Oʻsha kunga oldindan yozilish mumkin", "Тэр өдөрт урьдчилан бүртгүүлж болно", "त्यो दिनका लागि अग्रिम दर्ता गर्न सकिन्छ"],
 
     "wstats.week": ["주간", "Week", "Tuần", "周", "สัปดาห์", "Minggu", "សប្តាហ៍", "Hafta", "Долоо хоног", "हप्ता"],
     "wstats.month": ["월간", "Month", "Tháng", "月", "เดือน", "Bulan", "ខែ", "Oy", "Сар", "महिना"],
@@ -4182,7 +4163,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     "wset.me": ["내 캐릭터", "My character", "Nhân vật của tôi", "我的角色", "ตัวละครของฉัน", "Karakter saya", "តួអង្គរបស់ខ្ញុំ", "Mening qahramonim", "Миний баатар", "मेरो पात्र"],
     "wset.me_sub": ["등급은 누적 급여로 올라가요", "Tiers rise with total pay", "Cấp tăng theo tổng lương", "等级随累计工资上升", "ระดับเพิ่มตามค่าแรงสะสม", "Tingkat naik sesuai total upah", "ថ្នាក់កើនតាមប្រាក់ឈ្នួលសរុប", "Daraja jami haq bilan oshadi", "Шат нийт хөлсөөр өснө", "स्तर कुल ज्यालासँग बढ्छ"],
     "wset.app": ["앱 설정", "App settings", "Cài đặt ứng dụng", "应用设置", "ตั้งค่าแอป", "Pengaturan aplikasi", "ការកំណត់កម្មវិធី", "Ilova sozlamalari", "Апп тохиргоо", "एप सेटिङ"],
-    "wset.app_desc": ["언어 · 테마 · 이력·주 업무 · 비밀번호", "Language · theme · history · passwords", "Ngôn ngữ · giao diện · kinh nghiệm · mật khẩu", "语言 · 主题 · 经历 · 密码", "ภาษา · ธีม · ประวัติ · รหัส", "Bahasa · tema · riwayat · sandi", "ភាសា · រចនាប័ទ្ម · ប្រវត្តិ · ពាក្យសម្ងាត់", "Til · mavzu · tajriba · parollar", "Хэл · загвар · туршлага · нууц үг", "भाषा · थिम · इतिहास · पासवर्ड"],
+    "wset.app_desc": ["언어 · 테마 · 경력·주 업무 · 비밀번호", "Language · theme · history · passwords", "Ngôn ngữ · giao diện · kinh nghiệm · mật khẩu", "语言 · 主题 · 经历 · 密码", "ภาษา · ธีม · ประวัติ · รหัส", "Bahasa · tema · riwayat · sandi", "ភាសា · រចនាប័ទ្ម · ប្រវត្តិ · ពាក្យសម្ងាត់", "Til · mavzu · tajriba · parollar", "Хэл · загвар · туршлага · нууц үг", "भाषा · थिम · इतिहास · पासवर्ड"],
     "wset.sync": ["공용 DB에서 새로 불러오기", "Reload from shared DB", "Tải lại từ DB chung", "从共享数据库重新加载", "โหลดใหม่จาก DB กลาง", "Muat ulang dari DB bersama", "ផ្ទុកឡើងវិញពី DB រួម", "Umumiy DB dan qayta yuklash", "Нийтийн DB-ээс дахин ачаалах", "साझा DB बाट पुनः लोड"],
     "wset.sync_desc": ["다른 기기에서 기록한 출퇴근을 가져와요", "Brings in attendance from other devices", "Lấy chấm công từ thiết bị khác", "获取其他设备的出勤记录", "ดึงข้อมูลลงเวลาจากเครื่องอื่น", "Mengambil absensi dari perangkat lain", "នាំយកវត្តមានពីឧបករណ៍ផ្សេង", "Boshqa qurilmadagi davomatni oladi", "Бусад төхөөрөмжийн ирцийг авна", "अन्य यन्त्रको हाजिरी ल्याउँछ"],
     "wset.exit": ["처음 화면으로", "To start screen", "Về màn hình đầu", "返回初始画面", "ไปหน้าเริ่มต้น", "Ke layar awal", "ទៅអេក្រង់ដើម", "Boshlangʻich ekranga", "Эхлэх дэлгэц рүү", "सुरु स्क्रिनमा"],
@@ -4245,17 +4226,67 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   // ── v1.3.21 — 근무 이력 · 주 업무 1·2·3 ──────────────────────────────
   //  근무자는 가입할 때(그리고 설정에서) '주로 하는 일'을 세 개까지 적는다.
   //  사업자는 이 값을 출근 현황·정산에서 보고 일을 배치한다. (순위 개념 아님)
-  const SKILL_CODES = ["상하차", "피킹", "패킹", "분류", "재고관리", "지게차(리치)", "지게차(카운터)", "기타"];
+  // v1.9.8 — 현장에서 같이 하는 일은 하나로 묵었다: 피킹+패킹 → 피패킹, 상하차+분류 → 상하차·분류
+  const SKILL_CODES = ["피패킹", "상하차·분류", "재고관리", "지게차(리치)", "지게차(카운터)", "기타"];
   const SKILL_KEYS = {
-    "상하차": "skill.load", "피킹": "skill.pick", "패킹": "skill.pack", "분류": "skill.sort",
+    "피패킹": "skill.pick_pack", "상하차·분류": "skill.load_sort",
     "재고관리": "skill.stock", "지게차(리치)": "skill.fork_reach", "지게차(카운터)": "skill.fork_counter", "기타": "skill.etc"
   };
+  // v1.9.8 — 예전에 저장된 '피킹'·'패킹'·'상하차'·'분류'는 묶은 이름으로 보여 주고, 저장할 때 새 이름으로 옮긴다
+  const SKILL_ALIAS = { "피킹": "피패킹", "패킹": "피패킹", "상하차": "상하차·분류", "분류": "상하차·분류" };
+  function skillCanon(code) {
+    const s = String(code || "").trim();
+    if (!s) return "";
+    return SKILL_ALIAS[s] || s;
+  }
   function tSkill(code) {
-    const v = String(code || "").trim();
+    const v = skillCanon(String(code || "").trim());
     if (!v) return "";
     if (v.indexOf("기타:") === 0) return t("skill.etc") + " " + v.slice(3);
     const k = SKILL_KEYS[v];
     return k ? t(k) : v;
+  }
+  // ── v1.9.8 — 근무 경력: 자유 입력 → 11개 선택 (신규 ~ 10년 이상) ──────────
+  //  저장은 예전처럼 user.career 문자열 하나만 쓴다 → DB·지원자 명단·엑셀이 그대로 호환된다.
+  const CAREER_CODES = ["신규", "1년", "2년", "3년", "4년", "5년", "6년", "7년", "8년", "9년", "10년 이상"];
+  function tCareerLabel(code) {
+    const v = String(code || "").trim();
+    if (v === "신규") return t("career.new");
+    if (v === "10년 이상") return t("career.10plus");
+    const m = v.match(/^([1-9])년$/);
+    if (m) return t("career.years", { n: m[1] });
+    return v;
+  }
+  // 화면 표기용 — 예전에 자유 입력으로 저장된 값("물류센터 3년")은 그대로 보여 준다
+  function tCareer(code) { return tCareerLabel(code); }
+  function careerOptionsHtml(cur) {
+    const c = String(cur == null ? "" : cur).trim().slice(0, 40);
+    const known = CAREER_CODES.indexOf(c) >= 0;
+    let html = `<option value="">${escapeHtml(t("career.none"))}</option>`;
+    // 예전 자유 입력 값은 목록에 없어도 임시 항목으로 붙여 값이 날아가지 않게 한다
+    if (c && !known) html += `<option value="${escapeHtml(c)}" selected>${escapeHtml(c)}</option>`;
+    html += CAREER_CODES.map(code => `<option value="${escapeHtml(code)}"${code === c ? " selected" : ""}>${escapeHtml(tCareerLabel(code))}</option>`).join("");
+    return html;
+  }
+  // 세 화면(가입·설정·마이페이지)의 근무 경력 셀렉트를 같은 목록으로 다시 그리고, 지금 값을 다시 앉힌다
+  function paintCareerSelects() {
+    ["authCareer", "setCareer", "mypCareer"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = String(el.value || "");
+      if (el.tagName !== "SELECT") { el.value = cur; return; }
+      el.innerHTML = careerOptionsHtml(cur);
+      try { el.value = cur; } catch (e) { console.warn(e); }
+    });
+  }
+  // 한 칸에 값을 넣는다 (목록에 없는 예전 값이면 임시 항목을 만들어 보존)
+  function setCareerSelect(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const v = String(value == null ? "" : value).trim().slice(0, 40);
+    if (el.tagName !== "SELECT") { el.value = v; return; }
+    el.innerHTML = careerOptionsHtml(v);
+    try { el.value = v; } catch (e) { console.warn(e); }
   }
   // '주 업무 1 피킹 · 주 업무 2 지게차(리치)' — 비어 있는 칸은 건너뛴다
   function skillLineOf(u) {
@@ -4350,7 +4381,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const box = document.getElementById(prefix + "SkillGrid");
     if (!box) return;
     const src = u || {};
-    const cur = [1, 2, 3].map(n => String(src["skill" + n] || "").trim());
+    // v1.9.8 — 피킹·패킹처럼 합쳐진 예전 값이 두 칸에 있으면 앞 칸만 남긴다 (저장 때와 같은 규칙)
+    const _seenSkill = {};
+    const cur = [1, 2, 3].map(n => {
+      const v = skillCanon(String(src["skill" + n] || "").trim());
+      if (!v) return "";
+      if (_seenSkill[v]) return "";
+      _seenSkill[v] = 1;
+      return v;
+    });
     box.innerHTML = [1, 2, 3].map(n => {
       const v = cur[n - 1];
       const base = v.indexOf("기타:") === 0 ? "기타" : v;
@@ -4401,7 +4440,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const el = document.getElementById(prefix + "Skill" + n);
       let v = el ? String(el.value || "").trim() : "";
       if (v === "기타") v = etcRaw ? ("기타:" + etcRaw) : "기타";
-      out["skill" + n] = v;
+      out["skill" + n] = skillCanon(v);   // v1.9.8 — 예전 이름은 묶은 이름으로 저장
     });
     const seen = {};
     [1, 2, 3].forEach(n => { const v = out["skill" + n]; if (!v) return; if (seen[v]) out["skill" + n] = ""; else seen[v] = 1; });
@@ -4417,7 +4456,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (!isWorker) return;
     const src = preserve ? Object.assign({}, user || {}, readSkillValues("set")) : (user || {});
     const cEl = document.getElementById("setCareer");
-    if (cEl) cEl.value = preserve ? String(cEl.value || "") : String(user.career || "");
+    if (cEl) setCareerSelect("setCareer", preserve ? String(cEl.value || "") : String(user.career || ""));
     paintSkillSelects("set", src);
     const now = document.getElementById("setSkillNow");
     if (now) {
@@ -4449,6 +4488,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     try { paintDelPassRow(); } catch (e) {}
     try { paintPayPassRow(); } catch (e) {}
     try { paintSkillSetting(true); } catch (e) {}
+    try { paintCareerSelects(); } catch (e) {}   // v1.9.8 — 언어를 바꾸면 근무 경력 11개 선택지도 그 언어로
     try { if (document.getElementById("authSkillGrid")) paintSkillSelects("auth", readSkillValues("auth")); } catch (e) {}
     try { paintGenderSegs(); } catch (e) {}   // v1.9.7 — 언어를 바꾸면 성별 안내도 그 언어로
     if (isDeleteWsOpen()) renderDeleteWsModal();
@@ -4673,7 +4713,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (ns) { ns.innerHTML = natOptionsHtml(code, false); try { ns.value = code; } catch (e) {} }
     put("mypNatOther", String(user.nationalityName || ""));
     put("mypNameKo", String(user.nameKo || ""));
-    put("mypCareer", String(user.career || ""));
+    setCareerSelect("mypCareer", String(user.career || ""));
     try { paintSkillSelects("myp", user); } catch (e) { console.warn(e); }
     // 근무 이력·주 업무는 근무자 정보라 사업자 계정에는 보이지 않는다 (설정 화면과 같은 규칙)
     const isWorker = user.role !== "admin";
@@ -4792,9 +4832,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     // 국적 (기타는 나라 이름 필수)
     const natCode = String(((document.getElementById("mypNat") || {}).value) || "");
-    if (!natCode) { showToast("국적을 골라 주세요.", "err"); focus("mypNat"); return; }
+    if (!natCode) { showToast("국적을 선택해 주세요.", "err"); focus("mypNat"); return; }
     const natOther = String(((document.getElementById("mypNatOther") || {}).value) || "").trim();
-    if (natCode === "ETC" && !natOther) { showToast("국가명을 적어 주세요.", "err"); focus("mypNatOther"); return; }
+    if (natCode === "ETC" && !natOther) { showToast("국적명을 입력해 주세요.", "err"); focus("mypNatOther"); return; }
     const nameKo = natCode === "KR" ? "" : normalizeHangulName(((document.getElementById("mypNameKo") || {}).value) || "").trim();
     if (natCode !== "KR" && !/^[가-힣]{2,10}$/.test(nameKo.replace(/\s+/g, ""))) {
       showToast("한국어 이름을 한글로 2자 이상 적어 주세요.", "err"); focus("mypNameKo"); return;
@@ -5300,16 +5340,16 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   function withdrawScopeHtml(u) {
     const isAdmin = u.role === "admin";
     return `
-      <b>탈퇴하면 아래가 지워집니다 (되돌릴 수 없어요)</b>
+      <b>탈퇴하면 아래 정보가 삭제됩니다 (되돌릴 수 없습니다)</b>
       <ul>
         <li>계정 정보 — 이름·휴대폰 번호${isAdmin ? "·사업자 정보" : ""}</li>
         <li>서버(공용 DB)에 저장된 내 출퇴근 기록</li>
         <li>이 기기에 저장된 로그인·설정·출퇴근 기록</li>
       </ul>
-      <b>남을 수 있는 것</b>
+      <b>남는 정보</b>
       <ul>
-        <li>${isAdmin ? "내가 만든 현장(베이스캠프)은 함께 지우려고 시도해요. 다른 근무자가 그 현장에 남긴 출퇴근 기록은 남을 수 있어요." : "다른 사람이 만든 현장 정보는 내 것이 아니라서 지워지지 않아요."}</li>
-        <li>서버 권한상 지우지 못한 항목은 처리 결과에 그대로 보여드려요.</li>
+        <li>${isAdmin ? "직접 만든 현장(베이스캠프)은 함께 삭제를 시도합니다. 다른 근무자가 그 현장에 남긴 출퇴근 기록은 남을 수 있습니다." : "다른 사람이 만든 현장 정보는 본인 소유가 아니므로 삭제되지 않습니다."}</li>
+        <li>서버 권한상 삭제하지 못한 항목은 처리 결과에 그대로 표시됩니다.</li>
       </ul>`;
   }
   async function doWithdraw() {
@@ -5814,7 +5854,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       return out && out[0] ? out[0] : null;
     } catch (e) {
       console.warn(e);
-      showToast("공용 DB 저장 실패 — 이 기기에만 보관했어요.", "err");
+      showToast("공용 DB 저장에 실패해 이 기기에만 보관했습니다.", "err");
       setDbHealth(false, "출퇴근 저장 실패");
       return null;
     }
@@ -6001,7 +6041,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   function wipeLocalCache() {
-    if (!confirm("이 기기에 저장된 임시 자료을 지우고 공용 DB에서 다시 불러옵니다.\n로그인도 다시 해야 합니다. 서버에 저장된 계정·캠프·출퇴근 기록은 그대로 남습니다.")) return;
+    if (!confirm("이 기기에 저장된 임시 자료를 지우고 공용 DB에서 다시 불러옵니다.\n로그인도 다시 해야 합니다. 서버에 저장된 계정·캠프·출퇴근 기록은 그대로 남습니다.")) return;
     ["king_user", "king_workspaces", "king_logs", "king_prereg", "king_kakao_profiles"].forEach(k => localStorage.removeItem(k));
     sessionStorage.clear();
     location.href = location.origin + location.pathname + "?v=120&fresh=" + Date.now();
@@ -6023,7 +6063,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const fh = document.getElementById("authFaceHint");
     if (fh && !(window.FaceID && FaceID.normalizeDescriptor(pendingFaceDescriptor))) {
       fh.textContent = (r === "worker")
-        ? "가입 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 해요. 근무자는 꼭 등록해야 해요. 사진은 저장하지 않고 특징값(128개 숫자)만 저장해요."
+        ? "가입 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 합니다. 근무자는 반드시 등록해야 합니다. 사진은 저장하지 않고 특징 정보(128개 숫자)만 저장합니다."
         : "사업자는 얼굴 등록이 선택이에요. 등록해 두면 QR 체크 때 본인 확인에 써요.";
     }
   }
@@ -6304,7 +6344,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (user.kakaoId && typeof saveKakaoProfile === "function") saveKakaoProfile(user.kakaoId, user);
     dbSaveUser(user);
     paintNatForm();
-    showToast(`🌍 국가를 ${natLabel(code, custom)}로 저장했어요.`);
+    showToast(`🌍 국적을 ${natLabel(code, custom)}(으)로 저장했습니다.`);
   }
 
   function ageBandOf(src) {
@@ -6390,6 +6430,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const el = document.getElementById(id);
       if (el) el.checked = false;
     });
+    try { setCareerSelect("authCareer", ""); } catch (e) { console.warn(e); }   // v1.9.8 — 근무 경력도 빈 값으로
     const nat = document.getElementById("authNat"); if (nat) nat.selectedIndex = 0;
     const natOther = document.getElementById("authNatOther"); if (natOther) natOther.value = "";
     const visa = document.getElementById("authVisa"); if (visa) visa.value = "";
@@ -6716,7 +6757,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const agP = document.getElementById("agreePrivacy");
     const agE = document.getElementById("agreeExpose");
     if (!(agP && agP.checked) || !(agE && agE.checked)) {
-      showToast("가입하려면 아래 두 가지 동의에 체크해 주세요.", "err");
+      showToast("가입하려면 아래 두 가지 동의가 필요합니다.", "err");
       return;
     }
     const name = document.getElementById("authName").value.trim();
@@ -6788,7 +6829,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     let visaTypeVal = natCode === "KR" ? "" : String((document.getElementById("authVisa") || {}).value || "").trim();
     let visaUntilVal = natCode === "KR" ? "" : String((document.getElementById("authVisaUntil") || {}).value || "").trim();
     if (signupRole === "worker" && natCode !== "KR" && !visaTypeVal) {
-      showToast("외국인은 체류자격(비자 종류)을 골라야 가입돼요.", "err");
+      showToast("외국인은 체류자격(비자 종류)을 선택해야 가입할 수 있습니다.", "err");
       const v = document.getElementById("authVisa"); if (v) v.focus();
       return;
     }
@@ -7065,7 +7106,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       showToast("사업자 가입 완료! 관리자용으로 입장합니다.");
       openRole("admin");
     } else {
-      showToast("사업자 가입신청을 접수했어요. 승인 후 관리자 기능을 쓸 수 있어요.");
+      showToast("사업자 가입 신청을 접수했습니다. 승인 후 관리자 기능을 이용할 수 있습니다.");
       showAdminPending(user);
     }
   }
@@ -7210,7 +7251,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <div class="ap-name">${escapeHtml(name)}<span class="ap-badge ${badgeCls}">${escapeHtml(badgeTxt)}</span></div>
           <div class="ap-sub">${sub}</div>
           ${skillLineOf(p) ? `<div class="ap-sub" style="color:#1d4ed8;font-weight:800;">${escapeHtml(skillLineOf(p))}</div>` : ""}
-          ${p.career ? `<div class="ap-sub">📋 ${escapeHtml(String(p.career))}</div>` : ""}
+          ${p.career ? `<div class="ap-sub">📋 ${escapeHtml(tCareer(String(p.career)))}</div>` : ""}
           ${visaLineOf(p) ? `<div class="ap-sub" style="color:#9a5b00;font-weight:800;">${escapeHtml(visaLineOf(p))}</div>` : ""}
         </div>
         ${action}
@@ -9060,7 +9101,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     renderWorkspaces();
     showQr(id);
     try { fillCampShortAddress(id); } catch (e) { console.warn(e); }
-    showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 근무자에게 보여주세요.");
+    showToast("기준점을 지금 위치로 바꿨어요. QR을 다시 띄워 근무자에게 보여 주세요.");
   }
 
   // 한 캠프의 하루 출근/퇴근/대기 인원수
@@ -9776,7 +9817,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         const myGps = await getCurrentGps();
         if (!myGps) {
           hapticErr();
-          showToast("현장 위치 확인을 위해 GPS 권한을 켜주세요.", "err");
+          showToast("현장 위치 확인을 위해 GPS 권한을 켜 주세요.", "err");
           return "nogps";
         }
         dist = calcDistMeters(parsed.gps.lat, parsed.gps.lng, myGps.lat, myGps.lng);
@@ -9784,7 +9825,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const maxR = parsed.gps.radius || 150;
       if (dist > maxR) {
         hapticErr();
-        showToast(`현장 반경(${maxR}m) 밖이에요! 현재 거리 ${dist}m (대리출석 차단)`, "err");
+        showToast(`현장 반경(${maxR}m)을 벗어났습니다. 현재 거리 ${dist}m (대리 출석 차단)`, "err");
         return "outside";
       }
       distText = ` · 📍현장 내 (${dist}m)`;
@@ -10858,7 +10899,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const u = getUser();
     return u ? genderCode(u.gender) : authGenderSel;
   }
-  // v1.9.7 — 가입 화면 성별 카드: 고른 쪽만 또렷하게 두고, 아래 안내를 그 성별 캐릭터로 바꾼다
+  // v1.9.8 — 가입 화면 성별: 캐릭터 그림 없이 남성/여성 두 버튼만, 아래 안내는 고른 성별로 바뀐다
   function paintAuthGenderPreview() {
     const sel = (authGenderSel === "M" || authGenderSel === "F") ? authGenderSel : "";
     const note = document.getElementById("authGenderNote");
@@ -12004,7 +12045,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.7-20261213-2010";
+  var BUILD = "1.9.8-20261213-2240";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
