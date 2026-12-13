@@ -285,6 +285,34 @@
   .gnd-btn[data-g="F"].on { color: #be185d; }
   .gnd-btn:active { transform: scale(0.985); }
   .gnd-note { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+  /* v1.9.7 — 가입 화면 성별 카드: 고른 성별의 캐릭터가 바로 보인다 (안 고른 쪽은 흐리게) */
+  #authGenderField .gnd-pick { gap: 8px; padding: 6px; background: #eef2f7; }
+  #authGenderField .gnd-card {
+    position: relative; flex-direction: column; gap: 6px;
+    padding: 10px 6px 9px; border-radius: 13px;
+    border: 2px solid transparent; background: #fff; color: #64748b;
+    opacity: .5; filter: grayscale(1);
+    transition: opacity .16s ease, filter .16s ease, border-color .16s ease, transform .16s ease;
+  }
+  #authGenderField .gnd-card .gnd-thumb {
+    width: 66px; height: 120px; object-fit: cover; object-position: 50% 50%;
+    border-radius: 10px; background: #fff; pointer-events: none;
+  }
+  #authGenderField .gnd-card .gnd-lb { font-size: 13px; font-weight: 900; letter-spacing: -0.01em; }
+  #authGenderField .gnd-card .gnd-tick {
+    position: absolute; top: 6px; right: 7px; width: 19px; height: 19px; border-radius: 50%;
+    background: #0f766e; color: #fff; font-size: 12px; font-weight: 900; line-height: 1;
+    display: none; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(15,23,42,.25);
+  }
+  #authGenderField .gnd-card.on {
+    opacity: 1; filter: none; transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15,23,42,0.12);
+  }
+  #authGenderField .gnd-card.on .gnd-tick { display: flex; }
+  #authGenderField .gnd-card[data-g="M"].on { border-color: #2563eb; }
+  #authGenderField .gnd-card[data-g="M"].on .gnd-tick { background: #2563eb; }
+  #authGenderField .gnd-card[data-g="F"].on { border-color: #db2777; }
+  #authGenderField .gnd-card[data-g="F"].on .gnd-tick { background: #db2777; }
   /* 아바타 모달(남색 카드) 안에서는 밝은 글씨·노란 선택 */
   #avatarPickerModal .gnd-seg { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); margin-bottom: 10px; }
   #avatarPickerModal .gnd-btn { color: #cbd5e1; }
@@ -2143,7 +2171,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.6</div>
+    <div class="intro-ver">v1.9.7</div>
   </div>
 </div>
 
@@ -2204,6 +2232,24 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         <button type="button" class="seg-btn" id="roleBtnAdmin" onclick="pickSignupRole('admin')" data-i18n="auth.role_admin">🏢 사업자 가입</button>
       </div>
 
+      <!-- v1.9.7 — 성별: 근무자·사업자 모두 여기서 직접 고른다. 고른 성별의 캐릭터가 그 자리에서 보인다 -->
+      <div class="field" id="authGenderField" style="margin-top:14px;">
+        <label data-i18n="auth.gender">성별 (캐릭터)</label>
+        <div class="gnd-seg gnd-pick" id="authGenderSeg" role="group" aria-label="성별">
+          <button type="button" class="gnd-btn gnd-card" id="authGenderM" data-g="M" aria-pressed="false" onclick="pickAuthGender('M')">
+            <img class="gnd-thumb" src="chars/m_1.jpg?v=190" alt="" aria-hidden="true">
+            <span class="gnd-lb">👨 <span data-i18n="gender.m">남성</span></span>
+            <span class="gnd-tick" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="gnd-btn gnd-card" id="authGenderF" data-g="F" aria-pressed="false" onclick="pickAuthGender('F')">
+            <img class="gnd-thumb" src="chars/f_1.jpg?v=190" alt="" aria-hidden="true">
+            <span class="gnd-lb">👩 <span data-i18n="gender.f">여성</span></span>
+            <span class="gnd-tick" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <p class="gnd-note" id="authGenderNote">성별을 골라 주세요. 고른 성별로 내 캐릭터가 시작해요.</p>
+      </div>
+
       <div class="field" id="bizNoGroup" style="display:none;">
         <label for="authBizNo" data-i18n="auth.bizno">사업자등록번호</label>
         <input id="authBizNo" type="text" inputmode="numeric" placeholder="예: 123-45-67890" style="margin-bottom:8px;">
@@ -2217,15 +2263,6 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <!-- v1.8.8 — 카카오가 준 생년월일은 숨기지 않고 이 줄로 보여 준다 -->
           <p id="authBirthKakaoNote" style="display:none;font-size:11.5px;font-weight:800;color:#166534;margin-top:4px;line-height:1.5;word-break:keep-all;"></p>
           <p style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;">주민번호 뒷자리는 받지 않아요. 앞 6자리는 해시로만 저장됩니다.</p>
-        </div>
-        <!-- v1.8.10 — 성별: 이 값으로 캐릭터(남/여)와 홈 배너 용사가 정해진다 -->
-        <div class="field" id="authGenderField">
-          <label data-i18n="auth.gender">성별 (캐릭터)</label>
-          <div class="gnd-seg" id="authGenderSeg" role="group" aria-label="성별">
-            <button type="button" class="gnd-btn on" id="authGenderM" data-g="M" aria-pressed="true" onclick="pickAuthGender('M')">👨 <span data-i18n="gender.m">남성</span></button>
-            <button type="button" class="gnd-btn" id="authGenderF" data-g="F" aria-pressed="false" onclick="pickAuthGender('F')">👩 <span data-i18n="gender.f">여성</span></button>
-          </div>
-          <p class="gnd-note" data-i18n="auth.gender_note">고른 성별로 캐릭터가 시작해요. 나중에 ‘내 캐릭터’나 ⚙ 설정에서 바꿀 수 있어요.</p>
         </div>
         <div class="field">
           <label for="authCareer" data-i18n="auth.career">근무 이력 (선택)</label>
@@ -2461,8 +2498,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.6 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.6
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.7 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.7
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -3593,6 +3630,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // v1.8.10 — 가입 화면 성별(캐릭터) 선택
     "auth.gender": ["성별 (캐릭터)", "Gender (character)", "Giới tính (nhân vật)", "性别（角色）", "เพศ (ตัวละคร)", "Jenis kelamin (karakter)", "ភេទ (តួអង្គ)", "Jins (qahramon)", "Хүйс (дүр)", "लिङ्ग (क्यारेक्टर)"],
     "auth.gender_note": ["고른 성별로 캐릭터가 시작해요. 나중에 ‘내 캐릭터’나 ⚙ 설정에서 바꿀 수 있어요.", "Your character starts with the gender you pick. You can change it later in My character or Settings.", "Nhân vật bắt đầu theo giới tính bạn chọn. Có thể đổi sau ở Nhân vật của tôi hoặc Cài đặt.", "角色将按所选性别开始，之后可在“我的角色”或设置中更改。", "ตัวละครจะเริ่มตามเพศที่เลือก เปลี่ยนภายหลังได้ที่ตัวละครของฉันหรือการตั้งค่า", "Karakter dimulai sesuai gender yang dipilih. Bisa diubah nanti di Karakter saya atau Pengaturan.", "តួអង្គចាប់ផ្តើមតាមភេទដែលជ្រើស។ ប្តូរពេលក្រោយបាននៅតួអង្គរបស់ខ្ញុំ ឬការកំណត់។", "Qahramon tanlagan jinsingiz bilan boshlanadi. Keyin “Mening qahramonim” yoki Sozlamalarda oʻzgartirasiz.", "Дүр таны сонгосон хүйсээр эхэлнэ. Дараа нь «Миний дүр» эсвэл Тохиргооноос сольж болно.", "क्यारेक्टर छानिएको लिङ्गअनुसार सुरु हुन्छ। पछि ‘मेरो क्यारेक्टर’ वा सेटिङमा बदल्न सकिन्छ।"],
+    "auth.gender_need": ["성별을 골라 주세요. 고른 성별로 내 캐릭터가 시작해요.", "Please pick a gender. Your character starts with the one you pick.", "Hãy chọn giới tính. Nhân vật của bạn bắt đầu theo giới tính đã chọn.", "请选择性别，角色将按所选性别开始。", "กรุณาเลือกเพศ ตัวละครจะเริ่มตามเพศที่เลือก", "Pilih gender. Karakter mulai sesuai pilihan itu.", "សូមជ្រើសភេទ។ តួអង្គរបស់អ្នកចាប់ផ្តើមតាមភេទដែលបានជ្រើស។", "Jinsni tanlang. Qahramoningiz tanlangan jins bilan boshlanadi.", "Хүйсээ сонгоно уу. Таны дүр сонгосон хүйсээр эхэлнэ.", "लिङ्ग छान्नुहोस्। तपाईंको क्यारेक्टर छानिएको लिङ्गअनुसार सुरु हुन्छ।"],
+    "auth.gender_ready": ["{g} 캐릭터로 시작해요. 나중에 ⚙ 설정에서 바꿀 수 있어요.", "You start with the {g} character. You can change it later in Settings.", "Bạn bắt đầu với nhân vật {g}. Có thể đổi sau ở Cài đặt.", "将以{g}角色开始，之后可在设置中更改。", "เริ่มด้วยตัวละคร{g} เปลี่ยนภายหลังได้ในการตั้งค่า", "Kamu mulai dengan karakter {g}. Bisa diubah nanti di Pengaturan.", "អ្នកចាប់ផ្តើមជាមួយតួអង្គ{g}។ ប្តូរពេលក្រោយបាននៅការកំណត់។", "{g} qahramon bilan boshlaysiz. Keyin Sozlamalarda oʻzgartirasiz.", "{g} дүрээр эхэлнэ. Дараа нь Тохиргооноос сольж болно.", "{g} क्यारेक्टरसँग सुरु हुन्छ। पछि सेटिङमा बदल्न सकिन्छ।"],
+    "auth.need_gender": ["성별을 선택해 주세요. 캐릭터가 이 성별로 시작해요.", "Please select a gender. Your character starts with it.", "Hãy chọn giới tính. Nhân vật sẽ bắt đầu theo giới tính đó.", "请选择性别，角色将按该性别开始。", "กรุณาเลือกเพศ ตัวละครจะเริ่มตามเพศนั้น", "Pilih gender. Karakter mulai sesuai pilihan itu.", "សូមជ្រើសភេទ។ តួអង្គនឹងចាប់ផ្តើមតាមភេទនោះ។", "Jinsni tanlang. Qahramon shu jins bilan boshlanadi.", "Хүйсээ сонгоно уу. Дүр энэ хүйсээр эхэлнэ.", "लिङ्ग छान्नुहोस्। क्यारेक्टर यही लिङ्गमा सुरु हुन्छ।"],
     "pg.title": ["🔐 프로필 완성", "🔐 Finish your profile", "🔐 Hoàn tất hồ sơ", "🔐 完善资料", "🔐 กรอกโปรไฟล์ให้ครบ", "🔐 Lengkapi profil", "🔐 បំពេញប្រវត្តិរូប", "🔐 Profilni toʻldirish", "🔐 Профайл бөглөх", "🔐 प्रोफाइल पूरा गर्नुहोस्"],
     "pg.desc": ["카카오로 들어왔어요. 출근 명단에 나이와 국적이 보이도록 두 가지만 채워 주세요. 채우기 전에는 앱에 들어갈 수 없어요.", "You signed in with Kakao. Fill these two so your age and nationality show on the work list. You cannot enter until then.", "Bạn đã vào bằng Kakao. Hãy điền hai mục để tuổi và quốc tịch hiện trong danh sách. Chưa điền thì chưa vào được.", "你用Kakao登录了。请填写这两项，让年龄和国籍显示在出勤名单上。填写前无法进入。", "คุณเข้าด้วย Kakao กรอกสองอย่างนี้เพื่อให้อายุและสัญชาติแสดงในรายชื่อ ถ้ายังไม่กรอกจะเข้าแอปไม่ได้", "Anda masuk dengan Kakao. Isi dua hal ini agar usia dan kewarganegaraan tampil di daftar. Belum bisa masuk sebelum diisi.", "អ្នកចូលដោយ Kakao។ បំពេញពីរចំណុចនេះ ដើម្បីឱ្យអាយុ និងសញ្ជាតិបង្ហាញក្នុងបញ្ជី។ មិនទាន់បំពេញមិនអាចចូលបានទេ។", "Kakao bilan kirdingiz. Ikkita maydonni toʻldiring — yosh va fuqarolik roʻyxatda koʻrinadi. Toʻldirmasangiz kira olmaysiz.", "Kakao-оор кірдіңіз. Насаа, иргэншлээ жагсаалтад харуулахын тулд энэ хоёрыг бөглөнө үү. Бөглөхгүй бол орохгүй.", "तपाईं Kakao बाट पस्नुभयो। उमेर र राष्ट्रियता सूचीमा देखाउन यी दुई भर्नुहोस्। नभरेसम्म भित्र पस्न पाइँदैन।"],
     "pg.save": ["저장하고 들어가기", "Save and enter", "Lưu và vào", "保存并进入", "บันทึกและเข้า", "Simpan dan masuk", "រក្សាទុក ហើយចូល", "Saqlash va kirish", "Хадгалаад орох", "सुरक्षित गरी प्रवेश"],
@@ -4410,6 +4450,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     try { paintPayPassRow(); } catch (e) {}
     try { paintSkillSetting(true); } catch (e) {}
     try { if (document.getElementById("authSkillGrid")) paintSkillSelects("auth", readSkillValues("auth")); } catch (e) {}
+    try { paintGenderSegs(); } catch (e) {}   // v1.9.7 — 언어를 바꾸면 성별 안내도 그 언어로
     if (isDeleteWsOpen()) renderDeleteWsModal();
     if (isDelPassOpen()) renderDelPassModal();
     if (isPayPassOpen()) renderPayPassModal();
@@ -6337,6 +6378,26 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     if (l) l.style.display = "block";
   }
 
+  // v1.9.7 — 로그아웃하면 가입 화면을 처음 상태로 되돌린다
+  //   (같은 폰을 쓰는 다음 사람에게 앞사람의 이름·번호·생년월일·성별이 남지 않게)
+  function resetSignupForm() {
+    ["authName", "authNameKo", "authPhone", "authBirth", "authCareer", "authSkillEtc",
+     "authBizNo", "authBizStart", "authVisaUntil", "authSkill1", "authSkill2", "authSkill3"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    ["agreePrivacy", "agreeExpose"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.checked = false;
+    });
+    const nat = document.getElementById("authNat"); if (nat) nat.selectedIndex = 0;
+    const natOther = document.getElementById("authNatOther"); if (natOther) natOther.value = "";
+    const visa = document.getElementById("authVisa"); if (visa) visa.value = "";
+    const visaWrap = document.getElementById("authVisaWrap"); if (visaWrap) visaWrap.style.display = "none";
+    const bNote = document.getElementById("authBirthKakaoNote"); if (bNote) { bNote.textContent = ""; bNote.style.display = "none"; }
+    try { if (typeof pickSignupRole === "function") pickSignupRole("worker"); } catch (e) { console.warn(e); }
+  }
+
   // 새로고침으로 돌아온 구글 인증 세션을 화면에 반영한다
   function resumeGoogleUi() {
     if (!googleSession) return;
@@ -6451,7 +6512,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const kGender = String(acct.gender || "").toLowerCase();
       if (kGender === "female" || kGender === "male") {
         window._kakaoGender = (kGender === "female") ? "F" : "M";
-        if (!authGenderTouched) { authGenderSel = window._kakaoGender; try { paintGenderSegs(); } catch (e) {} }
+        // v1.9.7 — 카카오가 성별을 줬으면 그 값을 골라진 것으로 친다 (가입 화면에도 그대로 보인다)
+        if (!authGenderTouched) { authGenderSel = window._kakaoGender; authGenderTouched = true; try { paintGenderSegs(); } catch (e) {} }
       }
       const kPhone = acct.phone_number || "";
       const kBirth = (acct.birthyear && acct.birthday) ? (String(acct.birthyear).slice(-2) + String(acct.birthday)) : "";
@@ -6660,6 +6722,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const name = document.getElementById("authName").value.trim();
     const phone = document.getElementById("authPhone").value.trim();
     const bizNo = document.getElementById("authBizNo").value.trim();
+    // v1.9.7 — 성별은 직접 골라야 가입된다 (기본값으로 남/여가 잘못 정해지지 않게)
+    if (authGenderSel !== "M" && authGenderSel !== "F") {
+      showToast(t("auth.need_gender"), "err");
+      const gf = document.getElementById("authGenderField");
+      if (gf) { try { gf.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+      const gb = document.getElementById("authGenderM");
+      if (gb) { try { gb.focus(); } catch (e) {} }
+      return;
+    }
     if (!name || !phone) { showToast("이름과 휴대폰 번호를 입력해 주세요.", "err"); return; }
     // v1.9.4 — 아무 이름·가짜 번호로 가입되던 구멍을 막는다
     const nmChk = nameCheck(name);
@@ -6679,7 +6750,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
     let idHash = "";
     let idMasked = "";
-    let gender = genderCode(authGenderSel);   // v1.8.10 — 가입 화면에서 고른 성별 (기본 남성)
+    let gender = genderCode(authGenderSel);   // v1.8.10 — 가입 화면에서 고른 성별 (v1.9.7부터 필수 선택)
     let birth6 = "";
     if (signupRole === "worker") {
       const birthEl = document.getElementById("authBirth");
@@ -6766,8 +6837,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (prev.userKey || prev.user_key) userObj.userKey = prev.userKey || prev.user_key;
       // v1.3.21 — 이력·주 업무: 이번에 입력한 값이 있으면 그대로, 비어 있으면 기존 값을 이어받는다
       ["career", "skill1", "skill2", "skill3"].forEach(k => { if (!userObj[k] && prev[k]) userObj[k] = prev[k]; });
-      // v1.8.10 — 이번 가입 화면에서 성별을 직접 골랐으면 그 선택이 이긴다 (예: 여성으로 다시 시작)
-      if (authGenderTouched) userObj.gender = gender;
+      // v1.9.7 — 이번 가입 화면에서 고른 성별이 항상 이긴다 (성별은 필수 선택, 기존 계정도 다시 정한다)
+      userObj.gender = gender;
       restored = true;
     }
 
@@ -6793,6 +6864,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     const tag = userObj.role === "admin" ? "사업자" : "근무자";
     showToast(`${name}님 (${tag}) ${restored ? "기존 계정으로 로그인 · 공용 DB 동기화 중..." : "가입 및 인증 완료!"}`, "ok", userObj.role === "admin" ? "boss" : "");
     initScreen();
+    // v1.9.7 — 가입 직후 고른 성별의 캐릭터가 홈·근무자 카드·설정 그림에 바로 보이게 한 번 더 그린다
+    try { refreshCharCards(userObj); } catch (e) { console.warn(e); }
+    try { paintGenderSegs(); } catch (e) { console.warn(e); }
+    try { if (window.Battle && typeof window.Battle.refresh === "function") window.Battle.refresh(); } catch (e) {}
     await dbSaveUser(userObj);
     await syncAll("login");
   }
@@ -6803,6 +6878,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // v1.9.6 — 가입 화면에서 등록하던 얼굴은 다음 계정으로 넘기지 않는다
     pendingFaceDescriptor = null;
     pendingFaceAt = "";
+    // v1.9.7 — 다음 가입자가 이전 성별 선택을 물려받지 않게 되돌린다
+    authGenderSel = "";
+    authGenderTouched = false;
+    window._kakaoGender = null;
+    window._kakaoBirth6 = "";
+    window._kakaoBirthDate = "";
+    try { resetSignupForm(); } catch (e) { console.warn(e); }
+    try { paintGenderSegs(); } catch (e) { console.warn(e); }
     localStorage.removeItem("king_user");
     // v1.9.4 — 로그아웃하면 인증 세션도 버린다 (다음 사람이 같은 구글 계정으로 보이지 않게)
     try { saveGoogleSession(null); } catch (e) {}
@@ -10766,14 +10849,23 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   //    홈 마스코트 배너(Battle.refresh)의 마스코트(남/여 영상)를 그 자리에서 바꿔 다시 튼다.
   //  · 저장 모양은 기존과 같다 — gender: "M" | "F" (기존 계정은 값이 없으면 M)
   // ═══════════════════════════════════════════════════════════════════════
-  let authGenderSel = "M";       // 가입 화면에서 고른 값 (기본 남성 — 기존 테스트 호환)
-  let authGenderTouched = false;  // 사용자가 직접 골랐는지 (공용 DB의 기존 값을 덮지 않게)
+  let authGenderSel = "";        // v1.9.7 — 처음에는 아무것도 고르지 않았다 ("" | "M" | "F") · 반드시 직접 골라야 가입된다
+  let authGenderTouched = false;  // 사용자가 직접 골랐는지 (카카오가 준 성별은 자동 선택 = 골라진 것으로 본다)
   function genderCode(v) {
     return String(v || "").trim().toUpperCase().charAt(0) === "F" ? "F" : "M";
   }
   function myGender() {
     const u = getUser();
     return u ? genderCode(u.gender) : authGenderSel;
+  }
+  // v1.9.7 — 가입 화면 성별 카드: 고른 쪽만 또렷하게 두고, 아래 안내를 그 성별 캐릭터로 바꾼다
+  function paintAuthGenderPreview() {
+    const sel = (authGenderSel === "M" || authGenderSel === "F") ? authGenderSel : "";
+    const note = document.getElementById("authGenderNote");
+    if (!note) return;
+    note.textContent = sel
+      ? t("auth.gender_ready", { g: t(sel === "F" ? "gender.f" : "gender.m") })
+      : t("auth.gender_need");
   }
   function paintGenderSegs() {
     const now = myGender();
@@ -10782,6 +10874,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    try { paintAuthGenderPreview(); } catch (e) { console.warn(e); }
     document.querySelectorAll("#setGenderSeg .gnd-btn, #avatarGenderSeg .gnd-btn").forEach(b => {
       const on = b.getAttribute("data-g") === now;
       b.classList.toggle("on", on);
@@ -11911,7 +12004,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.6-20261213-1720";
+  var BUILD = "1.9.7-20261213-2010";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
