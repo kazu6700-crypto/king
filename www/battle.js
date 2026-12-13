@@ -11,6 +11,9 @@
      4장을 미리 받아 두어 상태·성별이 바뀔 때 깜빡임 없이 그 자리에서 갈아끼워진다.
    · v1.9.11 — 움직임 줄이기(prefers-reduced-motion) 설정이어도 늘 애니메이션으로 돈다(실기기 제보).
    · v1.9.12 — 중세·미래 전투씬의 하단 검은 전투창(#btDlg)을 걷어냈다. 순백 무대에 왼쪽 아군·오른쪽 몬스터만.
+   · v1.9.15 — 중세 모드의 '쉬는 중'에는 몬스터·어깨 너머 아군을 걷어내고, 대표님이 보낸
+     해질녘 폐허에 앉아 쉬는 기사 일러스트(남/여)를 무대 가득 채운다(rest-medieval-*).
+     근무 중·퇴근 직후에는 전과 같이 순백 무대 + 아군 + 몬스터 전투씬.
    · 색·모양은 battle.css 가 맡는다. 여기서는 상태(mode)와 배지 문구만 바꾼다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -40,7 +43,7 @@
 
   /* ── 1-b. v1.9.9 시대 모드 그림 — 오른쪽 몬스터 · 왼쪽 어깨 너머 아군(성별) ──
      v1.9.11 — 배경 그림(성벽·우주정거장)은 대표님 지시로 걷어냈다. 무대는 순백(#ffffff). */
-  var ERA_VER = 1914;   // v1.9.14 — 중세 몬스터 4종(슬라임·날개 슬라임·선인장·버섯)
+  var ERA_VER = 1915;   // v1.9.15 — 중세 '쉬는 중' 일러스트(남/여) 추가 · 몬스터 4종 그대로
   var ERA_BASE = "brand/battle/";
   function eraUrl(file) { return ERA_BASE + file + "?v=" + ERA_VER; }
   var ERA_ART = {
@@ -49,7 +52,9 @@
       //   foe 는 foes 가 없을 때를 위한 단일 값(구버전 호환)이다.
       foes: ["foe-medieval.png", "foe-medieval-bat.png", "foe-medieval-cactus.png", "foe-medieval-mushroom.png"],
       foe: "foe-medieval.png",
-      ally: { M: "ally-medieval-m.png", F: "ally-medieval-f.png" }
+      ally: { M: "ally-medieval-m.png", F: "ally-medieval-f.png" },
+      // v1.9.15 — '쉬는 중'(idle)일 때만 무대 가득 채우는 일러스트 (남/여 한 벌)
+      rest: { M: "rest-medieval-m.jpg", F: "rest-medieval-f.jpg" }
     },
     future: {
       foe: "foe-future.png",
@@ -65,6 +70,7 @@
     lv: 1, gender: "", userSig: "", sig: "",
     era: "", eraSig: "",     // v1.9.9 — "present" | "medieval" | "future"
     foeEl: null, allyEl: null, foe: "",   // v1.9.14 — 지금 무대에 세운 몬스터 파일명(상태가 이어지는 동안 고정)
+    restEl: null,                          // v1.9.15 — 중세 '쉬는 중' 일러스트
     preloaded: false,
     timers: [], pendPlay: null, pendTimer: 0
   };
@@ -98,6 +104,7 @@
         '<img class="bt-anim bt-anim-rest" id="btRest" alt="" aria-hidden="true" decoding="async">' +
         '<img class="bt-anim bt-anim-run" id="btRun" alt="" aria-hidden="true" decoding="async">' +
         '<div class="bt-scene" id="btScene" aria-hidden="true">' +
+          '<img class="bt-rest" id="btRestArt" alt="" decoding="async">' +
           '<img class="bt-ally" id="btAlly" alt="" decoding="async">' +
           '<img class="bt-foe" id="btFoe" alt="" decoding="async">' +
           '<div class="bt-flash" aria-hidden="true"></div>' +
@@ -118,6 +125,7 @@
     st.noteEl = host.querySelector("#btNote");
     st.foeEl = host.querySelector("#btFoe");
     st.allyEl = host.querySelector("#btAlly");
+    st.restEl = host.querySelector("#btRestArt");
 
     setAssetSrc(genderOf(), true);
     setEra(eraNow());          // v1.9.9 — 설정의 시대 모드(중세·현재·미래)를 먼저 맞춘다
@@ -161,9 +169,10 @@
         try { var im = new Image(); im.src = eraUrl(f); } catch (err) {}
       });
       var a = ERA_ART[e] && ERA_ART[e].ally;
+      var r = ERA_ART[e] && ERA_ART[e].rest;   // v1.9.15 — 중세 '쉬는 중' 일러스트도 미리 받아 둔다
       ["M", "F"].forEach(function (g) {
-        if (!a || !a[g]) return;
-        try { var im2 = new Image(); im2.src = eraUrl(a[g]); } catch (err) {}
+        if (a && a[g]) { try { var im2 = new Image(); im2.src = eraUrl(a[g]); } catch (err) {} }
+        if (r && r[g]) { try { var im3 = new Image(); im3.src = eraUrl(r[g]); } catch (err2) {} }
       });
     });
   }
@@ -254,6 +263,12 @@
     if (st.allyEl && ally && st.allyEl.getAttribute("data-ally") !== ally) {
       st.allyEl.setAttribute("data-ally", ally);
       st.allyEl.src = eraUrl(ally);
+    }
+    // v1.9.15 — 중세 '쉬는 중' 일러스트도 성별 벌로 갈아끼운다
+    var rest = (art.rest && (art.rest[g] || art.rest.M)) || "";
+    if (st.restEl && rest && st.restEl.getAttribute("data-rest") !== rest) {
+      st.restEl.setAttribute("data-rest", rest);
+      st.restEl.src = eraUrl(rest);
     }
     // v1.9.12 — 전투창이 없어졌으므로 시대를 바꿔도 상태 배지만 그대로다
     return v;
@@ -546,6 +561,7 @@
     foes: foeListOf,                                  // v1.9.14 — 시대별 몬스터 목록
     foeNow: function () { return st.foe; },
     setFoe: function (f) { setFoe(f); return st.foe; },
+    restNow: function () { return st.restEl ? (st.restEl.getAttribute("data-rest") || "") : ""; },   // v1.9.15
     reduced: reducedMotion
   };
 })();
