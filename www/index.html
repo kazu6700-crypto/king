@@ -2143,7 +2143,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.5</div>
+    <div class="intro-ver">v1.9.6</div>
   </div>
 </div>
 
@@ -2256,6 +2256,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         </div>
       </div>
       </div>
+      <!-- v1.9.6 — 📷 본인 얼굴 등록 (근무자 필수 · 사업자 선택) -->
+      <div class="field" id="authFaceField">
+        <label style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">📷 본인 얼굴 등록 <span class="face-badge off" id="authFaceBadge">미등록</span></label>
+        <button type="button" class="face-btn" id="authFaceBtn" onclick="registerFaceForSignup()">📷 본인 얼굴 등록</button>
+        <p class="face-hint" id="authFaceHint">가입 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 해요. 근무자는 꼭 등록해야 해요. 사진은 저장하지 않고 특징값(128개 숫자)만 저장해요.</p>
+      </div>
       <div class="field">
         <label for="authName" data-i18n="auth.name">이름</label>
         <input id="authName" type="text" placeholder="예: 홍길동">
@@ -2274,7 +2280,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       <!-- v1.4.6 — 가입 동의(필수) -->
       <div id="authConsentBox" style="margin:4px 0 14px;padding:12px 13px;border:1.5px solid var(--soft-line);border-radius:12px;background:var(--bg-soft);text-align:left;">
         <b style="display:block;font-size:12.5px;margin-bottom:6px;color:var(--text);">가입하면 이렇게 활용됩니다</b>
-        <p style="font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 10px;">적어 주신 이름·직종·경력·가능 지역은 출근온에 사업자 회원으로 가입한 관련 업체에 구인 정보로 게시·노출될 수 있어요. 연락처는 내가 수락할 때만 전달되고, 회원 탈퇴 시 바로 파기됩니다.</p>
+        <p style="font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 10px;">적어 주신 이름·직종·경력·가능 지역은 출근온에 사업자 회원으로 가입한 관련 업체에 구인 정보로 게시·노출될 수 있어요. 연락처는 내가 수락할 때만 전달되고, 회원 탈퇴 시 바로 파기됩니다. <b>얼굴은 사진이 아니라 특징값(128개 숫자)만 저장</b>하고, QR 출퇴근 본인 확인에만 씁니다.</p>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;margin-bottom:8px;cursor:pointer;">
           <input type="checkbox" id="agreePrivacy" style="margin-top:2px;width:16px;height:16px;flex:none;">
           <span>[필수] 개인정보 수집·이용 동의 — 본인 확인, 인력풀 등록·관리, 업체 매칭, 급여 정산에 사용하며 탈퇴 시 파기합니다.</span>
@@ -2455,8 +2461,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.5 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.5
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.6 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.6
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2532,6 +2538,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           <input id="mypSkillEtc" type="text" maxlength="20" placeholder="기타 업무 직접 입력 (예: 크레인)" style="display:none;margin-top:8px;">
         </div>
 
+        <!-- v1.9.6 — 📷 얼굴 등록 / 다시 찍기 (QR 체크 본인 확인용) -->
+        <div class="myp-f" id="mypFaceWrap">
+          <label style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">📷 얼굴 등록 <span class="face-badge off" id="mypFaceBadge">미등록</span></label>
+          <button type="button" class="face-btn" id="mypFaceBtn" onclick="registerFaceMypage()">📷 얼굴 등록</button>
+          <p class="myp-hint" id="mypFaceHint">QR 체크로 출퇴근할 때 이 얼굴로 본인 확인을 해요. 다시 찍으면 새 얼굴로 갱신돼요. 사진은 저장하지 않고 특징값만 저장해요.</p>
+        </div>
+
         <button type="button" class="myp-save" id="mypSaveBtn" onclick="saveMypageInfo()">💾 내 정보 저장</button>
       </div>
     </div>
@@ -2548,6 +2561,15 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
           · 화면에 <b>출근 완료 / 퇴근 완료</b> 팝업이 뜨면 정상이에요.<br>
           · 카메라 화면이 안 열리면 폰 설정 → 앱 → 출근온 → <b>카메라 권한 허용</b>을 확인해 주세요.<br>
           · QR이 흐리거나 훼손됐으면 사업자에게 새 QR 인쇄를 요청해 주세요.
+        </div>
+
+        <button type="button" class="myp-q" id="mypQ_face" onclick="toggleMypQ('face')"><span>📷 얼굴 등록은 왜 필요한가요?</span><span class="arw">▶</span></button>
+        <div class="myp-a" id="mypA_face">
+          <b>QR 체크</b>로 출퇴근할 때, 등록한 얼굴과 같은 사람인지 확인한 뒤에 기록해요. 출근한 척하는 대리 출석을 막기 위한 거예요.<br><br>
+          · <b>내 정보 → 📷 얼굴 등록</b>을 누르면 전면 카메라가 열려요. 타원 안에 얼굴을 맞추면 초록색으로 바뀌고 등록이 끝나요.<br>
+          · 사진은 저장하지 않아요. 얼굴 특징값(128개 숫자)만 계정에 남고, 본인 확인에만 씁니다.<br>
+          · 얼굴을 바꾸고 싶으면 <b>📷 다시 찍기</b>로 언제든 갱신할 수 있어요.<br>
+          · 등록한 얼굴과 다르면 출퇴근이 기록되지 않아요. 밝은 곳에서 안경·마스크를 벗고 다시 맞춰 주세요.
         </div>
 
         <button type="button" class="myp-q" id="mypQ_gps" onclick="toggleMypQ('gps')"><span>📍 GPS 반경 오류가 떠요</span><span class="arw">▶</span></button>
@@ -3493,6 +3515,9 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
 <script>
   let signupRole = "worker";
+  // v1.9.6 — 가입 화면에서 방금 등록한 얼굴 특징값 (가입 완료 때 계정에 저장된다)
+  let pendingFaceDescriptor = null;
+  let pendingFaceAt = "";
   let videoStream = null;
   let scanTimer = null;
   let scanMode = "출근";
@@ -4631,6 +4656,41 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       const a = ageOf(user); if (a !== null) bits.push("만 " + a + "세");
       sub.textContent = bits.join(" · ");
     }
+
+    // v1.9.6 — 📷 얼굴 등록 상태
+    paintFaceBadges(user);
+  }
+
+  // v1.9.6 — 가입 화면·마이페이지의 얼굴 등록 배지/버튼 문구
+  function paintFaceBadges(user) {
+    const has = (window.FaceID && FaceID.normalizeDescriptor(user && user.faceDescriptor)) || null;
+    const at = (user && user.faceRegisteredAt) || "";
+    const when = at ? (() => {
+      const d = new Date(at);
+      if (isNaN(d.getTime())) return "";
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
+    })() : "";
+
+    const mb = document.getElementById("mypFaceBadge");
+    if (mb) {
+      mb.className = "face-badge " + (has ? "on" : "off");
+      mb.textContent = has ? "✅ 얼굴 등록 완료" : "미등록";
+      const mbtn = document.getElementById("mypFaceBtn");
+      if (mbtn) mbtn.textContent = has ? "📷 다시 찍기" : "📷 얼굴 등록";
+      const mh = document.getElementById("mypFaceHint");
+      if (mh) mh.textContent = has
+        ? `QR 체크로 출퇴근할 때 이 얼굴로 본인 확인을 해요.${when ? " (" + when + " 등록)" : ""} 다시 찍으면 새 얼굴로 갱신돼요.`
+        : "QR 체크로 출퇴근하려면 얼굴을 등록해야 해요. 사진은 저장하지 않고 특징값만 저장해요.";
+    }
+
+    const ab = document.getElementById("authFaceBadge");
+    if (ab) {
+      ab.className = "face-badge " + (has ? "on" : "off");
+      ab.textContent = has ? "✅ 얼굴 등록 완료" : "미등록";
+      const abtn = document.getElementById("authFaceBtn");
+      if (abtn) abtn.textContent = has ? "📷 다시 찍기" : "📷 본인 얼굴 등록";
+    }
   }
 
   function switchMypTab(tab) {
@@ -4749,6 +4809,111 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     } finally {
       if (btn) btn.disabled = false;
     }
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.9.6 — 📷 얼굴 등록/재등록 (가입 화면 · 마이페이지)
+  //  · 전면 카메라 한 번으로 128차원 특징값만 받는다 (사진은 저장 안 함)
+  //  · 가입: pendingFaceDescriptor 에 보관 → 가입 완료 때 king_users.profile 에 저장
+  //  · 마이페이지: 바로 localStorage + king_users.profile 에 저장
+  // ═══════════════════════════════════════════════════════════════
+  function faceErrToast(res) {
+    const reason = res && res.reason;
+    if (reason === "camera") showToast("카메라 권한을 허용해 주세요.", "err");
+    else if (reason === "engine") showToast("얼굴 인식 엔진을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.", "err");
+    else if (reason === "timeout") showToast("얼굴을 찾지 못했어요. 밝은 곳에서 다시 맞춰 주세요.", "err");
+    else if (reason === "cancel") return false;
+    // 그 밖에는 조용히 넘어간다 (이미 다른 창이 열린 경우 등)
+    return true;
+  }
+
+  async function registerFaceForSignup() {
+    if (!window.FaceID) { showToast("얼굴 인식을 불러오지 못했어요. 화면을 새로 고쳐 주세요.", "err"); return; }
+    const btn = document.getElementById("authFaceBtn");
+    if (btn) btn.disabled = true;
+    try {
+      const res = await FaceID.register({
+        title: "📷 본인 얼굴 등록",
+        sub: "가입한 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 해요."
+      });
+      if (!res || res.ok !== true) { faceErrToast(res); return; }
+      pendingFaceDescriptor = res.descriptor;
+      pendingFaceAt = res.at || new Date().toISOString();
+      paintFaceBadges({ faceDescriptor: pendingFaceDescriptor, faceRegisteredAt: pendingFaceAt });
+      const hint = document.getElementById("authFaceHint");
+      if (hint) hint.textContent = "✅ 얼굴 등록 완료 · 다시 찍으면 새 얼굴로 갱신돼요.";
+      hapticOk();
+      showToast("✅ 얼굴을 등록했어요.");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function registerFaceMypage() {
+    const user = getUser();
+    if (!user) { showToast("먼저 로그인해 주세요.", "err"); return; }
+    if (!window.FaceID) { showToast("얼굴 인식을 불러오지 못했어요. 화면을 새로 고쳐 주세요.", "err"); return; }
+    const btn = document.getElementById("mypFaceBtn");
+    if (btn) btn.disabled = true;
+    try {
+      const res = await FaceID.register({
+        title: "📷 얼굴 등록 / 다시 찍기",
+        sub: "QR 체크로 출퇴근할 때 이 얼굴로 본인 확인을 해요."
+      });
+      if (!res || res.ok !== true) { faceErrToast(res); return; }
+      const desc = FaceID.normalizeDescriptor(res.descriptor);
+      if (!desc) { showToast("얼굴 특징값을 읽지 못했어요. 다시 찍어 주세요.", "err"); return; }
+      user.faceDescriptor = desc;
+      user.faceRegisteredAt = res.at || new Date().toISOString();
+      user.profileUpdatedAt = new Date().toISOString();
+      persistUser(user, { silent: true });
+      const ok = await dbSaveUser(user);
+      if (ok === false) { showToast(t("save.fail"), "err"); paintMypage(); return; }
+      paintMypage();
+      hapticOk();
+      showToast("✅ 얼굴을 등록했어요. QR 체크 때 이 얼굴로 확인해요.");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // QR 스캔 뒤 저장 직전의 얼굴 본인 확인 (등록한 얼굴과 일치해야만 기록)
+  async function faceGateBeforeRecord(mode) {
+    const m = (mode === "퇴근") ? "퇴근" : "출근";
+    const me = getUser();
+    const stored = (window.FaceID && FaceID.normalizeDescriptor(me && me.faceDescriptor)) || null;
+    if (!stored) {
+      hapticErr();
+      showToast("마이페이지에서 얼굴을 먼저 등록해 주세요.", "err");
+      if (window.FaceID) {
+        FaceID.alert({
+          title: "📷 얼굴 등록이 필요해요",
+          message: "QR로 출퇴근하려면 먼저 마이페이지 → 내 정보에서 본인 얼굴을 등록해야 해요.",
+          okText: "👤 마이페이지로 가기",
+          cancelText: "닫기",
+          onOk: function () { openMypage("info"); }
+        });
+      }
+      return { ok: false, code: "noface" };
+    }
+    const res = await FaceID.verify(stored, {
+      mode: m,
+      title: "🙂 본인 확인 · " + m,
+      sub: "등록한 얼굴과 같은지 확인한 뒤 " + m + "을 기록해요."
+    });
+    if (res && res.ok) {
+      hapticOk();
+      showToast("✅ 본인 확인 완료");
+      return { ok: true };
+    }
+    hapticErr();
+    const reason = res && res.reason;
+    if (reason === "cancel") showToast("본인 확인을 취소해 " + m + "이 기록되지 않았어요", "err");
+    else if (reason === "camera") showToast("카메라 권한을 허용해 주세요.", "err");
+    else if (reason === "engine") showToast("얼굴 인식 엔진을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.", "err");
+    else if (reason === "timeout") showToast("얼굴을 확인하지 못해 " + m + "이 기록되지 않았어요. 다시 시도해 주세요.", "err");
+    else showToast("등록된 얼굴과 일치하지 않아 " + m + "이 기록되지 않았어요.", "err");
+    return { ok: false, code: "face" };
   }
 
   // ── 문의·건의 ─────────────────────────────────────────────
@@ -5813,6 +5978,13 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     document.getElementById("bizNoGroup").style.display = r === "admin" ? "block" : "none";
     document.getElementById("workerTypeGroup").style.display = r === "worker" ? "block" : "none";
     if (r === "worker") paintAuthSkills();
+    // v1.9.6 — 근무자는 필수, 사업자는 선택이라고 안내를 바꿔 준다
+    const fh = document.getElementById("authFaceHint");
+    if (fh && !(window.FaceID && FaceID.normalizeDescriptor(pendingFaceDescriptor))) {
+      fh.textContent = (r === "worker")
+        ? "가입 뒤 QR로 출퇴근할 때 이 얼굴로 본인 확인을 해요. 근무자는 꼭 등록해야 해요. 사진은 저장하지 않고 특징값(128개 숫자)만 저장해요."
+        : "사업자는 얼굴 등록이 선택이에요. 등록해 두면 QR 체크 때 본인 확인에 써요.";
+    }
   }
   // v1.3.21 — 가입 화면의 주 업무 세 칸은 한 번만 그린다 (입력 중에는 다시 그리지 않는다)
   function paintAuthSkills() {
@@ -6599,6 +6771,23 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       restored = true;
     }
 
+    // v1.9.6 — 근무자는 가입할 때 얼굴 등록 필수 (이미 등록된 기존 계정은 그대로 통과)
+    let faceDesc = (window.FaceID && FaceID.normalizeDescriptor(pendingFaceDescriptor)) || null;
+    let faceAt = faceDesc ? (pendingFaceAt || new Date().toISOString()) : "";
+    if (signupRole === "worker") {
+      if (!faceDesc && prev) {
+        const prevFace = (window.FaceID && FaceID.normalizeDescriptor(prev.faceDescriptor)) || null;
+        if (prevFace) { faceDesc = prevFace; faceAt = prev.faceRegisteredAt || ""; }
+      }
+      if (!faceDesc) {
+        showToast("가입하려면 📷 본인 얼굴 등록을 먼저 해 주세요.", "err");
+        const fb = document.getElementById("authFaceBtn");
+        if (fb) { try { fb.scrollIntoView({ behavior: "smooth", block: "center" }); fb.focus(); } catch (e) {} }
+        return;
+      }
+    }
+    if (faceDesc) { userObj.faceDescriptor = faceDesc; userObj.faceRegisteredAt = faceAt; }
+
     localStorage.setItem("king_user", JSON.stringify(userObj));
     if (kakaoSession) saveKakaoProfile(kakaoSession.kakaoId, userObj);
     const tag = userObj.role === "admin" ? "사업자" : "근무자";
@@ -6610,6 +6799,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 
   function logout() {
     stopCamera();
+    try { if (window.FaceID) FaceID.stop(); } catch (e) {}
+    // v1.9.6 — 가입 화면에서 등록하던 얼굴은 다음 계정으로 넘기지 않는다
+    pendingFaceDescriptor = null;
+    pendingFaceAt = "";
     localStorage.removeItem("king_user");
     // v1.9.4 — 로그아웃하면 인증 세션도 버린다 (다음 사람이 같은 구글 계정으로 보이지 않게)
     try { saveGoogleSession(null); } catch (e) {}
@@ -6680,6 +6873,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       if (googleSession) resumeGoogleUi();
       try { paintAuthSkills(); } catch (e) { console.warn(e); }
       try { paintGenderSegs(); } catch (e) { console.warn(e); }   // v1.8.10 — 가입 화면 성별 선택
+      try { paintFaceBadges({ faceDescriptor: pendingFaceDescriptor, faceRegisteredAt: pendingFaceAt }); } catch (e) { console.warn(e); }
       document.getElementById("logoutBtn").style.display = "none";
       const sLogout0 = document.getElementById("settingsLogout");
       if (sLogout0) sLogout0.style.display = "none";
@@ -9383,6 +9577,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
       return "closed";
     }
     stopCamera();
+    // v1.9.6 — QR을 찍었으면 후면 카메라를 끄고 300ms 쉬었다가 전면 얼굴 카메라를 연다
+    //   (안드로이드 WebView 에서 두 카메라가 겹치면 스트림이 열리지 않는다)
+    await new Promise(r => setTimeout(r, 300));
+    // v1.9.6 — 등록한 얼굴과 일치해야만 출퇴근이 기록된다
+    const faceGate = await faceGateBeforeRecord(scanMode);
+    if (!faceGate.ok) return faceGate.code;
     // v1.8.6 — 하루 두 현장: 누른 버튼(scanMode)이 아니라 '이 현장의 오늘 내 기록'으로 출근/퇴근 차례를 정한다
     //   (A 현장에서 퇴근했어도 B 현장에 오늘 출근 기록이 없으면 B는 반드시 출근으로 기록된다)
     const want = (scanMode === "출근" || scanMode === "퇴근") ? scanMode : "";
@@ -11706,10 +11906,12 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script src="battle.js?v=194"></script>
 <!-- 🎉 출퇴근 완료 알림 — 저장이 끝난 뒤 보라 원 + 체크가 잠깐 뜬다 -->
 <script src="checkdone.js?v=4"></script>
+<!-- 📷 얼굴 인식 (가입 얼굴 등록 · QR 본인 확인) — face-api.js 로컬 번들. 필요할 때만 불러온다 -->
+<script src="faceid.js?v=196"></script>
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.5-20261213-1620";
+  var BUILD = "1.9.6-20261213-1720";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
