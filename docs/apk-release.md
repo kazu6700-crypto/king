@@ -53,6 +53,9 @@
 | 2026-12-11 (v1.4.5 예비 빌드) | Actions artifact | `4B:E1:DA:53:D8:60:FE:4E:34:93:C8:14:CA:F4:9F:E8:1C:78:02:D9:08:FC:FC:76:ED:E9:35:36:1E:03:ED:4D` |
 | 2026-12-11 (**공개본**, `chulgeunon.apk` = `chulgeunwang.apk`) | 커밋 `1931a2a` | `EE:7D:9B:EB:6D:04:12:16:E7:11:8B:7A:6D:B0:24:C4:7E:6D:C3:B0:65:94:D9:DD:E6:38:9D:50:89:7E:F9:D6` |
 | 2026-12-13 (v1.9.8) | `chulgeunon-v28.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` |
+| 2026-12-13 (v1.9.9) | `chulgeunon-v29.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (v28과 같은 고정 디버그 서명) |
+
+v1.9.9 APK: sha256 `302ffa9dccaaa6b65550a152bebc0a70f1e41eccb1f0916d79ad801788422a4b` (17,347,619 bytes · 웹 번들 `1.9.9-20261213-2335` · `brand/battle/*` 포함)
 
 sha256: `8c8d228884dd3afc34e84d699872ac98f3cb54986ef9fcc1fbbeffa2527617ed` (17,339,147 bytes · 웹 번들 v1.9.8 포함)
 공개본 sha256: `b2b49087405c6149e8135b174e01db4b29d714282523e08e738f6aac115290d5` (10,449,249 bytes)
