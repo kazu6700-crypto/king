@@ -97,7 +97,8 @@ async def state(pg):
             avatarImgs: Array.from(document.querySelectorAll('#avatarModalGrid img')).map(i => i.getAttribute('src') || ''),
             charGenderText: document.body.innerText.indexOf('캐릭터 성별') >= 0,
             overflowX: document.documentElement.scrollWidth,
-            eraHelpTitle: (document.querySelector('#setEraCard h2') || {}).textContent || ''
+            eraHelpTitle: (document.querySelector('#setEraCard h2') || {}).textContent || '',
+            authNote: txt('#authGenderNote')
         };
     }""")
 
@@ -325,7 +326,17 @@ async def main():
         await pg.evaluate("() => { try { setLang('ko'); } catch (e) {} }")
         await pg.wait_for_timeout(600)
 
-        # ── 6. 가로 스크롤 · 오류 ──────────────────────────────────
+        # ── 6. 가입 화면 성별 안내도 마이페이지로 ──────────────────
+        await pg.evaluate("() => { try { logout(); } catch (e) {} }")
+        await pg.wait_for_timeout(1000)
+        await pg.evaluate("() => { try { kakaoSession = { kakaoId: 'k-test-199' }; initScreen(); openSignupDetail(); } catch (e) {} }")
+        await pg.wait_for_timeout(900)
+        await pg.evaluate("() => { try { pickAuthGender('F'); } catch (e) {} }")
+        await pg.wait_for_timeout(400)
+        st = await state(pg)
+        chk("가입 화면 성별 안내 → 마이페이지", "마이페이지" in st["authNote"] and "여성 선택됨" in st["authNote"], st["authNote"])
+
+        # ── 7. 가로 스크롤 · 오류 ──────────────────────────────────
         st = await state(pg)
         chk("가로 스크롤 없음(360px)", st["overflowX"] <= 360, st["overflowX"])
         RESULT["pageerrors"] = errs[:12]
