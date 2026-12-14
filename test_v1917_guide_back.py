@@ -379,6 +379,24 @@ async def main():
             w3 = await state()
             check("뒤로 → 역할 선택 홈", w3["screen"] == "home", w3["screen"])
 
+            print("[G2] 근무자 화면 상단 ← 뒤로도 같은 길")
+            await boot(WORKER)
+            await pg.evaluate("() => openRole('worker')")
+            await pg.wait_for_timeout(600)
+            g2a = await pg.evaluate("""() => {
+                const b = document.getElementById('workerBackBtn');
+                const r = b.getBoundingClientRect();
+                return { visible: r.width > 0 && r.height > 0, txt: b.textContent.trim(),
+                         top: Math.round(r.top), docW: document.documentElement.scrollWidth };
+            }""")
+            check("근무자 화면에 ← 뒤로 보임", g2a["visible"] and "뒤로" in g2a["txt"], g2a)
+            check("근무자 화면 360px 넘침 없음", g2a["docW"] <= 360, g2a["docW"])
+            await pg.screenshot(path=f"{OUT}/10-worker-bar-360.png")
+            await pg.click("#workerBackBtn")
+            await pg.wait_for_timeout(600)
+            g2b = await state()
+            check("근무자 ← 뒤로 → 역할 선택 홈", g2b["screen"] == "home", g2b["screen"])
+
             # ── H. 팝업·카메라 패널 우선 ───────────────────────────────────
             print("[H] 팝업·QR 카메라 패널은 먼저 그것만 닫힌다")
             await boot(MASTER)

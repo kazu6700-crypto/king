@@ -2226,6 +2226,9 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 .nav-duo.three { grid-template-columns: repeat(3, 1fr); }
 .nav-duo.three .btn { font-size: 11.5px; padding: 11px 4px; }
 .ad-bar.three { grid-template-columns: repeat(3, 1fr); }
+/* v1.9.17 — 근무자 화면 상단 ← 뒤로 (사업자 화면 ad-bar 와 같은 결) */
+.wt-bar { display: flex; align-items: center; gap: 6px; padding: 0 2px 8px; }
+.wt-bar .ad-bar-btn { flex: 0 0 auto; padding: 0 12px; min-width: 84px; }
 </style>
 </head>
 <body>
@@ -3172,6 +3175,12 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   <!-- 4. 근무자용 화면 (v1.4.1 — 홈 · 달력 · 통계) -->
   <div id="screenWorker" style="display:none;">
     <span id="myInfoInline" style="display:none;"></span>
+
+    <!-- v1.9.17 — 앱 안의 ← 뒤로도 물리 버튼·iOS 스와이프와 같은 길(kingGoBack)을 탄다 -->
+    <div class="wt-bar" id="workerNavBar">
+      <button type="button" class="ad-bar-btn" id="workerBackBtn" onclick="kingGoBack()" data-i18n="btn.back">← 뒤로</button>
+      <button type="button" class="ad-bar-btn" id="workerHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+    </div>
 
     <!-- ── 홈 ───────────────────────────────────────────── -->
     <div class="wt-panel" id="wtabHome">
@@ -12787,7 +12796,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.17-20261214-1235";
+  var BUILD = "1.9.17-20261214-1242";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
