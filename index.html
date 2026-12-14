@@ -12366,24 +12366,25 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
           icon: "👷", title: "근무자 이용법", sub: "QR 출퇴근 · 위치 확인 · 내 급여",
           items: [
             "홈 탭에 내 캐릭터·오늘 근무·이번 주 기록·이번 달 예상 급여가 한 장에 모여 있어요.",
-            "현장에 도착해 <b>출근</b>을 누르면 위치를 확인하고, 반경 안이면 그 자리에서 기록돼요. 반경 밖이면 <b>QR 체크</b>로 현장 QR을 찍어요.",
-            "<b>퇴근</b>도 같은 방식이에요. 이미 기록한 날은 '이미 기록됨'으로 알려 줘요.",
+            "<b>출근</b>을 누르면 카메라가 열려요. 현장 QR을 찍으면 등록한 얼굴로 본인 확인을 하고, 근무지 반경 안이면 그 자리에서 기록돼요.",
+            "<b>퇴근</b>도 같은 방식이에요. 버튼을 잘못 눌러도 그 현장의 오늘 내 기록을 보고 출근·퇴근 차례를 알아서 정해요.",
+            "반경 밖이면 지금 거리와 반경을 알려 주고 기록하지 않아요. 마감된 현장은 사업자에게 문의해요.",
             "이번 달 예상 급여는 기본이 접힘 상태예요. 눌러서 비밀번호를 넣으면 금액이 보여요.",
-            "<b>달력</b> 탭에서 날짜별 출퇴근을, <b>통계</b> 탭에서 이번 달 근무일·시간·급여를 봐요.",
+            "<b>달력</b> 탭에서 날짜별 출퇴근을 보고 기록을 더할 수 있어요. <b>통계</b> 탭에는 이번 달 근무일·시간·급여가 나와요.",
             "캐릭터 그림을 누르면 지금까지 열린 단계의 아바타로 바꿀 수 있어요."
           ],
-          note: "원터치 출퇴근 직종은 내 프로필의 주 업무를 따져요. ⚙ 설정 → 🧰 내 경력·주 업무에서 바꿔요.",
-          tip: "현장 QR은 사업자가 '오늘 캠프 QR'에서 띄워요. 화면 밝기를 올려 두면 잘 찍혀요."
+          note: "QR로 출퇴근하려면 먼저 👤 마이페이지 → 📷 얼굴 등록을 마쳐야 해요. 출퇴근 버튼을 누르면 <b>현장 QR 촬영 → 얼굴 확인 → 위치 확인</b> 순서로 진행돼요.",
+          tip: "현장 QR은 사업자가 '오늘 캠프 QR'에서 띄워요. 화면 밝기를 올리고 QR을 카메라 가운데에 맞춰 주세요."
         },
         {
           icon: "🏢", title: "사업자 이용법", sub: "캠프 등록 · 오늘 캠프 QR · 정산",
           items: [
             "홈(오늘의 운영)에 오늘 출근·출근 중·출근 대기·오늘 캠프·이번 달 누적 인건비가 보여요.",
             "<b>오늘 캠프 QR</b>을 누르면 근무자가 찍는 순간 출근으로 기록돼요. 캠프가 여럿이면 골라서 열어요.",
-            "<b>새 캠프 생성</b>에서 날짜·캠프명·보직별 일당·GPS 반경·PIN·마감 시간을 정해요.",
+            "<b>새 캠프 생성</b>에서 날짜·캠프명·보직별 일당을 넣고, 현장 주소로 좌표를 잡아 GPS 반경과 현장 PIN을 정해요.",
             "<b>당일 출근 현황</b> 탭은 20초마다 저절로 새로 고침되고, 명단을 엑셀로 내보낼 수 있어요.",
             "<b>캠프</b> 탭에서 현장별 인원을 보고 '확정'·'취소'로 바로잡아요.",
-            "<b>정산</b> 탭에서 월 정산서를 엑셀·CSV로 내려받고 공유·메일로 보내요."
+            "<b>정산</b> 탭에서 월 정산서를 엑셀·CSV로 내려받고 공유·메일로 보내요. 마감하지 않은 날은 빠지니 필요하면 '미마감 날짜도 포함'을 켜요."
           ],
           note: "👑 마스터 계정은 운영 현황·사업자 승인 관리까지 볼 수 있어요.",
           tip: "캠프를 만들 때 GPS 반경을 150m 안팎으로 두면 현장 안에서 잘 잡히고, 옆 건물 오기록도 줄어요."
@@ -12421,24 +12422,25 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
           icon: "👷", title: "For workers", sub: "QR check-in · location · my pay",
           items: [
             "The Home tab shows your character, today's work, this week's record, and this month's expected pay.",
-            "Tap <b>Check in</b> at the site; your location is checked and the record is saved if you are inside the radius. Outside the radius, use <b>QR check</b> to scan the site QR.",
-            "<b>Check out</b> works the same way. If a record already exists, the app says it is already recorded.",
+            "Tap <b>Check in</b> to open the camera. Scan the site QR, pass face verification, and the record is saved if you are inside the site radius.",
+            "<b>Check out</b> works the same way. Even if you tap the wrong button, the app reads your records for that site today and decides in or out by itself.",
+            "Outside the radius, the app shows your distance and the radius and saves nothing. For a closed site, ask the business owner.",
             "This month's expected pay is folded by default. Tap it and enter your password to see the amount.",
-            "The <b>Calendar</b> tab shows daily check-ins and the <b>Stats</b> tab shows this month's days, hours, and pay.",
+            "The <b>Calendar</b> tab shows daily records and lets you add one; the <b>Stats</b> tab shows this month's days, hours, and pay.",
             "Tap your character picture to switch to any tier image you have unlocked."
           ],
-          note: "One-tap check-in follows the main job in your profile. Change it in ⚙ Settings → 🧰 My experience and main job.",
-          tip: "The business owner shows the site QR from Today's camp QR. Raise your screen brightness for a quick scan."
+          note: "To check in with QR, register your face first in 👤 My page → 📷 Face registration. The order is <b>scan site QR → face check → location check</b>.",
+          tip: "The business owner shows the site QR from Today's camp QR. Raise your screen brightness and center the QR in the frame."
         },
         {
           icon: "🏢", title: "For business owners", sub: "Camps · today's QR · settlement",
           items: [
             "Home (today's operation) shows checked in, working now, waiting, today's camps, and this month's labor cost.",
             "Tap <b>Today's camp QR</b>; a worker's scan is recorded as a check-in. If you have several camps, pick one first.",
-            "<b>New camp</b> sets the date, camp name, daily pay by job type, GPS radius, PIN, and closing time.",
+            "<b>New camp</b> takes the date, camp name, and daily pay by job type; set the site address to fix the coordinates, then the GPS radius and site PIN.",
             "The <b>Today</b> tab refreshes by itself every 20 seconds and exports the list to Excel.",
             "The <b>Camps</b> tab shows people per site; use Confirm or Cancel to correct a record.",
-            "The <b>Settlement</b> tab downloads the monthly sheet as Excel or CSV and sends it by share or mail."
+            "The <b>Settlement</b> tab downloads the monthly sheet as Excel or CSV and sends it by share or mail. Days not closed are left out unless you include unclosed days."
           ],
           note: "The 👑 master account can also open operation status and business approval management.",
           tip: "A GPS radius around 150 m keeps records inside the site and reduces check-ins from next door."
@@ -12796,7 +12798,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.17-20261214-1242";
+  var BUILD = "1.9.17-20261214-1252";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
