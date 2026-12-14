@@ -1651,7 +1651,8 @@
   /* v1.7.9 — 화면 높이를 꽉 채운다: 앱 셸이 뷰포트 전체를 쓰고, 역할 카드는 그 안에서 세로 가운데 */
   body.home-mode #appShell { min-height: 100vh; min-height: 100dvh; }
   body.home-mode #screenHome { flex: 1 1 auto; display: flex !important; flex-direction: column; }
-  body.home-mode #screenHome .role-pick-wrap { flex: 1 1 auto; justify-content: center; }
+  /* v1.9.20 — 상단 바 아래~하단 사이에 제목·카드를 세로 가운데로, 살짝 위로 올려 균형을 잡는다 */
+  body.home-mode #screenHome .role-pick-wrap { flex: 1 1 auto; justify-content: center; padding-bottom: clamp(24px, 8vh, 72px); }
   body.home-mode .app-foot { margin-top: 0; padding-bottom: 14px; }
 
   /* ── 사업자 · 공통 ─────────────────────────────────────── */
@@ -1921,7 +1922,7 @@
 /* v1.4.8 — 역할 카드는 '캐릭터가 뒤에서 손으로 잡고 있는' 구도.
    카드는 앱이 그리고(흰 종이 + 진한 테두리), 캐릭터는 손끝만 카드 위로 넘어오게 얹는다.
    캐릭터가 카드 밖으로 삐져나오므로 wrap 패딩·overflow:visible 로 자리를 비워 둔다. */
-.role-pick-wrap { display: flex; flex-direction: column; gap: 42px; padding: 6px 46px 0; --role-h: 118px; min-height: auto; justify-content: flex-start; }
+.role-pick-wrap { display: flex; flex-direction: column; gap: 42px; padding: clamp(8px, 2vh, 16px) 46px 0; --role-h: 118px; min-height: auto; justify-content: flex-start; }
 .role-pick {
   position: relative; display: flex; align-items: center; justify-content: center;
   height: var(--role-h); width: 100%; min-width: 0; padding: 0 12px;
@@ -2169,7 +2170,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 }
 
 /* ── v1.9.17 · 역할 선택 화면 오른쪽 위 '어플 사용법 & TIP' ────────── */
-.rp-guide-row { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+/* v1.9.20 — 본문 덩어리에서 빼내 상단 바 바로 아래 우측에 붙인다(카드 오른쪽 선과 같은 46px 여백) */
+.rp-guide-row { display: flex; justify-content: flex-end; padding: 0 46px; margin: 2px 0 0; }
 .rp-guide {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 7px 13px; border-radius: 999px;
@@ -2255,7 +2257,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.19</div>
+    <div class="intro-ver">v1.9.20</div>
   </div>
 </div>
 
@@ -2575,8 +2577,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.19 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.19
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.20 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.20
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -2836,12 +2838,12 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   <!-- 2. 위아래 큰 역할 선택 -->
   <div id="screenHome" style="display:none;">
     <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
+    <!-- v1.9.20 — '어플 사용법 & TIP'는 상단 바 바로 아래 우측에 (본문과는 떨어뜨려) -->
+    <div class="rp-guide-row">
+      <button type="button" class="rp-guide" id="roleGuideBtn" onclick="openGuide()" data-i18n="guide.btn">📖 어플 사용법 &amp; TIP</button>
+    </div>
     <div class="role-pick-wrap">
       <div class="role-pick-head">
-        <!-- v1.9.17 — 오른쪽 위 '어플 사용법 & TIP' (개요별로 나눈 사용법 화면을 연다) -->
-        <div class="rp-guide-row">
-          <button type="button" class="rp-guide" id="roleGuideBtn" onclick="openGuide()" data-i18n="guide.btn">📖 어플 사용법 &amp; TIP</button>
-        </div>
         <h2 data-i18n="home.pick_hi">어떻게 시작할까요?</h2>
         <p data-i18n="home.pick_sub" style="display:none;">역할을 선택해 주세요</p>
       </div>
@@ -12962,7 +12964,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.19-20261214-2121";
+  var BUILD = "1.9.20-20261214-2221";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
