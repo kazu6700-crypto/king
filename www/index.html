@@ -2166,6 +2166,66 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   .role-pick .role-char, #wtabHome .wt-avatar-img, #wtabHome .home2-hero::after, #wtabHome .wt-status.is-in .wt-dot { animation: none !important; }
   #avatarPickerModal.as-pop .avatar-ap-card { animation: none; }
 }
+
+/* ── v1.9.17 · 역할 선택 화면 오른쪽 위 '어플 사용법 & TIP' ────────── */
+.rp-guide-row { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.rp-guide {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border-radius: 999px;
+  border: 1.5px solid var(--soft-line); background: var(--card);
+  color: var(--accent); font-family: inherit; font-size: 12px; font-weight: 900;
+  letter-spacing: -0.01em; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 3px 10px var(--accent-shadow);
+}
+.rp-guide:active { transform: scale(0.97); }
+.rp-guide:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── v1.9.17 · 📖 어플 사용법 & TIP 화면 ─────────────────────────── */
+#screenGuide .gd-hero { text-align: center; padding: 2px 6px 14px; }
+#screenGuide .gd-kicker { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--accent); }
+#screenGuide .gd-title { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; margin: 5px 0 0; color: var(--text); word-break: keep-all; }
+#screenGuide .gd-sub { font-size: 12px; color: var(--muted); margin: 7px 0 0; line-height: 1.6; word-break: keep-all; }
+#screenGuide .gd-index { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 14px; }
+#screenGuide .gd-chip {
+  display: flex; align-items: center; gap: 6px; padding: 9px 10px;
+  border-radius: 12px; border: 1.5px solid var(--soft-line); background: var(--card);
+  color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 800;
+  text-align: left; line-height: 1.32; cursor: pointer; word-break: keep-all;
+}
+#screenGuide .gd-chip:active { transform: scale(0.98); }
+#screenGuide .gd-chip b { color: var(--accent); font-weight: 900; }
+#screenGuide .gd-sec {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 14px 12px; margin-bottom: 12px; box-shadow: 0 6px 16px var(--accent-shadow);
+  scroll-margin-top: 8px;
+}
+#screenGuide .gd-sec-head { display: flex; align-items: center; gap: 8px; }
+#screenGuide .gd-sec-no {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 8px;
+  background: var(--accent); color: var(--accent-text);
+  font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+}
+#screenGuide .gd-sec-title { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
+#screenGuide .gd-sec-sub { font-size: 11.5px; color: var(--muted); margin: 5px 0 10px 30px; line-height: 1.55; word-break: keep-all; }
+#screenGuide .gd-item { display: flex; gap: 8px; margin-bottom: 9px; }
+#screenGuide .gd-item:last-child { margin-bottom: 0; }
+#screenGuide .gd-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
+#screenGuide .gd-item-tx { font-size: 13px; line-height: 1.62; color: var(--text); word-break: keep-all; }
+#screenGuide .gd-item-tx b { font-weight: 900; }
+#screenGuide .gd-note { display: flex; gap: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 8px; word-break: keep-all; }
+#screenGuide .gd-tip {
+  display: flex; gap: 7px; margin-top: 11px; padding: 9px 11px; border-radius: 11px;
+  background: var(--chip-bg); border: 1px solid var(--line);
+  font-size: 12px; line-height: 1.6; color: var(--text); word-break: keep-all;
+}
+#screenGuide .gd-tip b { font-weight: 900; }
+html.simple-mode #screenGuide .gd-item-tx { font-size: 15px; }
+html.simple-mode #screenGuide .gd-note,
+html.simple-mode #screenGuide .gd-tip { font-size: 13px; }
+html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
+.nav-duo.three { grid-template-columns: repeat(3, 1fr); }
+.nav-duo.three .btn { font-size: 11.5px; padding: 11px 4px; }
+.ad-bar.three { grid-template-columns: repeat(3, 1fr); }
 </style>
 </head>
 <body>
@@ -2191,7 +2251,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.16</div>
+    <div class="intro-ver">v1.9.17</div>
   </div>
 </div>
 
@@ -2346,7 +2406,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   <!-- 설정 -->
   <div id="screenSettings" style="display:none;">
     <div class="nav-duo" id="settingsNavDuo">
-      <button type="button" class="btn btn-outline" onclick="closeSettings()" data-i18n="btn.back">← 뒤로</button>
+      <button type="button" class="btn btn-outline" id="settingsBackBtn" onclick="kingGoBack()" data-i18n="btn.back">← 뒤로</button>
       <button type="button" class="btn btn-outline" id="settingsHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
       <button type="button" class="btn btn-outline nav-wide" id="settingsIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
     </div>
@@ -2511,17 +2571,18 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.16 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.16
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.17 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.17
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
 
   <!-- ═══ v1.9.5 — 👤 마이페이지 (내 정보 수정 · 서비스 Q&A · 문의·건의) ═══ -->
   <div id="screenMypage" style="display:none;">
-    <div class="nav-duo" id="mypageNavDuo">
-      <button type="button" class="btn btn-outline" onclick="goHome()">🏠 홈 화면으로</button>
-      <button type="button" class="btn btn-outline" id="mypageSettingsBtn" onclick="openSettings()">⚙ 설정</button>
+    <div class="nav-duo three" id="mypageNavDuo">
+      <button type="button" class="btn btn-outline" id="mypageBackBtn" onclick="kingGoBack()" data-i18n="btn.back">← 뒤로</button>
+      <button type="button" class="btn btn-outline" onclick="goHome()">🏠 <span data-i18n="btn.home_short">홈</span></button>
+      <button type="button" class="btn btn-outline" id="mypageSettingsBtn" onclick="openSettings()">⚙ <span data-i18n="btn.settings_short">설정</span></button>
     </div>
 
     <div class="card myp-card">
@@ -2773,6 +2834,10 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     <!-- v1.4.7 — 홈은 '역할 선택'만. 남자 캐릭터 = 사업자용, 여자 캐릭터 = 근무자용 -->
     <div class="role-pick-wrap">
       <div class="role-pick-head">
+        <!-- v1.9.17 — 오른쪽 위 '어플 사용법 & TIP' (개요별로 나눈 사용법 화면을 연다) -->
+        <div class="rp-guide-row">
+          <button type="button" class="rp-guide" id="roleGuideBtn" onclick="openGuide()" data-i18n="guide.btn">📖 어플 사용법 &amp; TIP</button>
+        </div>
         <h2 data-i18n="home.pick_hi">어떻게 시작할까요?</h2>
         <p data-i18n="home.pick_sub" style="display:none;">역할을 선택해 주세요</p>
       </div>
@@ -2794,9 +2859,27 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     </div>
   </div>
 
+  <!-- 3-1. v1.9.17 — 📖 어플 사용법 & TIP (개요 4개로 나눈 안내 화면) -->
+  <div id="screenGuide" style="display:none;">
+    <div class="nav-duo" id="guideNavDuo">
+      <button type="button" class="btn btn-outline" id="guideBackBtn" onclick="kingGoBack()" data-i18n="btn.back">← 뒤로</button>
+      <button type="button" class="btn btn-outline" id="guideHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
+    </div>
+
+    <div class="gd-hero">
+      <div class="gd-kicker">CHULGEUNON GUIDE</div>
+      <h2 class="gd-title" data-i18n="guide.title">어플 사용법 &amp; TIP</h2>
+      <p class="gd-sub" id="guideSub"></p>
+    </div>
+
+    <div class="gd-index" id="guideIndex"></div>
+    <div id="guideBody"></div>
+  </div>
+
   <!-- 3. 사업자용 화면 — v1.4.7: 근로자 화면과 같은 결(요약 + 카드 + 하단 3탭) -->
   <div id="screenAdmin" style="display:none;">
-    <div class="ad-bar" id="adminNavDuo">
+    <div class="ad-bar three" id="adminNavDuo">
+      <button type="button" class="ad-bar-btn" id="adminBackBtn" onclick="kingGoBack()" data-i18n="btn.back">← 뒤로</button>
       <button type="button" class="ad-bar-btn" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
       <button type="button" class="ad-bar-btn" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
     </div>
@@ -3619,6 +3702,14 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     // v1.3.10 — 하위 화면 공통: 홈 화면 · 첫 화면(초기화면)으로
     "btn.home": ["🏠 홈 화면으로", "🏠 Home screen", "🏠 Về trang chủ", "🏠 返回首页", "🏠 กลับหน้าแรก", "🏠 Ke beranda", "🏠 ទៅទំព័រដើម", "🏠 Bosh sahifa", "🏠 Нүүр хуудас", "🏠 गृह स्क्रिन"],
     "btn.intro": ["⏮ 처음으로", "⏮ Start screen", "⏮ Về màn hình đầu", "⏮ 返回初始界面", "⏮ กลับหน้าเริ่มต้น", "⏮ Ke layar awal", "⏮ ទៅអេក្រង់ចាប់ផ្តើម", "⏮ Boshlangʻich ekran", "⏮ Эхлэх дэлгэц", "⏮ सुरु स्क्रिन"],
+    // v1.9.17 — 마이페이지 상단 버튼(세 칸)은 짧은 이름을 쓴다
+    "btn.home_short": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр", "गृह"],
+    "btn.settings_short": ["설정", "Settings", "Cài đặt", "设置", "ตั้งค่า", "Pengaturan", "ការកំណត់", "Sozlamalar", "Тохиргоо", "सेटिङ"],
+    // v1.9.17 — 📖 어플 사용법 & TIP
+    "guide.btn": ["📖 어플 사용법 & TIP", "📖 App guide & TIP", "📖 Hướng dẫn & Mẹo dùng app", "📖 使用指南 & 技巧", "📖 วิธีใช้แอป & เคล็ดลับ", "📖 Panduan aplikasi & Tips", "📖 របៀបប្រើកម្មវិធី & គន្លឹះ", "📖 Ilova qoʻllanmasi & Maslahatlar", "📖 Апп ашиглах заавар & Зөвлөгөө", "📖 एप प्रयोग गाइड & सुझाव"],
+    "guide.title": ["어플 사용법 & TIP", "App guide & TIP", "Hướng dẫn & Mẹo dùng app", "使用指南 & 技巧", "วิธีใช้แอป & เคล็ดลับ", "Panduan aplikasi & Tips", "របៀបប្រើកម្មវិធី & គន្លឹះ", "Ilova qoʻllanmasi & Maslahatlar", "Апп ашиглах заавар & Зөвлөгөө", "एप प्रयोग गाइड & सुझाव"],
+    "guide.hero": ["📖 사용법", "📖 Guide", "📖 Hướng dẫn", "📖 指南", "📖 วิธีใช้", "📖 Panduan", "📖 របៀបប្រើ", "📖 Qoʻllanma", "📖 Заавар", "📖 गाइड"],
+    "back.top": ["첫 화면이에요", "This is the first screen", "Đây là màn hình đầu tiên", "已是第一个界面", "นี่คือหน้าแรกแล้ว", "Ini layar pertama", "នេះជាអេក្រង់ដំបូង", "Bu birinchi ekran", "Энэ бол эхний дэлгэц", "यो पहिलो स्क्रिन हो"],
     "intro.continue": ["출근온 계속하기", "Continue", "Tiếp tục", "继续使用", "ดำเนินการต่อ", "Lanjutkan", "បន្ត", "Davom etish", "Үргэлжлүүлэх", "जारी राख्नुहोस्"],
     // v1.3.14 — 인트로 2안(명쾌·직관) 문구
     "intro.badge": ["일일 근로자 출퇴근 · 간편 관리", "Daily worker attendance & payroll, made simple", "Chấm công & thanh toán lao động theo ngày", "日结工人考勤 · 结算管理", "ลงเวลา-ค่าจ้างแรงงานรายวัน", "Absen & upah pekerja harian", "វត្តមាន និងប្រាក់ឈ្នួលពលករប្រចាំថ្ងៃ", "Kunlik ishchi davomati va hisob — bir joyda", "Өдрийн ажилчны ирц, цалингийн тооцоо", "दैनिक श्रमिक हाजिरी और भुगतान"],
@@ -4545,6 +4636,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     applyHeroTitle();
     if (isAvatarPickerOpen()) renderAvatarPicker();
     if (isHelpOpen()) renderHelp();
+    try { if (isGuideOpen()) renderGuide(); } catch (e) {}   // v1.9.17 — 안내 화면도 그 언어로
     try { paintDelPassRow(); } catch (e) {}
     try { paintPayPassRow(); } catch (e) {}
     try { paintSkillSetting(true); } catch (e) {}
@@ -7128,7 +7220,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   function hideAllScreens() {
-    ["screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings", "screenMypage"].forEach(id => {
+    ["screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings", "screenMypage", "screenGuide"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
@@ -12241,9 +12333,175 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // ═════════════════════════════════════════════════════════════════════
-  //  v1.3.22 — 안드로이드 뒤로가기: 앱을 닫지 않고 '직전 화면'으로
-  //   (1) 열린 팝업/모달이 있으면 그것만 닫는다
-  //   (2) 아니면 직전에 보던 화면으로 한 단계씩 돌아간다
+  //  📖 어플 사용법 & TIP (v1.9.17)
+  //   · 역할 선택 화면 오른쪽 위 버튼 → 개요 4개로 나눈 안내 화면
+  //   · 문구는 한국어 / 그 밖의 언어는 영어로 보여 준다 (내용은 v1.9.16 기능 기준)
+  // ═════════════════════════════════════════════════════════════════════
+  const GUIDE_DATA = {
+    ko: {
+      sub: "처음 쓰는 분도 순서대로 따라 하면 돼요. 개요 4개로 나눠 두었어요.",
+      secs: [
+        {
+          icon: "🚀", title: "시작하기 & 역할 선택", sub: "가입부터 첫 화면까지",
+          items: [
+            "<b>카카오톡</b> 또는 <b>Google</b> 인증으로 시작해요. 인증을 마쳐야 가입 화면이 열려요.",
+            "처음 한 번만 이름·휴대폰 번호·생년월일·국적·경력·주 업무를 입력해요. 외국인은 체류자격도 함께 골라요.",
+            "가입하면 첫 화면에 <b>사업자</b>와 <b>근무자</b> 두 갈래가 보여요. 사업자는 매장·직원 관리, 근무자는 내 근무 확인이에요.",
+            "근무자는 바로 쓸 수 있고, 사업자는 <b>사업자 인증(사업자번호) 승인</b> 뒤에 사업자 화면이 열려요.",
+            "위쪽 버튼은 👤 마이페이지 · ⚙ 설정 · 로그아웃이고, 👑는 마스터(대표님) 계정에만 보여요."
+          ],
+          note: "어느 화면에서든 위쪽 <b>← 뒤로</b>, 안드로이드 뒤로 버튼, 아이폰 밀어서 뒤로를 누르면 바로 전 화면으로 돌아가요.",
+          tip: "처음 한 번은 이 화면을 펼쳐 두고 순서대로 따라 하면 헤매지 않아요."
+        },
+        {
+          icon: "👷", title: "근무자 이용법", sub: "QR 출퇴근 · 위치 확인 · 내 급여",
+          items: [
+            "홈 탭에 내 캐릭터·오늘 근무·이번 주 기록·이번 달 예상 급여가 한 장에 모여 있어요.",
+            "현장에 도착해 <b>출근</b>을 누르면 위치를 확인하고, 반경 안이면 그 자리에서 기록돼요. 반경 밖이면 <b>QR 체크</b>로 현장 QR을 찍어요.",
+            "<b>퇴근</b>도 같은 방식이에요. 이미 기록한 날은 '이미 기록됨'으로 알려 줘요.",
+            "이번 달 예상 급여는 기본이 접힘 상태예요. 눌러서 비밀번호를 넣으면 금액이 보여요.",
+            "<b>달력</b> 탭에서 날짜별 출퇴근을, <b>통계</b> 탭에서 이번 달 근무일·시간·급여를 봐요.",
+            "캐릭터 그림을 누르면 지금까지 열린 단계의 아바타로 바꿀 수 있어요."
+          ],
+          note: "원터치 출퇴근 직종은 내 프로필의 주 업무를 따져요. ⚙ 설정 → 🧰 내 경력·주 업무에서 바꿔요.",
+          tip: "현장 QR은 사업자가 '오늘 캠프 QR'에서 띄워요. 화면 밝기를 올려 두면 잘 찍혀요."
+        },
+        {
+          icon: "🏢", title: "사업자 이용법", sub: "캠프 등록 · 오늘 캠프 QR · 정산",
+          items: [
+            "홈(오늘의 운영)에 오늘 출근·출근 중·출근 대기·오늘 캠프·이번 달 누적 인건비가 보여요.",
+            "<b>오늘 캠프 QR</b>을 누르면 근무자가 찍는 순간 출근으로 기록돼요. 캠프가 여럿이면 골라서 열어요.",
+            "<b>새 캠프 생성</b>에서 날짜·캠프명·보직별 일당·GPS 반경·PIN·마감 시간을 정해요.",
+            "<b>당일 출근 현황</b> 탭은 20초마다 저절로 새로 고침되고, 명단을 엑셀로 내보낼 수 있어요.",
+            "<b>캠프</b> 탭에서 현장별 인원을 보고 '확정'·'취소'로 바로잡아요.",
+            "<b>정산</b> 탭에서 월 정산서를 엑셀·CSV로 내려받고 공유·메일로 보내요."
+          ],
+          note: "👑 마스터 계정은 운영 현황·사업자 승인 관리까지 볼 수 있어요.",
+          tip: "캠프를 만들 때 GPS 반경을 150m 안팎으로 두면 현장 안에서 잘 잡히고, 옆 건물 오기록도 줄어요."
+        },
+        {
+          icon: "👑", title: "캐릭터 성장 & 시대 모드 & TIP", sub: "계급 · 테마 · 설정",
+          items: [
+            "누적 급여가 쌓이면 캐릭터 레벨이 올라가요. 10레벨마다 모습이 바뀌고 계급장이 붙어요.",
+            "계급은 견습생 → 수습 전사 → 전사 → 정예 전사 → 기사 → 귀족 → 영웅 → 중급신 → 상급신 → 출근신, 10단계예요.",
+            "⚙ 설정 → 🧭 모드에서 <b>중세·현재·미래</b>를 고르면 홈 배너와 색이 그 시대에 맞게 바뀌어요.",
+            "같은 설정 화면에서 🌐 언어(10개) · 🎨 테마 · 🔤 간단 모드 · 📳 진동·소리 · ⏰ 출근 리마인더를 맞춰요.",
+            "💰 금액 숨기기를 켜고 비밀번호를 정해 두면, 폰을 남이 봐도 급여가 가려져요."
+          ],
+          note: "화면이 예전 그대로이거나 알림이 안 오면, 맨 아래 <b>이 기기 캐시를 비우고 DB에서 불러오기</b>를 한 번 눌러 주세요.",
+          tip: "홈 화면에서 뒤로 버튼을 두 번 누르면 앱이 종료돼요. 한 번은 '한 번 더 누르면 종료됩니다' 안내만 나와요."
+        }
+      ]
+    },
+    en: {
+      sub: "Follow the four parts in order — first-time users can start from part 1.",
+      secs: [
+        {
+          icon: "🚀", title: "Getting started & choosing a role", sub: "From sign-up to the first screen",
+          items: [
+            "Start with <b>KakaoTalk</b> or <b>Google</b> sign-in. The sign-up screen opens only after that.",
+            "Enter your name, phone number, birth date, nationality, experience, and main job once. Foreign workers also choose a visa type.",
+            "The first screen offers two paths: <b>Business</b> (store and staff management) and <b>Worker</b> (my work).",
+            "Workers can start right away. Business accounts open after <b>business verification (business number) approval</b>.",
+            "The top buttons are 👤 My page · ⚙ Settings · Log out, and 👑 appears only for the master account."
+          ],
+          note: "On any screen, the top <b>← Back</b>, the Android back button, and the iPhone swipe-back all return to the previous screen.",
+          tip: "Keep this guide open once and follow it in order the first time."
+        },
+        {
+          icon: "👷", title: "For workers", sub: "QR check-in · location · my pay",
+          items: [
+            "The Home tab shows your character, today's work, this week's record, and this month's expected pay.",
+            "Tap <b>Check in</b> at the site; your location is checked and the record is saved if you are inside the radius. Outside the radius, use <b>QR check</b> to scan the site QR.",
+            "<b>Check out</b> works the same way. If a record already exists, the app says it is already recorded.",
+            "This month's expected pay is folded by default. Tap it and enter your password to see the amount.",
+            "The <b>Calendar</b> tab shows daily check-ins and the <b>Stats</b> tab shows this month's days, hours, and pay.",
+            "Tap your character picture to switch to any tier image you have unlocked."
+          ],
+          note: "One-tap check-in follows the main job in your profile. Change it in ⚙ Settings → 🧰 My experience and main job.",
+          tip: "The business owner shows the site QR from Today's camp QR. Raise your screen brightness for a quick scan."
+        },
+        {
+          icon: "🏢", title: "For business owners", sub: "Camps · today's QR · settlement",
+          items: [
+            "Home (today's operation) shows checked in, working now, waiting, today's camps, and this month's labor cost.",
+            "Tap <b>Today's camp QR</b>; a worker's scan is recorded as a check-in. If you have several camps, pick one first.",
+            "<b>New camp</b> sets the date, camp name, daily pay by job type, GPS radius, PIN, and closing time.",
+            "The <b>Today</b> tab refreshes by itself every 20 seconds and exports the list to Excel.",
+            "The <b>Camps</b> tab shows people per site; use Confirm or Cancel to correct a record.",
+            "The <b>Settlement</b> tab downloads the monthly sheet as Excel or CSV and sends it by share or mail."
+          ],
+          note: "The 👑 master account can also open operation status and business approval management.",
+          tip: "A GPS radius around 150 m keeps records inside the site and reduces check-ins from next door."
+        },
+        {
+          icon: "👑", title: "Character growth, era mode & TIP", sub: "Ranks · themes · settings",
+          items: [
+            "Your character levels up as total pay grows. Its look and rank badge change every 10 levels.",
+            "The 10 ranks are Apprentice → Trainee warrior → Warrior → Elite warrior → Knight → Noble → Hero → Mid god → High god → Check-in god.",
+            "In ⚙ Settings → 🧭 Mode, choose <b>Medieval, Present, or Future</b>; the home banner and colors follow.",
+            "The same screen has 🌐 Language (10), 🎨 Theme, 🔤 Simple mode, 📳 Vibration and sound, and ⏰ Check-in reminder.",
+            "Turn on 💰 Hide amounts and set a password so pay stays covered even if someone else sees your phone."
+          ],
+          note: "If the app looks outdated or reminders do not arrive, tap <b>Clear this device's cache and load from DB</b> at the bottom once.",
+          tip: "Press back twice on the home screen to close the app — the first press only shows the notice."
+        }
+      ]
+    }
+  };
+  let guideLangDone = "";
+  function guideLang() { return langIndex() === 0 ? "ko" : "en"; }
+  function renderGuide() {
+    const lang = guideLang();
+    const D = GUIDE_DATA[lang] || GUIDE_DATA.ko;
+    const sub = document.getElementById("guideSub");
+    if (sub) sub.textContent = D.sub;
+    const idx = document.getElementById("guideIndex");
+    if (idx) {
+      idx.innerHTML = D.secs.map((s, i) =>
+        `<button type="button" class="gd-chip" onclick="guideJump(${i + 1})"><b>${i + 1}</b><span>${esc(s.icon)} ${esc(s.title)}</span></button>`).join("");
+    }
+    const body = document.getElementById("guideBody");
+    if (body) {
+      body.innerHTML = D.secs.map((s, i) => `
+        <section class="gd-sec" id="gdSec${i + 1}">
+          <div class="gd-sec-head"><span class="gd-sec-no">${i + 1}</span><span class="gd-sec-title">${esc(s.icon)} ${esc(s.title)}</span></div>
+          ${s.sub ? `<p class="gd-sec-sub">${esc(s.sub)}</p>` : ""}
+          ${(s.items || []).map(tx => `<div class="gd-item"><span class="gd-dot"></span><div class="gd-item-tx">${tx}</div></div>`).join("")}
+          ${s.note ? `<div class="gd-note"><span>※</span><span>${s.note}</span></div>` : ""}
+          ${s.tip ? `<div class="gd-tip"><b>TIP</b><span>${esc(s.tip)}</span></div>` : ""}
+        </section>`).join("");
+    }
+    guideLangDone = lang;
+  }
+  function guideJump(n) {
+    const el = document.getElementById("gdSec" + n);
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  function openGuide() {
+    hideAllScreens();
+    const scr = document.getElementById("screenGuide");
+    if (scr) scr.style.display = "block";
+    try { document.body.classList.add("home-mode"); } catch (e) {}
+    const foot = document.querySelector(".app-foot");
+    if (foot) foot.style.display = "none";
+    try { applyHeroTitle("guide.hero"); } catch (e) {}
+    if (guideLangDone !== guideLang()) renderGuide();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { backSync(); } catch (e) {}
+  }
+  function isGuideOpen() {
+    const el = document.getElementById("screenGuide");
+    return !!(el && el.style.display !== "none" && el.getClientRects().length);
+  }
+
+  // ═════════════════════════════════════════════════════════════════════
+  //  뒤로가기 한 길로 통일 (v1.9.17)
+  //   · 안드로이드 물리 뒤로 · iOS 사파리/홈화면 밀어서 뒤로 · 사파리 하단 ←
+  //     · 앱 안의 모든 ← 버튼이 같은 history(pushState/popstate) 스택을 탄다.
+  //   (1) 열려 있는 팝업·패널(QR 카메라 포함)이 있으면 그것만 닫는다
+  //   (2) 아니면 직전에 보던 화면·탭으로 한 단계씩 돌아간다
   //   (3) 첫 화면(홈)에서는 한 번 더 눌러야 종료된다 (토스트 안내)
   //  웹뷰 뒤로가기는 history 한 칸을 늘 비워 두는(센티널) 방식으로 받아,
   //  페이지를 떠나지 않고 popstate 로 들어오게 한다.
@@ -12251,40 +12509,73 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   //  부르므로 같은 popstate 경로로 들어온다. (외부 카카오 화면에서도 앱으로 돌아온다)
   // ═════════════════════════════════════════════════════════════════════
   const BACK_DOUBLE_MS = 2000;
+  const BACK_STACK = [];   // 지나온 위치 (마지막 = 지금). 예: "home" · "admin:camps/create" · "worker:cal"
   const BACK = {
-    screens: [],   // 지나온 화면 키 (마지막 = 지금 화면)
+    screens: BACK_STACK,   // 옛 이름 그대로 (room.js · 검사도구 호환)
+    stack: BACK_STACK,
     modals: [],    // 열린 팝업 id (마지막 = 가장 위)
     homeAt: 0,     // 첫 화면에서 두 번 누르기 판정 시각
-    exitAsked: 0   // 종료 요청 횟수 (테스트·디버그용)
+    exitAsked: 0,  // 종료 요청 횟수 (테스트·디버그용)
+    fromUI: 0,     // 앱 안의 ← 버튼으로 들어왔는지 (첫 화면에서 종료 대신 홈으로)
+    applying: false
   };
+
+  function backShown(id) {
+    const el = document.getElementById(id);
+    if (!el || !el.style || el.style.display === "none") return false;
+    return el.getClientRects().length > 0;
+  }
 
   // 지금 보이는 화면 키 (없으면 빈 값)
   function backScreenKey() {
-    const vis = id => {
-      const el = document.getElementById(id);
-      if (!el || !el.style || !el.style.display || el.style.display === "none") return false;
-      return el.getClientRects().length > 0;
-    };
-    if (vis("screenIntro")) return "intro";
-    if (vis("screenSettings")) return "settings";
-    if (vis("screenMypage")) return "mypage";   // v1.9.5
-    if (vis("screenAdmin")) return "admin";
-    if (vis("screenWorker")) return "worker";
-    if (vis("screenHome")) return "home";
-    if (vis("screenAuth")) return "auth";
+    if (backShown("screenIntro")) return "intro";
+    if (backShown("screenSettings")) return "settings";
+    if (backShown("screenMypage")) return "mypage";   // v1.9.5
+    if (backShown("screenGuide")) return "guide";     // v1.9.17
+    if (backShown("screenAdmin")) return "admin";
+    if (backShown("screenWorker")) return "worker";
+    if (backShown("screenHome")) return "home";
+    if (backShown("screenAuth")) return "auth";
     return "";
   }
 
-  // 화면이 바뀌면 이력에 쌓는다. 이미 지나온 화면으로 돌아온 것이면 그 위는 버린다.
-  function backRecordScreen() {
-    const key = backScreenKey();
-    if (!key) return;
-    const top = BACK.screens[BACK.screens.length - 1];
-    if (top === key) return;
-    const i = BACK.screens.lastIndexOf(key);
-    if (i >= 0) BACK.screens.length = i + 1;
-    else BACK.screens.push(key);
+  // 화면 안의 탭·하위 화면까지 포함한 '지금 위치'
+  function backLocation() {
+    const s = backScreenKey();
+    if (!s) return "";
+    if (s === "admin") {
+      let tab = "home";
+      if (backShown("adTabToday")) tab = "today";
+      else if (backShown("adTabCamps")) tab = "camps";
+      else if (backShown("adTabPay")) tab = "pay";
+      if (tab === "camps" && backShown("adminPanelCreate")) return "admin:camps/create";
+      return "admin:" + tab;
+    }
+    if (s === "worker") {
+      if (backShown("wtabCal")) return "worker:cal";
+      if (backShown("wtabStats")) return "worker:stats";
+      return "worker:home";
+    }
+    if (s === "mypage") {
+      if (backShown("mypPanelQna")) return "mypage:qna";
+      if (backShown("mypPanelAsk")) return "mypage:ask";
+      return "mypage:info";
+    }
+    return s;
   }
+
+  // 위치가 바뀌면 이력에 쌓는다. 이미 지나온 위치로 돌아온 것이면 그 위는 버린다.
+  function backSync() {
+    if (BACK.applying) return;
+    const loc = backLocation();
+    if (!loc) return;
+    const top = BACK_STACK[BACK_STACK.length - 1];
+    if (top === loc) return;
+    const i = BACK_STACK.lastIndexOf(loc);
+    if (i >= 0) BACK_STACK.length = i + 1;
+    else BACK_STACK.push(loc);
+  }
+  const backRecordScreen = backSync;   // 옛 이름 호환
 
   function backTopModal() {
     for (let i = BACK.modals.length - 1; i >= 0; i -= 1) {
@@ -12311,6 +12602,8 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
         delPassModal: "closeDelPass", payPassModal: "closePayPass", approveModal: "closeApprove",
         opsStatsModal: "closeOps", pendingModal: "closePending", bizUpgradeModal: "closeBizUpgradeModal",
         withdrawModal: "closeWithdraw", qrModal: "closeQrModal", exportModal: "closeExport",
+        homeQrModal: "closeHomeQr", masterMenuModal: "closeMasterMenu",
+        qnaInboxModal: "closeQnaInbox", wRecordModal: "closeWorkerRecord",
         roomModal: "roomClose"
       }[id];
       if (fnName && typeof window[fnName] === "function") { window[fnName](); return; }
@@ -12319,19 +12612,30 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     } catch (e) { console.warn("back close", id, e); }
   }
 
-  // 화면 키로 실제 이동 — 이동했으면 true
-  function backShowScreen(key) {
+  // 위치로 실제 이동 — 옮겼으면 true
+  function backShowLocation(loc) {
+    if (!loc) return false;
+    const cut = loc.indexOf(":");
+    const scr = cut < 0 ? loc : loc.slice(0, cut);
+    const sub = cut < 0 ? "" : loc.slice(cut + 1);
     try {
-      if (key === "home") goHome();
-      else if (key === "admin") openRole("admin");
-      else if (key === "worker") openRole("worker");
-      else if (key === "settings") openSettings();
-      else if (key === "mypage") openMypage();   // v1.9.5
-      else if (key === "intro") goIntroScreen();
-      else if (key === "auth") initScreen();
-    } catch (e) { console.warn("back nav", key, e); }
-    return backScreenKey() === key;
+      if (scr === "home") goHome();
+      else if (scr === "settings") openSettings();
+      else if (scr === "mypage") openMypage(sub === "qna" || sub === "ask" ? sub : "info");
+      else if (scr === "guide") openGuide();
+      else if (scr === "intro") goIntroScreen();
+      else if (scr === "auth") initScreen();
+      else if (scr === "admin") {
+        if (backScreenKey() !== "admin") openRole("admin");
+        if (backScreenKey() === "admin") switchAdminTab(sub === "camps/create" ? "create" : (sub || "home"));
+      } else if (scr === "worker") {
+        if (backScreenKey() !== "worker") openRole("worker");
+        if (backScreenKey() === "worker") switchWorkerTab(sub || "home");
+      }
+    } catch (e) { console.warn("back nav", loc, e); }
+    return backLocation() === loc;
   }
+  const backShowScreen = backShowLocation;   // 옛 이름 호환
 
   // 앱 종료 (앱: Capacitor App.exitApp / 브라우저: 창 닫기 시도)
   function backExitApp() {
@@ -12344,23 +12648,45 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     return "web";
   }
 
-  // 뒤로가기 한 번 = 아래 세 가지 중 하나
+  // QR 카메라 패널이 열려 있는지
+  function backCameraOn() {
+    const w = document.getElementById("camWrap");
+    return !!(w && w.style && w.style.display && w.style.display !== "none");
+  }
+
+  // 뒤로가기 한 번 = 아래 네 가지 중 하나
   function kingBackAction() {
     try {
       // v1.8.8 — 프로필 완성 게이트는 뒤로가기로 닫히지 않는다
       if (isProfileGateOpen()) { showToast(t("pg.need_both")); return "gate"; }
+      // 1) QR 촬영 카메라 패널은 그것만 닫는다
+      if (backCameraOn()) { try { stopCamera(); } catch (e) { console.warn(e); } return "camera"; }
+      // 2) 열린 팝업·바텀시트
       const modalId = backTopModal();
       if (modalId) { backCloseModal(modalId); return "modal"; }
 
-      backRecordScreen();
-      while (BACK.screens.length > 1) {
-        const target = BACK.screens[BACK.screens.length - 2];
-        if (backShowScreen(target)) { BACK.screens.length -= 1; return "screen"; }
-        // 권한 등으로 갈 수 없는 화면은 이력에서 빼고 한 칸 더 내려간다
-        BACK.screens.splice(BACK.screens.length - 2, 1);
+      // 3) 직전 화면·탭으로 한 단계
+      backSync();
+      while (BACK_STACK.length > 1) {
+        const target = BACK_STACK[BACK_STACK.length - 2];
+        BACK.applying = true;
+        let ok = false;
+        try { ok = backShowLocation(target); } finally { BACK.applying = false; }
+        if (ok) { BACK_STACK.length -= 1; return "screen"; }
+        // 권한 등으로 갈 수 없는 위치는 이력에서 빼고 한 칸 더 내려간다
+        BACK_STACK.splice(BACK_STACK.length - 2, 1);
       }
 
+      // 4) 첫 화면
       const now = Date.now();
+      const fromUI = !!(BACK.fromUI && (now - BACK.fromUI) <= 1500);
+      BACK.fromUI = 0;
+      // 앱 안의 ← 버튼이면 종료 안내 대신 홈으로 (뒤로 버튼을 눌렀는데 종료 안내가 나오면 어색하다)
+      if (fromUI) {
+        if (backScreenKey() !== "home") { goHome(); return "ui-home"; }
+        showToast(t("back.top"));
+        return "top";
+      }
       if (BACK.homeAt && now - BACK.homeAt <= BACK_DOUBLE_MS) {
         BACK.homeAt = 0;
         backExitApp();
@@ -12375,21 +12701,39 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
     }
   }
 
+  // 앱 안의 모든 ← 뒤로 버튼은 이 함수 하나만 쓴다.
+  // 브라우저 history 한 칸을 실제로 되돌려, 물리 버튼·아이폰 스와이프와 똑같이 popstate 로 들어간다.
+  function kingGoBack() {
+    BACK.fromUI = Date.now();
+    const armed = !!(window.history && window.history.state && window.history.state.king === "back");
+    if (armed) {
+      try { window.history.back(); return true; } catch (e) { console.warn("history.back", e); }
+    }
+    kingBackAction();
+    return false;
+  }
+
   // 뒤로가기가 페이지를 떠나지 않도록 history 한 칸을 늘 채워 둔다
   function backArmSentinel() {
     try { window.history.pushState({ king: "back" }, ""); } catch (e) { console.warn("pushState", e); }
   }
 
   function backInstall() {
-    backRecordScreen();
+    backSync();
     backArmSentinel();
     window.addEventListener("popstate", () => {
       backArmSentinel();
       kingBackAction();
     });
-    // 화면 표시가 바뀌면 이력에 기록
-    const mo = new MutationObserver(() => backRecordScreen());
-    ["screenIntro", "screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings", "screenMypage"].forEach(id => {
+    // iOS 사파리가 뒤로(before bfcache)에서 이 페이지를 다시 꺼내 오면 센티널을 다시 채운다
+    window.addEventListener("pageshow", () => {
+      if (!(window.history.state && window.history.state.king === "back")) backArmSentinel();
+    });
+    // 화면·탭 표시가 바뀌면 위치를 기록 (화면 8개 + 사업자·근무자·마이페이지 탭 패널)
+    const mo = new MutationObserver(() => backSync());
+    ["screenIntro", "screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings", "screenMypage", "screenGuide",
+     "adTabHome", "adTabToday", "adTabCamps", "adTabPay", "adminPanelList", "adminPanelCreate",
+     "wtabHome", "wtabCal", "wtabStats", "mypPanelInfo", "mypPanelQna", "mypPanelAsk"].forEach(id => {
       const el = document.getElementById(id);
       if (el) mo.observe(el, { attributes: true, attributeFilter: ["style"] });
     });
@@ -12405,7 +12749,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
   }
 
   // 테스트·디버그용 손잡이
-  window.KingBack = { action: kingBackAction, state: BACK, screen: backScreenKey, exit: backExitApp, arm: backArmSentinel };
+  window.KingBack = { action: kingBackAction, go: kingGoBack, state: BACK, screen: backScreenKey, loc: backLocation, exit: backExitApp, arm: backArmSentinel, sync: backSync };
 
   importInviteFromUrl();
   applySettings();
@@ -12443,7 +12787,7 @@ html[data-theme$="-dark"] .role-pick { background: #fff; border-color: #1c2734; 
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.16-20261214-0252";
+  var BUILD = "1.9.17-20261214-1235";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
