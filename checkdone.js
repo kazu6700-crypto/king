@@ -20,7 +20,9 @@
       "done.in_msg": ["{t} 출근했습니다.", "Checked in at {t}."],
       "done.out_hm": ["{h}시간 {m}분 근무했습니다.", "Worked {h}h {m}m."],
       "done.out_m": ["{m}분 근무했습니다.", "Worked {m}m."],
-      "done.out_only": ["오늘도 수고했어요.", "Good work today."]
+      "done.out_only": ["오늘도 수고했어요.", "Good work today."],
+      "done.undo": ["출근 복구", "Restored"],
+      "done.undo_msg": ["{camp} 퇴근을 취소했어요.", "{camp}: check-out undone."]
     });
   }
   function T(key, vars) {
@@ -122,9 +124,10 @@
     return msg;
   }
 
-  function showDone(parsed, mode) {
+  function showDone(parsed, mode, opts) {
     var isIn = mode !== "퇴근";
-    var msg = doneMsg(parsed, mode);
+    // v1.9.19 — 퇴근 5분 내 [출근]으로 되돌린 경우: '출근 완료'가 아니라 '출근 복구'로 알린다
+    var msg = (opts && opts.msg) ? opts.msg : doneMsg(parsed, mode);
 
     injectCSS();
     var old = document.getElementById("cdBg");
@@ -143,7 +146,7 @@
             'stroke-linecap="round" stroke-linejoin="round"/>' +
           '</svg>' +
         '</div>' +
-        '<div class="cd-title">' + (isIn ? T("done.in") : T("done.out")) + '</div>' +
+        '<div class="cd-title">' + ((opts && opts.title) ? opts.title : (isIn ? T("done.in") : T("done.out"))) + '</div>' +
         (msg ? '<div class="cd-pill">' + msg + '</div>' : '') +
       '</div>';
     document.body.appendChild(bg);
@@ -175,7 +178,12 @@
       if (res === "ok") {
         // v1.8.9 — 보라 체크 알림은 그대로 띄우고, 홈 전투 배너는 부르는 쪽(battleAfterSave)이 맡는다.
         //  배너는 battle.js가 이 알림이 사라진 뒤에 시작한다 → 둘이 동시에 튀지 않는다.
-        try { showDone(args[0] || {}, args[1] || "출근"); } catch (e) { console.warn("checkdone", e); }
+        try {
+          var rs = false;
+          try { rs = !!window.__lastCommitRestore; } catch (e2) { rs = false; }
+          if (rs) showDone(args[0] || {}, args[1] || "출근", { title: T("done.undo"), msg: T("done.undo_msg", { camp: (args[0] || {}).name || "" }) });
+          else showDone(args[0] || {}, args[1] || "출근");
+        } catch (e) { console.warn("checkdone", e); }
       }
       return res;
     });

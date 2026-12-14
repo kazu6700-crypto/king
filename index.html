@@ -1460,6 +1460,7 @@
   #screenWorker .onetap-state { margin-top: 9px; font-size: 13px; font-weight: 600; color: var(--wt-muted); line-height: 1.55; word-break: keep-all; text-align: left; }
   #screenWorker .onetap-state.on { color: var(--wt-accent); font-weight: 700; }
   #screenWorker .onetap-state.off { color: var(--danger); font-weight: 700; }
+  #screenWorker .onetap-state.undo { color: #b45309; font-weight: 700; }
   .wt-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
   .wt-btn {
     height: 56px; border-radius: 999px; border: 1.5px solid transparent;
@@ -2254,7 +2255,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.18</div>
+    <div class="intro-ver">v1.9.19</div>
   </div>
 </div>
 
@@ -2574,8 +2575,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.18 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.18
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.19 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.19
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -3939,6 +3940,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "scan.already": ["이미 {mode} 처리되었어요. ({time})", "Already {mode} ({time}).", "Đã {mode} rồi ({time}).", "已{mode}({time})。", "{mode} แล้ว ({time})", "Sudah {mode} ({time}).", "បាន{mode}រួចហើយ ({time})", "Allaqachon {mode} ({time}).", "{mode} хийгдсэн ({time}).", "{mode} भइसक्यो ({time})"],
     // v1.8.6 — 하루 두 현장: 현장별 출퇴근 차례 판별
     "scan.no_in_first": ["출근 기록이 없어 퇴근만 저장할 수 없어요. 먼저 출근으로 기록해 주세요.", "There is no check-in yet, so a check-out alone can't be saved. Please check in first.", "Chưa có giờ vào ca nên không thể lưu giờ tan ca. Vui lòng vào ca trước.", "还没有上班记录，不能只记录下班。请先上班。", "ยังไม่มีการเข้างาน จึงบันทึกเฉพาะออกงานไม่ได้ กรุณาเข้างานก่อน", "Belum ada catatan masuk, jadi pulang saja tidak bisa disimpan. Silakan masuk dulu.", "មិនទាន់មានការចូលការងារ ដូច្នេះរក្សាទុកតែចេញមិនបានទេ។ សូមចូលការងារជាមុន។", "Kirish yozuvi yoʻq, faqat chiqishni saqlab boʻlmaydi. Avval kiring.", "Ирсэн бүртгэл байхгүй тул зөвхөн явахыг хадгалах боломжгүй. Эхлээд ирээд бүртгүүлнэ үү.", "अझै आएको अभिलेख छैन, त्यसैले जाने मात्र सुरक्षित गर्न सकिँदैन। पहिले आउनुहोस्।"],
+    "scan.undo_done": ["🎉 [{camp}] {name}님 퇴근을 취소하고 출근 중으로 복구했어요!", "🎉 Check-out for {name} at [{camp}] was undone — back to working!", "🎉 Đã hủy tan ca của {name} tại [{camp}] — quay lại đang làm việc!", "🎉 已撤销 {name} 在[{camp}]的下班，恢复为上班中！", "🎉 ยกเลิกการออกงานของ {name} ที่ [{camp}] แล้ว กลับเป็นกำลังทำงาน!", "🎉 Pulang {name} di [{camp}] dibatalkan — kembali bekerja!", "🎉 បានបោះបង់ការចេញរបស់ {name} នៅ [{camp}] — ត្រឡប់ទៅកំពុងធ្វើការ!", "🎉 [{camp}] da {name} ning chiqishi bekor qilindi — yana ishda!", "🎉 [{camp}] дээр {name}-ийн явах бүртгэлийг цуцалж, ажиллаж байгаа болголоо!", "🎉 [{camp}] मा {name} को जाने रद्द गरी काम गरिरहेको बनाइयो!"],
     "scan.camp_in_first": ["이 현장은 오늘 출근 기록이 없어 출근으로 기록했어요.", "This site has no check-in today, so it was recorded as check-in.", "Công trường này hôm nay chưa vào ca nên đã ghi là vào ca.", "该现场今天没有上班记录，已按上班记录。", "สถานที่นี้ยังไม่เข้างานวันนี้ จึงบันทึกเป็นการเข้างาน", "Lokasi ini belum masuk hari ini, jadi dicatat sebagai masuk.", "ទីតាំងនេះថ្ងៃនេះមិនទាន់ចូល ដូច្នេះកត់ត្រាជាការចូល។", "Bu joyda bugun kirish yoʻq, shuning uchun kirish deb yozildi.", "Энэ бааз өнөөдөр ирээгүй тул ирсэн гэж бүртгэлээ.", "यो स्थलमा आज आएको छैन, त्यसैले आएको रूपमा अभिलेख गरियो।"],
     "scan.both_done": ["이 현장은 오늘 출근·퇴근을 모두 마쳤어요.", "This site already has both check-in and check-out today.", "Công trường này hôm nay đã vào ca và tan ca rồi.", "该现场今天的上下班都已记录。", "สถานที่นี้เข้างานและออกงานครบแล้ววันนี้", "Lokasi ini sudah masuk dan pulang hari ini.", "ទីតាំងនេះថ្ងៃនេះបានចូល និងចេញរួចហើយ។", "Bu joyda bugun kirish va chiqish tugagan.", "Энэ баазад өнөөдрийн ирэх, явах бүртгэл дууссан.", "यो स्थलमा आज आउने र जाने दुवै भइसक्यो।"],
     "worker.calc": ["🧮 이번 달 내 급여 계산기", "🧮 My pay this month", "🧮 Lương tháng này", "🧮 本月工资计算", "🧮 ค่าแรงเดือนนี้", "🧮 Gaji bulan ini", "🧮 ប្រាក់ខែនេះ", "🧮 Bu oylik ish haqi", "🧮 Энэ сарын цалин", "🧮 यो महिनाको ज्याला"],
@@ -4249,6 +4251,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "wstatus.out": ["퇴근 완료", "Checked out", "Đã tan ca", "已下班", "เลิกงานแล้ว", "Sudah pulang", "ចេញហើយ", "Ish tugagan", "Ажил дууссан", "काम सकियो"],
     "wstatus.in_line": ["{t} 출근 · {d} 근무 중", "In at {t} · {d} so far", "Vào {t} · đã làm {d}", "{t} 上班 · 已工作 {d}", "เข้า {t} · ทำแล้ว {d}", "Masuk {t} · sudah {d}", "ចូល {t} · ធ្វើបាន {d}", "{t} kirdi · {d} ishladi", "{t} ирсэн · {d} ажилласан", "{t} आएको · {d} काम"],
     "wstatus.out_line": ["{a} ~ {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} ~ {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}", "{a} – {b} · {d}"],
+    "wstatus.undo_line": ["⚠️ 5분 안에 [출근] QR을 찍으면 퇴근이 취소돼요 · 남은 {left}", "⚠️ Scan the [In] QR within 5 min to undo check-out · {left} left", "⚠️ Quét QR [Vào ca] trong 5 phút để hủy tan ca · còn {left}", "⚠️ 5分钟内扫描[上班]QR即可撤销下班 · 剩余{left}", "⚠️ สแกน QR [เข้างาน] ภายใน 5 นาทีเพื่อยกเลิกการออกงาน · เหลือ {left}", "⚠️ Pindai QR [Masuk] dalam 5 menit untuk membatalkan pulang · sisa {left}", "⚠️ ស្កេន QR [ចូល] ក្នុងរយៈពេល 5 នាទី ដើម្បីបោះបង់ការចេញ · នៅសល់ {left}", "⚠️ 5 daqiqa ichida [Kirish] QR ni skanerlang — chiqish bekor qilinadi · {left} qoldi", "⚠️ 5 минутын дотор [Ирэх] QR-г уншуулбал явах бүртгэл цуцлагдана · {left} үлдсэн", "⚠️ ५ मिनेटभित्र [आएको] QR स्क्यान गर्नुहोस् — जाने रद्द हुन्छ · {left} बाँकी"],
     "wstatus.pending_line": ["{camp} 현장은 아직 출근 전이에요. 눌러서 출근으로 기록하세요.", "{camp} has no check-in yet. Tap to check in.", "{camp} chưa vào ca. Nhấn để vào ca.", "{camp} 还未上班。点按记录上班。", "{camp} ยังไม่เข้างาน แตะเพื่อเข้างาน", "{camp} belum masuk. Ketuk untuk masuk.", "{camp} មិនទាន់ចូលទេ។ ចុចដើម្បីចូលការងារ។", "{camp} hali kirmagan. Kirish uchun bosing.", "{camp} дээр ирээгүй байна. Ирц бүртгэхийн тулд дарна уу.", "{camp} मा अझै आएको छैन। आएको अभिलेख गर्न थिच्नुहोस्।"],
 
     "wweek.title": ["이번 주", "This week", "Tuần này", "本周", "สัปดาห์นี้", "Minggu ini", "សប្តាហ៍នេះ", "Bu hafta", "Энэ долоо хоног", "यो हप्ता"],
@@ -10019,14 +10022,15 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     scanMode = next.mode;
     const code = await commitAttendance(parsed, next.mode);
     // v1.8.9 — 실제로 저장된 직후에만 홈 전투 배너를 재생한다 (실패·중복·마감·반경 밖은 재생 안 함)
-    if (code === "ok") battleAfterSave(parsed, next.mode);
+    // v1.9.19 — 퇴근 취소·복구일 때는 배너 문구도 '복구'로
+    if (code === "ok") battleAfterSave(parsed, next.mode, next.restore ? t("done.undo_msg", { camp: parsed.name }) : "");
     return code;
   }
 
   // v1.8.9 — 출퇴근 저장 성공 순간의 배너 재생 (QR·원터치 공통)
   //  · 완료 알림(보라 체크)이 떠 있으면 battle.js가 그게 사라진 뒤에 시작한다
   //  · 근로자 홈이 다른 탭에 가려져 있으면 홈 탭으로 돌려 놓고 재생한다
-  function battleAfterSave(parsed, mode) {
+  function battleAfterSave(parsed, mode, msgOverride) {
     try {
       if (!window.Battle || typeof window.Battle.play !== "function") return false;
       const sw = document.getElementById("screenWorker");
@@ -10034,7 +10038,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       if (sw && sw.style.display !== "none" && home && home.style.display === "none") {
         try { switchWorkerTab("home"); } catch (e0) {}
       }
-      let msg = "";
+      let msg = msgOverride || "";
       try {
         msg = (window.CheckDone && typeof window.CheckDone.msg === "function") ? window.CheckDone.msg(parsed, mode) : "";
       } catch (e1) { msg = ""; }
@@ -10045,8 +10049,87 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     } catch (e) { console.warn("battle", e); return false; }
   }
 
+  // ═══════════════════════════════════════════════════════════════
+  //  v1.9.19 — 퇴근 5분 내 [출근] QR: 퇴근 취소 · 출근 복구
+  //  · 현장에서 손이 미끄러져 '퇴근'을 먼저 찍었을 때, 5분 안에 다시 [출근]으로 찍으면
+  //    그 퇴근만 지우고 최초 출근 기록(시각·일당·직종)은 그대로 살려 '출근 중'으로 되돌린다.
+  //  · 5분이 지나면 지금까지처럼 '이 현장은 오늘 출근·퇴근을 모두 마쳤어요'로 막는다.
+  // ═══════════════════════════════════════════════════════════════
+  const UNDO_OUT_MS = 5 * 60 * 1000;
+
+  // 기록 한 건의 퇴근 시각(ms). checkedOutAt(ISO) → date+time → time 순서로 읽는다
+  function undoOutMs(log, dateStr) {
+    if (!log) return 0;
+    const iso = log.checkedOutAt || log.checked_out_at || "";
+    if (iso) {
+      const tIso = Date.parse(iso);
+      if (!isNaN(tIso)) return tIso;
+    }
+    const d = log.date || log.work_date || dateStr || "";
+    const hm = log.time || log.check_out_time || "";
+    if (d && hm) {
+      const s = String(hm);
+      const tHM = Date.parse(d + "T" + (s.length === 5 ? s + ":00" : s));
+      if (!isNaN(tHM)) return tHM;
+    }
+    return 0;
+  }
+  // 남은 복구 시간(ms). 0 이면 창이 닫혔다 (기기 시계가 앞서 있어도 창을 열어 두지 않는다)
+  function undoLeftMs(ms) {
+    if (!ms) return 0;
+    const diff = Date.now() - ms;
+    if (diff < -60000) return 0;
+    const left = UNDO_OUT_MS - Math.max(0, diff);
+    return left > 0 ? left : 0;
+  }
+  // 남은 시간 표기 — 언어와 상관없이 m:ss
+  function undoLeftText(leftMs) {
+    const s = Math.max(1, Math.ceil(leftMs / 1000));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  // 이 현장·오늘·내 기록 중 아직 5분이 안 지난 퇴근 (기기 기록)
+  function undoRecentOutLocal(parsed) {
+    const me = getUser();
+    const my = me ? dg(me.phone) : "";
+    let best = null;
+    getLogs().forEach(l => {
+      if (!l || l.mode !== "퇴근" || l.manual) return;
+      if (l.date !== parsed.date) return;
+      if (parsed.wsId && l.wsId) { if (l.wsId !== parsed.wsId) return; }
+      else if (parsed.name && l.wsName !== parsed.name) return;
+      if (my && dg(l.userPhone || l.phone) !== my) return;
+      const ms = undoOutMs(l, parsed.date);
+      const left = undoLeftMs(ms);
+      if (left > 0 && (!best || ms > best.ms)) best = { log: l, ms: ms, leftMs: left };
+    });
+    return best;
+  }
+  // 기기 기록이 비어 있어도(다른 기기에서 퇴근) 공용 DB 행의 퇴근 시각으로 판정한다
+  async function undoRecentOut(parsed) {
+    const local = undoRecentOutLocal(parsed);
+    if (local) return local;
+    try {
+      const me = getUser();
+      const row = await dbAttendanceRowByPhone(parsed.wsId, dg(me && me.phone));
+      const sameDay = row && (!parsed.date || !row.work_date || row.work_date === parsed.date);
+      if (sameDay && row.checked_out_at) {
+        const ms = undoOutMs(row, parsed.date);
+        const left = undoLeftMs(ms);
+        if (left > 0) return { log: null, row: row, ms: ms, leftMs: left };
+      }
+    } catch (e) { console.warn(e); }
+    return null;
+  }
+  // 홈 카드에 띄울 '되돌릴 수 있는 퇴근' 목록 (남은 시간 긴 순)
+  function undoCampList(st) {
+    const src = (st && st.doneC) ? st.doneC : [];
+    return src.map(c => Object.assign({}, c, { leftMs: undoLeftMs(c.outMs) }))
+      .filter(c => c.leftMs > 0)
+      .sort((a, b) => b.leftMs - a.leftMs);
+  }
+
   // v1.8.6 — 이 현장·오늘 내 기록으로 처리 차례를 판단한다 (기기 기록 우선, 없으면 공용 DB 행)
-  //  반환: { code: "ok"|"done"|"in_done", mode, time }
+  //  반환: { code: "ok"|"done"|"in_done", mode, time, restore? }
   async function resolveCampMode(parsed, want) {
     const st = myCampLogState(parsed.wsId, parsed.name, parsed.date);
     let inAt = st.inAt, outAt = st.outAt;
@@ -10055,7 +10138,14 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       const ex = await dbAttendanceRowByPhone(parsed.wsId, dg(me && me.phone));
       if (ex) { inAt = ex.check_in_time || ""; outAt = ex.check_out_time || ""; }
     }
-    if (inAt && outAt) return { code: "done", mode: "퇴근", time: outAt };
+    if (inAt && outAt) {
+      // v1.9.19 — 퇴근 5분 안에 [출근]으로 다시 찍었으면 막지 않고 '출근 복구'로 통과시킨다
+      if (want === "출근") {
+        const undo = await undoRecentOut(parsed);
+        if (undo) return { code: "ok", mode: "출근", restore: true, time: outAt, leftMs: undo.leftMs };
+      }
+      return { code: "done", mode: "퇴근", time: outAt };
+    }
     if (inAt) return want === "출근" ? { code: "in_done", mode: "출근", time: inAt } : { code: "ok", mode: "퇴근" };
     return { code: "ok", mode: "출근" };
   }
@@ -10177,6 +10267,9 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     opts = opts || {};
     // v1.9.12 — 대표님(마스터)이 근무자 화면에서 누르는 원클릭 테스트: GPS·직종 PIN 확인을 건너뛴다
     const masterTest = !!opts.master && isMasterUser(getUser());
+    // v1.9.19 — 5분 안에 찍은 내 퇴근이 있으면 이번 [출근]은 '퇴근 취소·출근 복구'로 처리한다
+    const undo = (mode === "출근" && !masterTest) ? await undoRecentOut(parsed) : null;
+    try { window.__lastCommitRestore = false; } catch (e) {}
     // v1.9.12 — 같은 폰 다른 아이디 대리 출근 차단 (QR 체크·원터치 모두 이 한 곳을 지난다)
     if (mode === "출근" && !isMasterUser(getUser())) {
       const proxy = await devProxyMark(getUser());
@@ -10199,7 +10292,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     //   일반 사용자의 중복 차단(dup)은 그대로 — 아래 분기는 masterTest 가 아닐 때만 돈다.
     const meNow = getUser();
     const myPhoneNow = meNow ? dg(meNow.phone) : "";
-    if (myPhoneNow && !masterTest) {
+    if (myPhoneNow && !masterTest && !undo) {
       const dup = getLogs().find(l => l.wsId === parsed.wsId && l.date === parsed.date &&
         dg(l.userPhone || l.phone) === myPhoneNow && l.mode === mode);
       if (dup) {
@@ -10243,6 +10336,50 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
         return "outside";
       }
       distText = ` · 📍현장 내 (${dist}m)`;
+    }
+
+    // ── v1.9.19 — 퇴근 취소 · 출근 복구 ───────────────────────────────
+    //  ① 이 현장·오늘의 '퇴근' 로그만 지운다 (최초 출근 로그·시각은 그대로 보존)
+    //  ② 공용 DB 행은 출근 상태로 되돌리고 퇴근 시각만 비운다 (일당·직종은 유지)
+    //  ③ 배너·홈을 '출근 중'으로 다시 맞춘다
+    if (undo) {
+      const uNow = getUser();
+      const myPhoneR = uNow ? dg(uNow.phone) : "";
+      const campLog = l => !!l && l.date === parsed.date &&
+        (parsed.wsId && l.wsId ? l.wsId === parsed.wsId : l.wsName === parsed.name) &&
+        (!myPhoneR || dg(l.userPhone || l.phone) === myPhoneR);
+      const beforeR = getLogs();
+      const afterR = beforeR.filter(l => !(l && l.mode === "퇴근" && campLog(l)));
+      if (afterR.length !== beforeR.length) saveLogs(afterR);
+      lastLocalCommitAt = Date.now();   // v1.9.13 — 이 시각 이후 스냅샷이 돌아와도 이 기록은 지킨다
+      const inLog = afterR.find(l => l && l.mode === "출근" && campLog(l)) || null;
+      renderMyLogs();
+      const exR = undo.row || await dbAttendanceRowByPhone(parsed.wsId, myPhoneR) || {};
+      if (!opts.skipDb) await dbSaveAttendance({
+        id: exR.id || `${parsed.wsId}_${userKeyOf(uNow)}`,
+        ws_id: parsed.wsId,
+        ws_name: parsed.name,
+        worker_key: userKeyOf(uNow),
+        worker_name: uNow.name || "",
+        worker_phone: myPhoneR || null,
+        job_type: exR.job_type || (inLog && inLog.workerType) || (uNow.workerType || "일반직"),
+        work_date: parsed.date || null,
+        status: "checked_in",
+        daily_pay: Number(exR.daily_pay || (inLog && inLog.dailyPay) || 0) || null,
+        checked_in_at: exR.checked_in_at || (inLog && inLog.checkedInAt) || new Date().toISOString(),
+        checked_out_at: null,
+        check_in_time: exR.check_in_time || (inLog && inLog.time) || null,
+        check_out_time: null,
+        dist_text: exR.dist_text || (inLog && (inLog.distText || inLog.gpsText)) || null
+      });
+      showToast(t("scan.undo_done", { camp: parsed.name, name: uNow.name || "" }));
+      hapticOk();
+      // v1.9.19 — 완료 알림(보라 체크)은 '출근 완료'가 아니라 '출근 복구'로 띄운다
+      try { window.__lastCommitRestore = true; } catch (e) {}
+      // v1.9.4 — 복구된 그 자리에서 홈 배너를 다시 맞춘다 (쉬는 중 → 달리기)
+      try { if (window.Battle && typeof window.Battle.refresh === "function") window.Battle.refresh(); } catch (e) { console.warn(e); }
+      try { paintWorkerHome(); } catch (e) { console.warn(e); }
+      return "ok";
     }
 
     const user = getUser();
@@ -11574,11 +11711,11 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       const k = (l.wsId || "") + "|" + (l.wsName || "");
       let r = map.get(k);
       if (!r) {
-        r = { wsId: l.wsId || "", wsName: l.wsName || "", inAt: "", outAt: "", pay: 0, manual: !!(l.manual || String(l.wsId || "").indexOf("manual:") === 0) };
+        r = { wsId: l.wsId || "", wsName: l.wsName || "", inAt: "", outAt: "", outIso: "", pay: 0, manual: !!(l.manual || String(l.wsId || "").indexOf("manual:") === 0) };
         map.set(k, r);
       }
       if (l.mode === "출근" && !r.inAt) r.inAt = l.time || "";
-      if (l.mode === "퇴근" && !r.outAt) r.outAt = l.time || "";
+      if (l.mode === "퇴근" && !r.outAt) { r.outAt = l.time || ""; r.outIso = l.checkedOutAt || l.checked_out_at || ""; }
       if (Number(l.dailyPay) > 0) r.pay = Number(l.dailyPay);
     });
     const today = todayStr();
@@ -11592,7 +11729,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
         else if (dateStr === today) { gross = Math.max(0, nowMin - inM); live = true; }
       }
       const net = Math.max(0, gross - wtBreakMinutes(gross));
-      return Object.assign(r, { inMin: inM, outMin: outM, gross: gross, net: net, live: live });
+      return Object.assign(r, { inMin: inM, outMin: outM, gross: gross, net: net, live: live,
+        outMs: (outM !== null) ? undoOutMs({ checkedOutAt: r.outIso, date: dateStr, time: r.outAt }, dateStr) : 0 });
     }).sort((a, b) => (a.wsName || "").localeCompare(b.wsName || ""));
   }
   function wtWeekStart(d) {
@@ -11651,6 +11789,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       if (!sc || sc.style.display !== "block") return;
       paintClock();
       if (wLastDay !== todayStr()) { wLastDay = todayStr(); paintWorkerHome(); }
+      else { try { paintUndoHint(); } catch (e) {} }   // v1.9.19 — 퇴근 5분 복구 안내 남은 시간 갱신
     }, 1000);
   }
   // v1.8.6 — 같은 날 두 현장: 출퇴근 차례는 '그 현장' 기록으로 판단한다
@@ -11710,8 +11849,11 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 
     const inBtn = document.getElementById("oneTapInBtn");
     const outBtn = document.getElementById("oneTapOutBtn");
+    // v1.9.19 — 퇴근한 지 5분이 안 지난 현장이 있으면 [출근]을 다시 열어 퇴근 취소·복구를 할 수 있게 한다
+    const undoC = undoCampList(st);
+    _undoHintOn = undoC.length > 0;
     // v1.8.6 — 다른 현장에서 이미 퇴근했어도, 아직 출근 전인 현장이 있으면 출근 버튼을 열어 둔다
-    const needIn = st.pendingC.length > 0 || (st.camps.length === 0 && !getWorkspaces().some(w => w && w.date === todayStr()));
+    const needIn = st.pendingC.length > 0 || undoC.length > 0 || (st.camps.length === 0 && !getWorkspaces().some(w => w && w.date === todayStr()));
     const needOut = st.openC.length > 0;
     if (inBtn) {
       inBtn.disabled = !needIn;
@@ -11734,6 +11876,10 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       if (st.state === "in") {
         const c = st.focus || st.openC[0];
         stateEl.textContent = t("wstatus.in_line", { t: wtHHMM(c.inAt), d: wtHM(c.net) });
+      } else if (undoC.length) {
+        // v1.9.19 — 퇴근 5분 안: [출근] QR을 다시 찍으면 되돌릴 수 있다는 안내 (남은 시간 1초씩 갱신)
+        stateEl.className = "onetap-state undo";
+        stateEl.textContent = t("wstatus.undo_line", { left: undoLeftText(undoC[0].leftMs) });
       } else if (st.state === "out") {
         const c = st.focus || st.outC[0];
         stateEl.textContent = t("wstatus.out_line", { a: wtHHMM(c.inAt), b: wtHHMM(c.outAt), d: wtHM(c.net) });
@@ -11752,6 +11898,24 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     wtSetText("wWeekRange", (ws.getMonth() + 1) + "." + ws.getDate() + " ~ " + (we.getMonth() + 1) + "." + we.getDate());
 
     try { paintHome2(now); } catch (e) { console.warn(e); }
+  }
+
+  // v1.9.19 — 퇴근 5분 복구 안내의 남은 시간만 1초마다 다시 쓴다.
+  //   창이 닫히면 한 번만 홈을 다시 그려 '퇴근 완료' 문구·잠긴 [출근] 버튼으로 돌린다.
+  let _undoHintOn = false;
+  function paintUndoHint() {
+    const undoC = undoCampList(wtTodayStatus());
+    const el = document.getElementById("oneTapState");
+    if (undoC.length) {
+      _undoHintOn = true;
+      if (el) {
+        el.className = "onetap-state undo";
+        el.textContent = t("wstatus.undo_line", { left: undoLeftText(undoC[0].leftMs) });
+      }
+      return true;
+    }
+    if (_undoHintOn) { _undoHintOn = false; paintWorkerHome(); }
+    return false;
   }
 
 
@@ -12798,7 +12962,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.18-20261214-1307";
+  var BUILD = "1.9.19-20261214-2121";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
