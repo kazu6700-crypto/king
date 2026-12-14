@@ -62,6 +62,9 @@
 | 2026-12-14 (v1.9.15) | `chulgeunon-v35.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.16) | `chulgeunon-v36.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.17) | `chulgeunon-v37.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
+| 2026-12-14 (v1.9.19) | `chulgeunon-v38.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | v37과 같은 고정 디버그 서명(같은 워크플로·같은 keystore) — 덮어 설치 가능 |
+
+v1.9.19 APK: sha256 `94411082482a4b77a352618b69bd0c8d2c00033ee3eed5de8fc21b68607ebf22` (18,818,151 bytes · 웹 번들 `1.9.19-20261214-2121` · Actions run `49286696637` · 퇴근 5분 내 [출근] QR 복구 — 퇴근 취소·출근 복귀)
 
 v1.9.17 APK: sha256 `41a3863d9e7bb6b42f6451cb36f47e937ed86d418d119776420f18a30391349d` (18,814,004 bytes · 웹 번들 `1.9.17-20261214-1252` · Actions run `49208312842` · 📖 어플 사용법 & TIP 화면(개요 4개) · 뒤로가기 한 길로 통일(안드로이드 물리·iOS 스와이프·앱 내 ←, 근무자 화면 ← 추가))
 
