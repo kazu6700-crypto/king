@@ -145,7 +145,7 @@ async def main():
         await pg.wait_for_timeout(1000)
         c = await state(pg)
         check("2판 90,000점 → 누적 80,000", ok2 and c["mile"] == 80000, c)
-        check("두 판 뒤 버튼 잠김", c["done"] and c["label"].startswith("오늘은 다 했어요"))
+        check("두 판 뒤 버튼 잠김", c["done"] and c["label"] == "오늘은 다 마쳤습니다")   # v1.9.22 — 문구 통일
         game = await fr.evaluate("""()=>({retry:document.getElementById('retryBtn').disabled,
             retryText:document.getElementById('retryBtn').textContent,
             start:document.getElementById('startBtn').disabled})""")
@@ -204,8 +204,9 @@ async def main():
             pg3 = await ctx3.new_page()
             await pg3.goto(ORIGIN + "/king/?t=t3%d" % w)
             await boot(pg3, USER)
-            geo2 = await pg3.evaluate("()=>{const b=document.getElementById('brinbeatBtn').getBoundingClientRect();return {top:Math.round(b.top),h:Math.round(b.height),w:Math.round(b.width),vh:innerHeight};}")
-            check("짧은 화면 %dx%d 버튼이 그려진다" % (w, h), geo2["h"] > 30 and geo2["w"] > 200, geo2)
+            geo2 = await pg3.evaluate("()=>{const b=document.getElementById('brinbeatBtn').getBoundingClientRect();const a=document.querySelector('#wtabHome .wt-avatar').getBoundingClientRect();return {top:Math.round(b.top),h:Math.round(b.height),w:Math.round(b.width),avW:Math.round(a.width),vh:innerHeight};}")
+            # v1.9.22 — 대표님 지시로 버튼 폭을 아바타 카드와 같은 136px로 맞췄다(예전 기준 'w > 200'은 폐기)
+            check("짧은 화면 %dx%d 버튼이 아바타 폭으로 그려진다" % (w, h), geo2["h"] > 30 and geo2["w"] == geo2["avW"], geo2)
             await ctx3.close()
 
         check("자바스크립트 오류 없음", len(errs) == 0, errs[:3])
