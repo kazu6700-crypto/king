@@ -1,6 +1,6 @@
 {
   "name": "chulgeunwang",
-  "version": "1.9.21",
+  "version": "1.9.22",
   "description": "출근온 - QR 일용직 출퇴근 관리 앱",
   "scripts": {
     "build": "echo ok",
