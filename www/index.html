@@ -1908,6 +1908,73 @@
 <link rel="stylesheet" href="battle.css?v=1916">
 
 <style>
+/* ══════════════════════════════════════════════════════════════════
+   v1.9.21 — BRINBEAT 미니게임
+   ① 직원 홈 히어로 카드의 아바타 바로 아래 [게임에서 캐릭 키우기]
+   ② 누르면 앱 안 전체화면 오버레이 + iframe (앱 상태·탭·스크롤은 그대로)
+   ③ 오버레이 위에 [✕ 나가기] · 남은 판 수 · 불러오는 중 표시
+   ══════════════════════════════════════════════════════════════════ */
+#wtabHome .h2-game {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  margin: 9px 0 1px; padding: 9px 12px; border-radius: 16px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.30); background: rgba(255,255,255,.13);
+  color: #fff; font-family: inherit; text-align: left;
+  transition: transform .14s ease, background .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#wtabHome .h2-game:not(.done):active { transform: scale(.985); background: rgba(255,255,255,.20); }
+#wtabHome .h2-game-ic {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px; display: flex;
+  align-items: center; justify-content: center; font-size: 17px; line-height: 1;
+  background: linear-gradient(135deg, #ffd166 0%, #ff9f45 100%);
+  box-shadow: 0 4px 10px rgba(255,159,69,.34);
+}
+#wtabHome .h2-game-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#wtabHome .h2-game-txt b {
+  font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25;
+  white-space: normal; word-break: keep-all; color: #fff;
+}
+#wtabHome .h2-game-txt small {
+  font-size: 10.5px; font-weight: 800; color: #fde68a; line-height: 1.3;
+  white-space: normal; word-break: keep-all;
+}
+#wtabHome .h2-game-go { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: rgba(255,255,255,.72); }
+#wtabHome .h2-game.done { cursor: default; border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.06); }
+#wtabHome .h2-game.done .h2-game-ic { filter: grayscale(1); opacity: .55; box-shadow: none; }
+#wtabHome .h2-game.done .h2-game-txt b { color: rgba(255,255,255,.62); }
+#wtabHome .h2-game.done .h2-game-go { display: none; }
+
+/* 전체화면 게임 오버레이 */
+#gameOverlay {
+  position: fixed; inset: 0; z-index: 1400; display: flex; flex-direction: column;
+  background: #0B1026; padding-top: env(safe-area-inset-top, 0px);
+}
+#gameOverlay[hidden] { display: none; }
+#gameOverlay .go-bar {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 12px 8px; border-bottom: 1px solid rgba(255,255,255,.12); color: #fff;
+}
+#gameOverlay .go-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#gameOverlay .go-title b { font-size: 13px; font-weight: 900; letter-spacing: .01em; }
+#gameOverlay .go-title small { font-size: 10.5px; font-weight: 800; color: #9ADBC8; }
+#gameOverlay .go-title small:empty { display: none; }
+#gameOverlay .go-close {
+  flex: 0 0 auto; border: 1px solid rgba(255,255,255,.34); border-radius: 999px;
+  background: rgba(255,255,255,.10); color: #fff; font-family: inherit;
+  font-size: 12.5px; font-weight: 900; padding: 8px 13px; cursor: pointer;
+}
+#gameOverlay .go-close:active { transform: scale(.96); }
+#gameFrame { flex: 1 1 auto; width: 100%; height: 100%; border: 0; display: block; background: #F7F7F4; }
+#gameOverlay .go-load {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: #0B1026; color: #fff; font-size: 13px; font-weight: 800; text-align: center; padding: 24px;
+}
+#gameOverlay .go-load[hidden] { display: none; }
+html.game-open, body.game-open { overflow: hidden; }
+body.game-open #toastBox { z-index: 1500; top: calc(58px + env(safe-area-inset-top, 0px)); pointer-events: none; }
+</style>
+
+<style>
 /* ══════════════════════════════════════════════════════════════
    v1.4.7 — 홈 화면 새 단장
    ① #screenHome : 남자 캐릭터(사업자용) · 여자 캐릭터(근무자용) · 초기화면으로 — 세 개만
@@ -2257,7 +2324,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이신가요?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.20</div>
+    <div class="intro-ver">v1.9.21</div>
   </div>
 </div>
 
@@ -2577,8 +2644,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.20 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.20
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.21 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.21
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
     </div>
   </div>
@@ -3204,6 +3271,15 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
             <span class="wt-avatar-lv" id="wCharLv">Lv.1</span>
           </button>
         </div>
+        <!-- v1.9.21 — 아바타 바로 아래: 게임에서 캐릭 키우기 (하루 2판 · 점수 1/3 마일리지) -->
+        <button type="button" class="h2-game" id="brinbeatBtn" onclick="openBrinbeat()" data-i18n-title="game.btn">
+          <span class="h2-game-ic" aria-hidden="true">🎮</span>
+          <span class="h2-game-txt">
+            <b id="brinbeatBtnLabel" data-i18n="game.btn">게임에서 캐릭 키우기</b>
+            <small id="brinbeatLeft">오늘 2판 중 2판 남음</small>
+          </span>
+          <span class="h2-game-go" aria-hidden="true">▶</span>
+        </button>
         <div class="home2-lv">
           <div class="home2-lvrow"><span class="home2-lvleft"><span class="home2-lvmax" id="wLvMax" style="display:none;">👑 최고 레벨</span><b id="wLvTier">견습생</b></span><span id="wLvNext">다음 등급까지 -</span></div>
           <div class="home2-bar"><div id="wLvFill" style="width:0%;"></div></div>
@@ -3782,6 +3858,16 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "home.max": ["🏆 {tier}단계 완료", "🏆 MAX reached! {tier}", "🏆 Đạt MAX! {tier}", "🏆 已达MAX！{tier}", "🏆 ถึง MAX! {tier}", "🏆 MAX tercapai! {tier}", "🏆 ដល់ MAX! {tier}", "🏆 MAX ga erishdi! {tier}", "🏆 MAX хүрлээ! {tier}", "🏆 MAX पुग्यो! {tier}"],
     "home.lv_max": ["👑 최고 레벨", "👑 Top level", "👑 Cấp cao nhất", "👑 最高等级", "👑 ระดับสูงสุด", "👑 Level tertinggi", "👑 កម្រិតខ្ពស់បំផុត", "👑 Eng yuqori daraja", "👑 Дээд түвшин", "👑 उच्च स्तर"],
     "home.earned": ["누적 {won}", "Total {won} · Tier {tier}", "Tổng {won} · Bậc {tier}", "累计 {won} · {tier}级", "รวม {won} · ขั้น {tier}", "Total {won} · Tingkat {tier}", "សរុប {won} · ថ្នាក់ {tier}", "Jami {won} · Bosqich {tier}", "Нийт {won} · {tier} шат", "कुल {won} · चरण {tier}"],
+    // ── v1.9.21 — BRINBEAT 미니게임 ──
+    "game.btn": ["게임에서 캐릭 키우기", "Grow your character in the game", "Luyện nhân vật trong game", "在游戏里养成角色", "ปั้นตัวละครในเกม", "Latih karakter di game", "ហ្វឹកហាត់តួអង្គក្នុងហ្គេម", "Oʻyinda qahramonni oʻstirish", "Тоглоомд дүрээ өсгөх", "खेलमा पात्र हुर्काउनुहोस्"],
+    "game.left": ["오늘 {total}판 중 {n}판 남음", "{n} of {total} plays left today", "Hôm nay còn {n}/{total} lượt", "今天还可玩 {n}/{total} 次", "วันนี้เหลือ {n}/{total} รอบ", "Hari ini sisa {n}/{total} kali", "ថ្ងៃនេះនៅសល់ {n}/{total} ដង", "Bugun {total} tadan {n} ta qoldi", "Өнөөдөр {total}-аас {n} удаа үлдлээ", "आज {total} मध्ये {n} पट बाँकी"],
+    "game.done": ["오늘은 다 했어요 · 내일 다시", "Done for today · back tomorrow", "Hôm nay hết lượt · mai quay lại", "今天已玩完 · 明天再来", "วันนี้ครบแล้ว · พรุ่งนี้มาใหม่", "Hari ini selesai · besok lagi", "ថ្ងៃនេះអស់ហើយ · ស្អែកមកវិញ", "Bugun tugadi · ertaga yana", "Өнөөдөр дууссан · маргааш дахин", "आज सकियो · भोलि फेरि"],
+    "game.close": ["나가기", "Exit", "Thoát", "退出", "ออก", "Keluar", "ចេញ", "Chiqish", "Гарах", "बाहिर"],
+    "game.loading": ["게임을 불러오는 중…", "Loading the game…", "Đang tải game…", "正在加载游戏…", "กำลังโหลดเกม…", "Memuat game…", "កំពុងផ្ទុកហ្គេម…", "Oʻyin yuklanmoqda…", "Тоглоом ачаалж байна…", "खेल लोड हुँदैछ…"],
+    "game.toast": ["🎮 {score}점 · 마일리지 +{mile}", "🎮 {score} pts · mileage +{mile}", "🎮 {score} điểm · mileage +{mile}", "🎮 {score}分 · 里程 +{mile}", "🎮 {score} คะแนน · ไมล์ +{mile}", "🎮 {score} poin · mileage +{mile}", "🎮 {score} ពិន្ទុ · ម៉ាយ +{mile}", "🎮 {score} ball · mileage +{mile}", "🎮 {score} оноо · миль +{mile}", "🎮 {score} अंक · माइलेज +{mile}"],
+    "game.reward": ["마일리지 +{mile}", "Mileage +{mile}", "Mileage +{mile}", "里程 +{mile}", "ไมล์ +{mile}", "Mileage +{mile}", "ម៉ាយ +{mile}", "Mileage +{mile}", "Миль +{mile}", "माइलेज +{mile}"],
+    "game.limit_toast": ["오늘 두 판을 다 했어요. 내일 다시 만나요.", "You've used both plays today. See you tomorrow.", "Hôm nay bạn đã chơi đủ 2 lượt. Mai gặp lại.", "今天两次都玩完了，明天再来。", "วันนี้เล่นครบ 2 รอบแล้ว พรุ่งนี้เจอกันใหม่", "Dua kali main hari ini sudah habis. Sampai besok.", "ថ្ងៃនេះលេងគ្រប់ ២ ដងហើយ។ ស្អែកជួបគ្នាទៀត។", "Bugun ikki marta oʻynadingiz. Ertaga koʻrishguncha.", "Өнөөдөр хоёр удаагаа тоглолоо. Маргааш уулзацгаая.", "आज दुई पट खेलिसक्नुभयो। भोलि भेटौंला।"],
+    "home.earned_mile": ["누적 {won} · 게임 {mile} 마일", "Total {won} · Game {mile} mi", "Tổng {won} · Game {mile} mi", "累计 {won} · 游戏 {mile} 里程", "รวม {won} · เกม {mile} ไมล์", "Total {won} · Game {mile} mi", "សរុប {won} · ហ្គេម {mile} ម៉ាយ", "Jami {won} · Oʻyin {mile} mil", "Нийт {won} · Тоглоом {mile} миль", "कुल {won} · खेल {mile} माइल"],
     "home.tier_guide": ["📖 등급 안내 · 이미지 선택", "📖 Tiers · Choose image", "📖 Cấp bậc · Chọn ảnh", "📖 等级说明 · 选择形象", "📖 ขั้นระดับ · เลือกรูป", "📖 Tingkat · Pilih gambar", "📖 ថ្នាក់ · ជ្រើសរូប", "📖 Bosqich · Rasm tanlash", "📖 Шат · Зураг сонгох", "📖 स्तर · तस्बिर छनोट"],
     "home.reset_img": ["🎨 이미지 자동(현재 등급)으로 되돌리기", "🎨 Reset to current tier image", "🎨 Trả về ảnh theo cấp hiện tại", "🎨 恢复当前等级形象", "🎨 กลับไปรูปตามระดับปัจจุบัน", "🎨 Kembali ke gambar tingkat ini", "🎨 ត្រឡប់រូបតាមថ្នាក់បច្ចុប្បន្ន", "🎨 Joriy daraja rasmiga qaytish", "🎨 Одоогийн шатын зурагт буцаах", "🎨 हालको स्तरको तस्बिरमा फर्क"],
     // v1.3.12 — 아바타 선택 모달
@@ -4672,6 +4758,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     if (isApproveOpen()) { apSetText("apDesc", t("ap.desc")); const s = document.getElementById("apSearch"); if (s) s.setAttribute("placeholder", t("ap.search")); paintApproveTabs(); renderApproveList(); }
     const pendM = document.getElementById("pendingModal");
     if (pendM && pendM.classList.contains("open")) showAdminPending(getUser());
+    try { renderBrinbeatButton(); } catch (e) { console.warn(e); }   // v1.9.21 — 게임 버튼·남은 판도 이 언어로
   }
   function setLang(code) {
     if (!LANG_LIST.some(l => l.code === code)) code = "ko";
@@ -7165,7 +7252,9 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       if (byPhone && String(byPhone.name || "").trim() === String(name).trim()) prev = byPhone;
     }
     if (prev && String(prev.name || "").trim() === String(userObj.name || "").trim()) {
-      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "nameKo", "visaType", "visaUntil", "defaultPayRates", "delPassHash", "payHidePassHash"].forEach(k => {
+      ["role", "bizNo", "bizName", "bizStartDt", "bizVerified", "bizRegisteredAt", "adminApproved", "adminRequested", "adminRequestedAt", "adminApprovedAt", "gender", "idMasked", "idHash", "nationality", "nationalityName", "nameKo", "visaType", "visaUntil", "defaultPayRates", "delPassHash", "payHidePassHash",
+        // v1.9.21 — BRINBEAT 누적 마일리지·오늘 남은 판도 계정 정보와 함께 이어받는다
+        "mileage", "brinbeatDay", "brinbeatPlays"].forEach(k => {
         if (prev[k]) userObj[k] = prev[k];
       });
       if (prev.kakaoId && !userObj.kakaoId) userObj.kakaoId = prev.kakaoId;
@@ -10961,19 +11050,20 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   // 누적 급여 → 레벨·등급·게이지 계산 (인간계 200만 원 단위 / 신계 1,000만 원 단위)
   function getCharState(allUserLogs, userOverride) {
     const u = userOverride || getUser();
-    let totalEarned = 0;
-    if (isMasterUser(u)) {
-      totalEarned = MAX_EARNED;  // 마스터 바이패스: 대표님 계정은 누적 MAX 고정 → 10단계 '출근신' · 전 등급 해금
-    } else {
-      const seen = new Set();
-      (allUserLogs || []).forEach(l => {
-        const k = `${l.date}|${l.wsName}`;
-        if (!seen.has(k)) {
-          seen.add(k);
-          totalEarned += Number(l.dailyPay || 0);
-        }
-      });
-    }
+    // v1.9.21 — 누적 = 출근 급여(payEarned) + 게임 마일리지(mileage). 화면에는 둘을 나눠 보여 준다.
+    let payEarned = 0;
+    const seen = new Set();
+    (allUserLogs || []).forEach(l => {
+      const k = `${l.date}|${l.wsName}`;
+      if (!seen.has(k)) {
+        seen.add(k);
+        payEarned += Number(l.dailyPay || 0);
+      }
+    });
+    const mileage = Math.max(0, Math.round(Number(u && u.mileage) || 0));
+    const isMaster = isMasterUser(u);
+    // 마스터 바이패스: 대표님 계정은 누적 MAX 고정 → 10단계 '출근신' · 전 등급 해금
+    const totalEarned = isMaster ? MAX_EARNED : (payEarned + mileage);
     const lv = lvFromTotal(totalEarned);
     const tier = getTierInfo(lv);
     const rng = lvRange(lv);
@@ -10983,7 +11073,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     // 캐릭터 스킨: 해금된 등급(내 등급 이하)만 적용 가능 — 등급·레벨은 그대로, 이미지만 바뀜
     const skin = Number(u && u.skinTier) || 0;
     const shownTier = (skin >= 1 && skin <= tier.tier) ? tierByNo(skin) : tier;
-    return { totalEarned, lv, tier, shownTier, skinTier: skin, nextTarget: rng.end, prevTarget: rng.start, rem, pct, maxed, isMaster: isMasterUser(u) };
+    return { totalEarned, payEarned, mileage, lv, tier, shownTier, skinTier: skin, nextTarget: rng.end, prevTarget: rng.start, rem, pct, maxed, isMaster: isMasterUser(u) };
   }
 
   function buildCharSvg(gender, lv) {
@@ -11090,8 +11180,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     const fill = document.getElementById(prefix + "CharFill");
     if (fill) fill.style.width = `${s.pct}%`;
     const earnedEl = document.getElementById(prefix + "CharEarned");
-    const wonTxt = payWonN(s.totalEarned);
-    if (earnedEl) earnedEl.textContent = t("home.earned", { won: wonTxt, tier: s.tier.tier });
+    if (earnedEl) earnedEl.textContent = earnedLine(s);
     const nextEl = document.getElementById(prefix + "CharNext");
     if (nextEl) nextEl.textContent = s.maxed
       ? t("home.max", { tier: getLang() === "ko" ? s.tier.tier : "Lv." + s.lv })
@@ -11946,6 +12035,172 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     }
     return n;
   }
+  // ══════════════════════════════════════════════════════════════════════
+  //  v1.9.21 — BRINBEAT 미니게임
+  //   · 직원 홈 아바타 아래 [게임에서 캐릭 키우기] → 앱 안 전체화면 iframe
+  //   · 하루 2판 (결과 화면이 뜰 때 1판 차감) · 점수의 1/3(내림)이 마일리지
+  //   · 마일리지(user.mileage)는 누적 급여와 함께 레벨·등급에 반영된다
+  //   · 저장은 기존 경로 그대로: localStorage(king_user) → 카카오 캐시 → king_users.profile
+  // ══════════════════════════════════════════════════════════════════════
+  const BRINBEAT_MAX = 2;                       // 하루 판 수
+  const BRINBEAT_SRC = "brinbeat/index.html";   // 앱과 같은 곳에 함께 배포되는 상대경로
+  let _gameReady = false;                       // iframe 이 실제로 게임을 열었는지
+
+  // 오늘 남은 판 · 누적 마일리지
+  function brinbeatInfo(u) {
+    u = u || getUser() || {};
+    const day = String(u.brinbeatDay || "");
+    const used = (day === todayStr())
+      ? Math.max(0, Math.min(BRINBEAT_MAX, Math.round(Number(u.brinbeatPlays) || 0)))
+      : 0;
+    return { used: used, left: Math.max(0, BRINBEAT_MAX - used), mileage: Math.max(0, Math.round(Number(u.mileage) || 0)) };
+  }
+  // 점수 → 마일리지 (1/3 내림)
+  function brinbeatMileage(score) { return Math.floor(Math.max(0, Number(score) || 0) / 3); }
+  function brinbeatMileTxt(n) { return Math.max(0, Math.round(Number(n) || 0)).toLocaleString(localeOfLang()); }
+
+  // 누적 표시줄 한 줄 — 원금 누적과 게임 마일리지를 나눠 쓴다 (기존 home.earned 문구는 그대로)
+  function earnedLine(s) {
+    if (!s) return "";
+    const wonTxt = payWonN(s.isMaster ? s.totalEarned : s.payEarned);
+    if (s.mileage > 0) return t("home.earned_mile", { won: wonTxt, mile: brinbeatMileTxt(s.mileage) });
+    return t("home.earned", { won: wonTxt, tier: s.tier.tier });
+  }
+
+  // 홈 버튼 · 오버레이 남은 판 표시를 지금 값으로 다시 그린다
+  function renderBrinbeatButton() {
+    const info = brinbeatInfo();
+    const done = info.left <= 0;
+    const btn = document.getElementById("brinbeatBtn");
+    const lbl = document.getElementById("brinbeatBtnLabel");
+    const sub = document.getElementById("brinbeatLeft");
+    const leftTxt = done ? t("game.done") : t("game.left", { n: info.left, total: BRINBEAT_MAX });
+    if (btn) {
+      btn.disabled = done;
+      btn.classList.toggle("done", done);
+      btn.setAttribute("aria-label", done ? t("game.done") : t("game.btn"));
+      btn.setAttribute("aria-disabled", done ? "true" : "false");
+    }
+    if (lbl) lbl.textContent = done ? t("game.done") : t("game.btn");
+    if (sub) {
+      sub.textContent = done ? "" : leftTxt;
+      sub.style.display = done ? "none" : "";
+    }
+    const ovLeft = document.getElementById("gameOvLeft");
+    if (ovLeft) ovLeft.textContent = leftTxt;
+  }
+
+  function isBrinbeatOpen() {
+    const ov = document.getElementById("gameOverlay");
+    return !!(ov && !ov.hidden);
+  }
+  function brinbeatPost(msg) {
+    const fr = document.getElementById("gameFrame");
+    if (fr && fr.contentWindow) { try { fr.contentWindow.postMessage(msg, "*"); } catch (e) { console.warn(e); } }
+  }
+  function brinbeatSendLimit() {
+    brinbeatPost({ type: "brinbeat:limit", remaining: brinbeatInfo().left, doneText: t("game.done") });
+  }
+
+  function openBrinbeat() {
+    const u = getUser();
+    if (!u) { showToast(t("save.fail"), "err"); return false; }
+    const info = brinbeatInfo(u);
+    if (info.left <= 0) { showToast(t("game.limit_toast")); renderBrinbeatButton(); return false; }
+    const ov = document.getElementById("gameOverlay");
+    const fr = document.getElementById("gameFrame");
+    const load = document.getElementById("gameLoad");
+    if (!ov || !fr) return false;
+    _gameReady = false;
+    if (load) load.hidden = false;
+    ov.hidden = false;
+    ov.setAttribute("aria-hidden", "false");
+    document.body.classList.add("game-open");
+    document.documentElement.classList.add("game-open");
+    renderBrinbeatButton();
+    // 열 때마다 게임은 처음부터 (게임은 기기에 기록을 남기지 않는다)
+    fr.src = BRINBEAT_SRC + "?v=1.9.21";
+    return true;
+  }
+
+  function brinbeatFrameLoaded() {
+    const fr = document.getElementById("gameFrame");
+    const src = (fr && fr.getAttribute("src")) || "";
+    if (src.indexOf("brinbeat/") < 0) return;   // about:blank → 무시
+    _gameReady = true;
+    const load = document.getElementById("gameLoad");
+    if (load) load.hidden = true;
+    brinbeatSendLimit();                          // 게임의 ready 메시지를 놓쳤을 때를 대비
+  }
+
+  function closeBrinbeat() {
+    const ov = document.getElementById("gameOverlay");
+    if (!ov || ov.hidden) return false;
+    const fr = document.getElementById("gameFrame");
+    ov.hidden = true;
+    ov.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("game-open");
+    document.documentElement.classList.remove("game-open");
+    _gameReady = false;
+    try { if (fr) fr.src = "about:blank"; } catch (e) { console.warn(e); }   // 곡·효과음까지 바로 멈춘다
+    const load = document.getElementById("gameLoad");
+    if (load) load.hidden = false;
+    renderBrinbeatButton();
+    return true;
+  }
+
+  // 앱 뒤로가기 → 게임 안에서 한 단계 (연주 → 곡 선택 → 인트로 → 나가기)
+  function brinbeatBack() {
+    if (!isBrinbeatOpen()) return false;
+    if (!_gameReady) { closeBrinbeat(); return true; }
+    brinbeatPost({ type: "brinbeat:back" });
+    return true;
+  }
+
+  // 결과 도착 = 오늘 1판 차감 + 마일리지 지급 (두 판을 넘기면 주지 않는다)
+  function brinbeatAward(score) {
+    const u = getUser();
+    if (!u) return null;
+    const before = brinbeatInfo(u);
+    if (before.left <= 0) return null;
+    const pts = Math.max(0, Math.min(20000000, Math.round(Number(score) || 0)));
+    const mile = brinbeatMileage(pts);
+    u.brinbeatDay = todayStr();
+    u.brinbeatPlays = before.used + 1;
+    u.mileage = Math.max(0, Math.round(Number(u.mileage) || 0)) + mile;
+    persistUser(u);                                   // 기기 저장 · 카카오 캐시 · king_users.profile
+    const after = brinbeatInfo(u);
+    try { refreshCharCards(u); } catch (e) { console.warn(e); }
+    try { paintHome2(new Date()); } catch (e) { console.warn(e); }
+    renderBrinbeatButton();
+    brinbeatPost({
+      type: "brinbeat:reward",
+      text: t("game.reward", { mile: brinbeatMileTxt(mile) }),
+      sub: after.left > 0 ? t("game.left", { n: after.left, total: BRINBEAT_MAX }) : t("game.done")
+    });
+    if (after.left <= 0) brinbeatSendLimit();
+    showToast(t("game.toast", { score: pts.toLocaleString(localeOfLang()), mile: brinbeatMileTxt(mile) }));
+    return { score: pts, mile: mile, used: after.used, left: after.left };
+  }
+
+  // 게임(iframe)에서 오는 메시지는 그 iframe 에서 온 것만 받는다
+  function brinbeatOnMessage(e) {
+    const fr = document.getElementById("gameFrame");
+    if (!fr || !e || !e.source || e.source !== fr.contentWindow) return;
+    const d = e.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "brinbeat:ready") { brinbeatSendLimit(); return; }
+    if (d.type === "brinbeat:close") { closeBrinbeat(); return; }
+    if (d.type === "brinbeat:result") { brinbeatAward(d.score); return; }
+  }
+  window.addEventListener("message", brinbeatOnMessage);
+  // 검사·디버그용 손잡이
+  window.BrinbeatHost = {
+    open: openBrinbeat, close: closeBrinbeat, back: brinbeatBack, award: brinbeatAward,
+    info: brinbeatInfo, render: renderBrinbeatButton, max: BRINBEAT_MAX,
+    open_: isBrinbeatOpen
+  };
+
   function paintHome2(now) {
     const u = getUser();
     if (!u) return;
@@ -11966,7 +12221,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     wtSetText("wLvNext", cs.maxed ? "" : t("home.next_level", { v: payWonN(cs.rem) }));
     const fill = document.getElementById("wLvFill");
     if (fill) fill.style.width = cs.pct + "%";
-    wtSetText("wLvEarned", t("home.earned", { won: payWonN(cs.totalEarned), tier: cs.tier.tier }));
+    wtSetText("wLvEarned", earnedLine(cs));
     const rank = document.getElementById("wRankMini");
     if (rank) rank.innerHTML = buildRankBadge(cs.tier.tier, 18);
 
@@ -11992,6 +12247,9 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
         return '<div class="' + cls + '"><span>' + esc(t("wdow." + k)) + "</span><i>" + (on ? "✓" : "") + "</i></div>";
       }).join("");
     }
+
+    // v1.9.21 — 게임 버튼의 남은 판 표시도 같은 박자로
+    try { renderBrinbeatButton(); } catch (e) { console.warn(e); }
   }
 
 
@@ -12838,6 +13096,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       if (isProfileGateOpen()) { showToast(t("pg.need_both")); return "gate"; }
       // 1) QR 촬영 카메라 패널은 그것만 닫는다
       if (backCameraOn()) { try { stopCamera(); } catch (e) { console.warn(e); } return "camera"; }
+      // v1.9.21 — 게임이 열려 있으면 뒤로가기는 게임 안에서 한 단계(게임이 닫으면 오버레이도 닫힌다)
+      if (isBrinbeatOpen()) { brinbeatBack(); return "game"; }
       // 2) 열린 팝업·바텀시트
       const modalId = backTopModal();
       if (modalId) { backCloseModal(modalId); return "modal"; }
@@ -12964,7 +13224,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.20-20261214-2221";
+  var BUILD = "1.9.21-20261215-2245";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
@@ -12980,5 +13240,18 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") check(); });
 })();
 </script>
+
+<!-- ══ v1.9.21 — BRINBEAT 미니게임: 앱 안 전체화면 오버레이 (앱 상태·탭·스크롤은 그대로) ══ -->
+<div id="gameOverlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="BRINBEAT">
+  <div class="go-bar">
+    <div class="go-title">
+      <b>🎮 BRINBEAT</b>
+      <small id="gameOvLeft">오늘 2판 중 2판 남음</small>
+    </div>
+    <button type="button" class="go-close" id="gameCloseBtn" onclick="closeBrinbeat()">✕ <span data-i18n="game.close">나가기</span></button>
+  </div>
+  <iframe id="gameFrame" title="BRINBEAT" src="about:blank" onload="brinbeatFrameLoaded()" allow="autoplay; fullscreen" referrerpolicy="same-origin"></iframe>
+  <div class="go-load" id="gameLoad"><span data-i18n="game.loading">게임을 불러오는 중…</span></div>
+</div>
 </body>
 </html>
