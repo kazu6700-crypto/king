@@ -20,9 +20,9 @@
       "done.in_msg": ["{t} 출근했습니다.", "Checked in at {t}."],
       "done.out_hm": ["{h}시간 {m}분 근무했습니다.", "Worked {h}h {m}m."],
       "done.out_m": ["{m}분 근무했습니다.", "Worked {m}m."],
-      "done.out_only": ["오늘도 수고했어요.", "Good work today."],
+      "done.out_only": ["오늘도 수고하셨습니다.", "Good work today."],
       "done.undo": ["출근 복구", "Restored"],
-      "done.undo_msg": ["{camp} 퇴근을 취소했어요.", "{camp}: check-out undone."]
+      "done.undo_msg": ["{camp} 퇴근을 취소했습니다.", "{camp}: check-out undone."]
     });
   }
   function T(key, vars) {

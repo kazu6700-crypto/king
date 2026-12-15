@@ -34,7 +34,7 @@
           s.src = FACE_API_SRC;
           s.async = true;
           s.onload = function () { resolve(); };
-          s.onerror = function () { reject(new Error("face-api 스크립트를 불러오지 못했어요")); };
+          s.onerror = function () { reject(new Error("face-api 스크립트를 불러오지 못했습니다")); };
           document.head.appendChild(s);
         });
       }
@@ -176,14 +176,14 @@
       '      </g>',
       '    </svg>',
       '    <div class="fid-oval" id="fidOval"></div>',
-      '    <div class="fid-hint" id="fidHint"><span class="fid-chip">타원 안에 얼굴을 맞춰 주세요</span></div>',
+      '    <div class="fid-hint" id="fidHint"><span class="fid-chip">타원 안에 얼굴을 맞춰 주십시오</span></div>',
       '    <div class="fid-bar"><i id="fidBar"></i></div>',
       '  </div>',
       '  <div class="fid-status" id="fidStatus"><img class="fid-shot" id="fidShot" alt=""><span id="fidStatusTx">카메라를 여는 중…</span></div>',
       '  <div class="fid-foot">',
       '    <button type="button" class="fid-btn" id="fidCancel">취소</button>',
       '  </div>',
-      '  <div class="fid-note">얼굴 사진은 저장하지 않아요 · 특징값(128개 숫자)만 기기에·계정에 남습니다</div>',
+      '  <div class="fid-note">얼굴 사진은 저장하지 않습니다 · 특징값(128개 숫자)만 기기에·계정에 남습니다</div>',
       '</div>'
     ].join("");
     document.body.appendChild(bg);
@@ -238,7 +238,7 @@
     m.title.textContent = opts.title || (kind === "register" ? "📷 본인 얼굴 등록" : "🙂 본인 확인");
     m.sub.textContent = opts.sub || "";
     m.stage.classList.remove("ok", "warn");
-    m.hint.innerHTML = '<span class="fid-chip">타원 안에 얼굴을 맞춰 주세요</span>';
+    m.hint.innerHTML = '<span class="fid-chip">타원 안에 얼굴을 맞춰 주십시오</span>';
     m.status.classList.remove("ok");
     m.statusTx.textContent = "카메라를 여는 중…";
     m.bar.style.width = "0%";
@@ -340,8 +340,8 @@
           // 한두 프레임 놓치는 건 흔하다 — 연속으로 놓칠 때만 처음부터 다시 센다
           if (miss >= 2) stable = 0;
           m.stage.classList.remove("ok");
-          setHint("타원 안에 얼굴을 맞춰 주세요");
-          setStatus("얼굴이 보이지 않아요 · 밝은 곳에서 다시 맞춰 주세요");
+          setHint("타원 안에 얼굴을 맞춰 주십시오");
+          setStatus("얼굴이 보이지 않습니다 · 밝은 곳에서 다시 맞춰 주십시오");
           m.bar.style.width = "8%";
           return;
         }
@@ -349,8 +349,8 @@
         if (n > 1) {
           stable = 0;
           m.stage.classList.remove("ok");
-          setHint("한 사람만 비춰 주세요", "warn");
-          setStatus("얼굴이 " + n + "명 보여요 · 한 사람만 비춰 주세요");
+          setHint("한 사람만 비춰 주십시오", "warn");
+          setStatus("얼굴이 " + n + "명 보입니다 · 한 사람만 비춰 주십시오");
           return;
         }
         var f = faces[0];
@@ -358,15 +358,15 @@
         if (!isAligned(box, v)) {
           stable = 0;
           m.stage.classList.remove("ok");
-          setHint("얼굴을 타원 안에 맞춰 주세요", "warn");
-          setStatus("얼굴은 찾았어요 · 조금 더 가운데로");
+          setHint("얼굴을 타원 안에 맞춰 주십시오", "warn");
+          setStatus("얼굴은 찾았습니다 · 조금 더 가운데로");
           return;
         }
         // 타원 안에 한 사람이 또렷하게 맞았다
         m.stage.classList.add("ok");
         var desc = normalizeDescriptor(f.descriptor);
         if (!desc) {
-          setHint("다시 한 번 맞춰 주세요", "warn");
+          setHint("다시 한 번 맞춰 주십시오", "warn");
           return;
         }
         if (kind === "verify") {
@@ -384,10 +384,10 @@
           // 아직 닮지 않았을 뿐인지, 확실히 다른 사람인지로 안내를 나된다
           sawMismatch = sawMismatch || d > 0.65;
           if (d > 0.65) {
-            setHint("등록한 얼굴과 달라요", "warn");
-            setStatus("일치율 " + pct + "% · 등록한 얼굴과 달라요");
+            setHint("등록한 얼굴과 다릅니다", "warn");
+            setStatus("일치율 " + pct + "% · 등록한 얼굴과 다릅니다");
           } else {
-            setHint("얼굴을 맞춰 주세요");
+            setHint("얼굴을 맞춰 주십시오");
             setStatus("일치율 " + pct + "% · 확인 중…");
           }
           return;
@@ -395,15 +395,15 @@
         // 등록: 같은 얼굴이 두 번 연속 잡혀야 확정 (흔들리는 프레임 거르기)
         stable += 1;
         if (stable < 2) {
-          setHint("✅ 얼굴 확인 · 조금만 그대로 있어 주세요");
-          setStatus("얼굴을 확인했어요 · 잠깐만 그대로…");
+          setHint("✅ 얼굴 확인 · 조금만 그대로 있어 주십시오");
+          setStatus("얼굴을 확인했습니다 · 잠깐만 그대로…");
           m.bar.style.width = "60%";
           return;
         }
         var thumb = grabThumb(v);
         if (thumb) { m.shot.src = thumb; m.shot.style.display = "block"; }
         setHint("✅ 얼굴 등록 완료");
-        setStatus("얼굴 등록 완료 · 이제 QR 출근 때 얼굴로 확인해요", true);
+        setStatus("얼굴 등록 완료 · 이제 QR 출근 때 얼굴로 확인합니다", true);
         m.bar.style.width = "100%";
         setTimeout(function () {
           finish({ ok: true, descriptor: desc, at: new Date().toISOString(), thumb: thumb });
@@ -438,7 +438,7 @@
       return runSession({
         kind: "register",
         title: opts.title || "📷 본인 얼굴 등록",
-        sub: opts.sub || "전면 카메라에 얼굴을 맞추면 128개 특징값만 저장해요. 사진은 저장하지 않아요."
+        sub: opts.sub || "전면 카메라에 얼굴을 맞추면 128개 특징값만 저장합니다. 사진은 저장하지 않습니다."
       });
     },
 
@@ -450,7 +450,7 @@
         kind: "verify",
         stored: d,
         title: opts.title || "🙂 본인 확인",
-        sub: opts.sub || "QR로 출퇴근하기 전에 등록한 얼굴과 같은지 확인해요."
+        sub: opts.sub || "QR로 출퇴근하기 전에 등록한 얼굴과 같은지 확인합니다."
       });
     },
 
