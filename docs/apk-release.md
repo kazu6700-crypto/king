@@ -63,6 +63,11 @@
 | 2026-12-14 (v1.9.16) | `chulgeunon-v36.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.17) | `chulgeunon-v37.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.19) | `chulgeunon-v38.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | v37과 같은 고정 디버그 서명(같은 워크플로·같은 keystore) — 덮어 설치 가능 |
+| 2026-12-15 (v1.9.21) | `chulgeunon-v39.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | v38과 같은 고정 디버그 서명(같은 워크플로·같은 keystore) — 덮어 설치 가능 |
+
+v1.9.21 APK: sha256 `fabddf5ba54a7a522339a1c8a95a0df6af9d076cd8e9ed8f4de53b455eac5437` (18,824,846 bytes · 웹 번들 `1.9.21-20261215-2245` · Actions run `49553307303` · 직원 홈 아바타 아래 BRINBEAT 미니게임 — 하루 2판 · 점수 1/3 마일리지)
+
+> **BRINBEAT은 APK 안에 넣지 않는다** — 앱은 `server.url`로 Pages를 그대로 불러오므로 게임 폴더는 저장소 루트 `brinbeat/`(웹 번들)에만 두고 `brinbeat/index.html` 상대경로로 연다. APK에 33MB를 더 싣지 않아도 폰에서 그대로 동작한다(오프라인이면 앱 자체가 안 뜨므로 손해가 없다). APK 안에 게임까지 넣으려면 `www/brinbeat/`로 복사해야 한다.
 
 v1.9.19 APK: sha256 `94411082482a4b77a352618b69bd0c8d2c00033ee3eed5de8fc21b68607ebf22` (18,818,151 bytes · 웹 번들 `1.9.19-20261214-2121` · Actions run `49286696637` · 퇴근 5분 내 [출근] QR 복구 — 퇴근 취소·출근 복귀)
 
