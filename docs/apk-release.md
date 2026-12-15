@@ -64,6 +64,9 @@
 | 2026-12-14 (v1.9.17) | `chulgeunon-v37.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-14 (v1.9.19) | `chulgeunon-v38.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | v37과 같은 고정 디버그 서명(같은 워크플로·같은 keystore) — 덮어 설치 가능 |
 | 2026-12-15 (v1.9.21) | `chulgeunon-v39.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | v38과 같은 고정 디버그 서명(같은 워크플로·같은 keystore) — 덮어 설치 가능 |
+| 2026-12-16 (v1.9.22) | `chulgeunon-v40.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (v28~v39와 같은 고정 디버그 서명 — 덮어 설치 가능) |
+
+v1.9.22 APK: sha256 `ee8a9ce9617964f64bf89c2093c0f6506ea1a8b9f4f77f1e9e03a682649249dd` (18,824,800 bytes · 웹 번들 `1.9.22-20261216-0800` · Actions run `49670075372` · 아바타 아래 게임 버튼을 아바타 폭(136px)에 맞춰 위로 · 앱 전체 문구 '~입니다' 체 통일)
 
 v1.9.21 APK: sha256 `fabddf5ba54a7a522339a1c8a95a0df6af9d076cd8e9ed8f4de53b455eac5437` (18,824,846 bytes · 웹 번들 `1.9.21-20261215-2245` · Actions run `49553307303` · 직원 홈 아바타 아래 BRINBEAT 미니게임 — 하루 2판 · 점수 1/3 마일리지)
 
