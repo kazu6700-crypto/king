@@ -34,7 +34,7 @@ HELP_KEYS = ["help.home.admin", "help.home.worker", "help.home.tier",
              "help.admin.camps", "help.admin.daily", "help.admin.stats", "help.admin.pay", "help.admin.create",
              "help.worker.scan", "help.worker.prereg", "help.worker.calc", "help.worker.logs",
              "help.set.lang", "help.set.theme", "help.set.nat", "help.set.simple",
-             "help.set.haptic", "help.set.reminder", "help.set.danger"]
+             "help.set.haptic", "help.set.reminder"]   # v1.9.23 — help.set.danger 는 '위험 구역' 카드와 함께 없앴다
 
 fails = []
 

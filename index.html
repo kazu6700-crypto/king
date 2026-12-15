@@ -1124,8 +1124,6 @@
   .set-note { margin-top: 8px; font-size: 11px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
   .settings-foot { text-align: center; font-size: 11px; color: var(--muted); line-height: 1.9; padding: 2px 0 6px; }
   .settings-foot button { background: none; border: 1px solid var(--soft-line); color: var(--muted); border-radius: 8px; font-size: 10px; padding: 3px 8px; cursor: pointer; font-family: inherit; }
-  .danger-card { border-color: var(--danger-line); }
-  .danger-card h2 { color: var(--danger); }
   .danger-btn {
     width: 100%; padding: 12px; border-radius: 12px; font-family: inherit;
     border: 1.5px solid var(--danger); background: transparent; color: var(--danger);
@@ -1909,7 +1907,7 @@
 
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   v1.9.21 — BRINBEAT 미니게임 (v1.9.22 — 아바타 카드와 같은 폭·살짝 위로)
+   v1.9.21 — BRINBEAT 미니게임 (v1.9.22 — 아바타 카드와 같은 폭·살짝 위로 / v1.9.23 — 위험 구역 카드 제거, 로그아웃 옆 작은 탈퇴 버튼)
    ① 직원 홈 히어로 카드의 아바타 바로 아래 [게임에서 캐릭 키우기]
    ② 누르면 앱 안 전체화면 오버레이 + iframe (앱 상태·탭·스크롤은 그대로)
    ③ 오버레이 위에 [✕ 나가기] · 남은 판 수 · 불러오는 중 표시
@@ -2322,7 +2320,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이십니까?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.22</div>
+    <div class="intro-ver">v1.9.23</div>
   </div>
 </div>
 
@@ -2635,16 +2633,12 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       </div>
     </div>
 
-    <div class="card set-card danger-card" style="margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="set.danger">⚠️ 위험 구역</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="set.danger" onclick="openHelp(event,'set.danger')" onkeydown="helpKey(event,'set.danger')">?</span></div>
-      <p class="set-desc" style="margin-bottom:10px;" data-i18n="set.danger_note">계정을 지우면 되돌릴 수 없습니다.</p>
-      <button type="button" class="danger-btn" onclick="openWithdraw()" data-i18n="set.withdraw">회원 탈퇴</button>
-    </div>
-
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.22 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.22
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.23 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.23
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
+      <!-- v1.9.23 — 위험 구역 카드를 없애고 로그아웃 옆에 작은 탈퇴 버튼 하나만 둔다 -->
+      <button type="button" id="settingsWithdraw" onclick="openWithdraw()" data-i18n="set.withdraw" style="display:none;margin:4px 0 0 6px;">회원 탈퇴</button>
     </div>
   </div>
 
@@ -4069,11 +4063,9 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "set.simple_note": ["글자는 크게, 화면은 간단하게", "Bigger text, simpler screen", "Chữ lớn hơn, màn hình gọn hơn", "字更大，界面更简洁", "ตัวอักษรใหญ่ขึ้น หน้าจอง่ายขึ้น", "Teks lebih besar, layar lebih ringkas", "អក្សរធំជាង អេក្រង់សាមញ្ញ", "Kattaroq matn, sodda ekran", "Том үсэг, энгийн дэлгэц", "ठूलो अक्षर, सरल स्क्रिन"],
     "set.haptic_note": ["QR 찍을 때 알려주기", "Alert when scanning QR", "Báo khi quét QR", "扫码时提醒", "แจ้งเมื่อสแกน QR", "Beri tahu saat pindai QR", "ជូនដំណឹងពេលស្កេន QR", "QR skanerlaganda bildirish", "QR уншихад мэдэгдэх", "QR स्क्यान गर्दा जनाउने"],
     "set.reminder_note": ["정한 시간에 알려주기", "Remind me at a set time", "Nhắc vào giờ đã đặt", "在设定时间提醒", "เตือนตามเวลาที่ตั้ง", "Ingatkan pada jam tertentu", "រំលឹកតាមពេលកំណត់", "Belgilangan vaqtda eslatish", "Тогтоосон цагт сануулах", "तोकिएको समयमा सम्झाउने"],
-    "set.danger_note": ["계정을 지우면 되돌릴 수 없습니다.", "Deleting the account cannot be undone.", "Xóa tài khoản không thể hoàn tác.", "注销账号后无法恢复。", "ลบบัญชีแล้วกู้คืนไม่ได้", "Hapus akun tidak bisa dibatalkan.", "លុបគណនីមិនអាចត្រឡប់វិញ", "Hisobni oʻchirish qaytarilmaydi.", "Бүртгэл устгасныг буцаахгүй.", "खाता मेटेपछि फर्काउन सकिँदैन"],
     "set.simple": ["🔤 간단 모드", "🔤 Simple mode", "🔤 Chế độ đơn giản", "🔤 简洁模式", "🔤 โหมดง่าย", "🔤 Mode sederhana", "🔤 ម៉ូដសាមញ្ញ", "🔤 Oddiy rejim", "🔤 Энгийн горим", "🔤 सरल मोड"],
     "set.haptic": ["📳 진동·소리", "📳 Vibration & sound", "📳 Rung & âm thanh", "📳 振动·声音", "📳 สั่น·เสียง", "📳 Getar & suara", "📳 រំញ័រ·សំឡេង", "📳 Tebranish·ovoz", "📳 Чичиргээ·дуу", "📳 कम्पन·आवाज"],
     "set.reminder": ["⏰ 출근 리마인더", "⏰ Check-in reminder", "⏰ Nhắc vào ca", "⏰ 上班提醒", "⏰ เตือนเข้างาน", "⏰ Pengingat masuk", "⏰ ការរំលឹកចូល", "⏰ Eslatma", "⏰ Сануулга", "⏰ हाजिरी सम्झाउनी"],
-    "set.danger": ["⚠️ 위험 구역", "⚠️ Danger zone", "⚠️ Vùng nguy hiểm", "⚠️ 危险区域", "⚠️ พื้นที่อันตราย", "⚠️ Area berbahaya", "⚠️ តំបន់គ្រោះថ្នាក់", "⚠️ Xavfli hudud", "⚠️ Аюултай хэсэг", "⚠️ जोखिम क्षेत्र"],
     "set.withdraw": ["회원 탈퇴", "Delete account", "Xóa tài khoản", "注销账号", "ลบบัญชี", "Hapus akun", "លុបគណនី", "Hisobni oʻchirish", "Бүртгэл устгах", "खाता मेट्नुहोस्"],
     // ── 월 정산서 · 상태 ──
     "export.title": ["📤 월 정산서", "📤 Monthly report", "📤 Bảng lương tháng", "📤 月度结算书", "📤 รายงานเดือน", "📤 Laporan bulanan", "📤 របាយការណ៍ខែ", "📤 Oylik hisobot", "📤 Сарын тайлан", "📤 मासिक प्रतिवेदन"],
@@ -4176,7 +4168,6 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "delws.done": ["베이스캠프를 삭제했습니다.", "Base camp deleted.", "Đã xóa base camp.", "已删除营地。", "ลบแคมป์แล้ว", "Base camp dihapus.", "បានលុបជំរុំហើយ។", "Lager oʻchirildi.", "Бааз устгагдлаа.", "क्याम्प मेटियो।"],
     "delws.pass_hint": ["비밀번호를 잊었다면 ⚙ 설정 → 🔐 삭제 비밀번호에서 새로 정할 수 있습니다.", "Forgot it? Set a new one in ⚙ Settings → 🔐 Delete password.", "Quên mật khẩu? Đặt lại ở ⚙ Cài đặt → 🔐 Mật khẩu xóa.", "忘记密码？在 ⚙ 设置 → 🔐 删除密码 重新设置。", "ลืมรหัส? ตั้งใหม่ได้ที่ ⚙ ตั้งค่า → 🔐 รหัสผ่านลบ", "Lupa? Atur ulang di ⚙ Pengaturan → 🔐 Kata sandi hapus.", "ភ្លេច? កំណត់ថ្មីនៅ ⚙ ការកំណត់ → 🔐 ពាក្យសម្ងាត់លុប", "Esdan chiqdimu? ⚙ Sozlamalar → 🔐 Oʻchirish parolida yangilang.", "Мартсан уу? ⚙ Тохиргоо → 🔐 Устгах нууц үг дээр шинэчилнэ үү.", "बिर्सनुभयो? ⚙ सेटिङ → 🔐 मेट्ने पासवर्ड मा नयाँ सेट गर्नुहोस्।"],
     "help.set.delpass": ["1) 캠프를 지울 때 물어보는 비밀번호를 정합니다.\n2) 맞아야만 삭제할 수 있어 실수로 지우는 일을 막습니다.\n3) 잊었다면 여기서 새로 정하면 됩니다.", "1) Set the password asked when you delete a camp.\n2) Deleting works only with the right password, so a slip cannot erase a camp.\n3) If you forget it, set a new one here.", "1) Đặt mật khẩu được hỏi khi xóa camp.\n2) Chỉ đúng mật khẩu mới xóa được nên không sợ xóa nhầm.\n3) Nếu quên, hãy đặt lại tại đây.", "1) 设置删除营地时询问的密码。\n2) 只有密码正确才能删除，避免误删。\n3) 忘记可在这里重新设置。", "1) ตั้งรหัสที่ถามเมื่อลบแคมป์\n2) ต้องถูกต้องจึงจะลบได้ ป้องกันการลบพลาด\n3) ถ้าลืม ตั้งใหม่ได้ที่นี่", "1) Atur kata sandi yang ditanyakan saat menghapus camp.\n2) Hanya kata sandi yang benar bisa menghapus, jadi tidak terhapus tanpa sengaja.\n3) Jika lupa, atur ulang di sini.", "1) កំណត់ពាក្យសម្ងាត់ដែលសួរពេលលុបជំរុំ។\n2) ត្រូវតែត្រូវទើបលុបបាន ការពារការលុបដោយអចេតនា។\n3) បើភ្លេច កំណត់ថ្មីនៅទីនេះ។", "1) Lager oʻchirishda soʻraladigan parolni belgilang.\n2) Toʻgʻri parol bilangina oʻchiriladi, bexosdan oʻchirib yuborishdan saqlaydi.\n3) Esdan chiqsa, shu yerda yangilang.", "1) Бааз устгахад асуух нууц үгээ тогтооно.\n2) Зөв нууц үгээр л устгагдах тул санамсаргүй устгалаас хамгаална.\n3) Мартвал энд шинээр тогтооно.", "1) क्याम्प मेट्दा सोधिने पासवर्ड सेट गर्नुहोस्।\n2) सही पासवर्डले मात्र मेटिन्छ, बेवास्ताले मेटिनबाट जोगाउँछ।\n3) बिर्सिए यहीँ नयाँ सेट गर्नुहोस्।"],
-    "help.set.danger": ["1) 회원 탈퇴는 계정과 기록을 지웁니다.\n2) 한 번 지우면 되돌릴 수 없습니다.\n3) 탈퇴 전에 월 정산서를 먼저 내려받아 두십시오.", "1) Withdrawal deletes your account and records.\n2) Once deleted, it cannot be undone.\n3) Download your monthly report before you leave.", "1) Xóa tài khoản sẽ xóa tài khoản và dữ liệu.\n2) Đã xóa thì không thể hoàn tác.\n3) Hãy tải báo cáo tháng trước khi rời đi.", "1) 注销会删除账号和记录。\n2) 一旦删除无法恢复。\n3) 注销前请先下载月度结算书。", "1) การลบบัญชีจะลบบัญชีและข้อมูล\n2) ลบแล้วกู้คืนไม่ได้\n3) ดาวน์โหลดใบสรุปรายเดือนก่อนออก", "1) Menghapus akun menghapus akun dan data.\n2) Sekali dihapus tidak bisa dikembalikan.\n3) Unduh laporan bulanan sebelum keluar.", "1) លុបគណនី នឹងលុបគណនី និងទិន្នន័យ។\n2) លុបហើយ មិនអាចត្រឡប់វិញ។\n3) ទាញយករបាយការណ៍ខែ មុនពេលចាកចេញ។", "1) Hisobni oʻchirish hisob va yozuvlarni oʻchiradi.\n2) Bir marta oʻchirilsa, qaytarib boʻlmaydi.\n3) Ketishdan oldin oylik hisobotni yuklab oling.", "1) Бүртгэл устгах нь бүртгэл, бичлэгийг устгана.\n2) Нэг удаа устгавал буцаах боломжгүй.\n3) Явахаасаа өмнө сарын тайлангаа татаж авна уу.", "1) खाता हटाउँदा खाता र अभिलेख मेटिन्छ।\n2) एकचोटि मेटिए फर्काउन सकिँदैन।\n3) जानुअघि मासिक प्रतिवेदन डाउनलोड गर्नुहोस्।"],
     // ══ v1.3.16 — 금액 숨기기(기본 잠금 · 비밀번호 해제) ══
     "pay.hide": ["화면 잠금", "Lock screen", "🔒 Ẩn", "🔒 隐藏", "🔒 ซ่อน", "🔒 Sembunyi", "🔒 លាក់", "🔒 Yashirish", "🔒 Нуух", "🔒 लुकाउ"],
     "pay.show": ["🔓 표시", "🔓 Show", "🔓 Hiện", "🔓 显示", "🔓 แสดง", "🔓 Tampil", "🔓 បង្ហាញ", "🔓 Koʻrsatish", "🔓 Харуулах", "🔓 देखाउ"],
@@ -5646,16 +5637,16 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   function withdrawScopeHtml(u) {
     const isAdmin = u.role === "admin";
     return `
-      <b>탈퇴하면 아래 정보가 삭제됩니다 (되돌릴 수 없습니다)</b>
+      <b>탈퇴하면 아래 정보가 지워집니다. 되돌릴 수 없습니다.</b>
       <ul>
         <li>계정 정보 — 이름·휴대폰 번호${isAdmin ? "·사업자 정보" : ""}</li>
-        <li>서버(공용 DB)에 저장된 내 출퇴근 기록</li>
+        <li>서버에 저장된 내 출퇴근 기록</li>
         <li>이 기기에 저장된 로그인·설정·출퇴근 기록</li>
       </ul>
-      <b>남는 정보</b>
+      <b>지워지지 않는 정보</b>
       <ul>
-        <li>${isAdmin ? "직접 만든 현장(베이스캠프)은 함께 삭제를 시도합니다. 다른 근무자가 그 현장에 남긴 출퇴근 기록은 남을 수 있습니다." : "다른 사람이 만든 현장 정보는 본인 소유가 아니므로 삭제되지 않습니다."}</li>
-        <li>서버 권한상 삭제하지 못한 항목은 처리 결과에 그대로 표시됩니다.</li>
+        <li>${isAdmin ? "직접 만든 현장(베이스캠프)은 함께 지우기를 시도합니다. 다른 근무자가 그 현장에 남긴 출퇴근 기록은 남을 수 있습니다." : "다른 사람이 만든 현장 정보는 본인 소유가 아니므로 지워지지 않습니다."}</li>
+        <li>지우지 못한 항목이 있으면 처리 결과에 그대로 알려 드립니다.</li>
       </ul>`;
   }
   async function doWithdraw() {
@@ -7387,6 +7378,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       document.getElementById("logoutBtn").style.display = "none";
       const sLogout0 = document.getElementById("settingsLogout");
       if (sLogout0) sLogout0.style.display = "none";
+      { const sw0 = document.getElementById("settingsWithdraw"); if (sw0) sw0.style.display = "none"; }   // v1.9.23 — 로그인 상태에서만 보인다
       { const ub = document.getElementById("userBanner"); if (ub) ub.textContent = t("app.tagline"); }
       { const sb = document.getElementById("saveInfoBtn"); if (sb) sb.style.display = "none"; }
       { const mb = document.getElementById("mypageBtn"); if (mb) mb.style.display = "none"; }   // v1.9.5 — 비로그인에는 마이페이지를 숨긴다
@@ -7401,6 +7393,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       { const mb = document.getElementById("mypageBtn"); if (mb) mb.style.display = "inline-block"; }   // v1.9.5
       const sLogout = document.getElementById("settingsLogout");
       if (sLogout) sLogout.style.display = "inline-block";
+      { const sw = document.getElementById("settingsWithdraw"); if (sw) sw.style.display = "inline-block"; }   // v1.9.23
       updateUserBanner();
       applyHeroTitle("title.home");
       renderHomeCharacter();
@@ -11489,7 +11482,6 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "set.simple": "set.simple",
     "set.haptic": "set.haptic",
     "set.reminder": "set.reminder",
-    "set.danger": "set.danger",
     "set.delpass": "set.delpass",
     "set.paypass": "set.paypass",
     "master.set": "master.set_card",
@@ -13222,7 +13214,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.22-20261216-0800";
+  var BUILD = "1.9.23-20261216-0830";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
