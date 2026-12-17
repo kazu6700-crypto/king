@@ -12033,7 +12033,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   //   · 저장은 기존 경로 그대로: localStorage(king_user) → 카카오 캐시 → king_users.profile
   // ══════════════════════════════════════════════════════════════════════
   const BRINBEAT_MAX = 2;                       // 하루 판 수
-  const BRINBEAT_SRC = "brinbeat/index.html";   // 앱과 같은 곳에 함께 배포되는 상대경로
+  const BRINBEAT_SRC = "coasterbeat/index.html";   // 앱과 같은 곳에 함께 배포되는 상대경로 (v1.9.24 — 코스터비트 COASTERBEAT)
   let _gameReady = false;                       // iframe 이 실제로 게임을 열었는지
 
   // 오늘 남은 판 · 누적 마일리지
@@ -12109,14 +12109,14 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     document.documentElement.classList.add("game-open");
     renderBrinbeatButton();
     // 열 때마다 게임은 처음부터 (게임은 기기에 기록을 남기지 않는다)
-    fr.src = BRINBEAT_SRC + "?v=1.9.21";
+    fr.src = BRINBEAT_SRC + "?v=1.9.24";
     return true;
   }
 
   function brinbeatFrameLoaded() {
     const fr = document.getElementById("gameFrame");
     const src = (fr && fr.getAttribute("src")) || "";
-    if (src.indexOf("brinbeat/") < 0) return;   // about:blank → 무시
+    if (src.indexOf("coasterbeat/") < 0) return;   // about:blank → 무시
     _gameReady = true;
     const load = document.getElementById("gameLoad");
     if (load) load.hidden = true;
@@ -13232,15 +13232,15 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 </script>
 
 <!-- ══ v1.9.21 — BRINBEAT 미니게임: 앱 안 전체화면 오버레이 (앱 상태·탭·스크롤은 그대로) ══ -->
-<div id="gameOverlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="BRINBEAT">
+<div id="gameOverlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="코스터비트 COASTERBEAT">
   <div class="go-bar">
     <div class="go-title">
-      <b>🎮 BRINBEAT</b>
+      <b>🎮 코스터비트 COASTERBEAT</b>
       <small id="gameOvLeft">오늘 2판 중 2판 남음</small>
     </div>
     <button type="button" class="go-close" id="gameCloseBtn" onclick="closeBrinbeat()">✕ <span data-i18n="game.close">나가기</span></button>
   </div>
-  <iframe id="gameFrame" title="BRINBEAT" src="about:blank" onload="brinbeatFrameLoaded()" allow="autoplay; fullscreen" referrerpolicy="same-origin"></iframe>
+  <iframe id="gameFrame" title="코스터비트 COASTERBEAT" src="about:blank" onload="brinbeatFrameLoaded()" allow="autoplay; fullscreen" referrerpolicy="same-origin"></iframe>
   <div class="go-load" id="gameLoad"><span data-i18n="game.loading">게임을 불러오는 중…</span></div>
 </div>
 </body>
