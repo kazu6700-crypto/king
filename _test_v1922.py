@@ -158,7 +158,7 @@ async def main():
         await pg.goto(ORIGIN + "/king/")
         done = dict(USER)
         import datetime
-        done["brinbeatDay"] = datetime.date(2026, 12, 16).isoformat()
+        done["brinbeatDay"] = datetime.date.today().isoformat()   # v1.9.24 — 날짜가 하드코딩돼 다음 날부터 어긋나던 것
         done["brinbeatPlays"] = 2
         done["mileage"] = 15000
         await boot(pg, done)
@@ -218,7 +218,7 @@ async def main():
         check("사용법 TIP 개요 4개", all(k in guide for k in ["시작하기", "근무자 이용법", "사업자 이용법", "캐릭터 성장"]))
         await pg.screenshot(path=f"{OUT}/guide.png", full_page=True)
         ver = await pg.evaluate("()=>({build:window.APP_BUILD||null, intro:(document.querySelector('.intro-ver')||{}).textContent, foot:(document.querySelector('.settings-foot')||{}).innerText})")
-        check("버전 표기 1.9.23", ver["build"] == "1.9.23-20261216-0830" and "v1.9.23" in (ver["intro"] or "") and "출근온 v1.9.23" in (ver["foot"] or ""), ver)   # v1.9.23 — 버전만 올라감
+        check("버전 표기(v1.9.24)", ver["build"].startswith("1.9.24-") and "v1.9.24" in (ver["intro"] or "") and "출근온 v1.9.24" in (ver["foot"] or ""), ver)   # v1.9.24 — 버전만 올라감
         await ctx.close()
 
         # ══ 6) 사업자(마스터) 화면 ══

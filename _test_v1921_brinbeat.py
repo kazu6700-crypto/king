@@ -1,5 +1,9 @@
 """v1.9.21 — BRINBEAT 미니게임 검증 (직원 홈 버튼 → 전체화면 게임 → 하루 2판 → 마일리지)
 
+v1.9.24 부터 게임 화면은 코스터비트 COASTERBEAT(coasterbeat/index.html)다.
+호스트 규약(ready/limit/result/reward/back)은 그대로라 이 검사는 그대로 쓴다.
+게임 자체(씬·에셋 분리)는 _test_v1924_coasterbeat.py 가 맡는다.
+
 로컬 저장소 파일을 Playwright 라우터로 그대로 물려서 검사한다(외부 네트워크·운영 DB 쓰기 0회).
 게임 한 판은 실제 연주 상태로 들어간 뒤 `BrinbeatTest.finish(점수)` 로 결과 화면까지 태운다.
 
@@ -92,7 +96,7 @@ async def state(pg):
 async def play(pg, score):
     await pg.click("#brinbeatBtn")
     await pg.wait_for_timeout(2500)
-    fr = [f for f in pg.frames if "brinbeat" in f.url][0]
+    fr = [f for f in pg.frames if "coasterbeat" in f.url][0]
     await fr.click("#introBtn", force=True)
     await pg.wait_for_timeout(800)
     await fr.click("#startBtn", force=True)
