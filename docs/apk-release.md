@@ -76,6 +76,8 @@ v1.9.21 APK: sha256 `fabddf5ba54a7a522339a1c8a95a0df6af9d076cd8e9ed8f4de53b455ea
 > **BRINBEAT은 APK 안에 넣지 않는다** — 앱은 `server.url`로 Pages를 그대로 불러오므로 게임 폴더는 저장소 루트 `brinbeat/`(웹 번들)에만 두고 `brinbeat/index.html` 상대경로로 연다. APK에 33MB를 더 싣지 않아도 폰에서 그대로 동작한다(오프라인이면 앱 자체가 안 뜨므로 손해가 없다). APK 안에 게임까지 넣으려면 `www/brinbeat/`로 복사해야 한다.
 >
 > **v1.9.24 부터 게임 화면은 코스터비트 `coasterbeat/`** (index.html 422KB + assets 115개 48.43MB)다. 같은 이유로 APK에는 넣지 않고 저장소 루트에만 두며, 앱은 `coasterbeat/index.html` 상대경로로 연다. v1.9.24 는 웹 번들만 올린 배포라 APK는 v1.9.23 그대로다.
+>
+> **v1.9.25 — 게임을 코스터비트2로 교체** (같은 `coasterbeat/` 경로: index.html 447KB + assets 115개 47.72MB, mr-1~20 재녹음·새 UI, 에셋 URL 에 `?v=1.9.25` 캐시버스터). 게임 안에 출근온 호스트 규약(`brinbeat:*`)을 다시 붙였다. APK는 v1.9.23 그대로, 웹 번들만 갱신.
 
 v1.9.19 APK: sha256 `94411082482a4b77a352618b69bd0c8d2c00033ee3eed5de8fc21b68607ebf22` (18,818,151 bytes · 웹 번들 `1.9.19-20261214-2121` · Actions run `49286696637` · 퇴근 5분 내 [출근] QR 복구 — 퇴근 취소·출근 복귀)
 

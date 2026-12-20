@@ -1907,7 +1907,7 @@
 
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   v1.9.21 — BRINBEAT 미니게임 (v1.9.22 — 아바타 카드와 같은 폭·살짝 위로 / v1.9.23 — 위험 구역 카드 제거, 로그아웃 옆 작은 탈퇴 버튼 / v1.9.24 — 게임을 코스터비트 COASTERBEAT 로 교체)
+   v1.9.21 — BRINBEAT 미니게임 (v1.9.22 — 아바타 카드와 같은 폭·살짝 위로 / v1.9.23 — 위험 구역 카드 제거, 로그아웃 옆 작은 탈퇴 버튼 / v1.9.24 — 게임을 코스터비트 COASTERBEAT 로 교체 / v1.9.25 — 게임을 코스터비트2 로 교체)
    ① 직원 홈 히어로 카드의 아바타 바로 아래 [게임에서 캐릭 키우기]
    ② 누르면 앱 안 전체화면 오버레이 + iframe (앱 상태·탭·스크롤은 그대로)
    ③ 오버레이 위에 [✕ 나가기] · 남은 판 수 · 불러오는 중 표시
@@ -2320,7 +2320,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이십니까?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.24</div>
+    <div class="intro-ver">v1.9.25</div>
   </div>
 </div>
 
@@ -2634,8 +2634,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.24 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.24
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.25 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.25
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
       <!-- v1.9.23 — 위험 구역 카드를 없애고 로그아웃 옆에 작은 탈퇴 버튼 하나만 둔다 -->
       <button type="button" id="settingsWithdraw" onclick="openWithdraw()" data-i18n="set.withdraw" style="display:none;margin:4px 0 0 6px;">회원 탈퇴</button>
@@ -12033,7 +12033,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   //   · 저장은 기존 경로 그대로: localStorage(king_user) → 카카오 캐시 → king_users.profile
   // ══════════════════════════════════════════════════════════════════════
   const BRINBEAT_MAX = 2;                       // 하루 판 수
-  const BRINBEAT_SRC = "coasterbeat/index.html";   // 앱과 같은 곳에 함께 배포되는 상대경로 (v1.9.24 — 코스터비트 COASTERBEAT)
+  const BRINBEAT_SRC = "coasterbeat/index.html";   // 앱과 같은 곳에 함께 배포되는 상대경로 (v1.9.25 — 코스터비트2 COASTERBEAT)
   let _gameReady = false;                       // iframe 이 실제로 게임을 열었는지
 
   // 오늘 남은 판 · 누적 마일리지
@@ -12109,7 +12109,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     document.documentElement.classList.add("game-open");
     renderBrinbeatButton();
     // 열 때마다 게임은 처음부터 (게임은 기기에 기록을 남기지 않는다)
-    fr.src = BRINBEAT_SRC + "?v=1.9.24";
+    fr.src = BRINBEAT_SRC + "?v=1.9.25";
     return true;
   }
 
@@ -13214,7 +13214,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.24-20261217-2300";
+  var BUILD = "1.9.25-20261220-1900";
   window.APP_BUILD = BUILD;
   async function check(){
     try {
@@ -13231,7 +13231,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 })();
 </script>
 
-<!-- ══ v1.9.21 — BRINBEAT 미니게임: 앱 안 전체화면 오버레이 (앱 상태·탭·스크롤은 그대로) · v1.9.24 — 게임 화면은 코스터비트 ══ -->
+<!-- ══ v1.9.21 — BRINBEAT 미니게임: 앱 안 전체화면 오버레이 (앱 상태·탭·스크롤은 그대로) · v1.9.24 — 게임 화면은 코스터비트 · v1.9.25 — 코스터비트2 ══ -->
 <div id="gameOverlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="코스터비트 COASTERBEAT">
   <div class="go-bar">
     <div class="go-title">
