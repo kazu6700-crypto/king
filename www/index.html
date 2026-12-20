@@ -1674,6 +1674,14 @@
   .td-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 10px; }
   .td-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .td-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+  /* v1.9.26 — '오늘' 탭 상단 마스터 승인 대기 작은 배지 (마스터 + 대기 1건 이상일 때만) */
+  .td-master-badge {
+    display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-top: 2px;
+    background: var(--warm-bg); color: var(--warm-text); border: 1px solid var(--warm-line);
+    border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800;
+    letter-spacing: -0.01em; padding: 6px 10px; white-space: nowrap; cursor: pointer;
+  }
+  .td-master-badge:active { transform: scale(0.98); }
   .ad-export {
     height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid transparent;
     background: var(--accent); color: var(--accent-text); font-family: inherit;
@@ -2320,7 +2328,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     <button type="button" class="btn-intro-ghost" onclick="finishIntro()" data-i18n="intro.phone">휴대폰 번호로 직접 입력하기</button>
     <button type="button" class="btn-intro-ghost" id="introContinueBtn" style="display:none;margin-top:8px;background:#f1f7f6;color:#284e52;border:1.5px solid #6aa9a3;font-weight:900;" onclick="finishIntro()" data-i18n="intro.continue">출근온 계속하기</button>
     <div class="intro-footer"><span data-i18n="intro.member_q">이미 회원이십니까?</span> <a onclick="loginWithKakao()" data-i18n="intro.login_link">카카오 로그인</a></div>
-    <div class="intro-ver">v1.9.25</div>
+    <div class="intro-ver">v1.9.26</div>
   </div>
 </div>
 
@@ -2613,20 +2621,14 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       </div>
     </div>
 
-    <!-- v1.3.18 — master 전용: 📊 운영 현황 (설정에서도 열린다) -->
-    <div class="card set-card" id="masterOpsSetCard" style="display:none;margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="ops.title">📊 운영 현황</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="ops" onclick="openHelp(event,'ops')" onkeydown="helpKey(event,'ops')">?</span></div>
-      <p class="set-desc" style="margin-bottom:10px;" data-i18n="ops.set_note">전체 회원수와 캠프별 인원·무료/유료 구분을 모아 봅니다.</p>
-      <div class="set-row">
+    <!-- v1.9.26 — master 전용: 👑 마스터 도구 (운영 현황 · 승인 관리). 일반 사업자에게는 절대 보이지 않는다 -->
+    <div class="card set-card" id="masterToolsCard" style="display:none;margin-bottom:12px;">
+      <div class="card-head"><h2 data-i18n="master.tools_title">👑 마스터 도구</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="master.set" onclick="openHelp(event,'master.set')" onkeydown="helpKey(event,'master.set')">?</span></div>
+      <p class="set-desc" style="margin-bottom:10px;" data-i18n="master.tools_note">마스터 계정에만 보입니다. 운영 현황과 사업자 승인을 관리합니다.</p>
+      <div class="set-row" style="margin-bottom:8px;">
         <div class="dp-state" id="masterOpsSetState">-</div>
         <button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="openOps()" data-i18n="ops.open_btn">📊 운영 현황 열기</button>
       </div>
-    </div>
-
-    <!-- v1.3.17 — master 전용: 사업자 승인 관리 진입 (설정에서도 열린다) -->
-    <div class="card set-card" id="masterSetCard" style="display:none;margin-bottom:12px;">
-      <div class="card-head"><h2 data-i18n="master.set_card">👑 사업자 승인 관리</h2><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="master.set" onclick="openHelp(event,'master.set')" onkeydown="helpKey(event,'master.set')">?</span></div>
-      <p class="set-desc" style="margin-bottom:10px;" data-i18n="master.set_note">사업자 권한을 신청한 계정을 보고 승인·해제합니다.</p>
       <div class="set-row">
         <div class="dp-state" id="masterSetState">승인 대기 0명</div>
         <button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12.5px;" onclick="openApprove()" data-i18n="master.open_btn">👑 승인 관리 열기</button>
@@ -2634,8 +2636,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     </div>
 
     <div class="settings-foot">
-      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.25 · ☁️ 공용 DB 연결 중...</div>
-      출근온 v1.9.25
+      <div id="dbBadge" onclick="confirmSync()" style="cursor:pointer;">v1.9.26 · ☁️ 공용 DB 연결 중...</div>
+      출근온 v1.9.26
       <br><button type="button" onclick="logout()" id="settingsLogout" style="display:none;margin-top:4px;">로그아웃</button>
       <!-- v1.9.23 — 위험 구역 카드를 없애고 로그아웃 옆에 작은 탈퇴 버튼 하나만 둔다 -->
       <button type="button" id="settingsWithdraw" onclick="openWithdraw()" data-i18n="set.withdraw" style="display:none;margin:4px 0 0 6px;">회원 탈퇴</button>
@@ -2945,43 +2947,22 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   <div id="screenAdmin" style="display:none;">
     <div class="ad-bar three" id="adminNavDuo">
       <button type="button" class="ad-bar-btn" id="adminBackBtn" onclick="kingGoBack()" data-i18n="btn.back">← 뒤로</button>
-      <button type="button" class="ad-bar-btn" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.home">🏠 홈 화면으로</button>
-      <button type="button" class="ad-bar-btn" id="adminIntroBtn" onclick="goIntroScreen()" data-i18n="btn.intro">⏮ 처음으로</button>
+      <button type="button" class="ad-bar-btn" id="adminHomeBtn" onclick="goHome()" data-i18n="btn.role_select">🏠 역할 선택</button>
+      <button type="button" class="ad-bar-btn" id="adminRefreshBtn" onclick="refreshAdminBar()" aria-label="새로고침" data-i18n-title="btn.refresh">↻</button>
     </div>
 
-    <!-- ── 홈 ─────────────────────────────────────────────── -->
-    <div class="ad-panel" id="adTabHome">
+    <!-- ── 오늘 (v1.9.26 기본 진입) — 하루 운영 90% 통합 ────────── -->
+    <div class="ad-panel" id="adTabToday">
       <div class="ad-head">
         <div>
-          <div class="ad-date" id="adminTodayDate">-</div>
+          <div class="ad-date" id="tdDate">-</div>
           <div class="ad-hello" data-i18n="adhome.today_ops">오늘의 운영</div>
         </div>
-        <button type="button" class="ad-sync" id="adminHomeSync" onclick="refreshAdminHome()" aria-label="새로고침" data-i18n-title="btn.refresh">↻</button>
+        <!-- master(대표님) 전용 — 승인 대기가 1건 이상일 때만 보인다 -->
+        <button type="button" class="td-master-badge" id="tdApproveBadge" style="display:none;" onclick="openApprove()"><span id="tdApproveBadgeTxt">👑 승인 대기 0건</span></button>
       </div>
 
-      <div class="ad-hero">
-        <div class="ad-hero-nums">
-          <div class="ad-hero-big"><b id="adHomeIn">0</b><span data-i18n="camps.in_today">오늘 출근</span></div>
-          <div class="ad-hero-big"><b id="adHomeWorking">0</b><span data-i18n="camps.in_now">출근 중</span></div>
-        </div>
-        <div class="ad-hero-rows">
-          <div class="ad-row"><span data-i18n="camps.waiting">출근 대기</span><b id="adHomeWait">-</b></div>
-          <div class="ad-row"><span data-i18n="adhome.camps_today">오늘 캠프</span><b id="adHomeCamps">-</b></div>
-          <div class="ad-row"><span data-i18n="adhome.month_pay">이번 달 누적 인건비</span><b id="adHomePay">-</b></div>
-        </div>
-      </div>
-
-      <!-- master(대표님) 전용 — 운영 현황 · 승인 관리 -->
-      <div id="adminMasterRow" class="ad-card" style="display:none;">
-        <div class="ad-card-head"><b>👑 마스터 전용</b></div>
-        <div class="ad-actions2">
-          <button type="button" class="ad-btn-line" onclick="openOps()">📊 <span data-i18n="ops.admin_btn">운영 현황</span></button>
-          <button type="button" class="ad-btn-line" onclick="openApprove()">👑 <span data-i18n="admin.master_btn">승인 관리</span></button>
-        </div>
-      </div>
-
-      <!-- 자주 쓰는 기능 — v1.8.12: 캠프 탭까지 가지 않고 홈에서 오늘 캠프 QR을 바로 띄운다 -->
-      <!-- v1.8.13: 사업자 한 계정으로 여러 현장을 돌려도, 오늘 캠프가 홈에 캠프별로 쭉 보인다 -->
+      <!-- 최상단 1차 버튼 — 오늘 캠프 QR -->
       <div class="ad-card">
         <button type="button" class="ad-btn-qr" id="adHomeQrBtn" onclick="openHomeQr()">
           <span class="ad-qr-main">
@@ -2991,42 +2972,8 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
           <span class="ad-qr-go" aria-hidden="true">〉</span>
         </button>
         <div id="adHomeCampRows" class="ad-camp-rows" style="display:none;"></div>
-        <div class="ad-actions2" style="margin-top:8px;">
-          <button type="button" class="ad-btn-primary" onclick="switchAdminTab('create')">➕ <span data-i18n="camps.new_camp">새 캠프 생성</span></button>
-          <button type="button" class="ad-btn-line" onclick="openExport()"><span data-i18n="stats.export">📤 월 정산서</span></button>
-        </div>
-      </div>
-
-    <div id="adminPanelDaily" class="card ad-card" style="display:none;">
-      <div class="ad-card-head"><b data-i18n="daily.title">📋 일일 출근현황</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.daily" onclick="openHelp(event,'admin.daily')" onkeydown="helpKey(event,'admin.daily')">?</span></div>
-
-      <div class="daily-tools">
-        <button type="button" id="dailyExportBtn" onclick="exportDailyExcel()" style="background:#0f766e;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;white-space:nowrap;" data-i18n="daily.export">📊 엑셀 내보내기</button>
-        <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-        <div>
-          <label for="dailyDate" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.date">날짜</label>
-          <input id="dailyDate" type="date" onchange="onDailyDateChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;">
-        </div>
-        <div>
-          <label for="dailyCampFilter" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.camp">현장</label>
-          <select id="dailyCampFilter" onchange="onDailyCampChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
-        </div>
-      </div>
-      <div id="campDailySummary" style="margin-bottom:10px;"></div>
-      <div id="dailyListBox"></div>
-    </div>
-    </div>
-
-    <!-- ── 오늘 출근 (v1.8.7) — 오늘 명단만 보는 전용 화면 ──────── -->
-    <div class="ad-panel" id="adTabToday" style="display:none;">
-      <div class="ad-head">
-        <div>
-          <div class="ad-date" id="tdDate">-</div>
-          <div class="ad-hello" data-i18n="atab.today">당일 출근 현황</div>
-        </div>
-        <button type="button" class="ad-sync" id="tdSync" onclick="refreshTodayRoster()" aria-label="새로고침" data-i18n-title="btn.refresh">↻</button>
+        <!-- 오늘 캠프가 0곳일 때만 보이는 CTA -->
+        <button type="button" class="ad-btn-primary" id="todayNewCampBtn" style="display:none;width:100%;margin-top:8px;padding:0 14px;box-sizing:border-box;justify-content:center;align-items:center;gap:6px;" onclick="switchAdminTab('create')">➕ <span data-i18n="camps.new_camp_cta">새 캠프 만들기</span></button>
       </div>
 
       <!-- v1.8.11 — 20초 자동 갱신 표시 + 엑셀 내보내기 (수동 ↻ 없이도 최신 명단) -->
@@ -3041,7 +2988,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
           <div class="td-pills">
             <span class="td-pill td-pill-in"><i class="td-dot"></i><span data-i18n="camps.in_now">출근 중</span><b id="tdWorking">0</b></span>
             <span class="td-pill td-pill-done"><i class="td-dot"></i><span data-i18n="camps.done">퇴근 완료</span><b id="tdDone">0</b></span>
-            <span class="td-pill td-pill-wait" id="tdWaitPill" style="display:none;"><span data-i18n="status.wait">대기</span><b id="tdWait">0</b></span>
+            <span class="td-pill td-pill-wait" id="tdWaitPill"><span data-i18n="status.wait">대기</span><b id="tdWait">0</b></span>
           </div>
         </div>
       </div>
@@ -3168,25 +3115,28 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 
     <!-- ── 정산 ───────────────────────────────────────────── -->
     <div class="ad-panel" id="adTabPay" style="display:none;">
+    <!-- v1.9.26 — 이번 달 누적 인건비 요약 + 월 정산서 대표 버튼 1개 -->
+    <div class="card ad-card" id="adPayHeadCard" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="min-width:0;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);" data-i18n="adhome.month_pay">이번 달 누적 인건비</div>
+        <div id="adHomePay" style="font-size:20px;font-weight:900;color:var(--text);margin-top:2px;">-</div>
+      </div>
+      <button type="button" class="btn btn-dark" id="payExportBtn" style="width:auto;padding:10px 14px;font-size:12.5px;white-space:nowrap;" onclick="openExport()" data-i18n="stats.export_btn">📤 월 정산서 내보내기</button>
+    </div>
     <div id="adminPanelPay" class="card ad-card">
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:10px;">
         <span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.pay" onclick="openHelp(event,'admin.pay')" onkeydown="helpKey(event,'admin.pay')">?</span>
-        <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
       </div>
       <div class="field" style="margin-bottom:10px;">
         <select id="adminSiteFilter" onchange="renderAdminPaySummary()" style="width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:14px;font-weight:700;">
           <option value="ALL">전체 사업장 보기</option>
         </select>
       </div>
-      <button class="btn btn-outline" style="margin-bottom:10px;padding:11px;font-size:13px;" onclick="openExport()">📤 이번 달 정산서 내보내기 (엑셀 · 공유)</button>
       <div id="adminPaySummary"></div>
     </div>
     <div id="adminPanelStats" class="card ad-card">
       <div class="ad-card-head"><b data-i18n="tab.stats">📊 데이터 누적</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.stats" onclick="openHelp(event,'admin.stats')" onkeydown="helpKey(event,'admin.stats')">?</span></div>
 
-      <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:10px;">
-        <button class="btn-sm btn-dark" onclick="openExport()" data-i18n="stats.export">📤 월 정산서</button>
-      </div>
       <div id="adminStatsSummary" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;"></div>
       <div class="field" style="margin-bottom:10px;">
         <label for="adminStatsFilter">현장별 보기</label>
@@ -3212,17 +3162,35 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       <div id="adminStatsTimeline"></div>
     </div>
 
+    <!-- v1.9.26 — 일일 출근현황 (자리만 정산 탭 아래로 옮김 · 기능 그대로) -->
+    <div id="adminPanelDaily" class="card ad-card" style="display:none;">
+      <div class="ad-card-head"><b data-i18n="daily.title">📋 일일 출근현황</b><span class="help-q" role="button" tabindex="0" aria-label="도움말" data-help="admin.daily" onclick="openHelp(event,'admin.daily')" onkeydown="helpKey(event,'admin.daily')">?</span></div>
+
+      <div class="daily-tools">
+        <button type="button" id="dailyExportBtn" onclick="exportDailyExcel()" style="background:#0f766e;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;white-space:nowrap;" data-i18n="daily.export">📊 엑셀 내보내기</button>
+        <button type="button" id="dailyRefreshBtn" onclick="refreshDailyList()" style="background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;cursor:pointer;box-shadow:0 4px 10px var(--accent-shadow);white-space:nowrap;" data-i18n="btn.refresh">🔄 새로고침</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <label for="dailyDate" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.date">날짜</label>
+          <input id="dailyDate" type="date" onchange="onDailyDateChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;">
+        </div>
+        <div>
+          <label for="dailyCampFilter" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;" data-i18n="daily.camp">현장</label>
+          <select id="dailyCampFilter" onchange="onDailyCampChange()" style="width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1.5px solid var(--soft-line);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
+        </div>
+      </div>
+      <div id="campDailySummary" style="margin-bottom:10px;"></div>
+      <div id="dailyListBox"></div>
     </div>
 
-    <!-- 하단 고정 3탭 -->
+    </div>
+
+    <!-- 하단 고정 3탭 (v1.9.26 — 오늘 · 캠프 · 정산) -->
     <div id="adminTabBar" role="tablist">
-      <button type="button" class="ad-tab on" data-tab="home" role="tab" aria-selected="true" onclick="switchAdminTab('home')">
-        <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.6 9.6V20.5h12.8V9.6"/></svg></span>
-        <span data-i18n="atab.home">홈</span>
-      </button>
-      <button type="button" class="ad-tab" data-tab="today" role="tab" aria-selected="false" onclick="switchAdminTab('today')">
+      <button type="button" class="ad-tab on" data-tab="today" role="tab" aria-selected="true" onclick="switchAdminTab('today')">
         <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="8.2" r="3.5"/><path d="M3.8 20.2c0-3.3 2.9-5.5 6.6-5.5"/><path d="M14.2 18.3l2 2 4.1-4.6"/></svg></span>
-        <span data-i18n="atab.today">당일 출근 현황</span>
+        <span data-i18n="atab.today">오늘</span>
       </button>
       <button type="button" class="ad-tab" data-tab="camps" role="tab" aria-selected="false" onclick="switchAdminTab('camps')">
         <span class="ad-tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4 12 4.2l8 4.2-8 4.2z"/><path d="M4 12.4 12 16.6l8-4.2"/><path d="M4 16.4 12 20.6l8-4.2"/></svg></span>
@@ -3920,8 +3888,12 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "atab.home": ["홈", "Home", "Trang chủ", "首页", "หน้าแรก", "Beranda", "ទំព័រដើម", "Bosh sahifa", "Нүүр", "गृह"],
     "atab.camps": ["캠프", "Camps", "Camp", "营地", "แคมป์", "Camp", "ជំរុំ", "Lagerlar", "Баазууд", "क्याम्प"],
     "atab.pay": ["정산", "Pay", "Quyết toán", "结算", "สรุปค่าจ้าง", "Gaji", "ការទូទាត់", "Hisob", "Тооцоо", "हिसाब"],
-    // v1.8.7 — '오늘 출근' 전용 탭
-    "atab.today": ["당일 출근 현황", "Today", "Hôm nay", "今日出勤", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
+    // v1.8.7 — '오늘' 탭 (v1.9.26 — 짧은 라벨)
+    "atab.today": ["오늘", "Today", "Hôm nay", "今日", "วันนี้", "Hari ini", "ថ្ងៃនេះ", "Bugun", "Өнөөдөр", "आज"],
+    // v1.9.26 — 사업자 3탭 단순화 라벨
+    "btn.role_select": ["🏠 역할 선택", "🏠 Choose role", "🏠 Chọn vai trò", "🏠 选择角色", "🏠 เลือกบทบาท", "🏠 Pilih peran", "🏠 ជ្រើសតួនាទី", "🏠 Rol tanlash", "🏠 Үүрэг сонгох", "🏠 भूमिका छान्नुहोस्"],
+    "camps.new_camp_cta": ["새 캠프 만들기", "Create a camp", "Tạo camp mới", "创建新营地", "สร้างแคมป์ใหม่", "Buat camp baru", "បង្កើតជំរុំថ្មី", "Yangi lager yaratish", "Шинэ бааз үүсгэх", "नयाँ क्याम्प बनाउनुहोस्"],
+    "stats.export_btn": ["📤 월 정산서 내보내기", "📤 Export monthly report", "📤 Xuất bảng lương tháng", "📤 导出月度结算书", "📤 ส่งออกรายงานเดือน", "📤 Ekspor laporan bulanan", "📤 នាំចេញរបាយការណ៍ខែ", "📤 Oylik hisobotni chiqarish", "📤 Сарын тайлан гаргах", "📤 मासिक प्रतिवेदन निकाल्नुहोस्"],
     "today.auto": ["자동 갱신 중", "Auto-refreshing", "Tự động cập nhật", "自动更新中", "อัปเดตอัตโนมัติ", "Diperbarui otomatis", "កំពុងធ្វើបច្ចុប្បន្នភាព", "Avtomatik yangilanadi", "Автоматаар шинэчилж байна", "स्वतः अद्यावधिक हुँदै"],
     "today.unit": ["명", "people", "người", "人", "คน", "orang", "នាក់", "kishi", "хүн", "जना"],
     "today.in": ["출근", "In", "Vào", "上班", "เข้า", "Masuk", "ចូល", "Kirish", "Ирсэн", "आएको"],
@@ -4215,6 +4187,9 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     // ══ v1.3.17 — master 전용 사업자 승인 관리 ══
     "master.title": ["👑 사업자 승인 관리", "👑 Business approvals", "👑 Duyệt doanh nghiệp", "👑 企业审批", "👑 อนุมัติผู้ประกอบการ", "👑 Persetujuan usaha", "👑 ការអនុម័តអាជីវកម្ម", "👑 Tadbirkor tasdiqlash", "👑 Бизнес зөвшөөрөл", "👑 व्यवसाय स्वीकृति"],
     "master.banner_desc": ["승인한 사업자만 관리자 기능을 쓸 수 있습니다.", "Only approved businesses can use admin features.", "Chỉ doanh nghiệp được duyệt mới dùng được chức năng quản lý.", "只有获批准的企业才能使用管理功能。", "เฉพาะผู้ประกอบการที่อนุมัติแล้วเท่านั้นที่ใช้ฟังก์ชันผู้ดูแลได้", "Hanya usaha yang disetujui bisa memakai fitur admin.", "មានតែអាជីវកម្មដែលបានអនុម័តទេ ទើបប្រើមុខងារអ្នកគ្រប់គ្រងបាន។", "Faqat tasdiqlangan tadbirkor admin funksiyalaridan foydalanadi.", "Зөвшөөрөгдсөн бизнес л админ функцийг ашиглана.", "स्वीकृत व्यवसायले मात्र एड्मिन सुविधा प्रयोग गर्न सक्छ।"],
+    "master.tools_title": ["👑 마스터 도구", "👑 Master tools", "👑 Công cụ quản trị", "👑 总管工具", "👑 เครื่องมือผู้ดูแลระบบ", "👑 Alat master", "👑 ឧបករណ៍មេ", "👑 Master vositalar", "👑 Мастер хэрэгсэл", "👑 मास्टर औजार"],
+    "master.tools_note": ["마스터 계정에만 보입니다. 운영 현황과 사업자 승인을 관리합니다.", "Shown only on the master account. Manage operations and business approvals.", "Chỉ hiển thị cho tài khoản quản trị. Quản lý tình hình vận hành và duyệt doanh nghiệp.", "仅对总管账号显示。管理运营现状和企业审批。", "แสดงเฉพาะบัญชีผู้ดูแลระบบ จัดการสถานะการดำเนินงานและอนุมัติผู้ประกอบการ", "Hanya tampil di akun master. Kelola ringkasan operasi dan persetujuan usaha.", "បង្ហាញតែលើគណនីមេ។ គ្រប់គ្រងស្ថានភាពប្រតិបត្តិការ និងការអនុម័តអាជីវកម្ម។", "Faqat master hisobida koʻrinadi. Faoliyat holati va tadbirkor tasdiqlashni boshqaring.", "Зөвхөн мастер бүртгэлд харагдана. Үйл ажиллагаа болон бизнес зөвшөөрлийг удирдана.", "मात्र मास्टर खातामा देखिन्छ। सञ्चालन स्थिति र व्यवसाय स्वीकृति व्यवस्थापन गर्नुहोस्।"],
+    "master.pending_badge": ["👑 승인 대기 {n}건", "👑 {n} waiting", "👑 Chờ duyệt {n}", "👑 待批 {n}件", "👑 รออนุมัติ {n}", "👑 {n} menunggu", "👑 រង់ចាំ {n}", "👑 {n} kutmoqda", "👑 {n} хүлээж байна", "👑 पर्खाइमा {n}"],
     "master.set_card": ["👑 사업자 승인 관리", "👑 Business approvals", "👑 Duyệt doanh nghiệp", "👑 企业审批", "👑 อนุมัติผู้ประกอบการ", "👑 Persetujuan usaha", "👑 ការអនុម័តអាជីវកម្ម", "👑 Tadbirkor tasdiqlash", "👑 Бизнес зөвшөөрөл", "👑 व्यवसाय स्वीकृति"],
     "master.set_note": ["사업자 권한을 신청한 계정을 보고 승인·해제합니다.", "Review requests and approve or revoke business access.", "Xem các tài khoản xin quyền doanh nghiệp và duyệt hoặc thu hồi.", "查看申请企业权限的账号，进行批准或取消。", "ดูบัญชีที่ขอสิทธิ์ผู้ประกอบการ แล้วอนุมัติหรือถอนสิทธิ์", "Lihat akun yang meminta akses usaha, lalu setujui atau cabut.", "មើលគណនីដែលស្នើសិទ្ធិអាជីវកម្ម ហើយអនុម័ត ឬដកសិទ្ធិ។", "Tadbirkor huquqini soʻragan hisoblarni koʻrib, tasdiqlang yoki bekor qiling.", "Бизнес эрх хүссэн бүртгэлүүдийг харж, зөвшөөрөх эсвэл цуцлах.", "व्यवसाय अधिकार मागेका खाता हेरेर स्वीकृत वा रद्द गर्नुहोस्।"],
     "master.open_btn": ["👑 승인 관리 열기", "👑 Open approvals", "👑 Mở duyệt", "👑 打开审批", "👑 เปิดหน้าอนุมัติ", "👑 Buka persetujuan", "👑 បើកការអនុម័ត", "👑 Tasdiqlashni ochish", "👑 Зөвшөөрөл нээх", "👑 स्वीकृति खोल्नुहोस्"],
@@ -7546,6 +7521,15 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     if (mBadge) { mBadge.textContent = String(pending); mBadge.style.display = pending > 0 ? "flex" : "none"; }
     const st = document.getElementById("masterSetState");
     if (st) { st.textContent = t("master.pending_n", { n: pending }); st.className = "dp-state" + (pending > 0 ? " on" : ""); }
+    // v1.9.26 — '오늘' 탭 상단 작은 배지: 마스터이고 승인 대기가 1건 이상일 때만 보인다
+    const tdBadge = document.getElementById("tdApproveBadge");
+    if (tdBadge) {
+      let isMaster = false;
+      try { isMaster = isMasterUser(getUser()); } catch (e) { isMaster = false; }
+      const tdTxt = document.getElementById("tdApproveBadgeTxt");
+      if (tdTxt) tdTxt.textContent = t("master.pending_badge", { n: pending });
+      tdBadge.style.display = (isMaster && pending > 0) ? "inline-flex" : "none";
+    }
   }
   function paintApproveTabs() {
     [
@@ -7735,12 +7719,14 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     if (banner) banner.style.display = master ? "flex" : "none";
     const opsBanner = document.getElementById("masterOpsBanner");
     if (opsBanner) opsBanner.style.display = master ? "flex" : "none";
-    const opsCard = document.getElementById("masterOpsSetCard");
+    const opsCard = document.getElementById("masterToolsCard") || document.getElementById("masterOpsSetCard");
     if (opsCard) opsCard.style.display = master ? "block" : "none";
     const setCard = document.getElementById("masterSetCard");
     if (setCard) setCard.style.display = master ? "block" : "none";
     const row = document.getElementById("adminMasterRow");
     if (row) row.style.display = master ? "block" : "none";
+    const tdBadge = document.getElementById("tdApproveBadge");
+    if (tdBadge && !master) tdBadge.style.display = "none";
     const mBtn = document.getElementById("masterBtn");
     if (mBtn) mBtn.style.display = master ? "inline-flex" : "none";
     if (master) { try { paintMasterMenu(); } catch (e) {} }
@@ -8032,7 +8018,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       renderWorkspaces();
       renderAdminStats();
       renderAdminPaySummary();
-      switchAdminTab("home");
+      switchAdminTab("today");
       setTimeout(() => { if (Date.now() - lastSyncAt > 4000) syncAll("admin-open"); }, 50);
       try { startAdminAutoRefresh(); } catch (e) { console.warn(e); }
       updatePayLockBtn();
@@ -8052,12 +8038,13 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     }
   }
 
-  // ══ v1.4.7 — 사업자 화면 3탭 (홈 · 캠프 · 정산) ══
-  //   예전 탭 이름(list·create·daily·stats·pay)도 그대로 받아 알맞은 탭으로 보낸다.
-  const AD_TAB_PANELS = { home: "adTabHome", today: "adTabToday", camps: "adTabCamps", pay: "adTabPay" };
+  // ══ v1.4.7 — 사업자 화면 하단 3탭 (v1.9.26: 오늘 · 캠프 · 정산) ══
+  //   예전 탭 이름(home·daily·list·create·stats·pay)도 그대로 받아 알맞은 탭으로 보낸다.
+  //   v1.9.26 — home 탭 제거: switchAdminTab('home') 은 'today' 로 매핑해 하위 호환 유지.
+  const AD_TAB_PANELS = { today: "adTabToday", camps: "adTabCamps", pay: "adTabPay" };
   function switchAdminTab(tab) {
-    const where = { home: "home", daily: "home", today: "today", list: "camps", create: "camps", camps: "camps", pay: "pay", stats: "pay" };
-    const key = where[tab] || "home";
+    const where = { home: "today", daily: "pay", today: "today", list: "camps", create: "camps", camps: "camps", pay: "pay", stats: "pay" };
+    const key = where[tab] || "today";
     try { window.scrollTo(0, 0); } catch (e) {}
     Object.keys(AD_TAB_PANELS).forEach(k => {
       const p = document.getElementById(AD_TAB_PANELS[k]);
@@ -8068,31 +8055,31 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    // 홈 탭 안의 섹션: 일일 출근현황
+    // 정산 탭 안의 섹션: 일일 출근현황 (v1.9.26 — 오늘 탭에서 정산 탭으로 자리 이동)
     const dailyP = document.getElementById("adminPanelDaily");
-    if (dailyP) dailyP.style.display = (key === "home") ? "block" : "none";
+    if (dailyP) dailyP.style.display = (key === "pay") ? "block" : "none";
     // 캠프 탭 안: 목록 ↔ 새 캠프 폼
     const listP = document.getElementById("adminPanelList");
     const createP = document.getElementById("adminPanelCreate");
     if (listP) listP.style.display = (key === "camps" && tab !== "create") ? "block" : "none";
     if (createP) createP.style.display = (key === "camps" && tab === "create") ? "block" : "none";
 
-    const titles = { home: "common.member", today: "common.member", camps: "title.camps", pay: "title.pay" };
+    const titles = { today: "common.member", camps: "title.camps", pay: "title.pay" };
     if (tab === "create") applyHeroTitle("title.create");
     else if (tab === "daily") applyHeroTitle("title.daily");
     else if (tab === "stats") applyHeroTitle("title.stats");
     else applyHeroTitle(titles[key]);
 
-    if (key === "home") { renderAdminHome(); renderDailyAttendance(); }
-    if (key === "today") { renderTodayRoster(); }
+    if (key === "today") { renderTodayRoster(); renderAdminHome(); }
     if (key === "camps") { if (tab === "create") hydratePayInputsFromAccount(); else renderWorkspaces(); }
     if (key === "pay") {
       renderAdminPaySummary();
       renderAdminStats();
-      if (tab === "stats") {
-        const box = document.getElementById("adminPanelStats");
-        if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: "start" }); } catch (e) {} }
-      }
+      renderAdminHome();
+      renderDailyAttendance();
+      const box = tab === "stats" ? document.getElementById("adminPanelStats")
+        : (tab === "daily" ? document.getElementById("adminPanelDaily") : null);
+      if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: "start" }); } catch (e) {} }
     }
     // v1.8.11 — 탭을 열면 최신 출근 기록을 백그라운드로 한 번 더 받아 화면을 채운다 (↻ 없이도)
     adminAutoSync(key);
@@ -8102,17 +8089,16 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   //   탭을 열 때 · 화면으로 돌아올 때 · 20초마다: 공용 DB에서 조용히 다시 받아 지금 탭만 다시 그린다.
   //   토스트는 띄우지 않고, 겹쳐 돌지 않게 guard 를 둔다 (syncAll 자체에도 syncInFlight 가드가 있다).
   const AD_AUTO_MS = 20000;
-  const AD_AUTO = { timer: null, busy: false, tab: "home", lastAt: 0 };
+  const AD_AUTO = { timer: null, busy: false, tab: "today", lastAt: 0 };
   function adminScreenVisible() {
     const a = document.getElementById("screenAdmin");
     return !!(a && a.style.display === "block" && document.visibilityState !== "hidden");
   }
   function renderAdminAutoTab() {
     if (!adminScreenVisible()) return;
-    if (AD_AUTO.tab === "today") renderTodayRoster();
-    else if (AD_AUTO.tab === "camps") renderWorkspaces();
-    else if (AD_AUTO.tab === "pay") { renderAdminPaySummary(); renderAdminStats(); }
-    else { renderAdminHome(); renderDailyAttendance(); }
+    if (AD_AUTO.tab === "camps") renderWorkspaces();
+    else if (AD_AUTO.tab === "pay") { renderAdminPaySummary(); renderAdminStats(); renderAdminHome(); renderDailyAttendance(); }
+    else { renderTodayRoster(); renderAdminHome(); }
   }
   function adminAutoSync(tab) {
     if (tab) AD_AUTO.tab = tab;
@@ -8131,49 +8117,37 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") adminAutoSync(); });
   }
 
-  // 사업자 홈 요약 — 오늘 출근·출근 중·대기·오늘 캠프·이번 달 누적 인건비
-  function renderAdminHome() {
-    const dateEl = document.getElementById("adminTodayDate");
-    if (dateEl) {
-      try { dateEl.textContent = new Date().toLocaleDateString(localeOfLang(), { month: "long", day: "numeric", weekday: "short" }); }
-      catch (e) { dateEl.textContent = todayStr(); }
+  // 상단 바 ↻ (v1.9.26) — 지금 보고 있는 탭을 공용 DB에서 다시 받아 새로 그린다.
+  async function refreshAdminBar() {
+    const btn = document.getElementById("adminRefreshBtn");
+    if (btn) btn.disabled = true;
+    let ok = true;
+    try {
+      if (dbOn()) await syncAll("admin-bar");
+      renderAdminAutoTab();
+      if (AD_AUTO.tab === "camps") { try { stampCampList(); } catch (e) {} }
+    } catch (e) {
+      ok = false; console.warn(e);
+      showToast(String(e.message || e), "err");
+    } finally {
+      if (btn) btn.disabled = false;
     }
-    const rows = dailyRows(todayStr(), "ALL");
-    const inN = rows.filter(r => r.status === "in" || r.status === "done" || r.status === "confirmed").length;
-    const doneN = rows.filter(r => r.status === "done").length;
-    const waitN = rows.filter(r => r.status === "wait").length;
-    const activeN = Math.max(0, inN - doneN);
-    const campsN = getWorkspaces().filter(w => w.date === todayStr()).length;
+    if (ok) showToast(dbOn() ? t("camps.refreshed") : t("camps.refreshed_local"));
+  }
+  // 옛 이름 호환 — refreshAdminHome 은 상단 바 ↻ 와 같은 일을 한다.
+  async function refreshAdminHome() { return refreshAdminBar(); }
+
+  // 사업자 요약 (v1.9.26) — '정산' 탭의 이번 달 누적 인건비 + '오늘' 탭의 QR 힌트·캠프별 줄·새 캠프 CTA
+  function renderAdminHome() {
     const ym = todayStr().slice(0, 7);
     const monthPay = getLogs()
       .filter(l => String(l.date || "").indexOf(ym) === 0 && l.mode === "출근")
       .reduce((s, l) => s + (Number(l.pay || l.dailyPay) || 0), 0);
     const ko = getLang() === "ko";
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set("adHomeIn", String(inN));
-    set("adHomeWorking", String(activeN));
-    set("adHomeWait", ko ? waitN + "명" : String(waitN));
-    set("adHomeCamps", ko ? campsN + "곳" : String(campsN));
     set("adHomePay", monthPay ? monthPay.toLocaleString() + (ko ? "원" : " KRW") : (ko ? "0원" : "0 KRW"));
     try { paintHomeQrHint(); } catch (e) { console.warn(e); }
     try { paintHomeCampRows(); } catch (e) { console.warn(e); }
-  }
-  async function refreshAdminHome() {
-    const btn = document.getElementById("adminHomeSync");
-    if (btn) btn.disabled = true;
-    try {
-      if (dbOn()) await syncAll("admin-home");
-      renderAdminHome();
-      renderWorkspaces();
-      renderDailyAttendance();
-      renderAdminStats();
-      renderAdminPaySummary();
-      showToast(dbOn() ? t("camps.refreshed") : t("camps.refreshed_local"));
-    } catch (e) {
-      showToast(String(e.message || e), "err");
-    } finally {
-      if (btn) btn.disabled = false;
-    }
   }
 
   function escapeHtml(s) {
@@ -9374,9 +9348,13 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
   }
   function paintHomeQrHint() {
     const el = document.getElementById("adHomeQrHint");
-    if (!el) return;
-    const n = homeQrToday().length;
-    el.textContent = n > 0 ? t("adhome.qr_hint", { n: n }) : t("adhome.no_camp_short");
+    if (el) {
+      const n = homeQrToday().length;
+      el.textContent = n > 0 ? t("adhome.qr_hint", { n: n }) : t("adhome.no_camp_short");
+    }
+    // v1.9.26 — 오늘 캠프가 0곳일 때만 '오늘' 탭에 새 캠프 만들기 CTA 를 보인다
+    const cta = document.getElementById("todayNewCampBtn");
+    if (cta) cta.style.display = homeQrToday().length > 0 ? "none" : "flex";
   }
   // v1.8.13 — 사업자 홈에 오늘 캠프를 캠프별로 쭉 보여준다 (캠프명 · 출근 인원 · QR)
   //   사업자는 같은 계정으로 여러 현장을 돌리므로, 캠프 탭까지 가지 않고도 현장별 QR을 바로 띄워야 한다.
@@ -9743,7 +9721,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     set("tdDone", doneN);
     set("tdWait", waitN);
     const waitPill = document.getElementById("tdWaitPill");
-    if (waitPill) waitPill.style.display = waitN > 0 ? "" : "none";
+    if (waitPill) waitPill.style.display = "";
 
     const box = document.getElementById("tdList");
     if (!box) return;
@@ -11484,7 +11462,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     "set.reminder": "set.reminder",
     "set.delpass": "set.delpass",
     "set.paypass": "set.paypass",
-    "master.set": "master.set_card",
+    "master.set": "master.tools_title",
     "ops": "ops.title"
   };
   let helpKeyNow = "home.admin";
@@ -12793,14 +12771,14 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
         {
           icon: "🏢", title: "사업자 이용법", sub: "캠프 등록 · 오늘 캠프 QR · 정산",
           items: [
-            "홈(오늘의 운영)에 오늘 출근·출근 중·출근 대기·오늘 캠프·이번 달 누적 인건비가 보입니다.",
-            "<b>오늘 캠프 QR</b>을 누르면 근무자가 찍는 순간 출근으로 기록됩니다. 캠프가 여럿이면 골라서 엽니다.",
+            "<b>오늘</b> 탭 하나에 하루 운영이 모여 있습니다. 맨 위에서 오늘 캠프 QR을 띄우고, 아래에서 출근 중·퇴근 완료·대기 인원과 오늘 출근자 명단을 봅니다.",
+            "<b>오늘 캠프 QR</b>을 누르면 근무자가 찍는 순간 출근으로 기록됩니다. 캠프가 여럿이면 골라서 엽니다. 오늘 캠프가 없으면 새 캠프 만들기 버튼이 나타납니다.",
             "<b>새 캠프 생성</b>에서 날짜·캠프명·보직별 일당을 넣고, 현장 주소로 좌표를 잡아 GPS 반경과 현장 PIN을 정합니다.",
-            "<b>당일 출근 현황</b> 탭은 20초마다 저절로 새로 고침되고, 명단을 엑셀로 내보낼 수 있습니다.",
+            "<b>오늘</b> 탭은 20초마다 저절로 새로 고침되고, 당일 명단을 엑셀로 내보낼 수 있습니다.",
             "<b>캠프</b> 탭에서 현장별 인원을 보고 '확정'·'취소'로 바로잡습니다.",
-            "<b>정산</b> 탭에서 월 정산서를 엑셀·CSV로 내려받고 공유·메일로 보냅니다. 마감하지 않은 날은 빠지니 필요하면 '미마감 날짜도 포함'을 켭니다."
+            "<b>정산</b> 탭에서 이번 달 누적 인건비와 월 정산서를 보고 엑셀·CSV로 내려받아 공유·메일로 보냅니다. 마감하지 않은 날은 빠지니 필요하면 '미마감 날짜도 포함'을 켭니다."
           ],
-          note: "👑 마스터 계정은 운영 현황·사업자 승인 관리까지 볼 수 있습니다.",
+          note: "👑 마스터 계정은 ⚙ 설정 → 👑 마스터 도구에서 운영 현황·사업자 승인 관리까지 볼 수 있습니다.",
           tip: "캠프를 만들 때 GPS 반경을 150m 안팎으로 두면 현장 안에서 잘 잡히고, 옆 건물 오기록도 줄어듭니다."
         },
         {
@@ -12849,14 +12827,14 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
         {
           icon: "🏢", title: "For business owners", sub: "Camps · today's QR · settlement",
           items: [
-            "Home (today's operation) shows checked in, working now, waiting, today's camps, and this month's labor cost.",
-            "Tap <b>Today's camp QR</b>; a worker's scan is recorded as a check-in. If you have several camps, pick one first.",
+            "The <b>Today</b> tab gathers the day's operation in one place: today's camp QR at the top, then working, checked-out, and waiting counts with today's roster below.",
+            "Tap <b>Today's camp QR</b>; a worker's scan is recorded as a check-in. If you have several camps, pick one first. With no camp today, a Create a camp button appears.",
             "<b>New camp</b> takes the date, camp name, and daily pay by job type; set the site address to fix the coordinates, then the GPS radius and site PIN.",
             "The <b>Today</b> tab refreshes by itself every 20 seconds and exports the list to Excel.",
             "The <b>Camps</b> tab shows people per site; use Confirm or Cancel to correct a record.",
-            "The <b>Settlement</b> tab downloads the monthly sheet as Excel or CSV and sends it by share or mail. Days not closed are left out unless you include unclosed days."
+            "The <b>Settlement</b> tab shows this month's labor cost and monthly sheet; download it as Excel or CSV and send it by share or mail. Days not closed are left out unless you include unclosed days."
           ],
-          note: "The 👑 master account can also open operation status and business approval management.",
+          note: "The 👑 master account can also open operations and business approvals in ⚙ Settings → 👑 Master tools.",
           tip: "A GPS radius around 150 m keeps records inside the site and reduces check-ins from next door."
         },
         {
@@ -12969,7 +12947,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     const s = backScreenKey();
     if (!s) return "";
     if (s === "admin") {
-      let tab = "home";
+      let tab = "today";
       if (backShown("adTabToday")) tab = "today";
       else if (backShown("adTabCamps")) tab = "camps";
       else if (backShown("adTabPay")) tab = "pay";
@@ -13159,7 +13137,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
     // 화면·탭 표시가 바뀌면 위치를 기록 (화면 8개 + 사업자·근무자·마이페이지 탭 패널)
     const mo = new MutationObserver(() => backSync());
     ["screenIntro", "screenAuth", "screenHome", "screenAdmin", "screenWorker", "screenSettings", "screenMypage", "screenGuide",
-     "adTabHome", "adTabToday", "adTabCamps", "adTabPay", "adminPanelList", "adminPanelCreate",
+     "adTabToday", "adTabCamps", "adTabPay", "adminPanelList", "adminPanelCreate",
      "wtabHome", "wtabCal", "wtabStats", "mypPanelInfo", "mypPanelQna", "mypPanelAsk"].forEach(id => {
       const el = document.getElementById(id);
       if (el) mo.observe(el, { attributes: true, attributeFilter: ["style"] });
@@ -13214,7 +13192,7 @@ html.simple-mode #screenGuide .gd-chip { font-size: 13px; }
 <script>
 /* 자동 최신화 — GitHub Pages의 10분 캐시 때문에 옛 화면이 뜨는 것을 막는다 */
 (function(){
-  var BUILD = "1.9.25-20261220-1900";
+  var BUILD = "1.9.26-20261220-1944";
   window.APP_BUILD = BUILD;
   async function check(){
     try {

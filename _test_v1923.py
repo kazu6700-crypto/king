@@ -246,7 +246,7 @@ async def main():
         await pg.wait_for_timeout(300)
         # ══ 7) 버전 표기 ══
         ver = await pg.evaluate("()=>({build:window.APP_BUILD||null, intro:(document.querySelector('.intro-ver')||{}).textContent, foot:(document.querySelector('.settings-foot')||{}).innerText})")
-        check("버전 표기(v1.9.25)", ver["build"].startswith("1.9.25-") and "v1.9.25" in (ver["intro"] or "") and "출근온 v1.9.25" in (ver["foot"] or ""), ver)
+        check("버전 표기(v1.9.26)", ver["build"].startswith("1.9.26-") and "v1.9.26" in (ver["intro"] or "") and "출근온 v1.9.26" in (ver["foot"] or ""), ver)
         check("사업자 화면 콘솔 오류 없음", not errs2, errs2[:3])
         await ctx.close()
 
