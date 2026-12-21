@@ -73,7 +73,7 @@ v1.9.22 APK: sha256 `ee8a9ce9617964f64bf89c2093c0f6506ea1a8b9f4f77f1e9e03a682649
 
 v1.9.21 APK: sha256 `fabddf5ba54a7a522339a1c8a95a0df6af9d076cd8e9ed8f4de53b455eac5437` (18,824,846 bytes · 웹 번들 `1.9.21-20261215-2245` · Actions run `49553307303` · 직원 홈 아바타 아래 BRINBEAT 미니게임 — 하루 2판 · 점수 1/3 마일리지)
 
-> **BRINBEAT은 APK 안에 넣지 않는다** — 앱은 `server.url`로 Pages를 그대로 불러오므로 게임 폴더는 저장소 루트 `brinbeat/`(웹 번들)에만 두고 `brinbeat/index.html` 상대경로로 연다. APK에 33MB를 더 싣지 않아도 폰에서 그대로 동작한다(오프라인이면 앱 자체가 안 뜨므로 손해가 없다). APK 안에 게임까지 넣으려면 `www/brinbeat/`로 복사해야 한다.
+> **BRINBEAT은 APK 안에 넣지 않는다** — 앱은 `server.url`로 Pages를 그대로 불러오므로 게임 폴더는 저장소 루트에만 둔다. APK에 게임 자산을 싣지 않아도 폰에서 그대로 동작한다(오프라인이면 앱 자체가 안 뜨므로 손해가 없다). *(구 `brinbeat/` 폴더 33MB·106파일은 v1.9.26에서 삭제 — 코스터비트2로 완전 대체, 앱·게임에서 `brinbeat/` 경로 참조 0건 확인)*
 >
 > **v1.9.24 부터 게임 화면은 코스터비트 `coasterbeat/`** (index.html 422KB + assets 115개 48.43MB)다. 같은 이유로 APK에는 넣지 않고 저장소 루트에만 두며, 앱은 `coasterbeat/index.html` 상대경로로 연다. v1.9.24 는 웹 번들만 올린 배포라 APK는 v1.9.23 그대로다.
 >
