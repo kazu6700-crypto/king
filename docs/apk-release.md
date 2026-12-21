@@ -66,6 +66,9 @@
 | 2026-12-15 (v1.9.21) | `chulgeunon-v39.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | v38과 같은 고정 디버그 서명(같은 워크플로·같은 keystore) — 덮어 설치 가능 |
 | 2026-12-16 (v1.9.22) | `chulgeunon-v40.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (v28~v39와 같은 고정 디버그 서명 — 덮어 설치 가능) |
 | 2026-12-16 (v1.9.23) | `chulgeunon-v41.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (v28~v40와 같은 고정 디버그 서명 — 덮어 설치 가능) |
+| 2026-12-21 (v1.9.26) | `chulgeunon-v42.apk` (= `chulgeunon.apk` = `chulgeunwang.apk`) | `EE:E6:D0:FE:3C:E9:F8:AE:09:A1:E4:34:45:FF:43:FE:07:F4:1E:4B:69:02:51:E3:66:91:6B:7E:73:64:9D:82` (v28~v41와 같은 고정 디버그 서명 — 덮어 설치 가능) |
+
+v1.9.26 APK: sha256 `cff22272c56fbbcaacd97b9d71cdd010db4fbc332f1fdb9e5769822d2aa22a5e` (18,825,004 bytes · 웹 번들 `1.9.26-20261220-1944` · Actions run `50730349766` · 웹과 같은 v1.9.26으로 재빌드 · 사업자 3탭(오늘·캠프·정산) + 코스터비트2 + `brinbeat/` 폴더 삭제 후 첫 빌드)
 
 v1.9.23 APK: sha256 `b2dfde2b17b0f79d91049e417d85d4d069e412f93fb4629ff85af03a02e29dd9` (18,823,452 bytes · 웹 번들 `1.9.23-20261216-0830` · Actions run `49673446532` · 설정 하단 '위험 구역' 카드 제거 · 로그아웃 옆 작은 '회원 탈퇴' 버튼 하나 · 탈퇴 안내 문구 '~입니다' 체)
 
@@ -80,6 +83,7 @@ v1.9.21 APK: sha256 `fabddf5ba54a7a522339a1c8a95a0df6af9d076cd8e9ed8f4de53b455ea
 > **v1.9.25 — 게임을 코스터비트2로 교체** (같은 `coasterbeat/` 경로: index.html 447KB + assets 115개 47.72MB, mr-1~20 재녹음·새 UI, 에셋 URL 에 `?v=1.9.25` 캐시버스터). 게임 안에 출근온 호스트 규약(`brinbeat:*`)을 다시 붙였다. APK는 v1.9.23 그대로, 웹 번들만 갱신.
 >
 > **v1.9.26 — 사업자(관리자) 모드 3탭 단순화** (웹 번들 `1.9.26-20261220-1944`). 하단 탭을 `오늘`(기본 진입)·`캠프`·`정산` 3개로 줄이고 `홈` 탭을 없앴다(`switchAdminTab('home')` → `today` 매핑). 상단 바는 `← 뒤로` · `🏠 역할 선택` · `↻` 3버튼으로 정리하고 `⏮ 처음으로`를 뺐다. `오늘` 탭에 오늘 캠프 QR·마스터 승인 대기 배지(1건 이상일 때만)·숫자 3칸·당일 명단·엑셀 내보내기를 모았고, 오늘 캠프가 0곳일 때만 `새 캠프 만들기` CTA를 띄운다. 마스터 전용 `운영 현황`·`승인 관리`는 `⚙ 설정 → 👑 마스터 도구` 카드로 옮겼다. `📤 월 정산서 내보내기` 버튼은 `정산` 탭 대표 1개만 남겼다. 게임(코스터비트2) 파일과 `?v=1.9.25` 에셋 버전은 그대로라 APK·게임 리소스 변경은 없다.
+> **AndroidManifest versionName 메모** — `cap add android` 템플릿 기본값(`versionName 1.0` / `versionCode 1`)이 그대로 들어가 v1.9.26 APK(v42)도 1.0이다(v41 이하 전부 같음). 앱 안 표기(`var BUILD`="1.9.26-20261220-1944" · `version.json` 1.9.26)와 화면 표기는 1.9.26이다. 워크플로가 `package.json` 버전을 `versionName`/`versionCode`로 넣게 하려면 `workflows` 권한 있는 저장소 소유자 계정이 `.github/workflows/build-apk.yml`을 편집해야 한다.
 
 v1.9.19 APK: sha256 `94411082482a4b77a352618b69bd0c8d2c00033ee3eed5de8fc21b68607ebf22` (18,818,151 bytes · 웹 번들 `1.9.19-20261214-2121` · Actions run `49286696637` · 퇴근 5분 내 [출근] QR 복구 — 퇴근 취소·출근 복귀)
 
